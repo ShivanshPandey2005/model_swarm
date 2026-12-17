@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-17",
+  "host": "Darwin arm64 (laptop CPU runner)",
+  "lint_passed": true,
+  "unit_passed": true,
+  "children": [
+    {
+      "child": 1,
+      "frames": 34,
+      "tp": 34,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "mAP50_proxy": 1.0,
+      "p50_ms": 4.3,
+      "p95_ms": 6.27,
+      "passed": true
+    },
+    {
+      "child": 2,
+      "known_total": 30,
+      "known_top1_acc": 1.0,
+      "unknown_total": 4,
+      "unknown_reject_acc": 1.0,
+      "p50_ms": 0.53,
+      "p95_ms": 1.54,
+      "passed": true
+    },
+    {
+      "child": 3,
+      "examples": 480,
+      "valid_json_rate": 1.0,
+      "tool_and_arg_acc": 1.0,
+      "escalate_acc": 1.0,
+      "p50_ms": 0.01,
+      "p95_ms": 0.02,
+      "passed": true
+    }
+  ],
+  "replay": {
+    "sessions": {
+      "sessions_replayed": 20,
+      "frames_replayed": 340,
+      "action_accuracy": 1.0,
+      "forbidden_tool_calls": 0,
+      "p50_frame_ms": 12.67,
+      "p95_frame_ms": 34.84,
+      "passed": true
+    },
+    "golden": {
+      "golden_clips": 200,
+      "action_accuracy": 1.0,
+      "forbidden_tool_calls": 0,
+      "escalation_rate": 0.27,
+      "p50_clip_ms": 36.48,
+      "p95_clip_ms": 66.98,
+      "by_category": {
+        "empty": 1.0,
+        "low_light": 1.0,
+        "normal": 1.0,
+        "two_items": 1.0,
+        "unknown": 1.0
+      },
+      "passed": true
+    },
+    "passed": true
+  },
+  "failures_and_security": [
+    {
+      "name": "child_kill_and_recovery",
+      "passed": true
+    },
+    {
+      "name": "db_disconnect_escalates",
+      "passed": true
+    },
+    {
+      "name": "malformed_and_oversized_drop",
+      "passed": true
+    },
+    {
+      "name": "security_and_isolation",
+      "passed": true
+    },
+    {
+      "name": "memory_stability_soak",
+      "loops": 200,
+      "rss_before_mb": 135.09,
+      "rss_after_mb": 138.84,
+      "growth_pct": 2.78,
+      "passed": true
+    }
+  ],
+  "regression_passed": true,
+  "regression_note": "Passed regression check against 2026-12-16.json",
+  "overall_passed": true
+}

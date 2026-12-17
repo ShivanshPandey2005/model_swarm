@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swarm.local/contracts/c1_request.schema.json",
+  "title": "Child1RequestPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["frame_ref", "session_id", "frame_index"],
+  "properties": {
+    "frame_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_index": {
+      "type": "integer",
+      "minimum": 0
+    }
+  }
+}

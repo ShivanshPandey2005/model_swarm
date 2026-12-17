@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swarm.local/contracts/c2_result.schema.json",
+  "title": "Child2ResultPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["matches"],
+  "properties": {
+    "matches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bbox", "catalog_id", "similarity"],
+        "properties": {
+          "bbox": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": { "type": "number" }
+          },
+          "catalog_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "similarity": {
+            "type": "number",
+            "minimum": -1.0,
+            "maximum": 1.0
+          }
+        }
+      }
+    },
+    "latency_ms": {
+      "type": "number",
+      "minimum": 0.0
+    }
+  }
+}

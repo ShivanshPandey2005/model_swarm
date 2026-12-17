@@ -1,0 +1,40 @@
+[project]
+name = "model-swarm"
+version = "0.1.0"
+description = "Offline smart-camera model swarm with distilled perception, matching, and action students."
+requires-python = ">=3.12,<3.13"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = [
+  "swarm_common",
+  "contracts",
+  "camera",
+  "mother",
+  "child1_perception",
+  "child2_matching",
+  "child3_action",
+  "orchestrator",
+  "review",
+  "eval",
+  "deploy",
+  "data",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = [
+  "contracts/tests",
+  "camera/tests",
+  "mother/tests",
+  "child1_perception/tests",
+  "child2_matching/tests",
+  "child3_action/tests",
+  "orchestrator/tests",
+]
+addopts = "-q"

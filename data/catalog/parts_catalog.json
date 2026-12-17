@@ -1,0 +1,74 @@
+[
+  {
+    "catalog_id": "4471-B",
+    "name": "Hex Flange Coupling 4471-B",
+    "category": "mechanical",
+    "description": "Machined steel 6-bolt hex coupling with blue anodized collar",
+    "visual_signature": {
+      "shape": "hex",
+      "primary_bgr": [190, 110, 45],
+      "accent_bgr": [220, 160, 70],
+      "marker": "6-dot"
+    }
+  },
+  {
+    "catalog_id": "4471-A",
+    "name": "Hex Flange Coupling 4471-A",
+    "category": "mechanical",
+    "description": "Compact 4-bolt steel coupling with silver collar",
+    "visual_signature": {
+      "shape": "hex",
+      "primary_bgr": [185, 185, 190],
+      "accent_bgr": [125, 125, 130],
+      "marker": "4-dot"
+    }
+  },
+  {
+    "catalog_id": "8820-K",
+    "name": "Steel Drive Gear 8820-K",
+    "category": "gearing",
+    "description": "Hardened 24-tooth spur gear with keyed bore",
+    "visual_signature": {
+      "shape": "gear",
+      "primary_bgr": [70, 120, 175],
+      "accent_bgr": [40, 60, 95],
+      "marker": "teeth"
+    }
+  },
+  {
+    "catalog_id": "1094-C",
+    "name": "Brass Valve Body 1094-C",
+    "category": "hydraulics",
+    "description": "Machined brass 3-port manifold block",
+    "visual_signature": {
+      "shape": "block",
+      "primary_bgr": [60, 175, 210],
+      "accent_bgr": [30, 100, 140],
+      "marker": "ports"
+    }
+  },
+  {
+    "catalog_id": "3312-M",
+    "name": "Aluminum Sensor Bracket 3312-M",
+    "category": "mounting",
+    "description": "L-shaped CNC aluminum bracket with twin M4 slots",
+    "visual_signature": {
+      "shape": "l_bracket",
+      "primary_bgr": [140, 185, 105],
+      "accent_bgr": [75, 115, 55],
+      "marker": "slots"
+    }
+  },
+  {
+    "catalog_id": "7750-R",
+    "name": "Ceramic Spacer Ring 7750-R",
+    "category": "insulator",
+    "description": "White sintered ceramic thermal spacer ring",
+    "visual_signature": {
+      "shape": "ring",
+      "primary_bgr": [235, 235, 240],
+      "accent_bgr": [160, 165, 175],
+      "marker": "annulus"
+    }
+  }
+]

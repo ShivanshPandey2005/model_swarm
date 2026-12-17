@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swarm.local/contracts/escalation.schema.json",
+  "title": "EscalationPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["stage", "reason", "crop_refs", "trace", "status"],
+  "properties": {
+    "stage": {
+      "type": "string",
+      "enum": ["child1", "child2", "child3", "orchestrator"]
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "crop_refs": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "trace": {
+      "type": "object"
+    },
+    "mother_description": {
+      "type": ["string", "null"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["open", "resolved"]
+    }
+  }
+}

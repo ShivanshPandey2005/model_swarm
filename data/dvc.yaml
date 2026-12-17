@@ -1,0 +1,31 @@
+stages:
+  prepare_splits:
+    cmd: python data/prepare_dataset.py --raw-dir data/raw --out-dir data/splits
+    deps:
+      - data/prepare_dataset.py
+      - data/catalog/parts_catalog.json
+    outs:
+      - data/splits/train.json
+      - data/splits/val.json
+      - data/splits/test.json
+  train_child1:
+    cmd: python child1_perception/train.py --splits-dir data/splits --out-dir models/child1/latest
+    deps:
+      - child1_perception/train.py
+      - data/splits/train.json
+      - data/splits/val.json
+  train_child2:
+    cmd: python child2_matching/train.py --splits-dir data/splits --out-dir models/child2/latest
+    deps:
+      - child2_matching/train.py
+      - data/splits/train.json
+      - data/splits/val.json
+  gen_child3_data:
+    cmd: python child3_action/gen_data.py --out-dir data/child3
+    deps:
+      - child3_action/gen_data.py
+      - orchestrator/rules.yaml
+    outs:
+      - data/child3/train.jsonl
+      - data/child3/val.jsonl
+      - data/child3/test.jsonl

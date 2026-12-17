@@ -1,0 +1,5 @@
+{
+  "model_version": "child1-bench-v1",
+  "backend": "saliency_onnx",
+  "input_name": "image"
+}

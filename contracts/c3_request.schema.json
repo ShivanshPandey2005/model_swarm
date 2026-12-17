@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swarm.local/contracts/c3_request.schema.json",
+  "title": "Child3RequestPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["matches", "scene_context"],
+  "properties": {
+    "matches": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["bbox", "catalog_id", "similarity"],
+        "properties": {
+          "bbox": {
+            "type": "array",
+            "minItems": 4,
+            "maxItems": 4,
+            "items": { "type": "number" }
+          },
+          "catalog_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "similarity": {
+            "type": "number",
+            "minimum": -1.0,
+            "maximum": 1.0
+          }
+        }
+      }
+    },
+    "scene_context": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["session_id", "new_items_only", "item_count"],
+      "properties": {
+        "session_id": { "type": "string", "minLength": 1 },
+        "new_items_only": { "type": "boolean" },
+        "item_count": { "type": "integer", "minimum": 1 }
+      }
+    }
+  }
+}

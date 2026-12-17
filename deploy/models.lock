@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "models": {
+    "mother": {
+      "name": "qwen3-vl:32b",
+      "served_by": "ollama",
+      "host": "gpu-server",
+      "license": "Apache-2.0",
+      "sha256": "pending-gpu-server-pull"
+    },
+    "child1": {
+      "version": "child1-bench-v1",
+      "target_model": "yolo26n",
+      "onnx_path": "models/child1/child1-bench-v1/saliency.onnx",
+      "license": "AGPL-3.0 (production fallback: RF-DETR Apache-2.0)",
+      "sha256": "94f6fafd6553cefe5f101aa3791ca40a624194fdffb6a160f80b6d91abdcc5d7"
+    },
+    "child2": {
+      "version": "child2-dinov2s-v1",
+      "target_model": "dinov2-small",
+      "onnx_path": "models/child2/child2-dinov2s-v1/encoder.onnx",
+      "index_path": "models/child2/child2-dinov2s-v1/index.faiss",
+      "license": "Apache-2.0",
+      "sha256": "5ab50d081a9063edc85a6d109682e6de5c75ae5354db7f9f188748ea40e8528e"
+    },
+    "child3": {
+      "version": "child3-qwen35-2b-q4km-v1",
+      "target_model": "qwen3.5:2b",
+      "gguf_path": "models/child3/child3-qwen35-2b-q4km-v1/child3-qwen35-2b-q4_k_m.gguf",
+      "license": "Apache-2.0",
+      "sha256": "pending-lora-export"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+# Per-service MQTT topic ACLs matching Rule 2.
+
+user camera
+topic write swarm/frames
+topic write swarm/health
+topic write swarm/errors
+
+user orchestrator
+topic read swarm/frames
+topic write swarm/c1/request
+topic read swarm/c1/result
+topic write swarm/c2/request
+topic read swarm/c2/result
+topic write swarm/c3/request
+topic read swarm/c3/result
+topic write swarm/escalations
+topic readwrite swarm/health
+topic readwrite swarm/errors
+
+user child1
+topic read swarm/c1/request
+topic write swarm/c1/result
+topic write swarm/health
+topic write swarm/errors
+
+user child2
+topic read swarm/c2/request
+topic write swarm/c2/result
+topic write swarm/health
+topic write swarm/errors
+
+user child3
+topic read swarm/c3/request
+topic write swarm/c3/result
+topic write swarm/health
+topic write swarm/errors
+
+user mother
+topic read swarm/escalations
+topic write swarm/health
+topic write swarm/errors
+
+user review
+topic read swarm/escalations

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swarm.local/contracts/health.schema.json",
+  "title": "HealthPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["service", "status", "model_version", "ts"],
+  "properties": {
+    "service": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["ok", "degraded", "error"] },
+    "model_version": { "type": "string", "minLength": 1 },
+    "ts": { "type": "string", "minLength": 10 },
+    "latency_ms": { "type": "number", "minimum": 0.0 },
+    "detail": { "type": "string" }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "model_version": "child2-dinov2s-v1",
+  "backend": "bench_onnx",
+  "embedding_dim": 32,
+  "input_size": 64,
+  "threshold": 0.9176
+}

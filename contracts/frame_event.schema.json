@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swarm.local/contracts/frame_event.schema.json",
+  "title": "FrameEventPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "frame_id",
+    "camera_id",
+    "session_id",
+    "frame_ref",
+    "width",
+    "height",
+    "motion_score"
+  ],
+  "properties": {
+    "frame_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "camera_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "session_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "frame_ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "width": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "height": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "motion_score": {
+      "type": "number",
+      "minimum": 0.0
+    },
+    "lighting": {
+      "type": "string",
+      "enum": ["normal", "low_light", "unknown"]
+    }
+  }
+}

@@ -1,0 +1,35 @@
+# Laptop CPU development override (page 5 of build guide).
+# On macOS/Windows, run camera capture outside Docker (`python -m camera.capture`).
+services:
+  camera:
+    profiles: ["linux-webcam"]
+    devices:
+      - "/dev/video0:/dev/video0"
+
+  child1:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.python
+      args:
+        SERVICE_DIR: child1_perception
+    command: ["python", "-m", "child1_perception.service"]
+    volumes:
+      - ../models/child1/${CHILD1_VERSION:-child1-bench-v1}:/models:ro
+
+  child2:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.python
+      args:
+        SERVICE_DIR: child2_matching
+    command: ["python", "-m", "child2_matching.service"]
+    volumes:
+      - ../models/child2/${CHILD2_VERSION:-child2-dinov2s-v1}:/models:ro
+
+  ollama-child3:
+    profiles: ["local-ollama"]
+
+  child3:
+    environment:
+      SWARM_C3_BACKEND: ${SWARM_C3_BACKEND:-policy}
+      SWARM_C3_OLLAMA_URL: http://host.docker.internal:11434

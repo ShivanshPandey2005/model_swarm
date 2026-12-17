@@ -1,0 +1,266 @@
+networks:
+  swarm_isolated:
+    driver: bridge
+    internal: true
+
+volumes:
+  mosquitto_data:
+  pg_data:
+  crops_vol:
+  frames_vol:
+  logs_vol:
+
+services:
+  broker:
+    image: eclipse-mosquitto:2.0
+    restart: always
+    networks: [swarm_isolated]
+    ports:
+      - "8883:8883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./mosquitto/acl:/mosquitto/config/acl:ro
+      - ./certs:/mosquitto/certs:ro
+      - mosquitto_data:/mosquitto/data
+    healthcheck:
+      test: ["CMD-SHELL", "pgrep -x mosquitto >/dev/null"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  postgres:
+    image: postgres:16-alpine
+    restart: always
+    networks: [swarm_isolated]
+    environment:
+      POSTGRES_DB: swarm
+      POSTGRES_USER: swarm_admin
+      POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:-change_me_local_only}
+    volumes:
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U swarm_admin -d swarm"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  camera:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.python
+      args:
+        SERVICE_DIR: camera
+    command: ["python", "-m", "camera.capture"]
+    restart: always
+    read_only: true
+    networks: [swarm_isolated]
+    environment:
+      SWARM_MQTT_HOST: broker
+      SWARM_MQTT_PORT: "8883"
+      SWARM_SERVICE_ROLE: camera
+      SWARM_TLS_CA: /certs/ca.crt
+      SWARM_TLS_CERT: /certs/camera.crt
+      SWARM_TLS_KEY: /certs/camera.key
+      SWARM_FRAMES_DIR: /var/swarm/frames
+      SWARM_HEALTH_PORT: "8085"
+    volumes:
+      - ../orchestrator/rules.yaml:/app/orchestrator/rules.yaml:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./certs/camera.crt:/certs/camera.crt:ro
+      - ./certs/camera.key:/certs/camera.key:ro
+      - frames_vol:/var/swarm/frames
+      - logs_vol:/var/log/swarm
+    tmpfs: [/tmp]
+    depends_on:
+      broker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8085/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  child1:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.child1
+    restart: always
+    read_only: true
+    networks: [swarm_isolated]
+    environment:
+      SWARM_MQTT_HOST: broker
+      SWARM_MQTT_PORT: "8883"
+      SWARM_SERVICE_ROLE: child1
+      SWARM_TLS_CA: /certs/ca.crt
+      SWARM_TLS_CERT: /certs/child1.crt
+      SWARM_TLS_KEY: /certs/child1.key
+      SWARM_C1_MODEL_DIR: /models
+      SWARM_CROPS_DIR: /var/swarm/crops
+      SWARM_HEALTH_PORT: "8081"
+    volumes:
+      - /opt/swarm/models/child1/${CHILD1_VERSION:-child1-bench-v1}:/models:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./certs/child1.crt:/certs/child1.crt:ro
+      - ./certs/child1.key:/certs/child1.key:ro
+      - frames_vol:/var/swarm/frames:ro
+      - crops_vol:/var/swarm/crops
+      - logs_vol:/var/log/swarm
+    tmpfs: [/tmp]
+    depends_on:
+      broker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8081/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  child2:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.child2
+    restart: always
+    read_only: true
+    networks: [swarm_isolated]
+    environment:
+      SWARM_MQTT_HOST: broker
+      SWARM_MQTT_PORT: "8883"
+      SWARM_SERVICE_ROLE: child2
+      SWARM_TLS_CA: /certs/ca.crt
+      SWARM_TLS_CERT: /certs/child2.crt
+      SWARM_TLS_KEY: /certs/child2.key
+      SWARM_C2_MODEL_DIR: /models
+      SWARM_HEALTH_PORT: "8082"
+    volumes:
+      - /opt/swarm/models/child2/${CHILD2_VERSION:-child2-dinov2s-v1}:/models:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./certs/child2.crt:/certs/child2.crt:ro
+      - ./certs/child2.key:/certs/child2.key:ro
+      - crops_vol:/var/swarm/crops:ro
+      - logs_vol:/var/log/swarm
+    tmpfs: [/tmp]
+    depends_on:
+      broker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  ollama-child3:
+    image: ollama/ollama:latest
+    restart: always
+    networks: [swarm_isolated]
+    environment:
+      OLLAMA_HOST: 127.0.0.1:11434
+    volumes:
+      - /opt/swarm/models/child3/${CHILD3_VERSION:-child3-qwen35-2b-q4km-v1}:/models:ro
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  child3:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.python
+      args:
+        SERVICE_DIR: child3_action
+    command: ["python", "-m", "child3_action.service"]
+    restart: always
+    read_only: true
+    networks: [swarm_isolated]
+    environment:
+      SWARM_MQTT_HOST: broker
+      SWARM_MQTT_PORT: "8883"
+      SWARM_SERVICE_ROLE: child3
+      SWARM_TLS_CA: /certs/ca.crt
+      SWARM_TLS_CERT: /certs/child3.crt
+      SWARM_TLS_KEY: /certs/child3.key
+      SWARM_DB_DSN: postgresql://swarm_child3:change_me_local_only@postgres:5432/swarm
+      SWARM_C3_BACKEND: ollama
+      SWARM_C3_OLLAMA_URL: http://ollama-child3:11434
+      SWARM_HEALTH_PORT: "8083"
+    volumes:
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./certs/child3.crt:/certs/child3.crt:ro
+      - ./certs/child3.key:/certs/child3.key:ro
+      - logs_vol:/var/log/swarm
+    tmpfs: [/tmp]
+    depends_on:
+      broker:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8083/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  orchestrator:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.python
+      args:
+        SERVICE_DIR: orchestrator
+    command: ["python", "-m", "orchestrator.pipeline"]
+    restart: always
+    read_only: true
+    networks: [swarm_isolated]
+    environment:
+      SWARM_MQTT_HOST: broker
+      SWARM_MQTT_PORT: "8883"
+      SWARM_SERVICE_ROLE: orchestrator
+      SWARM_TLS_CA: /certs/ca.crt
+      SWARM_TLS_CERT: /certs/orchestrator.crt
+      SWARM_TLS_KEY: /certs/orchestrator.key
+      SWARM_DB_DSN: postgresql://swarm_admin:${POSTGRES_ADMIN_PASSWORD:-change_me_local_only}@postgres:5432/swarm
+      SWARM_HEALTH_PORT: "8080"
+    volumes:
+      - ../orchestrator/rules.yaml:/app/orchestrator/rules.yaml:ro
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./certs/orchestrator.crt:/certs/orchestrator.crt:ro
+      - ./certs/orchestrator.key:/certs/orchestrator.key:ro
+      - logs_vol:/var/log/swarm
+    tmpfs: [/tmp]
+    depends_on:
+      broker:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      child1:
+        condition: service_healthy
+      child2:
+        condition: service_healthy
+      child3:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  review:
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.python
+      args:
+        SERVICE_DIR: review
+    command: ["streamlit", "run", "review/app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+    restart: always
+    networks: [swarm_isolated]
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      SWARM_DB_DSN: postgresql://swarm_admin:${POSTGRES_ADMIN_PASSWORD:-change_me_local_only}@postgres:5432/swarm
+    volumes:
+      - ../data/catalog:/app/data/catalog:ro
+      - ../data/feedback:/app/data/feedback
+      - crops_vol:/var/swarm/crops:ro
+    depends_on:
+      postgres:
+        condition: service_healthy

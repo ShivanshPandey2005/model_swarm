@@ -1,0 +1,41 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local runtime state & generated artifacts
+/tmp/
+runtime/
+crops/
+frames/
+mlruns/
+*.db
+*.sqlite3
+
+# Generated TLS certificates & keys (generated locally by deploy/make_certs.sh)
+deploy/certs/*.key
+deploy/certs/*.crt
+deploy/certs/*.pem
+deploy/certs/*.csr
+deploy/certs/*.srl
+
+# Large binary models & local DVC/generated dataset artifacts (regenerated via Makefile)
+.dvc/cache/
+.dvc/tmp/
+data/raw/
+data/splits/
+data/child3/
+eval/golden/
+models/**/_build_crops/
+models/**/yolo_dataset/
+deploy/.env.versions
+*.pt
+*.pth
+*.gguf
+*.engine
+*.onnx.data
+/opt/swarm/

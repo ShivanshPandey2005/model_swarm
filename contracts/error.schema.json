@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://swarm.local/contracts/error.schema.json",
+  "title": "ErrorPayload",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["topic", "error", "raw_size_bytes"],
+  "properties": {
+    "topic": { "type": "string", "minLength": 1 },
+    "error": { "type": "string", "minLength": 1 },
+    "raw_size_bytes": { "type": "integer", "minimum": 0 }
+  }
+}

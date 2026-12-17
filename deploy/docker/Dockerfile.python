@@ -1,0 +1,18 @@
+FROM python:3.12-slim
+
+ARG SERVICE_DIR=orchestrator
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    PYTHONPATH=/app
+
+RUN useradd --create-home --uid 10001 swarm
+
+WORKDIR /app
+COPY ${SERVICE_DIR}/requirements.txt /tmp/requirements.txt
+RUN pip install --no-cache-dir -r /tmp/requirements.txt && rm -f /tmp/requirements.txt
+
+COPY contracts /app/contracts
+COPY swarm_common /app/swarm_common
+COPY ${SERVICE_DIR} /app/${SERVICE_DIR}
+
+USER swarm

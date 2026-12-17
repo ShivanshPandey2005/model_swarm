@@ -1,0 +1,12 @@
+{
+  "trace_id": "c89292da-ed5d-4876-af53-16cc7fec7ae0",
+  "stage": "child3",
+  "reason": "Ambiguous order allocation across multiple open orders",
+  "resolved_catalog_id": "4471-B",
+  "expected_action": "log",
+  "notes": "",
+  "crops": [
+    "data/feedback/c89292da-ed5d-4876-af53-16cc7fec7ae0_crop0.jpg"
+  ],
+  "resolved_at": "2026-12-17T07:26:12.555006+00:00"
+}

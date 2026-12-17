@@ -1,0 +1,12 @@
+{
+  "trace_id": "8ad8e987-5e63-4ba0-b6bd-a3170d566d39",
+  "stage": "child2",
+  "reason": "All detected objects returned unknown similarity",
+  "resolved_catalog_id": "4471-B",
+  "expected_action": "log",
+  "notes": "",
+  "crops": [
+    "data/feedback/8ad8e987-5e63-4ba0-b6bd-a3170d566d39_crop0.jpg"
+  ],
+  "resolved_at": "2026-12-16T21:10:47.383331+00:00"
+}
