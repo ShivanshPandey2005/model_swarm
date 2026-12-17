@@ -126,10 +126,11 @@ CREATE TABLE IF NOT EXISTS catalog (
 CREATE TABLE IF NOT EXISTS orders (
   order_id TEXT PRIMARY KEY,
   catalog_id TEXT NOT NULL REFERENCES catalog(catalog_id),
-  expected_qty INTEGER NOT NULL,
-  received_qty INTEGER NOT NULL DEFAULT 0,
+  expected_qty INTEGER NOT NULL CHECK (expected_qty >= 0),
+  received_qty INTEGER NOT NULL DEFAULT 0 CHECK (received_qty >= 0),
   status TEXT NOT NULL CHECK (status IN ('open', 'complete', 'hold', 'cancelled')),
-  notes TEXT NOT NULL DEFAULT ''
+  notes TEXT NOT NULL DEFAULT '',
+  updated_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
 CREATE TABLE IF NOT EXISTS events (
@@ -140,6 +141,10 @@ CREATE TABLE IF NOT EXISTS events (
   trace_id TEXT,
   created_at TEXT NOT NULL DEFAULT (datetime('now'))
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_events_trace_item_type
+  ON events (trace_id, item_id, event_type)
+  WHERE trace_id IS NOT NULL;
 
 CREATE TABLE IF NOT EXISTS alerts (
   alert_id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -192,6 +197,7 @@ class SwarmDatabase:
         self._is_postgres = raw_dsn.startswith(("postgresql://", "postgres://"))
         self._lock = threading.RLock()
         self._disconnected = False
+        self._fail_next_order_update = False
         self._sqlite_conn: sqlite3.Connection | None = None
 
         if not self._is_postgres:
@@ -200,16 +206,55 @@ class SwarmDatabase:
             self._sqlite_conn = sqlite3.connect(raw_dsn, check_same_thread=False)
             self._sqlite_conn.row_factory = sqlite3.Row
             self._sqlite_conn.executescript(_SQLITE_SCHEMA)
+            self._ensure_sqlite_migrations()
             if seed:
                 self.seed_defaults()
+
+    def _ensure_sqlite_migrations(self) -> None:
+        """Apply safe additive migrations when opening pre-existing local SQLite databases."""
+        assert self._sqlite_conn is not None
+        with self._lock:
+            cols = {
+                row["name"]
+                for row in self._sqlite_conn.execute("PRAGMA table_info(orders)").fetchall()
+            }
+            if "updated_at" not in cols:
+                self._sqlite_conn.execute(
+                    "ALTER TABLE orders ADD COLUMN updated_at TEXT NOT NULL DEFAULT ''"
+                )
+                self._sqlite_conn.execute(
+                    "UPDATE orders SET updated_at = datetime('now') WHERE updated_at = ''"
+                )
+            dups = self._sqlite_conn.execute(
+                "SELECT trace_id FROM escalations GROUP BY trace_id HAVING COUNT(*) > 1"
+            ).fetchall()
+            if not dups:
+                self._sqlite_conn.execute(
+                    "CREATE UNIQUE INDEX IF NOT EXISTS idx_escalations_trace_id "
+                    "ON escalations (trace_id)"
+                )
+            self._sqlite_conn.commit()
 
     def set_disconnected(self, disconnected: bool) -> None:
         """Test helper to simulate DB outage in failure tests."""
         self._disconnected = disconnected
 
+    def set_fail_after_event_insert(self, enabled: bool) -> None:
+        """Test helper to inject a failure between event insert and PO update within a transaction."""
+        self._fail_next_order_update = enabled
+
     def seed_defaults(self) -> None:
         """Populate default reference catalog and orders if empty."""
-        for item in DEFAULT_CATALOG:
+        self.upsert_catalog_and_orders(DEFAULT_CATALOG, DEFAULT_ORDERS)
+
+    def upsert_catalog_and_orders(
+        self,
+        catalog_items: list[dict[str, Any]],
+        orders: list[dict[str, Any]] | None = None,
+    ) -> None:
+        """Insert catalog entries and purchase orders using parameterized upserts (preserving existing rows)."""
+        for item in catalog_items:
+            active_val = bool(item.get("active", True)) if self._is_postgres else (1 if item.get("active", True) else 0)
             self._execute(
                 """
                 INSERT INTO catalog (catalog_id, name, category, description, unit_weight_g, active)
@@ -221,11 +266,11 @@ class SwarmDatabase:
                     item["name"],
                     item["category"],
                     item["description"],
-                    item["unit_weight_g"],
-                    1 if item["active"] else 0,
+                    float(item.get("unit_weight_g", 100.0)),
+                    active_val,
                 ),
             )
-        for order in DEFAULT_ORDERS:
+        for order in orders or []:
             self._execute(
                 """
                 INSERT INTO orders (order_id, catalog_id, expected_qty, received_qty, status, notes)
@@ -235,10 +280,10 @@ class SwarmDatabase:
                 (
                     order["order_id"],
                     order["catalog_id"],
-                    order["expected_qty"],
-                    order["received_qty"],
-                    order["status"],
-                    order["notes"],
+                    int(order["expected_qty"]),
+                    int(order.get("received_qty", 0)),
+                    order.get("status", "open"),
+                    order.get("notes", ""),
                 ),
             )
 
@@ -287,6 +332,22 @@ class SwarmDatabase:
             self._sqlite_conn.commit()
             return cur.lastrowid or cur.rowcount
 
+    def _execute_insert_id(self, sql: str, params: tuple[Any, ...], id_col: str) -> int:
+        if self._disconnected:
+            raise DatabaseUnavailableError("Database connection disabled")
+        if self._is_postgres:
+            import psycopg
+
+            try:
+                with psycopg.connect(self.dsn, connect_timeout=3) as conn, conn.cursor() as cur:
+                    cur.execute(self._pg_query(f"{sql} RETURNING {id_col}"), params)
+                    row = cur.fetchone()
+                    conn.commit()
+                    return int(row[0]) if row is not None else 0
+            except psycopg.Error as exc:
+                raise DatabaseUnavailableError(str(exc)) from exc
+        return self._execute(sql, params)
+
     def get_item(self, catalog_id: str) -> dict[str, Any] | None:
         rows = self._fetchall(
             "SELECT catalog_id, name, category, description, unit_weight_g, active "
@@ -302,6 +363,26 @@ class SwarmDatabase:
             (catalog_id,),
         )
 
+    def get_order(self, order_id: str) -> dict[str, Any] | None:
+        rows = self._fetchall(
+            "SELECT order_id, catalog_id, expected_qty, received_qty, status, notes, updated_at "
+            "FROM orders WHERE order_id = ?",
+            (order_id,),
+        )
+        return rows[0] if rows else None
+
+    def list_orders(self, catalog_id: str | None = None) -> list[dict[str, Any]]:
+        if catalog_id is None:
+            return self._fetchall(
+                "SELECT order_id, catalog_id, expected_qty, received_qty, status, notes, updated_at "
+                "FROM orders ORDER BY order_id"
+            )
+        return self._fetchall(
+            "SELECT order_id, catalog_id, expected_qty, received_qty, status, notes, updated_at "
+            "FROM orders WHERE catalog_id = ? ORDER BY order_id",
+            (catalog_id,),
+        )
+
     def log_event(
         self,
         item_id: str,
@@ -309,17 +390,280 @@ class SwarmDatabase:
         note: str,
         trace_id: str | None = None,
     ) -> dict[str, Any]:
-        row_id = self._execute(
+        """Insert-only event logger safe for least-privilege Child 3 callers (idempotent by trace_id)."""
+        if trace_id is not None:
+            existing = self._fetchall(
+                "SELECT event_id, item_id, event_type, note FROM events "
+                "WHERE trace_id = ? AND item_id = ? AND event_type = ? LIMIT 1",
+                (trace_id, item_id, event_type),
+            )
+            if existing:
+                row = existing[0]
+                return {
+                    "logged": True,
+                    "duplicate": True,
+                    "event_id": int(row["event_id"]),
+                    "item_id": row["item_id"],
+                    "event_type": row["event_type"],
+                    "note": row["note"],
+                }
+
+        row_id = self._execute_insert_id(
             "INSERT INTO events (item_id, event_type, note, trace_id) VALUES (?, ?, ?, ?)",
             (item_id, event_type, note, trace_id),
+            "event_id",
         )
         return {
             "logged": True,
+            "duplicate": False,
             "event_id": row_id,
             "item_id": item_id,
             "event_type": event_type,
             "note": note,
         }
+
+    @staticmethod
+    def _duplicate_event_result(dup: Any) -> dict[str, Any]:
+        return {
+            "logged": True,
+            "duplicate": True,
+            "event_id": int(dup["event_id"]),
+            "item_id": dup["item_id"],
+            "event_type": dup["event_type"],
+            "note": dup["note"],
+            "order_updated": False,
+        }
+
+    @staticmethod
+    def _resolve_po_receipt_update(
+        rows: list[Any],
+        *,
+        item_id: str,
+        order_id: str | None,
+        quantity: int,
+    ) -> tuple[dict[str, Any], int, int, str]:
+        if order_id is not None:
+            if not rows:
+                raise ValueError(f"Purchase order not found: {order_id}")
+            target_order = dict(rows[0])
+            if target_order["catalog_id"] != item_id:
+                raise ValueError(f"Order {order_id} belongs to {target_order['catalog_id']}, not {item_id}")
+            if target_order["status"] != "open":
+                raise ValueError(f"Order {order_id} is {target_order['status']!r}, expected 'open'")
+        else:
+            if not rows:
+                raise ValueError(f"No open purchase order for item {item_id}")
+            if len(rows) > 1:
+                raise ValueError(f"Ambiguous open orders for {item_id}: {[r['order_id'] for r in rows]}")
+            target_order = dict(rows[0])
+
+        expected = int(target_order["expected_qty"])
+        prev_received = int(target_order["received_qty"])
+        remaining = expected - prev_received
+        if remaining <= 0 or quantity > remaining:
+            raise ValueError(
+                f"Invalid quantity {quantity} for order {target_order['order_id']} (remaining={remaining})"
+            )
+        new_received = prev_received + quantity
+        new_status = "complete" if new_received >= expected else "open"
+        return target_order, expected, new_received, new_status
+
+    @staticmethod
+    def _build_receiving_result(
+        *,
+        event_id: int,
+        item_id: str,
+        event_type: str,
+        note: str,
+        target_order: dict[str, Any] | None,
+        expected: int,
+        new_received: int,
+        new_status: str,
+    ) -> dict[str, Any]:
+        result: dict[str, Any] = {
+            "logged": True,
+            "duplicate": False,
+            "event_id": event_id,
+            "item_id": item_id,
+            "event_type": event_type,
+            "note": note,
+            "order_updated": target_order is not None,
+        }
+        if target_order is not None:
+            result.update(
+                {
+                    "order_id": target_order["order_id"],
+                    "expected_qty": expected,
+                    "received_qty": new_received,
+                    "status": new_status,
+                }
+            )
+        return result
+
+    def record_receiving_event(
+        self,
+        *,
+        item_id: str,
+        event_type: str,
+        note: str,
+        trace_id: str | None = None,
+        quantity: int = 1,
+        order_id: str | None = None,
+    ) -> dict[str, Any]:
+        """Transactionally insert an event and update orders.received_qty/status (admin/orchestrator only)."""
+        if event_type not in {"received", "partial_received", "inspected", "unexpected"}:
+            raise ValueError(f"Unsupported receiving event_type: {event_type!r}")
+        if isinstance(quantity, bool) or not isinstance(quantity, int) or quantity <= 0:
+            raise ValueError(f"Invalid receiving quantity {quantity!r}; expected positive integer")
+        if self._disconnected:
+            raise DatabaseUnavailableError("Database connection disabled")
+
+        is_po_receipt = event_type in {"received", "partial_received"}
+
+        if self._is_postgres:
+            import psycopg
+            from psycopg.rows import dict_row
+
+            try:
+                with psycopg.connect(self.dsn, row_factory=dict_row, connect_timeout=3) as conn:
+                    with conn.cursor() as cur:
+                        if trace_id is not None:
+                            dup_sql = (
+                                "SELECT event_id, item_id, event_type, note FROM events "
+                                "WHERE trace_id = %s AND item_id = %s "
+                                + (
+                                    "AND event_type IN ('received', 'partial_received') LIMIT 1"
+                                    if is_po_receipt
+                                    else "AND event_type = %s LIMIT 1"
+                                )
+                            )
+                            dup_params = (trace_id, item_id) if is_po_receipt else (trace_id, item_id, event_type)
+                            cur.execute(dup_sql, dup_params)
+                            dup = cur.fetchone()
+                            if dup is not None:
+                                return self._duplicate_event_result(dup)
+
+                        target_order: dict[str, Any] | None = None
+                        expected = new_received = 0
+                        new_status = "open"
+                        if is_po_receipt:
+                            if order_id is not None:
+                                cur.execute(
+                                    "SELECT order_id, catalog_id, expected_qty, received_qty, status "
+                                    "FROM orders WHERE order_id = %s FOR UPDATE",
+                                    (order_id,),
+                                )
+                            else:
+                                cur.execute(
+                                    "SELECT order_id, catalog_id, expected_qty, received_qty, status "
+                                    "FROM orders WHERE catalog_id = %s AND status = 'open' "
+                                    "ORDER BY order_id FOR UPDATE",
+                                    (item_id,),
+                                )
+                            target_order, expected, new_received, new_status = self._resolve_po_receipt_update(
+                                cur.fetchall(), item_id=item_id, order_id=order_id, quantity=quantity
+                            )
+
+                        cur.execute(
+                            "INSERT INTO events (item_id, event_type, note, trace_id) "
+                            "VALUES (%s, %s, %s, %s) RETURNING event_id",
+                            (item_id, event_type, note, trace_id),
+                        )
+                        event_id = int(cur.fetchone()["event_id"])
+
+                        if is_po_receipt and target_order is not None:
+                            if self._fail_next_order_update:
+                                self._fail_next_order_update = False
+                                raise DatabaseUnavailableError("Simulated failure during order update")
+                            cur.execute(
+                                "UPDATE orders SET received_qty = %s, status = %s, updated_at = NOW() "
+                                "WHERE order_id = %s",
+                                (new_received, new_status, target_order["order_id"]),
+                            )
+                    conn.commit()
+                    return self._build_receiving_result(
+                        event_id=event_id,
+                        item_id=item_id,
+                        event_type=event_type,
+                        note=note,
+                        target_order=target_order,
+                        expected=expected,
+                        new_received=new_received,
+                        new_status=new_status,
+                    )
+            except psycopg.Error as exc:
+                raise DatabaseUnavailableError(str(exc)) from exc
+
+        assert self._sqlite_conn is not None
+        with self._lock:
+            self._sqlite_conn.execute("BEGIN IMMEDIATE")
+            try:
+                if trace_id is not None:
+                    dup_sql = (
+                        "SELECT event_id, item_id, event_type, note FROM events "
+                        "WHERE trace_id = ? AND item_id = ? "
+                        + (
+                            "AND event_type IN ('received', 'partial_received') LIMIT 1"
+                            if is_po_receipt
+                            else "AND event_type = ? LIMIT 1"
+                        )
+                    )
+                    dup_params = (trace_id, item_id) if is_po_receipt else (trace_id, item_id, event_type)
+                    dup = self._sqlite_conn.execute(dup_sql, dup_params).fetchone()
+                    if dup is not None:
+                        self._sqlite_conn.commit()
+                        return self._duplicate_event_result(dup)
+
+                target_order = None
+                expected = new_received = 0
+                new_status = "open"
+                if is_po_receipt:
+                    if order_id is not None:
+                        rows = self._sqlite_conn.execute(
+                            "SELECT order_id, catalog_id, expected_qty, received_qty, status "
+                            "FROM orders WHERE order_id = ?",
+                            (order_id,),
+                        ).fetchall()
+                    else:
+                        rows = self._sqlite_conn.execute(
+                            "SELECT order_id, catalog_id, expected_qty, received_qty, status "
+                            "FROM orders WHERE catalog_id = ? AND status = 'open' ORDER BY order_id",
+                            (item_id,),
+                        ).fetchall()
+                    target_order, expected, new_received, new_status = self._resolve_po_receipt_update(
+                        rows, item_id=item_id, order_id=order_id, quantity=quantity
+                    )
+
+                cur = self._sqlite_conn.execute(
+                    "INSERT INTO events (item_id, event_type, note, trace_id) VALUES (?, ?, ?, ?)",
+                    (item_id, event_type, note, trace_id),
+                )
+                event_id = int(cur.lastrowid)
+
+                if is_po_receipt and target_order is not None:
+                    if self._fail_next_order_update or self._disconnected:
+                        self._fail_next_order_update = False
+                        raise DatabaseUnavailableError("Simulated failure during order update")
+                    self._sqlite_conn.execute(
+                        "UPDATE orders SET received_qty = ?, status = ?, updated_at = datetime('now') "
+                        "WHERE order_id = ?",
+                        (new_received, new_status, target_order["order_id"]),
+                    )
+
+                self._sqlite_conn.commit()
+                return self._build_receiving_result(
+                    event_id=event_id,
+                    item_id=item_id,
+                    event_type=event_type,
+                    note=note,
+                    target_order=target_order,
+                    expected=expected,
+                    new_received=new_received,
+                    new_status=new_status,
+                )
+            except Exception:
+                self._sqlite_conn.rollback()
+                raise
 
     def raise_alert(
         self,
@@ -327,9 +671,10 @@ class SwarmDatabase:
         message: str,
         trace_id: str | None = None,
     ) -> dict[str, Any]:
-        row_id = self._execute(
+        row_id = self._execute_insert_id(
             "INSERT INTO alerts (level, message, trace_id) VALUES (?, ?, ?)",
             (level, message, trace_id),
+            "alert_id",
         )
         return {
             "alerted": True,
@@ -375,7 +720,7 @@ class SwarmDatabase:
                 json.dumps(c3_msg) if c3_msg else None,
                 final_action,
                 latency_ms,
-                1 if shadow_mode else 0,
+                bool(shadow_mode) if self._is_postgres else (1 if shadow_mode else 0),
             ),
         )
 
@@ -389,7 +734,34 @@ class SwarmDatabase:
         trace: dict[str, Any],
         mother_description: str | None = None,
     ) -> int:
-        return self._execute(
+        existing = self._fetchall(
+            "SELECT escalation_id FROM escalations WHERE trace_id = ? ORDER BY escalation_id DESC LIMIT 1",
+            (trace_id,),
+        )
+        if existing:
+            esc_id = int(existing[0]["escalation_id"])
+            self._execute(
+                """
+                UPDATE escalations
+                SET stage = ?,
+                    reason = ?,
+                    crop_refs_json = ?,
+                    trace_json = ?,
+                    mother_description = COALESCE(?, mother_description)
+                WHERE escalation_id = ?
+                """,
+                (
+                    stage,
+                    reason,
+                    json.dumps(crop_refs),
+                    json.dumps(trace),
+                    mother_description,
+                    esc_id,
+                ),
+            )
+            return esc_id
+
+        return self._execute_insert_id(
             """
             INSERT INTO escalations (
               trace_id, stage, reason, crop_refs_json, trace_json, mother_description, status
@@ -404,7 +776,50 @@ class SwarmDatabase:
                 json.dumps(trace),
                 mother_description,
             ),
+            "escalation_id",
         )
+
+    def enrich_escalation(
+        self,
+        *,
+        trace_id: str,
+        mother_description: str,
+        stage: str = "mother",
+        reason: str = "Escalated event",
+        crop_refs: list[str] | None = None,
+        trace: dict[str, Any] | None = None,
+    ) -> int:
+        """Update an existing trace_id escalation with Mother analysis, or insert if absent."""
+        existing = self._fetchall(
+            "SELECT escalation_id FROM escalations WHERE trace_id = ? ORDER BY escalation_id DESC LIMIT 1",
+            (trace_id,),
+        )
+        if existing:
+            esc_id = int(existing[0]["escalation_id"])
+            self._execute(
+                "UPDATE escalations SET mother_description = ? WHERE escalation_id = ?",
+                (mother_description, esc_id),
+            )
+            return esc_id
+        return self.record_escalation(
+            trace_id=trace_id,
+            stage=stage,
+            reason=reason,
+            crop_refs=crop_refs or [],
+            trace=trace or {},
+            mother_description=mother_description,
+        )
+
+    def get_escalation_by_trace(self, trace_id: str) -> dict[str, Any] | None:
+        rows = self._fetchall(
+            "SELECT * FROM escalations WHERE trace_id = ? ORDER BY escalation_id DESC LIMIT 1",
+            (trace_id,),
+        )
+        return rows[0] if rows else None
+
+    def get_trace(self, trace_id: str) -> dict[str, Any] | None:
+        rows = self._fetchall("SELECT * FROM traces WHERE trace_id = ? LIMIT 1", (trace_id,))
+        return rows[0] if rows else None
 
     def list_escalations(self, status: str | None = "open") -> list[dict[str, Any]]:
         if status is None:

@@ -36,5 +36,6 @@ testpaths = [
   "child2_matching/tests",
   "child3_action/tests",
   "orchestrator/tests",
+  "review/tests",
 ]
 addopts = "-q"

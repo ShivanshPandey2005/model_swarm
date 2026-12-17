@@ -7,10 +7,18 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from child1_perception.train import write_detector_metadata
 from deploy.verify_models import verify_lock
 
 
-def export_yolo_to_onnx(weights_path: Path, out_dir: Path, imgsz: int = 640) -> Path:
+def export_yolo_to_onnx(
+    weights_path: Path,
+    out_dir: Path,
+    *,
+    imgsz: int = 640,
+    model_version: str = "child1-yolo26n-v1",
+    class_names: list[str] | None = None,
+) -> Path:
     from ultralytics import YOLO  # type: ignore[import-not-found]
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -18,6 +26,16 @@ def export_yolo_to_onnx(weights_path: Path, out_dir: Path, imgsz: int = 640) -> 
     exported = Path(model.export(format="onnx", imgsz=imgsz, simplify=True))
     dest = out_dir / "model.onnx"
     shutil.copy2(exported, dest)
+    names = class_names or (
+        list(model.names.values()) if isinstance(getattr(model, "names", None), dict) else ["part"]
+    )
+    write_detector_metadata(
+        out_dir,
+        model_version=model_version,
+        backend="yolo_onnx",
+        input_size=imgsz,
+        class_names=[str(n) for n in names],
+    )
     return dest
 
 
@@ -40,7 +58,10 @@ def main() -> None:
     parser.add_argument("--weights", type=Path, help="Path to trained best.pt")
     parser.add_argument("--onnx", type=Path, help="Existing ONNX path for TensorRT conversion")
     parser.add_argument("--out-dir", type=Path, required=True)
+    parser.add_argument("--imgsz", type=int, default=640)
+    parser.add_argument("--model-version", default="child1-yolo26n-v1")
     parser.add_argument("--tensorrt", action="store_true", help="Build FP16 TensorRT engine on Jetson")
+    parser.add_argument("--update-lock", action="store_true", help="Update deploy/models.lock")
     args = parser.parse_args()
 
     if args.tensorrt:
@@ -52,8 +73,14 @@ def main() -> None:
 
     if args.weights is None:
         raise SystemExit("--weights is required for ONNX export")
-    onnx_out = export_yolo_to_onnx(args.weights, args.out_dir)
-    verify_lock(update=True)
+    onnx_out = export_yolo_to_onnx(
+        args.weights,
+        args.out_dir,
+        imgsz=args.imgsz,
+        model_version=args.model_version,
+    )
+    if args.update_lock:
+        verify_lock(update=True)
     print(f"Exported ONNX: {onnx_out}")
 
 

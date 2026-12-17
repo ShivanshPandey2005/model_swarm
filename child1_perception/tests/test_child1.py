@@ -2,23 +2,55 @@
 
 from __future__ import annotations
 
+import json
 import uuid
 from pathlib import Path
 
 import cv2
-from child1_perception.detector import Child1Detector
+import numpy as np
+import onnx
+from child1_perception.detector import (
+    Child1Detector,
+    create_onnx_session,
+    select_onnx_providers,
+)
 from child1_perception.service import Child1Service
 from child1_perception.train import convert_splits_to_yolo, export_laptop_saliency_onnx
 from contracts import make_envelope
 from data.prepare_dataset import load_catalog, render_bench_frame, synthesize_bench_dataset
+from onnx import TensorProto, helper, numpy_helper
 from swarm_common.mqtt_client import InMemorySwarmBus
+
+
+def _build_constant_yolo_onnx(out_path: Path, output_array: np.ndarray, *, input_size: int = 640) -> None:
+    """Create a tiny valid ONNX graph returning a fixed detection tensor for input [1,3,H,W]."""
+    x_in = helper.make_tensor_value_info("images", TensorProto.FLOAT, [1, 3, input_size, input_size])
+    y_out = helper.make_tensor_value_info("output0", TensorProto.FLOAT, list(output_array.shape))
+    const_tensor = numpy_helper.from_array(output_array.astype(np.float32), name="const_dets")
+    # Zero-compute dependence on input shape + constant output via Identity on constant initializer.
+    const_node = helper.make_node("Constant", [], ["det_const"], value=const_tensor)
+    shape_node = helper.make_node("Shape", ["images"], ["img_shape"])
+    slice_const = helper.make_node("Identity", ["det_const"], ["output0"])
+    _ = shape_node
+    graph = helper.make_graph(
+        [const_node, slice_const],
+        "tiny_yolo_fixture",
+        [x_in],
+        [y_out],
+    )
+    model = helper.make_model(graph, opset_imports=[helper.make_opsetid("", 17)])
+    model.ir_version = 9
+    onnx.checker.check_model(model)
+    onnx.save(model, str(out_path))
 
 
 def test_detector_finds_one_two_and_empty_frames(tmp_path: Path) -> None:
     model_dir = tmp_path / "model"
     export_laptop_saliency_onnx(model_dir)
     detector = Child1Detector(model_dir=model_dir, crops_dir=tmp_path / "crops")
-    assert detector.health_probe()["status"] == "ok"
+    probe = detector.health_probe()
+    assert probe["status"] == "ok"
+    assert "CPUExecutionProvider" in probe["providers"]
 
     cat = load_catalog()
     # Single item
@@ -74,3 +106,118 @@ def test_service_roundtrip_and_yolo_label_export(tmp_path: Path) -> None:
     bus.publish("swarm/c1/request", req, role="orchestrator")
     assert len(results) == 1
     assert len(results[0]["payload"]["detections"]) == 1
+
+
+def test_onnx_provider_fallback_order(tmp_path: Path) -> None:
+    ordered = select_onnx_providers(
+        available=["CPUExecutionProvider", "CUDAExecutionProvider", "TensorrtExecutionProvider"]
+    )
+    assert ordered == ["TensorrtExecutionProvider", "CUDAExecutionProvider", "CPUExecutionProvider"]
+
+    only_cpu = select_onnx_providers(available=["CoreMLExecutionProvider"])
+    assert only_cpu == ["CPUExecutionProvider"]
+
+    attempts: list[list[str]] = []
+
+    def flaky_factory(_path: str, providers: list[str]) -> str:
+        attempts.append(list(providers))
+        if providers[0] in {"TensorrtExecutionProvider", "CUDAExecutionProvider"}:
+            raise RuntimeError(f"{providers[0]} unavailable")
+        return "cpu-session"
+
+    session = create_onnx_session(
+        tmp_path / "dummy.onnx",
+        available=["TensorrtExecutionProvider", "CUDAExecutionProvider", "CPUExecutionProvider"],
+        session_factory=flaky_factory,
+    )
+    assert session == "cpu-session"
+    assert attempts == [
+        ["TensorrtExecutionProvider", "CUDAExecutionProvider", "CPUExecutionProvider"],
+        ["CUDAExecutionProvider", "CPUExecutionProvider"],
+        ["CPUExecutionProvider"],
+    ]
+
+
+def test_yolo_nms_free_format_and_class_mapping(tmp_path: Path) -> None:
+    model_dir = tmp_path / "yolo_nms_free"
+    model_dir.mkdir(parents=True)
+    # Shape [1, 3, 6]: [x1, y1, x2, y2, conf, cls_id] in 640x640 coordinates.
+    preds = np.array(
+        [
+            [
+                [100.0, 100.0, 220.0, 220.0, 0.92, 1.0],
+                [350.0, 140.0, 480.0, 260.0, 0.84, 0.0],
+                [10.0, 10.0, 50.0, 50.0, 0.12, 0.0],
+            ]
+        ],
+        dtype=np.float32,
+    )
+    _build_constant_yolo_onnx(model_dir / "model.onnx", preds, input_size=640)
+    (model_dir / "metadata.json").write_text(
+        json.dumps(
+            {
+                "model_version": "child1-yolo26n-v1",
+                "backend": "yolo_onnx",
+                "input_size": 640,
+                "class_names": ["bracket", "coupling"],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    detector = Child1Detector(model_dir=model_dir, crops_dir=tmp_path / "crops", min_confidence=0.35)
+    assert detector.health_probe()["backend"] == "yolo_onnx"
+
+    frame_path = tmp_path / "bench.jpg"
+    cv2.imwrite(str(frame_path), np.full((480, 640, 3), 40, dtype=np.uint8))
+    dets, _ = detector.detect_and_crop(str(frame_path), "trace-nms-free")
+
+    assert len(dets) == 2
+    assert dets[0]["class"] == "coupling"
+    assert dets[0]["bbox"] == [100.0, 75.0, 220.0, 165.0]
+    assert dets[1]["class"] == "bracket"
+    assert Path(dets[0]["crop_ref"]).exists()
+    assert Path(dets[1]["crop_ref"]).exists()
+
+
+def test_yolo_raw_cxcywh_format_with_nms(tmp_path: Path) -> None:
+    model_dir = tmp_path / "yolo_raw"
+    model_dir.mkdir(parents=True)
+    # Shape [1, 6, 3]: [cx, cy, w, h, cls0_score, cls1_score].
+    # Anchor 0 and 1 heavily overlap on class 0 -> NMS should suppress Anchor 1; Anchor 2 is class 1.
+    raw = np.array(
+        [
+            [
+                [160.0, 162.0, 420.0],
+                [160.0, 162.0, 200.0],
+                [100.0, 96.0, 110.0],
+                [100.0, 96.0, 110.0],
+                [0.91, 0.72, 0.05],
+                [0.04, 0.08, 0.88],
+            ]
+        ],
+        dtype=np.float32,
+    )
+    _build_constant_yolo_onnx(model_dir / "model.onnx", raw, input_size=640)
+    (model_dir / "metadata.json").write_text(
+        json.dumps(
+            {
+                "model_version": "child1-yolov8n-raw",
+                "backend": "yolo_onnx",
+                "input_size": 640,
+                "class_names": {0: "gear", 1: "spacer"},
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    detector = Child1Detector(model_dir=model_dir, crops_dir=tmp_path / "crops", min_confidence=0.35)
+    frame_path = tmp_path / "bench_raw.jpg"
+    cv2.imwrite(str(frame_path), np.full((640, 640, 3), 40, dtype=np.uint8))
+    dets, _ = detector.detect_and_crop(str(frame_path), "trace-raw")
+
+    assert len(dets) == 2
+    assert dets[0]["class"] == "gear"
+    assert dets[0]["confidence"] == 0.91
+    assert dets[1]["class"] == "spacer"
+    assert dets[1]["confidence"] == 0.88

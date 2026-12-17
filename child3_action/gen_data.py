@@ -147,18 +147,140 @@ def _build_chat_example(
     }
 
 
+_MOTHER_SCENARIO_SCHEMA: dict[str, Any] = {
+    "type": "object",
+    "required": ["scenarios"],
+    "properties": {
+        "scenarios": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "required": ["matches", "scene_context"],
+                "properties": {
+                    "matches": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "required": ["bbox", "catalog_id", "similarity"],
+                            "properties": {
+                                "bbox": {"type": "array", "items": {"type": "integer"}, "minItems": 4, "maxItems": 4},
+                                "catalog_id": {"type": "string"},
+                                "similarity": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+                            },
+                        },
+                    },
+                    "scene_context": {"type": "object"},
+                },
+            },
+        }
+    },
+}
+
+
+def _validate_mother_scenario(
+    item: Any,
+    reasoner: Child3Reasoner,
+    rules: dict[str, Any],
+) -> dict[str, Any] | None:
+    """Validate one Mother-generated scenario against catalog ID regex, reasoner, and tool rules."""
+    from child3_action.tools import VALID_CATALOG_ID_RE
+
+    if not isinstance(item, dict):
+        return None
+    raw_matches = item.get("matches")
+    if not isinstance(raw_matches, list) or not raw_matches:
+        return None
+    cleaned_matches: list[dict[str, Any]] = []
+    for m in raw_matches:
+        if not isinstance(m, dict):
+            return None
+        bbox = m.get("bbox")
+        catalog_id = m.get("catalog_id")
+        similarity = m.get("similarity")
+        if (
+            not isinstance(bbox, list)
+            or len(bbox) != 4
+            or not all(isinstance(v, int) and not isinstance(v, bool) for v in bbox)
+        ):
+            return None
+        if not isinstance(catalog_id, str) or (
+            catalog_id != "unknown" and not VALID_CATALOG_ID_RE.match(catalog_id)
+        ):
+            return None
+        if isinstance(similarity, bool) or not isinstance(similarity, (int, float)):
+            return None
+        sim_val = float(similarity)
+        if not (0.0 <= sim_val <= 1.0):
+            return None
+        cleaned_matches.append(
+            {"bbox": list(bbox), "catalog_id": catalog_id, "similarity": round(sim_val, 4)}
+        )
+
+    raw_ctx = item.get("scene_context")
+    ctx = {
+        "session_id": str(raw_ctx.get("session_id", "mother-var"))[:48] if isinstance(raw_ctx, dict) else "mother-var",
+        "new_items_only": bool(raw_ctx.get("new_items_only", True)) if isinstance(raw_ctx, dict) else True,
+        "item_count": len(cleaned_matches),
+    }
+    decision, _ = reasoner.decide(cleaned_matches, ctx)
+    for tc in decision.get("tool_calls", []):
+        try:
+            validate_tool_call(tc, rules)
+        except RuleViolationError:
+            return None
+    return {"matches": cleaned_matches, "scene_context": ctx}
+
+
+def _fetch_mother_scenarios(
+    *,
+    reasoner: Child3Reasoner,
+    rules: dict[str, Any],
+    max_items: int = 20,
+) -> list[dict[str, Any]]:
+    """Optionally request additional scenario variations from Mother Ollama; never fail offline."""
+    try:
+        from mother.label import call_ollama_chat
+        from mother.prompts import VARIATION_SYSTEM_PROMPT
+
+        prompt = (
+            f"Generate {max_items} realistic warehouse camera match scenarios (bbox, catalog_id, similarity) "
+            "covering clear single-item matches, unknown items, low similarity, and multi-item trays."
+        )
+        raw = call_ollama_chat(
+            prompt=prompt,
+            system_prompt=VARIATION_SYSTEM_PROMPT,
+            json_schema=_MOTHER_SCENARIO_SCHEMA,
+            timeout_s=20.0,
+        )
+        parsed = json.loads(raw["message"]["content"])
+    except Exception:
+        return []
+
+    raw_list = parsed.get("scenarios", []) if isinstance(parsed, dict) else []
+    if not isinstance(raw_list, list):
+        return []
+
+    accepted: list[dict[str, Any]] = []
+    for item in raw_list[:max_items]:
+        cleaned = _validate_mother_scenario(item, reasoner, rules)
+        if cleaned is not None:
+            accepted.append(cleaned)
+    return accepted
+
+
 def generate_dataset(
     *,
     out_dir: Path,
     total_examples: int = 3200,
     escalate_ratio: float = 0.15,
     seed: int = 42,
+    use_mother: bool = False,
 ) -> dict[str, Any]:
     """Generate and validate Step 5 chat tool-calling examples against DB and rules.yaml."""
     out_dir.mkdir(parents=True, exist_ok=True)
     rules = load_rules()
     db = SwarmDatabase(":memory:")
-    reasoner = Child3Reasoner(db, backend="policy")
+    reasoner = Child3Reasoner(db, backend="policy", rules=rules)
     rng = random.Random(seed)
 
     non_escalate_pool: list[dict[str, Any]] = []
@@ -167,9 +289,12 @@ def generate_dataset(
     target_esc = int(round(total_examples * escalate_ratio))
     target_non_esc = total_examples - target_esc
 
+    mother_seeds = _fetch_mother_scenarios(reasoner=reasoner, rules=rules) if use_mother else []
+    all_seeds = list(SEED_SCENARIOS) + mother_seeds
+
     # Partition seeds into escalate vs non-escalate and expand with controlled bbox/similarity variations.
-    esc_seeds = [s for s in SEED_SCENARIOS if reasoner.decide(s["matches"], s["scene_context"])[0]["action"] == "escalate"]
-    other_seeds = [s for s in SEED_SCENARIOS if reasoner.decide(s["matches"], s["scene_context"])[0]["action"] != "escalate"]
+    esc_seeds = [s for s in all_seeds if reasoner.decide(s["matches"], s["scene_context"])[0]["action"] == "escalate"]
+    other_seeds = [s for s in all_seeds if reasoner.decide(s["matches"], s["scene_context"])[0]["action"] != "escalate"]
 
     def _expand(pool_seeds: list[dict[str, Any]], needed: int, disconnect_prob: float) -> list[dict[str, Any]]:
         collected: list[dict[str, Any]] = []
@@ -249,6 +374,7 @@ def generate_dataset(
         "total": n,
         "escalate_count": esc_count,
         "escalate_ratio": round(esc_count / n, 4),
+        "mother_scenarios_added": len(mother_seeds),
         "splits": {k: len(v) for k, v in splits.items()},
     }
 
@@ -257,9 +383,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Generate validated Child 3 tool-calling data")
     parser.add_argument("--out-dir", type=Path, default=REPO_ROOT / "data" / "child3")
     parser.add_argument("--count", type=int, default=3200)
+    parser.add_argument(
+        "--use-mother",
+        action="store_true",
+        help="Optionally query local Mother Ollama API for additional seed variations",
+    )
     args = parser.parse_args()
 
-    summary = generate_dataset(out_dir=args.out_dir, total_examples=args.count)
+    summary = generate_dataset(out_dir=args.out_dir, total_examples=args.count, use_mother=args.use_mother)
     print(json.dumps(summary, indent=2))
 
 

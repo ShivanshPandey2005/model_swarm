@@ -25,6 +25,7 @@ child3:
 
 health:
   child_silence_timeout_s: 2.0
+  max_degraded_frames: 256
 
 tool_policy:
   allowed_tools:

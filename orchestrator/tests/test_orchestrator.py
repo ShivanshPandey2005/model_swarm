@@ -284,3 +284,231 @@ def test_heartbeat_degraded_and_acl_enforcement() -> None:
         raise AssertionError("Expected BusPermissionError")
     except BusPermissionError:
         pass
+
+
+def test_child2_similarity_threshold_enforced_from_rules_yaml() -> None:
+    bus = InMemorySwarmBus()
+    db = SwarmDatabase(":memory:")
+    rules = load_rules()
+    rules["child2"]["similarity_threshold"] = 0.95
+
+    bus.subscribe(
+        "swarm/c1/request",
+        lambda _t, m: bus.publish(
+            "swarm/c1/result",
+            make_envelope(
+                trace_id=m["trace_id"],
+                frame_ts=m["frame_ts"],
+                producer="child1",
+                model_version="v1",
+                payload={"detections": [{"bbox": [5, 5, 65, 65], "class": "part", "confidence": 0.95, "crop_ref": "c.jpg"}]},
+                payload_schema="c1_result",
+            ),
+            role="child1",
+        ),
+        role="child1",
+    )
+    bus.subscribe(
+        "swarm/c2/request",
+        lambda _t, m: bus.publish(
+            "swarm/c2/result",
+            make_envelope(
+                trace_id=m["trace_id"],
+                frame_ts=m["frame_ts"],
+                producer="child2",
+                model_version="v1",
+                # Child 2 returns a catalog_id whose similarity is below rules.yaml 0.95 cutoff.
+                payload={"matches": [{"bbox": [5, 5, 65, 65], "catalog_id": "4471-B", "similarity": 0.91}]},
+                payload_schema="c2_result",
+            ),
+            role="child2",
+        ),
+        role="child2",
+    )
+
+    orch = SwarmOrchestrator(bus, db, rules=rules)
+    res = orch.process_frame(
+        make_envelope(
+            trace_id=str(uuid.uuid4()),
+            producer="camera",
+            model_version="cam-1",
+            payload={
+                "frame_id": "f-thr",
+                "camera_id": "cam",
+                "session_id": "s-thr",
+                "frame_ref": "thr.jpg",
+                "width": 640,
+                "height": 480,
+                "motion_score": 0.2,
+            },
+            payload_schema="frame_event",
+        )
+    )
+    assert res["action"] == "escalate"
+    assert res["reason"] == "unknown_item"
+    assert len(db.list_escalations("open")) == 1
+
+
+def test_bounded_degraded_queue_eviction() -> None:
+    bus = InMemorySwarmBus()
+    db = SwarmDatabase(":memory:")
+    rules = load_rules()
+    rules.setdefault("health", {})["max_degraded_frames"] = 3
+    orch = SwarmOrchestrator(bus, db, rules=rules)
+    assert orch.max_degraded_frames == 3
+
+    orch.check_heartbeats(now=time.monotonic() + 3.0)
+    assert orch.degraded is True
+
+    for i in range(6):
+        orch.process_frame(
+            make_envelope(
+                trace_id=str(uuid.uuid4()),
+                producer="camera",
+                model_version="cam-1",
+                payload={
+                    "frame_id": f"deg-{i}",
+                    "camera_id": "cam",
+                    "session_id": "s-deg",
+                    "frame_ref": f"frame_{i}.jpg",
+                    "width": 640,
+                    "height": 480,
+                    "motion_score": 0.0,
+                },
+                payload_schema="frame_event",
+            )
+        )
+    assert len(orch.recorded_frames_while_degraded) == 3
+    assert list(orch.recorded_frames_while_degraded) == ["frame_3.jpg", "frame_4.jpg", "frame_5.jpg"]
+
+
+def test_escalation_persisted_without_mother_and_enriched_by_trace_id(tmp_path: Path) -> None:
+    from mother.service import MotherEscalationService
+
+    bus = InMemorySwarmBus()
+    db = SwarmDatabase(":memory:")
+    rules = load_rules()
+    bus.subscribe(
+        "swarm/c1/request",
+        lambda _t, m: bus.publish(
+            "swarm/c1/result",
+            make_envelope(
+                trace_id=m["trace_id"],
+                frame_ts=m["frame_ts"],
+                producer="child1",
+                model_version="v1",
+                payload={"detections": [{"bbox": [10, 10, 80, 80], "class": "part", "confidence": 0.9, "crop_ref": str(tmp_path / "missing_crop.jpg")}]},
+                payload_schema="c1_result",
+            ),
+            role="child1",
+        ),
+        role="child1",
+    )
+    bus.subscribe(
+        "swarm/c2/request",
+        lambda _t, m: bus.publish(
+            "swarm/c2/result",
+            make_envelope(
+                trace_id=m["trace_id"],
+                frame_ts=m["frame_ts"],
+                producer="child2",
+                model_version="v1",
+                payload={"matches": [{"bbox": [10, 10, 80, 80], "catalog_id": "unknown", "similarity": 0.42}]},
+                payload_schema="c2_result",
+            ),
+            role="child2",
+        ),
+        role="child2",
+    )
+
+    orch = SwarmOrchestrator(bus, db, rules=rules)
+    res = orch.process_frame(
+        make_envelope(
+            trace_id=str(uuid.uuid4()),
+            producer="camera",
+            model_version="cam-1",
+            payload={
+                "frame_id": "f-esc",
+                "camera_id": "cam",
+                "session_id": "s-no-mother",
+                "frame_ref": "esc.jpg",
+                "width": 640,
+                "height": 480,
+                "motion_score": 0.2,
+            },
+            payload_schema="frame_event",
+        )
+    )
+    # Persisted directly by orchestrator even while MotherEscalationService is offline.
+    open_rows = db.list_escalations("open")
+    assert len(open_rows) == 1
+    assert open_rows[0]["trace_id"] == res["trace_id"]
+    assert open_rows[0]["mother_description"] is None
+    esc_id = open_rows[0]["escalation_id"]
+
+    # Later Mother arrives and enriches the exact same escalation via trace_id.
+    mother = MotherEscalationService(bus, db, use_ollama=False)
+    late_env = make_envelope(
+        trace_id=res["trace_id"],
+        producer="orchestrator",
+        model_version="orch-1.0",
+        payload={
+            "stage": "child2",
+            "reason": "All detected objects returned unknown similarity",
+            "crop_refs": [str(tmp_path / "missing_crop.jpg")],
+            "trace": {"c1": {}},
+            "mother_description": None,
+            "status": "open",
+        },
+        payload_schema="escalation",
+    )
+    bus.publish("swarm/escalations", late_env, role="orchestrator")
+    assert mother.processed_count == 1
+    after_rows = db.list_escalations("open")
+    assert len(after_rows) == 1
+    assert after_rows[0]["escalation_id"] == esc_id
+    assert "Queued unknown/uncertain crop" in (after_rows[0]["mother_description"] or "")
+
+
+def test_concurrent_bus_orchestrator_processing(tmp_path: Path) -> None:
+    from concurrent.futures import ThreadPoolExecutor
+
+    bus, db, _orch, cam = _build_full_local_swarm(tmp_path)
+    cat = load_catalog()
+    # Use 8820-K (alert) and empty/4471-B across concurrent distinct sessions cleanly.
+    img_alert, _ = render_bench_frame([cat[2]], seed=88)
+    p_alert = tmp_path / "gear_8820k.jpg"
+    cv2.imwrite(str(p_alert), img_alert)
+
+    def _run_session(idx: int) -> dict:
+        frame_env = make_envelope(
+            trace_id=str(uuid.uuid4()),
+            producer="camera",
+            model_version="cam-1",
+            payload={
+                "frame_id": f"conc-{idx}",
+                "camera_id": "cam",
+                "session_id": f"conc-sess-{idx}",
+                "frame_ref": str(p_alert),
+                "width": 640,
+                "height": 480,
+                "motion_score": 0.35,
+            },
+            payload_schema="frame_event",
+        )
+        # Publish concurrently on bus directly into orchestrator subscriber.
+        bus.publish("swarm/frames", frame_env, role="camera")
+        return frame_env
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        futures = [pool.submit(_run_session, i) for i in range(8)]
+        for fut in futures:
+            fut.result(timeout=10.0)
+
+    traces = db.list_traces()
+    alerts = db.list_alerts()
+    assert len(traces) == 8
+    assert all(t["final_action"] == "alert" for t in traces)
+    assert len(alerts) == 8
+    bus.close()
+    db.close()

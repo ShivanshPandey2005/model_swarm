@@ -8,6 +8,7 @@ import os
 import threading
 import time
 import uuid
+from collections import deque
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -60,6 +61,7 @@ class SwarmOrchestrator:
         *,
         shadow_mode: bool = False,
         model_version: str = "orchestrator-1.0",
+        max_degraded_frames: int | None = None,
     ) -> None:
         self.bus = bus
         self.db = db
@@ -79,7 +81,13 @@ class SwarmOrchestrator:
         self.degraded = False
         self.degraded_services: set[str] = set()
         self._degraded_alert_raised = False
-        self.recorded_frames_while_degraded: list[str] = []
+        cap = (
+            max_degraded_frames
+            if max_degraded_frames is not None
+            else int(self.rules.get("health", {}).get("max_degraded_frames", 256))
+        )
+        self.max_degraded_frames = max(1, int(cap))
+        self.recorded_frames_while_degraded: deque[str] = deque(maxlen=self.max_degraded_frames)
 
         self.bus.subscribe("swarm/frames", self._on_frame, role="orchestrator")
         self.bus.subscribe("swarm/c1/result", self._on_child_result, role="orchestrator")
@@ -180,6 +188,15 @@ class SwarmOrchestrator:
         crop_refs: list[str],
         trace_data: dict[str, Any],
     ) -> None:
+        with contextlib.suppress(DatabaseUnavailableError):
+            self.db.record_escalation(
+                trace_id=trace_id,
+                stage=stage,
+                reason=reason,
+                crop_refs=crop_refs,
+                trace=trace_data,
+                mother_description=None,
+            )
         env = make_envelope(
             trace_id=trace_id,
             frame_ts=frame_ts,
@@ -207,32 +224,33 @@ class SwarmOrchestrator:
         iou_thr = float(tracker_cfg.get("iou_match_threshold", 0.45))
         cooldown = int(tracker_cfg.get("cooldown_frames", 30))
 
-        prev_items = [
-            item
-            for item in self._active_scene.get(session_id, [])
-            if (frame_idx - item.last_seen_frame) <= cooldown
-        ]
+        with self._lock:
+            prev_items = [
+                item
+                for item in self._active_scene.get(session_id, [])
+                if (frame_idx - item.last_seen_frame) <= cooldown
+            ]
 
-        new_matches: list[dict[str, Any]] = []
-        updated: list[_TrackedObject] = []
-        for match in matches:
-            matched_prev = None
-            for prev in prev_items:
-                if prev.catalog_id == match["catalog_id"] and _bbox_iou(prev.bbox, match["bbox"]) >= iou_thr:
-                    matched_prev = prev
-                    break
-            if matched_prev is None:
-                new_matches.append(match)
-            updated.append(
-                _TrackedObject(
-                    catalog_id=match["catalog_id"],
-                    bbox=match["bbox"],
-                    last_seen_frame=frame_idx,
+            new_matches: list[dict[str, Any]] = []
+            updated: list[_TrackedObject] = []
+            for match in matches:
+                matched_prev = None
+                for prev in prev_items:
+                    if prev.catalog_id == match["catalog_id"] and _bbox_iou(prev.bbox, match["bbox"]) >= iou_thr:
+                        matched_prev = prev
+                        break
+                if matched_prev is None:
+                    new_matches.append(match)
+                updated.append(
+                    _TrackedObject(
+                        catalog_id=match["catalog_id"],
+                        bbox=match["bbox"],
+                        last_seen_frame=frame_idx,
+                    )
                 )
-            )
 
-        self._active_scene[session_id] = updated
-        return new_matches
+            self._active_scene[session_id] = updated
+            return new_matches
 
     def _record_trace_safe(
         self,
@@ -276,13 +294,12 @@ class SwarmOrchestrator:
                 self._active_scene.pop(oldest, None)
             frame_idx = self._frame_counters.get(session_id, 0)
             self._frame_counters[session_id] = frame_idx + 1
-
-        if self.degraded:
-            self.recorded_frames_while_degraded.append(payload["frame_ref"])
+            if self.degraded:
+                self.recorded_frames_while_degraded.append(payload["frame_ref"])
+            pending_streak = self._persistence_streaks.get(session_id, 0)
 
         # Step 1: Motion check unless waiting on a Child 1 persistence streak.
         motion_min = float(self.rules.get("motion_min_score", 0.01))
-        pending_streak = self._persistence_streaks.get(session_id, 0)
         if float(payload["motion_score"]) < motion_min and pending_streak == 0:
             self._record_trace_safe(
                 trace_id=trace_id,
@@ -312,8 +329,9 @@ class SwarmOrchestrator:
             timeout_s=float(c1_cfg.get("request_timeout_s", 2.0)),
         )
         if c1_msg is None:
-            self.degraded = True
-            self.degraded_services.add("child1_perception")
+            with self._lock:
+                self.degraded = True
+                self.degraded_services.add("child1_perception")
             self._emit_escalation(
                 trace_id=trace_id,
                 frame_ts=frame_ts,
@@ -340,8 +358,9 @@ class SwarmOrchestrator:
         dets = [d for d in c1_msg["payload"]["detections"] if float(d["confidence"]) >= min_conf]
 
         if not dets:
-            self._persistence_streaks[session_id] = 0
-            self._active_scene.pop(session_id, None)
+            with self._lock:
+                self._persistence_streaks[session_id] = 0
+                self._active_scene.pop(session_id, None)
             self._record_trace_safe(
                 trace_id=trace_id,
                 frame_ts=frame_ts,
@@ -356,8 +375,9 @@ class SwarmOrchestrator:
 
         max_conf = max(float(d["confidence"]) for d in dets)
         if max_conf <= band_max:
-            streak = self._persistence_streaks.get(session_id, 0) + 1
-            self._persistence_streaks[session_id] = streak
+            with self._lock:
+                streak = self._persistence_streaks.get(session_id, 0) + 1
+                self._persistence_streaks[session_id] = streak
             if streak < req_persist:
                 self._record_trace_safe(
                     trace_id=trace_id,
@@ -374,7 +394,8 @@ class SwarmOrchestrator:
                     "action": "ignore",
                     "reason": f"persistence_wait_{streak}_of_{req_persist}",
                 }
-        self._persistence_streaks[session_id] = 0
+        with self._lock:
+            self._persistence_streaks[session_id] = 0
 
         # Step 3: Child 2 matching.
         c2_cfg = self.rules.get("child2", {})
@@ -388,8 +409,9 @@ class SwarmOrchestrator:
             timeout_s=float(c2_cfg.get("request_timeout_s", 2.0)),
         )
         if c2_msg is None:
-            self.degraded = True
-            self.degraded_services.add("child2_matching")
+            with self._lock:
+                self.degraded = True
+                self.degraded_services.add("child2_matching")
             crop_refs = [d["crop_ref"] for d in dets]
             self._emit_escalation(
                 trace_id=trace_id,
@@ -411,7 +433,16 @@ class SwarmOrchestrator:
             )
             return {"trace_id": trace_id, "action": "escalate", "reason": "child2_timeout"}
 
-        matches = c2_msg["payload"]["matches"]
+        sim_threshold = float(c2_cfg.get("similarity_threshold", 0.90))
+        matches = []
+        for raw_match in c2_msg["payload"]["matches"]:
+            match_entry = dict(raw_match)
+            if (
+                match_entry.get("catalog_id") != "unknown"
+                and float(match_entry.get("similarity", 0.0)) < sim_threshold
+            ):
+                match_entry["catalog_id"] = "unknown"
+            matches.append(match_entry)
         crop_refs = [d["crop_ref"] for d in dets]
         if all(m["catalog_id"] == "unknown" for m in matches):
             self._emit_escalation(
@@ -530,13 +561,25 @@ class SwarmOrchestrator:
                 if call["tool"] == "escalate":
                     continue
                 try:
-                    execute_tool_call(self.tools, call, trace_id=trace_id)
-                except DatabaseUnavailableError as exc:
+                    if (
+                        call["tool"] == "log_event"
+                        and call["args"].get("event_type") in {"received", "partial_received"}
+                    ):
+                        self.db.record_receiving_event(
+                            item_id=call["args"]["item_id"],
+                            event_type=call["args"]["event_type"],
+                            note=call["args"]["note"],
+                            trace_id=trace_id,
+                            quantity=1,
+                        )
+                    else:
+                        execute_tool_call(self.tools, call, trace_id=trace_id)
+                except (DatabaseUnavailableError, ValueError) as exc:
                     self._emit_escalation(
                         trace_id=trace_id,
                         frame_ts=frame_ts,
                         stage="orchestrator",
-                        reason=f"DB failure executing tool {call['tool']}: {exc}",
+                        reason=f"PO/DB failure executing tool {call['tool']}: {exc}",
                         crop_refs=crop_refs,
                         trace_data={"c1": c1_msg["payload"], "c2": c2_msg["payload"], "c3": c3_msg["payload"]},
                     )
@@ -563,13 +606,16 @@ class SwarmOrchestrator:
         }
 
     def health_status(self) -> dict[str, Any]:
-        return {
-            "service": "orchestrator",
-            "status": "degraded" if self.degraded else "ok",
-            "model_version": self.model_version,
-            "ts": utc_now_iso(),
-            "degraded_services": sorted(self.degraded_services),
-        }
+        with self._lock:
+            return {
+                "service": "orchestrator",
+                "status": "degraded" if self.degraded else "ok",
+                "model_version": self.model_version,
+                "ts": utc_now_iso(),
+                "degraded_services": sorted(self.degraded_services),
+                "degraded_queue_size": len(self.recorded_frames_while_degraded),
+                "max_degraded_frames": self.max_degraded_frames,
+            }
 
 
 def main() -> None:  # pragma: no cover

@@ -143,11 +143,41 @@ def export_laptop_encoder_onnx(out_dir: Path, train_split: Path | None = None) -
     return onnx_path
 
 
+def _load_vision_backbone(model_family: str, backbone: str, device: Any) -> tuple[Any, int, str, list[float], list[float]]:
+    import torch  # type: ignore[import-not-found]
+    import torch.nn as nn  # type: ignore[import-not-found]
+
+    if model_family == "siglip2":
+        from transformers import AutoModel  # type: ignore[import-not-found]
+
+        full = AutoModel.from_pretrained(backbone)
+        vision = full.vision_model
+
+        class _SigLIPVisionWrapper(nn.Module):
+            def __init__(self, module: Any) -> None:
+                super().__init__()
+                self.module = module
+
+            def forward(self, pixel_values: torch.Tensor) -> torch.Tensor:
+                out = self.module(pixel_values=pixel_values)
+                return out.pooler_output if getattr(out, "pooler_output", None) is not None else out.last_hidden_state[:, 0]
+
+        wrapper = _SigLIPVisionWrapper(vision).to(device)
+        emb_dim = int(vision.config.hidden_size)
+        return wrapper, emb_dim, "siglip2_onnx", [0.5, 0.5, 0.5], [0.5, 0.5, 0.5]
+
+    import timm  # type: ignore[import-not-found]
+
+    encoder = timm.create_model(backbone, pretrained=True, num_classes=0).to(device)
+    return encoder, int(encoder.num_features), "dinov2_onnx", [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
+
+
 def train_metric_encoder(
     *,
     crops_dir: Path,
     out_dir: Path,
-    backbone: str = "vit_small_patch14_dinov2.lvd142m",
+    model_family: str = "dinov2",
+    backbone: str | None = None,
     epochs: int = 15,
     batch_size: int = 32,
     lr: float = 1e-4,
@@ -160,7 +190,6 @@ def train_metric_encoder(
         onnx_path = export_laptop_encoder_onnx(out_dir)
         return {"mode": "laptop_baseline", "onnx_path": str(onnx_path)}
 
-    import timm  # type: ignore[import-not-found]
     import torch  # type: ignore[import-not-found]
     import torch.nn.functional as F  # type: ignore[import-not-found]
     from pytorch_metric_learning import losses  # type: ignore[import-not-found]
@@ -172,7 +201,16 @@ def train_metric_encoder(
     except ImportError:
         mlflow = None
 
+    resolved_backbone = backbone or (
+        "google/siglip2-base-patch16-224"
+        if model_family == "siglip2"
+        else "vit_small_patch14_dinov2.lvd142m"
+    )
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    encoder, emb_dim, backend_tag, norm_mean, norm_std = _load_vision_backbone(
+        model_family, resolved_backbone, device
+    )
+
     tfm = transforms.Compose(
         [
             transforms.Resize((224, 224)),
@@ -180,14 +218,12 @@ def train_metric_encoder(
             transforms.RandomRotation(degrees=15),
             transforms.GaussianBlur(kernel_size=3, sigma=(0.1, 1.2)),
             transforms.ToTensor(),
-            transforms.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
+            transforms.Normalize(mean=norm_mean, std=norm_std),
         ]
     )
     dataset = datasets.ImageFolder(str(crops_dir), transform=tfm)
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=True, num_workers=2)
 
-    encoder = timm.create_model(backbone, pretrained=True, num_classes=0).to(device)
-    emb_dim = encoder.num_features
     if use_arcface:
         loss_fn = losses.ArcFaceLoss(num_classes=len(dataset.classes), embedding_size=emb_dim).to(device)
     else:
@@ -235,20 +271,27 @@ def train_metric_encoder(
         dynamic_axes={"input": {0: "N"}, "embedding": {0: "N"}},
         opset_version=17,
     )
+    model_version = f"child2-{model_family}-v1"
     meta = {
-        "model_version": "child2-dinov2s-v1",
-        "backend": "dinov2_onnx",
+        "model_version": model_version,
+        "backend": backend_tag,
+        "backbone": resolved_backbone,
         "embedding_dim": emb_dim,
         "input_size": 224,
     }
     (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
 
     if mlflow is not None:
-        with mlflow.start_run(run_name="child2-metric-encoder"):
-            mlflow.log_params({"backbone": backbone, "epochs": epochs, "lr": lr})
+        with mlflow.start_run(run_name=f"child2-{model_family}"):
+            mlflow.log_params({"family": model_family, "backbone": resolved_backbone, "epochs": epochs, "lr": lr})
             mlflow.log_metric("final_loss", final_loss)
 
-    return {"mode": "metric_learning", "final_loss": final_loss, "onnx_path": str(onnx_path)}
+    return {
+        "mode": "metric_learning",
+        "family": model_family,
+        "final_loss": final_loss,
+        "onnx_path": str(onnx_path),
+    }
 
 
 def main() -> None:
@@ -259,7 +302,8 @@ def main() -> None:
         type=Path,
         default=REPO_ROOT / "models" / "child2" / "child2-dinov2s-v1",
     )
-    parser.add_argument("--backbone", default="vit_small_patch14_dinov2.lvd142m")
+    parser.add_argument("--family", choices=["dinov2", "siglip2"], default="dinov2")
+    parser.add_argument("--backbone", default=None)
     parser.add_argument("--epochs", type=int, default=15)
     parser.add_argument("--laptop-baseline", action="store_true")
     args = parser.parse_args()
@@ -267,6 +311,7 @@ def main() -> None:
     res = train_metric_encoder(
         crops_dir=args.crops_dir,
         out_dir=args.out_dir,
+        model_family=args.family,
         backbone=args.backbone,
         epochs=args.epochs,
         laptop_baseline=args.laptop_baseline,

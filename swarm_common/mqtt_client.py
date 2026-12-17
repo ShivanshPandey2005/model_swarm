@@ -10,6 +10,7 @@ import threading
 from collections import defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Protocol
 
 import paho.mqtt.client as mqtt
@@ -161,37 +162,74 @@ class InMemorySwarmBus:
         self._closed = True
 
 
+def validate_tls_paths(config: MqttConfig) -> None:
+    """Ensure configured CA and client certificate/key files exist and are properly paired."""
+    has_cert = bool(config.tls_cert)
+    has_key = bool(config.tls_key)
+    if has_cert != has_key:
+        raise ValueError("mTLS requires both tls_cert and tls_key to be provided together")
+    if has_cert and not config.tls_ca:
+        raise ValueError("mTLS requires tls_ca whenever tls_cert/tls_key are configured")
+    for label, raw_path in (("tls_ca", config.tls_ca), ("tls_cert", config.tls_cert), ("tls_key", config.tls_key)):
+        if raw_path and not Path(raw_path).is_file():
+            raise FileNotFoundError(f"Configured {label} file does not exist: {raw_path}")
+
+
+def build_mqtt_ssl_context(config: MqttConfig) -> ssl.SSLContext | None:
+    """Build a strict TLS >= 1.2 client context with optional mutual-TLS client identity."""
+    validate_tls_paths(config)
+    if not config.tls_ca:
+        return None
+    ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+    ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+    ctx.verify_mode = ssl.CERT_REQUIRED
+    ctx.check_hostname = True
+    ctx.load_verify_locations(cafile=config.tls_ca)
+    if config.tls_cert and config.tls_key:
+        ctx.load_cert_chain(certfile=config.tls_cert, keyfile=config.tls_key)
+    return ctx
+
+
 class PahoSwarmBus:
     """Mosquitto-backed swarm bus with contract validation and optional mTLS."""
 
-    def __init__(self, config: MqttConfig) -> None:
+    def __init__(
+        self,
+        config: MqttConfig,
+        *,
+        connect_timeout_s: float = 10.0,
+        client_factory: Callable[..., Any] | None = None,
+    ) -> None:
         self._config = config
         self._handlers: dict[str, list[MessageHandler]] = defaultdict(list)
         self._lock = threading.RLock()
         self._connected = threading.Event()
+        self.connect_error: str | None = None
         self._inbound: queue.Queue[tuple[str, bytes]] = queue.Queue()
         self._stop = threading.Event()
 
-        self._client = mqtt.Client(
+        ssl_ctx = build_mqtt_ssl_context(config)
+        factory = client_factory or mqtt.Client
+        self._client = factory(
             callback_api_version=mqtt.CallbackAPIVersion.VERSION2,
             client_id=config.client_id,
         )
-        if config.tls_ca:
-            self._client.tls_set(
-                ca_certs=config.tls_ca,
-                certfile=config.tls_cert,
-                keyfile=config.tls_key,
-                tls_version=ssl.PROTOCOL_TLS_CLIENT,
-            )
+        if ssl_ctx is not None:
+            self._client.tls_set_context(ssl_ctx)
+            self._client.tls_insecure_set(False)
         self._client.on_connect = self._on_connect
         self._client.on_message = self._on_message
         self._client.reconnect_delay_set(min_delay=1, max_delay=5)
         self._client.connect(config.host, config.port, keepalive=30)
         self._client.loop_start()
-        self._connected.wait(timeout=10.0)
+        self._connected.wait(timeout=connect_timeout_s)
 
         self._worker = threading.Thread(target=self._dispatch_loop, daemon=True)
         self._worker.start()
+
+    @property
+    def is_connected(self) -> bool:
+        return self._connected.is_set() and self.connect_error is None
 
     def _on_connect(
         self,
@@ -201,6 +239,14 @@ class PahoSwarmBus:
         reason_code: Any,
         properties: Any = None,
     ) -> None:
+        is_failure = bool(getattr(reason_code, "is_failure", False))
+        if not is_failure and isinstance(reason_code, int) and reason_code != 0:
+            is_failure = True
+        if is_failure:
+            self.connect_error = f"MQTT connection rejected: {reason_code}"
+            self._connected.clear()
+            return
+        self.connect_error = None
         self._connected.set()
         with self._lock:
             for topic in self._handlers:
@@ -244,6 +290,8 @@ class PahoSwarmBus:
         self._client.subscribe(topic, qos=1)
 
     def publish(self, topic: str, message: dict[str, Any], role: str | None = None) -> None:
+        effective_role = role or self._config.role
+        _check_acl(effective_role, topic, SERVICE_PUBLISH_ACLS, "publish")
         validated = validate_topic_message(topic, message)
         self.publish_raw(topic, json.dumps(validated).encode("utf-8"), role=role)
 

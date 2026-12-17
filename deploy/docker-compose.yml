@@ -154,11 +154,11 @@ services:
     restart: always
     networks: [swarm_isolated]
     environment:
-      OLLAMA_HOST: 127.0.0.1:11434
+      OLLAMA_HOST: 0.0.0.0:11434
     volumes:
       - /opt/swarm/models/child3/${CHILD3_VERSION:-child3-qwen35-2b-q4km-v1}:/models:ro
     healthcheck:
-      test: ["CMD", "ollama", "list"]
+      test: ["CMD-SHELL", "OLLAMA_HOST=127.0.0.1:11434 ollama list"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -180,11 +180,12 @@ services:
       SWARM_TLS_CA: /certs/ca.crt
       SWARM_TLS_CERT: /certs/child3.crt
       SWARM_TLS_KEY: /certs/child3.key
-      SWARM_DB_DSN: postgresql://swarm_child3:change_me_local_only@postgres:5432/swarm
+      SWARM_DB_DSN: postgresql://swarm_child3:${POSTGRES_CHILD3_PASSWORD:-change_me_local_only}@postgres:5432/swarm
       SWARM_C3_BACKEND: ollama
       SWARM_C3_OLLAMA_URL: http://ollama-child3:11434
       SWARM_HEALTH_PORT: "8083"
     volumes:
+      - ../orchestrator/rules.yaml:/app/orchestrator/rules.yaml:ro
       - ./certs/ca.crt:/certs/ca.crt:ro
       - ./certs/child3.crt:/certs/child3.crt:ro
       - ./certs/child3.key:/certs/child3.key:ro
@@ -244,6 +245,46 @@ services:
       timeout: 3s
       retries: 10
 
+  mother:
+    profiles: ["mother"]
+    build:
+      context: ..
+      dockerfile: deploy/docker/Dockerfile.python
+      args:
+        SERVICE_DIR: mother
+    command: ["python", "-m", "mother.service"]
+    restart: always
+    read_only: true
+    networks: [swarm_isolated]
+    environment:
+      SWARM_MQTT_HOST: broker
+      SWARM_MQTT_PORT: "8883"
+      SWARM_SERVICE_ROLE: mother
+      SWARM_TLS_CA: /certs/ca.crt
+      SWARM_TLS_CERT: /certs/mother.crt
+      SWARM_TLS_KEY: /certs/mother.key
+      SWARM_DB_DSN: postgresql://swarm_admin:${POSTGRES_ADMIN_PASSWORD:-change_me_local_only}@postgres:5432/swarm
+      SWARM_MOTHER_USE_OLLAMA: ${SWARM_MOTHER_USE_OLLAMA:-0}
+      SWARM_MOTHER_URL: ${SWARM_MOTHER_URL:-http://host.docker.internal:11434}
+      SWARM_HEALTH_PORT: "8084"
+    volumes:
+      - ./certs/ca.crt:/certs/ca.crt:ro
+      - ./certs/mother.crt:/certs/mother.crt:ro
+      - ./certs/mother.key:/certs/mother.key:ro
+      - crops_vol:/var/swarm/crops:ro
+      - logs_vol:/var/log/swarm
+    tmpfs: [/tmp]
+    depends_on:
+      broker:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8084/health')"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   review:
     build:
       context: ..
@@ -264,3 +305,8 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10

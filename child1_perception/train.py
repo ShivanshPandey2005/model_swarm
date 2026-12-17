@@ -97,9 +97,30 @@ def export_laptop_saliency_onnx(out_dir: Path) -> Path:
         "model_version": "child1-bench-v1",
         "backend": "saliency_onnx",
         "input_name": "image",
+        "class_names": ["part"],
     }
     (out_dir / "metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return onnx_path
+
+
+def write_detector_metadata(
+    out_dir: Path,
+    *,
+    model_version: str,
+    backend: str,
+    input_size: int = 640,
+    class_names: list[str] | None = None,
+) -> Path:
+    out_dir.mkdir(parents=True, exist_ok=True)
+    meta = {
+        "model_version": model_version,
+        "backend": backend,
+        "input_size": input_size,
+        "class_names": class_names or ["part"],
+    }
+    meta_path = out_dir / "metadata.json"
+    meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+    return meta_path
 
 
 def train_detector(
@@ -136,6 +157,13 @@ def train_detector(
 
         det = RFDETRSmall()
         det.train(dataset_dir=str(yolo_dir), epochs=epochs, batch_size=batch)
+        write_detector_metadata(
+            out_dir,
+            model_version="child1-rfdetr-s-v1",
+            backend="rf_detr_onnx",
+            input_size=imgsz,
+            class_names=["part"],
+        )
         return {"mode": "rf_detr", "out_dir": str(out_dir)}
 
     from ultralytics import YOLO  # type: ignore[import-not-found]
@@ -154,6 +182,13 @@ def train_detector(
     metrics = getattr(results, "results_dict", {})
     map50 = float(metrics.get("metrics/mAP50(B)", 0.0))
     recall = float(metrics.get("metrics/recall(B)", 0.0))
+    write_detector_metadata(
+        out_dir,
+        model_version=f"child1-{Path(model_weights).stem}-v1",
+        backend="yolo_onnx",
+        input_size=imgsz,
+        class_names=["part"],
+    )
 
     if mlflow is not None:
         with mlflow.start_run(run_name=f"child1-{model_weights}"):

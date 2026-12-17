@@ -32,6 +32,10 @@ data/child3/
 eval/golden/
 models/**/_build_crops/
 models/**/yolo_dataset/
+models/**/runs/
+models/**/encoder.fp32.onnx
+models/**/encoder.int8.onnx
+runs/
 deploy/.env.versions
 *.pt
 *.pth

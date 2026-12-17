@@ -35,6 +35,10 @@ CREATE TABLE IF NOT EXISTS events (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE UNIQUE INDEX IF NOT EXISTS idx_events_trace_item_type
+  ON events (trace_id, item_id, event_type)
+  WHERE trace_id IS NOT NULL;
+
 CREATE TABLE IF NOT EXISTS alerts (
   alert_id SERIAL PRIMARY KEY,
   level TEXT NOT NULL CHECK (level IN ('info', 'warn', 'critical')),
@@ -70,6 +74,9 @@ CREATE TABLE IF NOT EXISTS escalations (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   resolved_at TIMESTAMPTZ
 );
+
+CREATE UNIQUE INDEX IF NOT EXISTS idx_escalations_trace_id
+  ON escalations (trace_id);
 
 -- Child 3 database user is read-only on catalog/orders and write-only on events/alerts.
 REVOKE ALL ON ALL TABLES IN SCHEMA public FROM PUBLIC;

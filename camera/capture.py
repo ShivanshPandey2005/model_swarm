@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import argparse
 import os
 import time
 import uuid
+from collections import deque
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -24,6 +27,16 @@ def compute_motion_score(prev_frame: np.ndarray | None, curr_frame: np.ndarray) 
     return round(float(diff.mean() / 255.0), 5)
 
 
+def parse_camera_source(raw: int | str) -> int | str:
+    """Convert numeric string sources like '0' into integer webcam indices."""
+    if isinstance(raw, int):
+        return raw
+    text = str(raw).strip()
+    if text.isdigit():
+        return int(text)
+    return text
+
+
 class CameraService:
     """Captures frames from webcam/RTSP/files, checks motion, and publishes swarm/frames."""
 
@@ -34,6 +47,7 @@ class CameraService:
         frames_dir: Path | None = None,
         rules: dict[str, Any] | None = None,
         model_version: str = "camera-cv2-v1",
+        max_stored_frames: int | None = None,
     ) -> None:
         self.bus = bus
         self.rules = rules or load_rules()
@@ -43,10 +57,29 @@ class CameraService:
         )
         self.frames_dir.mkdir(parents=True, exist_ok=True)
         self.model_version = model_version
+        env_limit = os.environ.get("SWARM_MAX_STORED_FRAMES")
+        resolved_limit = (
+            max_stored_frames
+            if max_stored_frames is not None
+            else int(env_limit)
+            if env_limit is not None
+            else 500
+        )
+        self.max_stored_frames = max(0, resolved_limit)
         self._prev_frame: np.ndarray | None = None
+        existing = sorted(self.frames_dir.glob("f-*.jpg"), key=lambda p: p.stat().st_mtime)
+        self._saved_frames: deque[Path] = deque(existing)
+        self._prune_saved_frames()
 
     def reset_motion_state(self) -> None:
         self._prev_frame = None
+
+    def _prune_saved_frames(self) -> None:
+        if self.max_stored_frames <= 0:
+            return
+        while len(self._saved_frames) > self.max_stored_frames:
+            oldest = self._saved_frames.popleft()
+            oldest.unlink(missing_ok=True)
 
     def publish_image_path(
         self,
@@ -72,17 +105,23 @@ class CameraService:
         session_id: str,
         frame_ref: str | None = None,
         lighting: str = "normal",
-    ) -> dict[str, Any]:
+        drop_static: bool = False,
+    ) -> dict[str, Any] | None:
+        motion = compute_motion_score(self._prev_frame, frame)
+        self._prev_frame = frame.copy()
+        motion_min = float(self.rules.get("motion_min_score", 0.01))
+        if drop_static and motion < motion_min:
+            return None
+
         frame_id = f"f-{uuid.uuid4().hex[:12]}"
         if frame_ref is None:
             dest = self.frames_dir / f"{frame_id}.jpg"
             cv2.imwrite(str(dest), frame)
+            self._saved_frames.append(dest)
+            self._prune_saved_frames()
             frame_ref = str(dest)
 
-        motion = compute_motion_score(self._prev_frame, frame)
-        self._prev_frame = frame.copy()
         h, w = frame.shape[:2]
-
         env = make_envelope(
             trace_id=str(uuid.uuid4()),
             producer="camera",
@@ -102,40 +141,151 @@ class CameraService:
         self.bus.publish("swarm/frames", env, role="camera")
         return env
 
-    def health_status(self) -> dict[str, Any]:
-        return {
+    def health_status(self, *, status: str = "ok", detail: str | None = None) -> dict[str, Any]:
+        payload: dict[str, Any] = {
             "service": "camera",
-            "status": "ok",
+            "status": status,
             "model_version": self.model_version,
             "ts": utc_now_iso(),
         }
+        if detail:
+            payload["detail"] = detail
+        return payload
+
+    def publish_health(self, *, status: str = "ok", detail: str | None = None) -> dict[str, Any]:
+        payload = self.health_status(status=status, detail=detail)
+        env = make_envelope(
+            trace_id="00000000-0000-4000-8000-000000000005",
+            producer="camera",
+            model_version=self.model_version,
+            payload=payload,
+            payload_schema="health",
+        )
+        self.bus.publish("swarm/health", env, role="camera")
+        return payload
 
 
-def run_live_capture(source: int | str | None = None) -> None:  # pragma: no cover
+def capture_video_stream(
+    svc: CameraService,
+    source: int | str,
+    *,
+    session_id: str,
+    fps: float = 15.0,
+    max_frames: int | None = None,
+    loop: bool = False,
+    drop_static: bool = False,
+    heartbeat_interval_s: float = 1.0,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> dict[str, int]:
+    """Read frames from OpenCV VideoCapture (USB, RTSP, or video file) until stopped."""
+    parsed = parse_camera_source(source)
+    cap = cv2.VideoCapture(parsed)
+    if not cap.isOpened():
+        svc.publish_health(status="error", detail=f"Cannot open camera_source={parsed!r}")
+        raise RuntimeError(f"Cannot open camera_source={parsed!r}")
+
+    frame_delay = 1.0 / max(fps, 0.1)
+    read_count = 0
+    published_count = 0
+    health_count = 0
+    last_hb = -heartbeat_interval_s  # Emit initial heartbeat immediately.
+
+    try:
+        while max_frames is None or read_count < max_frames:
+            ok, frame = cap.read()
+            if not ok:
+                if loop and isinstance(parsed, str) and not parsed.startswith(("rtsp://", "http://")):
+                    cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                    ok, frame = cap.read()
+                if not ok:
+                    break
+
+            read_count += 1
+            if svc.publish_frame(frame, session_id=session_id, drop_static=drop_static) is not None:
+                published_count += 1
+
+            now = time.monotonic()
+            if (now - last_hb) >= heartbeat_interval_s:
+                svc.publish_health(status="ok")
+                health_count += 1
+                last_hb = now
+
+            if max_frames is None or read_count < max_frames:
+                sleep_fn(frame_delay)
+    finally:
+        cap.release()
+
+    return {
+        "frames_read": read_count,
+        "frames_published": published_count,
+        "heartbeats_published": health_count,
+    }
+
+
+def build_arg_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description="Capture camera frames and publish swarm/frames")
+    parser.add_argument("--source", default=None, help="Webcam index, RTSP URL, or video path")
+    parser.add_argument("--session-id", default=None, help="Session identifier for emitted frames")
+    parser.add_argument("--fps", type=float, default=15.0, help="Target capture frame rate")
+    parser.add_argument("--max-frames", type=int, default=None, help="Stop after reading N frames")
+    parser.add_argument("--loop", action="store_true", help="Loop local video files on EOF")
+    parser.add_argument("--drop-static", action="store_true", help="Skip emitting zero-motion frames")
+    parser.add_argument(
+        "--max-stored-frames",
+        type=int,
+        default=None,
+        help="Maximum auto-saved frame files retained on disk",
+    )
+    return parser
+
+
+def run_live_capture(
+    source: int | str | None = None,
+    *,
+    session_id: str | None = None,
+    fps: float = 15.0,
+    max_frames: int | None = None,
+    loop: bool = False,
+    drop_static: bool = False,
+    max_stored_frames: int | None = None,
+) -> dict[str, int]:  # pragma: no cover
     rules = load_rules()
     cam_src = rules.get("camera_source", 0) if source is None else source
-    cap = cv2.VideoCapture(cam_src)
-    if not cap.isOpened():
-        raise RuntimeError(f"Cannot open camera_source={cam_src!r}")
+    sid = session_id or f"live-{int(time.time())}"
 
     bus = PahoSwarmBus(MqttConfig.from_env("camera-capture", "camera"))
-    svc = CameraService(bus, rules=rules)
+    svc = CameraService(bus, rules=rules, max_stored_frames=max_stored_frames)
     port = int(os.environ.get("SWARM_HEALTH_PORT", "8085"))
     start_health_server(port, svc.health_status)
 
-    session_id = f"live-{int(time.time())}"
     try:
-        while True:
-            ok, frame = cap.read()
-            if not ok:
-                time.sleep(0.1)
-                continue
-            svc.publish_frame(frame, session_id=session_id)
-            time.sleep(0.066)
+        return capture_video_stream(
+            svc,
+            cam_src,
+            session_id=sid,
+            fps=fps,
+            max_frames=max_frames,
+            loop=loop,
+            drop_static=drop_static,
+        )
     except KeyboardInterrupt:
-        cap.release()
+        return {"frames_read": 0, "frames_published": 0, "heartbeats_published": 0}
+    finally:
         bus.close()
 
 
+def main() -> None:  # pragma: no cover
+    args = build_arg_parser().parse_args()
+    run_live_capture(
+        source=args.source,
+        session_id=args.session_id,
+        fps=args.fps,
+        max_frames=args.max_frames,
+        loop=args.loop,
+        drop_static=args.drop_static,
+        max_stored_frames=args.max_stored_frames,
+    )
+
+
 if __name__ == "__main__":  # pragma: no cover
-    run_live_capture()
+    main()

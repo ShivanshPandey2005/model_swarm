@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import time
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -13,6 +14,46 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 from swarm_common.config import REPO_ROOT
+
+PREFERRED_ONNX_PROVIDERS: tuple[str, ...] = (
+    "TensorrtExecutionProvider",
+    "CUDAExecutionProvider",
+    "CPUExecutionProvider",
+)
+
+
+def select_onnx_providers(
+    preferred: Sequence[str] = PREFERRED_ONNX_PROVIDERS,
+    available: Sequence[str] | None = None,
+) -> list[str]:
+    """Return ordered execution providers available on this host, falling back to CPU."""
+    avail_set = set(ort.get_available_providers() if available is None else available)
+    selected = [provider for provider in preferred if provider in avail_set]
+    if "CPUExecutionProvider" not in selected:
+        selected.append("CPUExecutionProvider")
+    return selected
+
+
+def create_onnx_session(
+    onnx_path: Path,
+    *,
+    preferred: Sequence[str] = PREFERRED_ONNX_PROVIDERS,
+    available: Sequence[str] | None = None,
+    session_factory: Callable[..., Any] = ort.InferenceSession,
+) -> Any:
+    """Create an ONNX Runtime session trying TensorRT -> CUDA -> CPU with graceful fallback."""
+    candidates = select_onnx_providers(preferred=preferred, available=available)
+    last_exc: Exception | None = None
+    for idx in range(len(candidates)):
+        attempt = candidates[idx:]
+        try:
+            return session_factory(str(onnx_path), providers=attempt)
+        except Exception as exc:
+            last_exc = exc
+            continue
+    if last_exc is not None:  # pragma: no cover - CPU fallback should always run last
+        raise last_exc
+    return session_factory(str(onnx_path), providers=["CPUExecutionProvider"])
 
 
 @dataclass(slots=True)
@@ -32,17 +73,21 @@ class Child1Detector:
         crops_dir: Path | None = None,
         *,
         min_confidence: float = 0.35,
+        nms_iou_threshold: float = 0.45,
     ) -> None:
         default_dir = REPO_ROOT / "models" / "child1" / "child1-bench-v1"
         self.model_dir = Path(model_dir or os.environ.get("SWARM_C1_MODEL_DIR", default_dir))
         self.crops_dir = Path(crops_dir or os.environ.get("SWARM_CROPS_DIR", REPO_ROOT / "runtime" / "crops"))
         self.crops_dir.mkdir(parents=True, exist_ok=True)
         self.min_confidence = min_confidence
+        self.nms_iou_threshold = nms_iou_threshold
 
         meta_path = self.model_dir / "metadata.json"
         meta = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.exists() else {}
         self.model_version = meta.get("model_version", "child1-bench-v1")
         self.backend = meta.get("backend", "saliency_onnx")
+        self.input_size = int(meta.get("input_size", 640))
+        self.class_names = self._load_class_names(meta.get("class_names"))
 
         onnx_path = self.model_dir / ("model.onnx" if (self.model_dir / "model.onnx").exists() else "saliency.onnx")
         if not onnx_path.exists():
@@ -52,18 +97,42 @@ class Child1Detector:
             meta = json.loads((self.model_dir / "metadata.json").read_text(encoding="utf-8"))
             self.model_version = meta.get("model_version", "child1-bench-v1")
             self.backend = meta.get("backend", "saliency_onnx")
+            self.input_size = int(meta.get("input_size", 640))
+            self.class_names = self._load_class_names(meta.get("class_names"))
 
-        self.session = ort.InferenceSession(str(onnx_path), providers=["CPUExecutionProvider"])
+        self.session = create_onnx_session(onnx_path)
+        self.active_providers: list[str] = (
+            list(self.session.get_providers()) if hasattr(self.session, "get_providers") else ["CPUExecutionProvider"]
+        )
+
+    @staticmethod
+    def _load_class_names(raw: Any) -> dict[int, str]:
+        if isinstance(raw, dict):
+            return {int(k): str(v) for k, v in raw.items()}
+        if isinstance(raw, list) and raw:
+            return {idx: str(name) for idx, name in enumerate(raw)}
+        return {0: "part"}
+
+    def _resolve_class_name(self, cls_id: int) -> str:
+        return self.class_names.get(cls_id, f"class_{cls_id}")
 
     def health_probe(self) -> dict[str, Any]:
-        dummy = np.zeros((1, 3, 64, 64), dtype=np.float32)
         if self.backend == "saliency_onnx":
+            dummy = np.zeros((1, 3, 64, 64), dtype=np.float32)
             bg = np.zeros((1, 3, 1, 1), dtype=np.float32)
             self.session.run(None, {"image": dummy, "bg_rgb": bg})
         else:
             in_name = self.session.get_inputs()[0].name
-            self.session.run(None, {in_name: np.zeros((1, 3, 640, 640), dtype=np.float32)})
-        return {"status": "ok", "model_version": self.model_version}
+            self.session.run(
+                None,
+                {in_name: np.zeros((1, 3, self.input_size, self.input_size), dtype=np.float32)},
+            )
+        return {
+            "status": "ok",
+            "model_version": self.model_version,
+            "backend": self.backend,
+            "providers": self.active_providers,
+        }
 
     def detect_and_crop(
         self,
@@ -138,7 +207,7 @@ class Child1Detector:
             detections.append(
                 {
                     "bbox": [x1, y1, x2, y2],
-                    "class": "part",
+                    "class": self._resolve_class_name(0),
                     "confidence": raw_conf,
                 }
             )
@@ -147,26 +216,128 @@ class Child1Detector:
 
     def _detect_yolo_onnx(self, img: np.ndarray) -> list[dict[str, Any]]:
         h, w = img.shape[:2]
-        resized = cv2.resize(img, (640, 640))
+        resized = cv2.resize(img, (self.input_size, self.input_size))
         rgb = cv2.cvtColor(resized, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
         inp = np.transpose(rgb, (2, 0, 1))[None, ...]
         in_name = self.session.get_inputs()[0].name
-        outputs = self.session.run(None, {in_name: inp})[0]
-        # Support end-to-end NMS-free YOLO26 [1, N, 6] output: [x1, y1, x2, y2, conf, cls].
-        preds = outputs[0] if outputs.ndim == 3 else outputs
-        sx, sy = w / 640.0, h / 640.0
+        outputs = np.asarray(self.session.run(None, {in_name: inp})[0], dtype=np.float32)
+        return self._decode_yolo_outputs(outputs, orig_w=w, orig_h=h)
+
+    def _decode_yolo_outputs(
+        self,
+        outputs: np.ndarray,
+        *,
+        orig_w: int,
+        orig_h: int,
+    ) -> list[dict[str, Any]]:
+        """Decode either [1, N, 6] NMS-free outputs or [1, 4+C, N] / [1, N, 4+C] raw YOLO outputs."""
+        if outputs.size == 0:
+            return []
+
+        if (outputs.ndim == 3 and outputs.shape[2] == 6) or (outputs.ndim == 2 and outputs.shape[1] == 6):
+            preds = outputs[0] if outputs.ndim == 3 else outputs
+            return self._decode_nms_free(preds, orig_w=orig_w, orig_h=orig_h)
+
+        arr = outputs[0] if outputs.ndim == 3 else outputs
+        if arr.ndim != 2 or max(arr.shape) < 5:
+            return []
+        expected_channels = 4 + len(self.class_names)
+        if arr.shape[0] == expected_channels and arr.shape[1] != expected_channels:
+            rows = arr.T
+        elif arr.shape[1] == expected_channels and arr.shape[0] != expected_channels:
+            rows = arr
+        else:
+            # Standard Ultralytics ONNX raw format is [4 + num_classes, num_anchors].
+            rows = arr.T if arr.shape[0] < arr.shape[1] else arr
+        return self._decode_raw_cxcywh(rows, orig_w=orig_w, orig_h=orig_h)
+
+    def _decode_nms_free(
+        self,
+        preds: np.ndarray,
+        *,
+        orig_w: int,
+        orig_h: int,
+    ) -> list[dict[str, Any]]:
+        if len(preds) == 0:
+            return []
+        max_coord = float(np.max(preds[:, :4])) if preds.shape[0] else 0.0
+        is_normalized = max_coord <= 1.5 and self.input_size > 10
+        sx = float(orig_w) if is_normalized else (orig_w / float(self.input_size))
+        sy = float(orig_h) if is_normalized else (orig_h / float(self.input_size))
+
         dets: list[dict[str, Any]] = []
         for row in preds:
-            if len(row) < 6:
-                continue
             conf = float(row[4])
             if conf < self.min_confidence:
                 continue
+            cls_id = int(round(float(row[5])))
             dets.append(
                 {
-                    "bbox": [row[0] * sx, row[1] * sy, row[2] * sx, row[3] * sy],
-                    "class": "part",
+                    "bbox": [float(row[0]) * sx, float(row[1]) * sy, float(row[2]) * sx, float(row[3]) * sy],
+                    "class": self._resolve_class_name(cls_id),
                     "confidence": min(1.0, max(0.0, conf)),
                 }
             )
+        dets.sort(key=lambda d: d["bbox"][0])
+        return dets
+
+    def _decode_raw_cxcywh(
+        self,
+        rows: np.ndarray,
+        *,
+        orig_w: int,
+        orig_h: int,
+    ) -> list[dict[str, Any]]:
+        if len(rows) == 0 or rows.shape[1] < 5:
+            return []
+        max_coord = float(np.max(rows[:, :4]))
+        is_normalized = max_coord <= 1.5 and self.input_size > 10
+        sx = float(orig_w) if is_normalized else (orig_w / float(self.input_size))
+        sy = float(orig_h) if is_normalized else (orig_h / float(self.input_size))
+
+        boxes_xywh: list[list[float]] = []
+        scores: list[float] = []
+        cls_ids: list[int] = []
+        class_offset = max(orig_w, orig_h) * 2.0
+
+        for row in rows:
+            cls_scores = row[4:]
+            cls_id = int(np.argmax(cls_scores))
+            conf = float(cls_scores[cls_id])
+            if conf < self.min_confidence:
+                continue
+            cx, cy, bw, bh = float(row[0]) * sx, float(row[1]) * sy, float(row[2]) * sx, float(row[3]) * sy
+            x1 = cx - bw / 2.0
+            y1 = cy - bh / 2.0
+            # Offset box coordinates by class id so NMS suppresses overlaps per class.
+            offset = cls_id * class_offset
+            boxes_xywh.append([x1 + offset, y1 + offset, bw, bh])
+            scores.append(min(1.0, max(0.0, conf)))
+            cls_ids.append(cls_id)
+
+        if not boxes_xywh:
+            return []
+
+        keep = cv2.dnn.NMSBoxes(
+            boxes_xywh,
+            scores,
+            score_threshold=self.min_confidence,
+            nms_threshold=self.nms_iou_threshold,
+        )
+        indices = np.asarray(keep).reshape(-1).tolist() if len(keep) > 0 else []
+        dets: list[dict[str, Any]] = []
+        for idx in indices:
+            bx, by, bw, bh = boxes_xywh[idx]
+            cls_id = cls_ids[idx]
+            offset = cls_id * class_offset
+            x1 = bx - offset
+            y1 = by - offset
+            dets.append(
+                {
+                    "bbox": [x1, y1, x1 + bw, y1 + bh],
+                    "class": self._resolve_class_name(cls_id),
+                    "confidence": scores[idx],
+                }
+            )
+        dets.sort(key=lambda d: d["bbox"][0])
         return dets
