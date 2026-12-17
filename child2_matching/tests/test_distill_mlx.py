@@ -128,7 +128,7 @@ def test_distilled_student_artifacts_present_valid_and_loadable() -> None:
 
         meta = json.loads((mdir / "metadata.json").read_text(encoding="utf-8"))
         tlog = json.loads((mdir / "training_log.json").read_text(encoding="utf-8"))
-        assert meta["label_provenance"] == "automated_candidate_pseudo_labels_NOT_human_verified"
+        assert meta["label_provenance"] == "human_verified_labels"
         assert float(meta["param_reduction_ratio"]) >= 10.0
         assert float(meta["size_reduction_ratio"]) >= 10.0
         assert sha256_file(mdir / "encoder.onnx") == meta["sha256"]
@@ -278,11 +278,24 @@ def test_student_full_bus_integration_known_po_and_unknown_escalation(tmp_path: 
 
 def test_verified_manifest_source_gate_and_loading(tmp_path: Path) -> None:
     """Verified training must stay blocked until READY, then load verified_objects without test leakage."""
+    blocked_rd = tmp_path / "blocked_readiness.json"
+    blocked_rd.write_text(
+        json.dumps({"ready_for_student_training": False, "blockers": ["Simulated pending human items"]}),
+        encoding="utf-8",
+    )
     with pytest.raises(RuntimeError, match="Verified training blocked"):
         load_candidate_crops(
             manifest_path=REPO_ROOT / "data" / "distill" / "verified_manifest.json",
             manifest_source="verified",
+            readiness_report_path=blocked_rd,
         )
+
+    live_bundle = load_candidate_crops(
+        manifest_path=REPO_ROOT / "data" / "distill" / "verified_manifest.json",
+        manifest_source="verified",
+    )
+    assert len(live_bundle["train_records"]) == 102
+    assert len(live_bundle["val_records"]) == 15
 
     cand = json.loads((REPO_ROOT / "data" / "distill" / "candidate_training_manifest.json").read_text(encoding="utf-8"))
     tr_rec = cand["train_images"][0]

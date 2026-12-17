@@ -3,7 +3,7 @@
   "backend": "dinov2_onnx",
   "embedding_dim": 128,
   "input_size": 168,
-  "threshold": 0.8689,
+  "threshold": 0.3935,
   "license": "Apache-2.0",
   "backbone": "facebook/dinov2-small",
   "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
@@ -15,8 +15,8 @@
   "onnx_precision": "fp32",
   "onnx_bytes": 87294216,
   "size_reduction_ratio": 20.41,
-  "index_mode": "exemplars",
-  "index_size": 102,
+  "index_mode": "protos",
+  "index_size": 12,
   "catalog_classes": [
     "CONT-BOX",
     "CONT-BTL",
@@ -31,10 +31,10 @@
     "PPE-HLM",
     "STAT-PEN"
   ],
-  "label_provenance": "automated_candidate_pseudo_labels_NOT_human_verified",
+  "label_provenance": "human_verified_labels",
   "training_runtime": "mlx 0.32.5 (Apple A18 Pro Metal GPU)",
-  "sha256": "de46e026116b16ad6c3194e27526903da577a24c804cdfee1b10859e8a793cb0",
-  "index_sha256": "d5bca5a54e6c3216927439c15d9b59f7c43cb2fc00ca81f01eb8424c8424796e",
-  "ckpt_sha256": "63f06c75463187eb6b464f3562e9badecbc193888e67eb16db80589b1ec60d3e",
-  "created_at": "2026-12-17T14:04:55.783685+00:00"
+  "sha256": "fa606e15aebccda289bc6c2b4b9543c0cd51cda28d09516db640631193f075a4",
+  "index_sha256": "e4d795eb827c81c6f6b4e2b2ae38d30a9f06f15c18836120cc695d80acc3687b",
+  "ckpt_sha256": "d2aadefc41f0a6cdc5e8ff1c3beea412cbdf08f28837ea61a2d21eb1e920a76d",
+  "created_at": "2026-12-17T16:47:32.158302+00:00"
 }

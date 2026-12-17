@@ -761,6 +761,23 @@ def _write_model_card(
     training_log: dict[str, Any],
     val_eval: dict[str, Any],
 ) -> None:
+    t_ext = training_log.get("teacher_extraction") or {}
+    is_ver = metadata.get("label_provenance") == "human_verified_labels"
+    tr_line = (
+        f"- **Training Data:** Human-verified `train` crops (`{t_ext.get('train_crops', 'N/A')}` crops across `102` verified train images, `0` unverified/test) + Qwen3-VL-2B `vision_tower` centered `2048-D` teacher representations."
+        if is_ver
+        else "- **Training Data:** `89` automated candidate `train` images (`195` parent-generated crops: `102` known across `12` catalog IDs, `93` `unknown`) + Qwen3-VL-2B `vision_tower` centered `2048-D` teacher representations."
+    )
+    va_line = (
+        f"- **Validation Data:** Human-verified `val` crops (`{t_ext.get('val_crops', 'N/A')}` crops across `15` verified val images) used strictly for early stopping and similarity threshold calibration."
+        if is_ver
+        else "- **Validation Data:** `11` automated candidate `val` images (`29` crops: `15` known, `14` `unknown`) used strictly for early stopping and similarity threshold calibration."
+    )
+    lim_line = (
+        "- Low-shot Open Images sample size (`102` train images across `12` catalog IDs) limits generalization on rare subclasses without collecting more workbench photos."
+        if is_ver
+        else "- Trained on **automated candidate pseudo-labels** (`pending_review=143` items still await human sign-off), NOT final human-verified ground truth."
+    )
     lines = [
         f"# Model Card — `{metadata['model_version']}`",
         "",
@@ -775,8 +792,8 @@ def _write_model_card(
         "## Provenance & Data Boundary Warning",
         "",
         f"- **Label Provenance:** `{metadata['label_provenance']}`",
-        "- **Training Data:** `89` automated candidate `train` images (`195` parent-generated crops: `102` known across `12` catalog IDs, `93` `unknown`) + Qwen3-VL-2B `vision_tower` centered `2048-D` teacher representations.",
-        "- **Validation Data:** `11` automated candidate `val` images (`29` crops: `15` known, `14` `unknown`) used strictly for early stopping and similarity threshold calibration.",
+        tr_line,
+        va_line,
         "- **Held-Out Test Isolation:** All `30` held-out test images (`heldout_test_manifest.json`) were strictly excluded from training, indexing, and calibration (`0` overlap verified).",
         "",
         "## Training Evidence & Validation Summary",
@@ -789,8 +806,8 @@ def _write_model_card(
         "",
         "## Known Limitations",
         "",
-        "- Trained on **automated candidate pseudo-labels** (`pending_review=143` items still await human sign-off), NOT final human-verified ground truth.",
-        "- Low-shot real-world Open Images sample size (`5–12` train crops per catalog ID) limits generalization on rare subclasses.",
+        lim_line,
+        "- Low-shot real-world Open Images sample size (`102` train images / `12` catalog IDs) limits generalization on rare high-variance subclasses.",
     ]
     (out_dir / "MODEL_CARD.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 

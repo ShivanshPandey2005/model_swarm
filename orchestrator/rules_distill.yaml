@@ -1,5 +1,5 @@
 # Swarm routing, confidence, and tool policy configuration for the distilled Open Images catalog.
-# Preserves orchestrator/rules.yaml policies while pairing with child2-student-dinov2s-mlx-v1 (val cutoff 0.8689).
+# Preserves orchestrator/rules.yaml policies while pairing with child2-student-dinov2s-mlx-v1 (val cutoff 0.3935).
 
 camera_source: 0
 camera_id: bench-cam-distill-01
@@ -12,7 +12,7 @@ child1:
   request_timeout_s: 2.0
 
 child2:
-  similarity_threshold: 0.8689
+  similarity_threshold: 0.3935
   request_timeout_s: 2.0
 
 scene_tracker:

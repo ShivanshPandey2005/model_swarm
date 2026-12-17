@@ -3,7 +3,7 @@
   "backend": "siglip2_onnx",
   "embedding_dim": 64,
   "input_size": 64,
-  "threshold": 0.8568,
+  "threshold": 0.8729,
   "license": "Apache-2.0",
   "backbone": "from-scratch-4conv-gelu-ln (0 pretrained weights)",
   "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
@@ -13,8 +13,8 @@
   "param_reduction_ratio": 8252.9,
   "onnx_bytes": 1033117,
   "size_reduction_ratio": 1724.92,
-  "index_mode": "centroids",
-  "index_size": 12,
+  "index_mode": "exemplars",
+  "index_size": 129,
   "catalog_classes": [
     "CONT-BOX",
     "CONT-BTL",
@@ -29,10 +29,10 @@
     "PPE-HLM",
     "STAT-PEN"
   ],
-  "label_provenance": "automated_candidate_pseudo_labels_NOT_human_verified",
+  "label_provenance": "human_verified_labels",
   "training_runtime": "mlx 0.32.5 (Apple A18 Pro Metal GPU)",
-  "sha256": "f0cad0e1eb31cc28866a4e44ca00a9399d14b309f8d31796695548471f9e6574",
-  "index_sha256": "baeba243c25279d3aea2491ef0d63d4114c16b7409beebf79c46aa7b369c303d",
-  "ckpt_sha256": "493e35003f7b00c380eb9187eea0c8b89fa3ad22eafb181d4121d760445ddfdb",
-  "created_at": "2026-12-17T14:05:09.264613+00:00"
+  "sha256": "34de552218a280eefdd936a049e82ad0c13bdc114e24263dd1039fac080ed8bd",
+  "index_sha256": "5393cdc2ae661a6107ac731a9448a071a263bf7284532acb45f9c4a1b70b0669",
+  "ckpt_sha256": "c960781a764172e1f4632a3f7418399420d822e85d04fd916834e6b61a1d7285",
+  "created_at": "2026-12-17T16:47:48.181956+00:00"
 }

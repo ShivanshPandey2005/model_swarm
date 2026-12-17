@@ -279,7 +279,8 @@ class Child3Reasoner:
                 "confidence": 0.95,
             }
 
-        if sim < 0.85:
+        min_sim = float(self.rules.get("child2", {}).get("similarity_threshold", 0.85))
+        if sim < min_sim:
             return {
                 "action": "escalate",
                 "tool_calls": [

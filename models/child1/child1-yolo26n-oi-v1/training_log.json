@@ -11,9 +11,9 @@
   "parent_logical_params": 2127532032,
   "param_reduction_vs_parent": 827.1,
   "onnx_bytes": 9680288,
-  "train_duration_s": 204.73,
+  "train_duration_s": 185.32,
   "splits_dir": "data/distill/splits",
-  "val_precision": 0.7236,
-  "val_recall": 0.4824,
-  "val_mAP50": 0.5157
+  "val_precision": 0.629,
+  "val_recall": 0.4865,
+  "val_mAP50": 0.5512
 }
