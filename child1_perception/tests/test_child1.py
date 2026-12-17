@@ -221,3 +221,22 @@ def test_yolo_raw_cxcywh_format_with_nms(tmp_path: Path) -> None:
     assert dets[0]["confidence"] == 0.91
     assert dets[1]["class"] == "spacer"
     assert dets[1]["confidence"] == 0.88
+
+
+def test_trained_yolo26n_onnx_letterbox_loads_and_detects(tmp_path: Path) -> None:
+    model_dir = Path("models/child1/child1-yolo26n-oi-v1")
+    if not (model_dir / "model.onnx").exists():
+        return
+    detector = Child1Detector(model_dir=model_dir, crops_dir=tmp_path / "crops")
+    probe = detector.health_probe()
+    assert probe["status"] == "ok"
+    assert probe["backend"] == "yolo_onnx"
+    assert detector.preprocess == "letterbox"
+
+    val_rec = json.loads(Path("data/distill/splits/val.json").read_text(encoding="utf-8"))[0]
+    dets, lat_ms = detector.detect_and_crop(val_rec["image_path"], "trace-real-c1")
+    assert lat_ms > 0.0
+    for d in dets:
+        assert Path(d["crop_ref"]).exists()
+        assert 0.0 <= d["bbox"][0] < d["bbox"][2] <= float(val_rec["width"]) + 1.0
+        assert 0.0 <= d["bbox"][1] < d["bbox"][3] <= float(val_rec["height"]) + 1.0

@@ -1,4 +1,6 @@
-# Optional GPU/server training dependencies (not required for laptop CPU ONNX inference).
-mlflow>=2.16,<3
+# Optional GPU/server or CPU training dependencies (not required for ONNX Runtime inference).
+torch>=2.0
+torchvision>=0.15
+ultralytics>=8.4
 rfdetr>=1.0
-ultralytics>=8.3
+mlflow>=2.16,<3

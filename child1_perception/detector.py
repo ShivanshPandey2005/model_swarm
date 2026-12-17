@@ -72,14 +72,13 @@ class Child1Detector:
         model_dir: Path | None = None,
         crops_dir: Path | None = None,
         *,
-        min_confidence: float = 0.35,
+        min_confidence: float | None = None,
         nms_iou_threshold: float = 0.45,
     ) -> None:
         default_dir = REPO_ROOT / "models" / "child1" / "child1-bench-v1"
         self.model_dir = Path(model_dir or os.environ.get("SWARM_C1_MODEL_DIR", default_dir))
         self.crops_dir = Path(crops_dir or os.environ.get("SWARM_CROPS_DIR", REPO_ROOT / "runtime" / "crops"))
         self.crops_dir.mkdir(parents=True, exist_ok=True)
-        self.min_confidence = min_confidence
         self.nms_iou_threshold = nms_iou_threshold
 
         meta_path = self.model_dir / "metadata.json"
@@ -87,6 +86,12 @@ class Child1Detector:
         self.model_version = meta.get("model_version", "child1-bench-v1")
         self.backend = meta.get("backend", "saliency_onnx")
         self.input_size = int(meta.get("input_size", 640))
+        self.preprocess = str(meta.get("preprocess", "stretch"))
+        self.min_confidence = (
+            float(min_confidence)
+            if min_confidence is not None
+            else float(meta.get("min_confidence", 0.35))
+        )
         self.class_names = self._load_class_names(meta.get("class_names"))
 
         onnx_path = self.model_dir / ("model.onnx" if (self.model_dir / "model.onnx").exists() else "saliency.onnx")
@@ -98,6 +103,7 @@ class Child1Detector:
             self.model_version = meta.get("model_version", "child1-bench-v1")
             self.backend = meta.get("backend", "saliency_onnx")
             self.input_size = int(meta.get("input_size", 640))
+            self.preprocess = str(meta.get("preprocess", "stretch"))
             self.class_names = self._load_class_names(meta.get("class_names"))
 
         self.session = create_onnx_session(onnx_path)
@@ -216,7 +222,37 @@ class Child1Detector:
 
     def _detect_yolo_onnx(self, img: np.ndarray) -> list[dict[str, Any]]:
         h, w = img.shape[:2]
-        resized = cv2.resize(img, (self.input_size, self.input_size))
+        sz = self.input_size
+        if self.preprocess == "letterbox":
+            scale = min(sz / max(h, 1), sz / max(w, 1))
+            nw = max(1, int(round(w * scale)))
+            nh = max(1, int(round(h * scale)))
+            resized = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_LINEAR)
+            dw, dh = (sz - nw) / 2.0, (sz - nh) / 2.0
+            top, bottom = int(round(dh - 0.1)), int(round(dh + 0.1))
+            left, right = int(round(dw - 0.1)), int(round(dw + 0.1))
+            canvas = cv2.copyMakeBorder(
+                resized, top, bottom, left, right, cv2.BORDER_CONSTANT, value=(114, 114, 114)
+            )
+            if canvas.shape[0] != sz or canvas.shape[1] != sz:
+                canvas = cv2.resize(canvas, (sz, sz), interpolation=cv2.INTER_LINEAR)
+            rgb = cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
+            inp = np.transpose(rgb, (2, 0, 1))[None, ...]
+            in_name = self.session.get_inputs()[0].name
+            outputs = np.asarray(self.session.run(None, {in_name: inp})[0], dtype=np.float32)
+            dets = self._decode_yolo_outputs(outputs, orig_w=sz, orig_h=sz)
+            for det in dets:
+                x1, y1, x2, y2 = det["bbox"]
+                det["bbox"] = [
+                    max(0.0, min(float(w), (x1 - left) / scale)),
+                    max(0.0, min(float(h), (y1 - top) / scale)),
+                    max(0.0, min(float(w), (x2 - left) / scale)),
+                    max(0.0, min(float(h), (y2 - top) / scale)),
+                ]
+            dets.sort(key=lambda d: d["bbox"][0])
+            return dets
+
+        resized = cv2.resize(img, (sz, sz))
         rgb = cv2.cvtColor(resized, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
         inp = np.transpose(rgb, (2, 0, 1))[None, ...]
         in_name = self.session.get_inputs()[0].name

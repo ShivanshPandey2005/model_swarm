@@ -4,6 +4,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+import shutil
+import time
 from pathlib import Path
 from typing import Any
 
@@ -14,29 +17,53 @@ from onnx import TensorProto, helper, numpy_helper
 from swarm_common.config import REPO_ROOT, resolve_repo_path
 
 
-def convert_splits_to_yolo(splits_dir: Path, out_dir: Path) -> Path:
-    """Write normalized YOLO .txt label files and data.yaml from session splits."""
+def convert_splits_to_yolo(
+    splits_dir: Path,
+    out_dir: Path,
+    *,
+    include_test: bool = False,
+) -> Path:
+    """Write Ultralytics YOLO images + normalized .txt label files and data.yaml."""
     out_dir.mkdir(parents=True, exist_ok=True)
-    for split_name in ("train", "val", "test"):
+    split_names = ("train", "val", "test") if include_test else ("train", "val")
+    for split_name in split_names:
         split_file = splits_dir / f"{split_name}.json"
         if not split_file.exists():
             continue
         records = json.loads(split_file.read_text(encoding="utf-8"))
+        img_dir = out_dir / "images" / split_name
         lbl_dir = out_dir / "labels" / split_name
+        img_dir.mkdir(parents=True, exist_ok=True)
         lbl_dir.mkdir(parents=True, exist_ok=True)
         img_list_lines: list[str] = []
 
         for rec in records:
             w, h = float(rec["width"]), float(rec["height"])
             img_abs = resolve_repo_path(rec["image_path"])
-            img_list_lines.append(str(img_abs))
+            dest_img = img_dir / f"{rec['frame_id']}{img_abs.suffix or '.jpg'}"
+            if img_abs.exists():
+                if dest_img.exists() or dest_img.is_symlink():
+                    dest_img.unlink()
+                try:
+                    os.symlink(img_abs, dest_img)
+                except OSError:
+                    shutil.copy2(img_abs, dest_img)
+            img_list_lines.append(str(dest_img if dest_img.exists() else img_abs))
+
             lines: list[str] = []
-            for ann in rec.get("annotations", []):
-                x1, y1, x2, y2 = ann["bbox"]
-                cx = ((x1 + x2) / 2.0) / w
-                cy = ((y1 + y2) / 2.0) / h
-                bw = (x2 - x1) / w
-                bh = (y2 - y1) / h
+            anns = list(rec.get("annotations", []))
+            if not anns and rec.get("raw_parent_boxes_px"):
+                anns = [{"bbox": b} for b in rec["raw_parent_boxes_px"]]
+            for ann in anns:
+                x1, y1, x2, y2 = [float(v) for v in ann["bbox"]]
+                x1, x2 = max(0.0, min(w, x1)), max(0.0, min(w, x2))
+                y1, y2 = max(0.0, min(h, y1)), max(0.0, min(h, y2))
+                if (x2 - x1) < 2.0 or (y2 - y1) < 2.0:
+                    continue
+                cx = max(0.0, min(1.0, ((x1 + x2) / 2.0) / w))
+                cy = max(0.0, min(1.0, ((y1 + y2) / 2.0) / h))
+                bw = max(1e-4, min(1.0, (x2 - x1) / w))
+                bh = max(1e-4, min(1.0, (y2 - y1) / h))
                 lines.append(f"0 {cx:.6f} {cy:.6f} {bw:.6f} {bh:.6f}")
             (lbl_dir / f"{rec['frame_id']}.txt").write_text(
                 "\n".join(lines) + ("\n" if lines else ""),
@@ -47,14 +74,15 @@ def convert_splits_to_yolo(splits_dir: Path, out_dir: Path) -> Path:
             encoding="utf-8",
         )
 
-    data_yaml = {
+    data_yaml: dict[str, Any] = {
         "path": str(out_dir),
-        "train": "train.txt",
-        "val": "val.txt",
-        "test": "test.txt",
+        "train": "images/train",
+        "val": "images/val",
         "nc": 1,
         "names": ["part"],
     }
+    if include_test and (out_dir / "images" / "test").exists():
+        data_yaml["test"] = "images/test"
     yaml_path = out_dir / "data.yaml"
     yaml_path.write_text(yaml.safe_dump(data_yaml, sort_keys=False), encoding="utf-8")
     return yaml_path
@@ -110,14 +138,19 @@ def write_detector_metadata(
     backend: str,
     input_size: int = 640,
     class_names: list[str] | None = None,
+    preprocess: str = "stretch",
+    min_confidence: float | None = None,
 ) -> Path:
     out_dir.mkdir(parents=True, exist_ok=True)
-    meta = {
+    meta: dict[str, Any] = {
         "model_version": model_version,
         "backend": backend,
         "input_size": input_size,
         "class_names": class_names or ["part"],
+        "preprocess": preprocess,
     }
+    if min_confidence is not None:
+        meta["min_confidence"] = float(min_confidence)
     meta_path = out_dir / "metadata.json"
     meta_path.write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
     return meta_path
@@ -133,11 +166,13 @@ def train_detector(
     batch: int = 32,
     patience: int = 20,
     imgsz: int = 640,
+    device: str = "cpu",
+    seed: int = 42,
     laptop_baseline: bool = False,
 ) -> dict[str, Any]:
-    """Train YOLO26 (or RF-DETR) on GPU server, or export CPU baseline ONNX on laptop."""
+    """Train YOLO26 (or RF-DETR) on parent-labeled splits, or export CPU baseline ONNX."""
     yolo_dir = out_dir / "yolo_dataset"
-    data_yaml = convert_splits_to_yolo(splits_dir, yolo_dir)
+    data_yaml = convert_splits_to_yolo(splits_dir, yolo_dir, include_test=False)
 
     if laptop_baseline:
         onnx_path = export_laptop_saliency_onnx(out_dir)
@@ -168,27 +203,72 @@ def train_detector(
 
     from ultralytics import YOLO  # type: ignore[import-not-found]
 
+    t0 = time.perf_counter()
     model = YOLO(model_weights)
+    param_count = sum(int(p.numel()) for p in model.model.parameters())
     results = model.train(
         data=str(data_yaml),
         imgsz=imgsz,
         epochs=epochs,
         batch=batch,
         patience=patience,
+        device=device,
+        workers=0,
+        seed=seed,
+        amp=False,
+        plots=False,
         project=str(out_dir),
         name="runs",
         exist_ok=True,
     )
+    train_s = round(time.perf_counter() - t0, 2)
     metrics = getattr(results, "results_dict", {})
     map50 = float(metrics.get("metrics/mAP50(B)", 0.0))
     recall = float(metrics.get("metrics/recall(B)", 0.0))
+    precision = float(metrics.get("metrics/precision(B)", 0.0))
+
+    save_dir = Path(getattr(results, "save_dir", out_dir / "runs"))
+    best_pt = save_dir / "weights" / "best.pt"
+    if not best_pt.exists():
+        best_pt = save_dir / "weights" / "last.pt"
+
+    exported_model = YOLO(str(best_pt)) if best_pt.exists() else model
+    exported_onnx = Path(exported_model.export(format="onnx", imgsz=imgsz, simplify=False, opset=17))
+    onnx_dest = out_dir / "model.onnx"
+    shutil.copy2(exported_onnx, onnx_dest)
+    onnx_bytes = onnx_dest.stat().st_size
+
+    model_ver = f"child1-{Path(model_weights).stem}-oi-v1"
     write_detector_metadata(
         out_dir,
-        model_version=f"child1-{Path(model_weights).stem}-v1",
+        model_version=model_ver,
         backend="yolo_onnx",
         input_size=imgsz,
         class_names=["part"],
+        preprocess="letterbox",
+        min_confidence=0.25,
     )
+
+    train_log = {
+        "model_version": model_ver,
+        "weights_init": model_weights,
+        "license": "AGPL-3.0 (Ultralytics YOLO)",
+        "device": device,
+        "epochs": epochs,
+        "batch": batch,
+        "imgsz": imgsz,
+        "seed": seed,
+        "params": param_count,
+        "parent_logical_params": 2_127_532_032,
+        "param_reduction_vs_parent": round(2_127_532_032 / max(param_count, 1), 2),
+        "onnx_bytes": onnx_bytes,
+        "train_duration_s": train_s,
+        "splits_dir": str(splits_dir),
+        "val_precision": round(precision, 4),
+        "val_recall": round(recall, 4),
+        "val_mAP50": round(map50, 4),
+    }
+    (out_dir / "training_log.json").write_text(json.dumps(train_log, indent=2) + "\n", encoding="utf-8")
 
     if mlflow is not None:
         with mlflow.start_run(run_name=f"child1-{model_weights}"):
@@ -197,25 +277,33 @@ def train_detector(
 
     return {
         "mode": "yolo26",
+        "model_version": model_ver,
         "weights": model_weights,
-        "mAP50": map50,
-        "recall": recall,
+        "params": param_count,
+        "onnx_path": str(onnx_dest),
+        "onnx_bytes": onnx_bytes,
+        "train_duration_s": train_s,
+        "mAP50": round(map50, 4),
+        "recall": round(recall, 4),
         "meets_gate": map50 >= 0.90 and recall >= 0.95,
     }
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Train Child 1 perception detector")
-    parser.add_argument("--splits-dir", type=Path, default=REPO_ROOT / "data" / "splits")
+    parser.add_argument("--splits-dir", type=Path, default=REPO_ROOT / "data" / "distill" / "splits")
     parser.add_argument(
         "--out-dir",
         type=Path,
-        default=REPO_ROOT / "models" / "child1" / "child1-bench-v1",
+        default=REPO_ROOT / "models" / "child1" / "child1-yolo26n-oi-v1",
     )
     parser.add_argument("--weights", default="yolo26n.pt")
     parser.add_argument("--family", choices=["yolo26", "rf_detr"], default="yolo26")
-    parser.add_argument("--epochs", type=int, default=100)
-    parser.add_argument("--batch", type=int, default=32)
+    parser.add_argument("--epochs", type=int, default=15)
+    parser.add_argument("--batch", type=int, default=8)
+    parser.add_argument("--imgsz", type=int, default=320)
+    parser.add_argument("--device", default="cpu")
+    parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--laptop-baseline", action="store_true")
     args = parser.parse_args()
 
@@ -226,6 +314,9 @@ def main() -> None:
         model_family=args.family,
         epochs=args.epochs,
         batch=args.batch,
+        imgsz=args.imgsz,
+        device=args.device,
+        seed=args.seed,
         laptop_baseline=args.laptop_baseline,
     )
     print(json.dumps(res, indent=2))
