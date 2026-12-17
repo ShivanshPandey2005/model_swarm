@@ -40,3 +40,22 @@ Before promoting a retrained child:
 
 - `status: degraded` in `swarm/health`: check which child missed its 2 s heartbeat in `orchestrator` logs or `/health`, inspect container status, and confirm mTLS certs in `deploy/certs/` match ACL CNs.
 - Escalation spike above 5%: inspect open items in `review/app.py`, resolve them into `data/feedback/`, and retrain the failing child on the GPU server.
+
+## 5. Reproducing Experimental MLX Student Distillation & Offline Demo
+
+Run the distillation pipeline in order (Metal GPU required for Steps 1–2; Steps 3–4 run purely on offline CPU ONNX Runtime + FAISS + SQLite):
+
+```bash
+# 1. Generate automated candidate dataset separation (preserves 7 verified files & blocks held-out test)
+.venv/bin/python -m mother.distill_phase1_audit
+
+# 2. Extract Qwen3-VL-2B teacher vision features (89 train + 11 val) and train MLX students
+.venv/bin/python -m child2_matching.distill_mlx --mode extract
+.venv/bin/python -m child2_matching.distill_mlx --mode both --epochs 10 --seed 42
+
+# 3. Evaluate on untouched 30-image held-out test split
+.venv/bin/python -m eval.distill_eval
+
+# 4. Run the 4 reproducible offline demo & failure scenarios
+.venv/bin/python scripts/demo_distill.py
+```

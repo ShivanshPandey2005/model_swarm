@@ -13,8 +13,8 @@
       "precision": 1.0,
       "recall": 1.0,
       "mAP50_proxy": 1.0,
-      "p50_ms": 4.3,
-      "p95_ms": 6.27,
+      "p50_ms": 8.27,
+      "p95_ms": 20.28,
       "passed": true
     },
     {
@@ -23,8 +23,8 @@
       "known_top1_acc": 1.0,
       "unknown_total": 4,
       "unknown_reject_acc": 1.0,
-      "p50_ms": 0.53,
-      "p95_ms": 1.54,
+      "p50_ms": 0.95,
+      "p95_ms": 1.67,
       "passed": true
     },
     {
@@ -44,8 +44,8 @@
       "frames_replayed": 340,
       "action_accuracy": 1.0,
       "forbidden_tool_calls": 0,
-      "p50_frame_ms": 12.67,
-      "p95_frame_ms": 34.84,
+      "p50_frame_ms": 14.71,
+      "p95_frame_ms": 37.68,
       "passed": true
     },
     "golden": {
@@ -53,8 +53,8 @@
       "action_accuracy": 1.0,
       "forbidden_tool_calls": 0,
       "escalation_rate": 0.27,
-      "p50_clip_ms": 36.48,
-      "p95_clip_ms": 66.98,
+      "p50_clip_ms": 47.51,
+      "p95_clip_ms": 64.84,
       "by_category": {
         "empty": 1.0,
         "low_light": 1.0,
@@ -86,9 +86,9 @@
     {
       "name": "memory_stability_soak",
       "loops": 200,
-      "rss_before_mb": 135.09,
-      "rss_after_mb": 138.84,
-      "growth_pct": 2.78,
+      "rss_before_mb": 174.42,
+      "rss_after_mb": 175.12,
+      "growth_pct": 0.4,
       "passed": true
     }
   ],

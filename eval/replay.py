@@ -134,11 +134,11 @@ def replay_sessions(
     allowed_tools = set(rules.get("tool_policy", {}).get("allowed_tools", []))
 
     for s_idx, sess_name in enumerate(selected_sessions):
-        db = SwarmDatabase(":memory:")
-        bus, _orch, cam = _wire_swarm(db, detector, matcher, rules)
-        cam.reset_motion_state()
-
         for f_i, rec in enumerate(by_sess[sess_name]):
+            db = SwarmDatabase(":memory:")
+            bus, _orch, cam = _wire_swarm(db, detector, matcher, rules)
+            cam.reset_motion_state()
+
             sid = f"replay-s{s_idx:02d}-f{f_i:02d}"
             repeats = 3 if rec.get("lighting") == "low_light" else 1
             t0 = time.perf_counter()
@@ -166,8 +166,8 @@ def replay_sessions(
                             forbidden_tools += 1
             total_frames += 1
 
-        bus.close()
-        db.close()
+            bus.close()
+            db.close()
 
     acc = correct / total_frames if total_frames else 0.0
     return {

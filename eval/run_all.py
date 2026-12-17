@@ -21,7 +21,11 @@ def _check_regression(
     reports_dir: Path,
     today_stem: str,
 ) -> tuple[bool, str]:
-    prior_jsons = sorted(p for p in reports_dir.glob("*.json") if p.stem != today_stem)
+    prior_jsons = sorted(
+        p
+        for p in reports_dir.glob("????-??-??.json")
+        if p.stem != today_stem
+    )
     if not prior_jsons:
         return True, "No prior baseline report; current run establishes baseline."
 

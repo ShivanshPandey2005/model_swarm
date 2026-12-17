@@ -1,0 +1,29 @@
+{
+  "seed": 42,
+  "epochs": 10,
+  "batch_size": 16,
+  "lr": 0.00015,
+  "weight_decay": 0.01,
+  "img_size": 168,
+  "emb_dim": 128,
+  "unfrozen_blocks": [
+    11
+  ],
+  "loss_weights": {
+    "feat": 0.5,
+    "rel": 1.5,
+    "ce": 0.6,
+    "pos": 1.0,
+    "unk": 1.5
+  },
+  "train_images": 89,
+  "train_crops": 195,
+  "train_known_crops": 102,
+  "train_unknown_crops": 93,
+  "val_images": 11,
+  "val_crops": 29,
+  "val_known_crops": 15,
+  "val_unknown_crops": 14,
+  "heldout_test_isolated": true,
+  "label_provenance": "automated_candidate_pseudo_labels_NOT_human_verified"
+}

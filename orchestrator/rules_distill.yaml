@@ -1,0 +1,49 @@
+# Swarm routing, confidence, and tool policy configuration for the distilled Open Images catalog.
+# Preserves orchestrator/rules.yaml policies while pairing with child2-student-dinov2s-mlx-v1 (val cutoff 0.8689).
+
+camera_source: 0
+camera_id: bench-cam-distill-01
+motion_min_score: 0.01
+
+child1:
+  min_confidence: 0.50
+  uncertain_band_max: 0.70
+  persistence_frames: 3
+  request_timeout_s: 2.0
+
+child2:
+  similarity_threshold: 0.8689
+  request_timeout_s: 2.0
+
+scene_tracker:
+  iou_match_threshold: 0.45
+  cooldown_frames: 30
+
+child3:
+  max_retries: 1
+  request_timeout_s: 2.0
+
+health:
+  child_silence_timeout_s: 2.0
+  max_degraded_frames: 256
+
+tool_policy:
+  allowed_tools:
+    - log_event
+    - raise_alert
+    - escalate
+  tool_args:
+    log_event:
+      required: [item_id, event_type, note]
+      allowed: [item_id, event_type, note]
+      event_types: [received, partial_received, inspected, unexpected]
+      max_note_length: 240
+    raise_alert:
+      required: [level, message]
+      allowed: [level, message]
+      levels: [info, warn, critical]
+      max_message_length: 240
+    escalate:
+      required: [reason]
+      allowed: [reason]
+      max_reason_length: 240

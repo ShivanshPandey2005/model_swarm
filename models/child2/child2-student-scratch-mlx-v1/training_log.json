@@ -1,0 +1,80 @@
+{
+  "teacher_extraction": {
+    "cached": true,
+    "path": "/Users/shivanshpandey/Downloads/model_swarm/models/child2/child2-student-dinov2s-mlx-v1/teacher_targets_train_val.npz",
+    "train_crops": 195,
+    "val_crops": 29,
+    "teacher_dim": 2048
+  },
+  "zero_shot_val_1nn_top1": 0.0833,
+  "zero_shot_val_sim_gap": 0.0,
+  "best_epoch": 80,
+  "train_duration_s": 12.29,
+  "peak_metal_gb": 1.0968,
+  "weight_delta_l2": 61.7145,
+  "epochs": [
+    {
+      "epoch": 1,
+      "train_loss": 4.6801,
+      "index_mode": "centroids",
+      "val_raw_known_top1": 0.2667,
+      "val_balanced_acc": 0.3833
+    },
+    {
+      "epoch": 20,
+      "train_loss": 3.8736,
+      "index_mode": "centroids",
+      "val_raw_known_top1": 0.0,
+      "val_balanced_acc": 0.4286
+    },
+    {
+      "epoch": 25,
+      "train_loss": 3.8256,
+      "index_mode": "centroids",
+      "val_raw_known_top1": 0.0667,
+      "val_balanced_acc": 0.5
+    },
+    {
+      "epoch": 40,
+      "train_loss": 3.5369,
+      "index_mode": "centroids",
+      "val_raw_known_top1": 0.2,
+      "val_balanced_acc": 0.5
+    },
+    {
+      "epoch": 50,
+      "train_loss": 3.5183,
+      "index_mode": "centroids",
+      "val_raw_known_top1": 0.1333,
+      "val_balanced_acc": 0.5333
+    },
+    {
+      "epoch": 60,
+      "train_loss": 3.3469,
+      "index_mode": "centroids",
+      "val_raw_known_top1": 0.1333,
+      "val_balanced_acc": 0.5
+    },
+    {
+      "epoch": 75,
+      "train_loss": 3.1426,
+      "index_mode": "centroids",
+      "val_raw_known_top1": 0.0,
+      "val_balanced_acc": 0.5
+    },
+    {
+      "epoch": 80,
+      "train_loss": 3.1935,
+      "index_mode": "centroids",
+      "val_raw_known_top1": 0.2,
+      "val_balanced_acc": 0.5333
+    },
+    {
+      "epoch": 100,
+      "train_loss": 3.108,
+      "index_mode": "centroids",
+      "val_raw_known_top1": 0.1333,
+      "val_balanced_acc": 0.5
+    }
+  ]
+}
