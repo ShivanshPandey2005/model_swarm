@@ -11,7 +11,7 @@ import cv2
 from data.prepare_dataset import (
     EXPECTED_ACTION_BY_PART,
     UNKNOWN_SPECS,
-    load_catalog,
+    load_bench_catalog,
     render_bench_frame,
 )
 from swarm_common.config import REPO_ROOT
@@ -19,7 +19,7 @@ from swarm_common.config import REPO_ROOT
 
 def build_golden_set(out_dir: Path, *, frames_per_clip: int = 3) -> dict[str, Any]:
     """Generate 200 short 3-frame clips meeting minimum category quotas."""
-    catalog = load_catalog()
+    catalog = load_bench_catalog()
     clips_dir = out_dir / "clips"
     clips_dir.mkdir(parents=True, exist_ok=True)
 

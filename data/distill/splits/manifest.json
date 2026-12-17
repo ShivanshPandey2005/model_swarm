@@ -1,0 +1,28 @@
+{
+  "generated_at": "2026-12-17T15:31:56.756058+00:00",
+  "dataset": "Open Images V7 Validation Subset (Real Photographs)",
+  "metadata_license": "CC BY 4.0 (Google Research)",
+  "image_license_policy": "Explicit permissive CC-BY / CC0 verified per ImageID; no NC/ND",
+  "split_policy": "70/10/20 image-level stratified by Open Images ImageID (0 overlap, 0 synthetic mixing)",
+  "counts": {
+    "train": 104,
+    "val": 15,
+    "test": 30
+  },
+  "human_review_status_counts": {
+    "accepted": 5,
+    "corrected": 1,
+    "rejected": 1,
+    "pending_review": 143
+  },
+  "label_source_counts": {
+    "human_verified": 6,
+    "automated_candidate_NOT_human_verified": 126,
+    "raw_parent_fallback": 17
+  },
+  "sha256": {
+    "train": "d7d061458bf71b7b81f45cb1a23ecde1bffc5ca6e48976d026732dc949bfa4b6",
+    "val": "8dad6bb71cea0386c62cb390e4bb49a3b63c84d7dd7c21541b34a718fffeaefd",
+    "test": "cbffd2b3ddb948af0403d4c633c26c4acd5d00697ea198b3f0aab375668b53ff"
+  }
+}

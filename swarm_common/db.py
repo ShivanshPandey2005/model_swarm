@@ -244,8 +244,12 @@ class SwarmDatabase:
         self._fail_next_order_update = enabled
 
     def seed_defaults(self) -> None:
-        """Populate default reference catalog and orders if empty."""
+        """Populate default reference catalog and orders if empty (including extended real-item catalog)."""
         self.upsert_catalog_and_orders(DEFAULT_CATALOG, DEFAULT_ORDERS)
+        distill_cat_path = REPO_ROOT / "data" / "catalog" / "distill_catalog.json"
+        if distill_cat_path.exists():
+            payload = json.loads(distill_cat_path.read_text(encoding="utf-8"))
+            self.upsert_catalog_and_orders(payload.get("catalog", []), payload.get("orders", []))
 
     def upsert_catalog_and_orders(
         self,

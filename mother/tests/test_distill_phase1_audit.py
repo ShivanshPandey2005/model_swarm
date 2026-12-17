@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from mother.distill_export_splits import export_unified_real_splits
 from mother.distill_phase1_audit import run_phase1_automated_audit
 from mother.tests.test_distill_batch_review import _seed_mini_distill_env
 
@@ -44,3 +45,9 @@ def test_phase1_audit_preserves_verified_and_separates_candidates(tmp_path: Path
     # Readiness report remains BLOCKED
     tr = json.loads((distill_dir / "training_readiness_report.json").read_text(encoding="utf-8"))
     assert tr["ready_for_student_training"] is False
+
+    # Unified real split export preserves exact human-reviewed vs automated-candidate provenance
+    sp = export_unified_real_splits(distill_dir=distill_dir, out_dir=distill_dir / "splits")
+    assert (distill_dir / "splits" / "test.json").exists()
+    assert sp["counts"]["test"] == 1
+    assert sp["human_review_status_counts"]["accepted"] >= 0

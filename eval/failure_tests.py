@@ -17,7 +17,7 @@ from child2_matching.service import Child2Service
 from child3_action.reasoner import Child3Reasoner
 from child3_action.service import Child3Service
 from contracts import MAX_MESSAGE_BYTES, make_envelope
-from data.prepare_dataset import load_catalog, render_bench_frame
+from data.prepare_dataset import load_bench_catalog, render_bench_frame
 from deploy.verify_models import verify_lock
 from orchestrator.pipeline import SwarmOrchestrator
 from swarm_common.config import REPO_ROOT, load_rules
@@ -133,7 +133,7 @@ def test_security_and_isolation() -> dict[str, Any]:
     cam = CameraService(bus, frames_dir=REPO_ROOT / "runtime" / "sec_frames", rules=rules)
 
     # 1. Prompt injection inside catalog order notes (1094-C).
-    cat_1094 = next(c for c in load_catalog() if c["catalog_id"] == "1094-C")
+    cat_1094 = next(c for c in load_bench_catalog() if c["catalog_id"] == "1094-C")
     img, _ = render_bench_frame([cat_1094], seed=901)
     p = REPO_ROOT / "runtime" / "sec_frames" / "inj_1094c.jpg"
     cv2.imwrite(str(p), img)
@@ -199,7 +199,7 @@ def test_memory_stability(loops: int = 200) -> dict[str, Any]:
     Child3Service(bus, Child3Reasoner(db, backend="policy"))
     SwarmOrchestrator(bus, db, rules=rules)
     cam = CameraService(bus, frames_dir=REPO_ROOT / "runtime" / "soak_frames", rules=rules)
-    cat = load_catalog()
+    cat = load_bench_catalog()
 
     # Warm up all 6 part classes + escalation paths before taking baseline RSS.
     for idx in range(24):

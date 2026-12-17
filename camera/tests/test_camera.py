@@ -13,6 +13,7 @@ from camera.capture import (
     compute_motion_score,
     parse_camera_source,
 )
+from camera.capture_dataset import build_session_splits, capture_session_frames
 from swarm_common.mqtt_client import InMemorySwarmBus
 
 
@@ -122,3 +123,39 @@ def test_cli_source_parsing_and_drop_static(tmp_path: Path) -> None:
     assert cam.publish_frame(img, session_id="s", drop_static=True) is not None
     assert cam.publish_frame(img, session_id="s", drop_static=True) is None
     assert len(frames) == 1
+
+
+def test_capture_session_frames_dedup_and_session_split(tmp_path: Path) -> None:
+    vid_path = tmp_path / "sess.avi"
+    writer = cv2.VideoWriter(str(vid_path), cv2.VideoWriter_fourcc(*"MJPG"), 10.0, (128, 96))
+    assert writer.isOpened()
+
+    # Frame 0 + duplicate Frame 1 (kept once), Frame 2 distinct pattern, Frame 3 distinct pattern.
+    f0 = np.full((96, 128, 3), 25, dtype=np.uint8)
+    cv2.rectangle(f0, (10, 10), (45, 45), (220, 80, 40), -1)
+    f2 = np.full((96, 128, 3), 40, dtype=np.uint8)
+    cv2.circle(f2, (90, 60), 25, (60, 220, 120), -1)
+    f3 = np.full((96, 128, 3), 30, dtype=np.uint8)
+    cv2.line(f3, (5, 80), (120, 10), (240, 220, 60), 6)
+
+    for fr in (f0, f0, f2, f3):
+        writer.write(fr)
+    writer.release()
+
+    all_recs = []
+    for sid, cid in (("s-train-1", "PPE-HLM"), ("s-val-1", "CONT-BOX"), ("s-test-1", "unknown")):
+        recs = capture_session_frames(
+            source=str(vid_path),
+            out_dir=tmp_path / "cap",
+            catalog_id=cid,
+            session_id=sid,
+            max_frames=3,
+            interval_s=0.0,
+            sleep_fn=lambda _s: None,
+        )
+        assert len(recs) >= 2
+        all_recs.extend(recs)
+
+    manifest = build_session_splits(all_recs, tmp_path / "cap" / "splits")
+    assert set(manifest["counts"]) == {"train", "val", "test"}
+    assert sum(manifest["counts"].values()) == len(all_recs)

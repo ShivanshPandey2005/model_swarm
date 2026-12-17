@@ -57,6 +57,11 @@ def load_catalog(path: Path = CATALOG_PATH) -> list[dict[str, Any]]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def load_bench_catalog(path: Path = CATALOG_PATH) -> list[dict[str, Any]]:
+    """Return only catalog entries carrying procedural visual_signature specs for bench fixtures."""
+    return [c for c in load_catalog(path) if isinstance(c.get("visual_signature"), dict)]
+
+
 def sample_and_deduplicate_video(
     video_path: Path,
     out_dir: Path,
@@ -338,7 +343,7 @@ def split_by_session(records: list[dict[str, Any]]) -> dict[str, list[dict[str, 
 
 def synthesize_bench_dataset(out_root: Path) -> dict[str, Any]:
     """Generate multi-session bench dataset with known, unknown, empty, 2-item, and low-light cases."""
-    catalog = load_catalog()
+    catalog = load_bench_catalog()
     raw_dir = out_root / "raw"
     splits_dir = out_root / "splits"
     raw_dir.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,2060 @@
+[
+  {
+    "frame_id": "483ac6e281e1ece5",
+    "session_id": "openimages-test-483ac6e281e1ece5",
+    "image_path": "data/distill/images/483ac6e281e1ece5.jpg",
+    "width": 800,
+    "height": 533,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "IND-AUT",
+    "category_key": "IND-AUT:Auto part",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm6.staticflickr.com/2903/14037241500_2e42f0a11b_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          274.7,
+          105.4,
+          437.8,
+          402.5
+        ],
+        "class": "part",
+        "catalog_id": "IND-AUT",
+        "description": "jet engine intake module",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          0.0,
+          0.0,
+          800.0,
+          533.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "aircraft exterior body",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        274.7,
+        105.4,
+        437.8,
+        402.5
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        267.2,
+        77.8,
+        480.0,
+        413.1
+      ],
+      [
+        0.0,
+        0.0,
+        800.0,
+        533.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "ad63304a8d6f9628",
+    "session_id": "openimages-test-ad63304a8d6f9628",
+    "image_path": "data/distill/images/ad63304a8d6f9628.jpg",
+    "width": 500,
+    "height": 331,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "IND-AUT",
+    "category_key": "IND-AUT:Auto part",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c1.staticflickr.com/4/3524/3887317044_8450ff5378_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          71.5,
+          107.2,
+          200.0,
+          212.2
+        ],
+        "class": "part",
+        "catalog_id": "IND-AUT",
+        "description": "black leather steering wheel with BMW logo",
+        "confidence": 0.95
+      },
+      {
+        "bbox": [
+          145.5,
+          107.2,
+          437.5,
+          212.2
+        ],
+        "class": "part",
+        "catalog_id": "IND-AUT",
+        "description": "dashboard with central screen and controls",
+        "confidence": 0.94
+      },
+      {
+        "bbox": [
+          14.5,
+          272.7,
+          499.0,
+          331.0
+        ],
+        "class": "part",
+        "catalog_id": "IND-AUT",
+        "description": "white leather car seat",
+        "confidence": 0.92
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        79.2,
+        106.4,
+        193.6,
+        225.8
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        71.5,
+        107.2,
+        200.0,
+        212.2
+      ],
+      [
+        145.5,
+        107.2,
+        437.5,
+        212.2
+      ],
+      [
+        14.5,
+        272.7,
+        499.0,
+        331.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "8f9d070358325f77",
+    "session_id": "openimages-test-8f9d070358325f77",
+    "image_path": "data/distill/images/8f9d070358325f77.jpg",
+    "width": 612,
+    "height": 612,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "PPE-BOT",
+    "category_key": "PPE-BOT:Boot",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm8.staticflickr.com/7050/6933057609_fd69f624bc_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          22.7,
+          35.9,
+          564.1,
+          594.5
+        ],
+        "class": "part",
+        "catalog_id": "PPE-BOT",
+        "description": "brown leather lace-up work boot (front)",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          73.6,
+          13.0,
+          589.3,
+          417.0
+        ],
+        "class": "part",
+        "catalog_id": "PPE-BOT",
+        "description": "brown leather lace-up work boot (rear)",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          64.9,
+          394.1,
+          596.1,
+          612.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "grey round stool",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        22.7,
+        35.9,
+        564.1,
+        594.5
+      ],
+      [
+        73.6,
+        13.0,
+        589.3,
+        417.0
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        41.0,
+        19.0,
+        590.0,
+        591.2
+      ],
+      [
+        64.9,
+        394.1,
+        596.1,
+        612.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "f701a087f507f731",
+    "session_id": "openimages-test-f701a087f507f731",
+    "image_path": "data/distill/images/f701a087f507f731.jpg",
+    "width": 640,
+    "height": 480,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "PPE-BOT",
+    "category_key": "PPE-BOT:Boot",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm2.staticflickr.com/2605/4210311514_1787b2f46a_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          65.3,
+          57.1,
+          497.3,
+          451.7
+        ],
+        "class": "part",
+        "catalog_id": "PPE-BOT",
+        "description": "teal knitted boot with buttons",
+        "confidence": 0.98
+      },
+      {
+        "bbox": [
+          0.0,
+          0.0,
+          309.8,
+          240.0
+        ],
+        "class": "part",
+        "catalog_id": "CONT-BOX",
+        "description": "brown UGG box with logo",
+        "confidence": 0.97
+      },
+      {
+        "bbox": [
+          365.4,
+          53.3,
+          593.3,
+          336.5
+        ],
+        "class": "part",
+        "catalog_id": "PPE-BOT",
+        "description": "teal knitted boot with buttons",
+        "confidence": 0.97
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        60.8,
+        99.6,
+        457.5,
+        448.5
+      ],
+      [
+        289.6,
+        50.0,
+        588.5,
+        354.5
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        65.3,
+        57.1,
+        497.3,
+        451.7
+      ],
+      [
+        0.0,
+        0.0,
+        309.8,
+        240.0
+      ],
+      [
+        365.4,
+        53.3,
+        593.3,
+        336.5
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "300deb052677b547",
+    "session_id": "openimages-test-300deb052677b547",
+    "image_path": "data/distill/images/300deb052677b547.jpg",
+    "width": 352,
+    "height": 288,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "CONT-BTL",
+    "category_key": "CONT-BTL:Bottle",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm8.staticflickr.com/30/48275209_29af8e26a0_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          112.3,
+          21.3,
+          179.9,
+          235.0
+        ],
+        "class": "part",
+        "catalog_id": "CONT-BTL",
+        "description": "yellow liquid bottle with black cap",
+        "confidence": 0.95
+      },
+      {
+        "bbox": [
+          178.1,
+          32.0,
+          242.5,
+          235.0
+        ],
+        "class": "part",
+        "catalog_id": "CONT-BTL",
+        "description": "brown liquid bottle with white label and black cap",
+        "confidence": 0.95
+      },
+      {
+        "bbox": [
+          242.5,
+          92.4,
+          352.0,
+          287.7
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "transparent glass cup",
+        "confidence": 0.95
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        127.4,
+        27.1,
+        174.4,
+        231.5
+      ],
+      [
+        168.4,
+        10.3,
+        216.1,
+        216.7
+      ],
+      [
+        184.5,
+        35.2,
+        231.5,
+        243.0
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        112.3,
+        21.3,
+        179.9,
+        235.0
+      ],
+      [
+        178.1,
+        32.0,
+        242.5,
+        235.0
+      ],
+      [
+        242.5,
+        92.4,
+        352.0,
+        287.7
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "b0b4407a9ec06def",
+    "session_id": "openimages-test-b0b4407a9ec06def",
+    "image_path": "data/distill/images/b0b4407a9ec06def.jpg",
+    "width": 640,
+    "height": 640,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "CONT-BTL",
+    "category_key": "CONT-BTL:Bottle",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c8.staticflickr.com/1/453/20285860192_9b3ed892ba_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          227.8,
+          0.0,
+          426.2,
+          640.0
+        ],
+        "class": "part",
+        "catalog_id": "CONT-BTL",
+        "description": "dark brown beer bottle with yellow label",
+        "confidence": 0.98
+      },
+      {
+        "bbox": [
+          0.0,
+          189.4,
+          263.0,
+          640.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "human hand holding a bottle",
+        "confidence": 0.97
+      },
+      {
+        "bbox": [
+          248.3,
+          297.0,
+          416.6,
+          576.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "yellow and black label with a man's portrait and text",
+        "confidence": 0.96
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        227.7,
+        0.0,
+        423.5,
+        638.1
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        227.8,
+        0.0,
+        426.2,
+        640.0
+      ],
+      [
+        0.0,
+        189.4,
+        263.0,
+        640.0
+      ],
+      [
+        248.3,
+        297.0,
+        416.6,
+        576.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "9a52929f906f2729",
+    "session_id": "openimages-test-9a52929f906f2729",
+    "image_path": "data/distill/images/9a52929f906f2729.jpg",
+    "width": 612,
+    "height": 612,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "CONT-BOX",
+    "category_key": "CONT-BOX:Box",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c2.staticflickr.com/6/5034/5867431780_4fe4d00590_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          31.2,
+          26.9,
+          563.7,
+          508.6
+        ],
+        "class": "part",
+        "catalog_id": "CONT-BOX",
+        "description": "brown cardboard box",
+        "confidence": 0.98
+      },
+      {
+        "bbox": [
+          37.3,
+          6.7,
+          612.0,
+          596.7
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "green table surface",
+        "confidence": 0.97
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        31.0,
+        26.0,
+        561.8,
+        509.3
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        31.2,
+        26.9,
+        563.7,
+        508.6
+      ],
+      [
+        37.3,
+        6.7,
+        612.0,
+        596.7
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "beafcc5909c27004",
+    "session_id": "openimages-test-beafcc5909c27004",
+    "image_path": "data/distill/images/beafcc5909c27004.jpg",
+    "width": 480,
+    "height": 640,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "CONT-BOX",
+    "category_key": "CONT-BOX:Box",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm5.staticflickr.com/7572/16056982752_45b5268e77_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          0.0,
+          0.6,
+          480.0,
+          639.4
+        ],
+        "class": "part",
+        "catalog_id": "CONT-BOX",
+        "description": "large brown cardboard box with decorations and a label",
+        "confidence": 0.98
+      },
+      {
+        "bbox": [
+          53.3,
+          125.4,
+          234.2,
+          371.8
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "white and pink circular patterned paper",
+        "confidence": 0.97
+      },
+      {
+        "bbox": [
+          319.7,
+          96.6,
+          419.5,
+          368.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "white paper fan-shaped decoration",
+        "confidence": 0.96
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        0.0,
+        34.3,
+        421.2,
+        631.2
+      ],
+      [
+        0.0,
+        13.0,
+        92.2,
+        495.1
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        0.0,
+        0.6,
+        480.0,
+        639.4
+      ],
+      [
+        53.3,
+        125.4,
+        234.2,
+        371.8
+      ],
+      [
+        319.7,
+        96.6,
+        419.5,
+        368.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "14be91e9e9170798",
+    "session_id": "openimages-test-14be91e9e9170798",
+    "image_path": "data/distill/images/14be91e9e9170798.jpg",
+    "width": 640,
+    "height": 480,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "ELEC-KEY",
+    "category_key": "ELEC-KEY:Computer keyboard",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm3.staticflickr.com/2137/2403410016_922c878c6c_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          0.0,
+          77.3,
+          640.0,
+          479.8
+        ],
+        "class": "part",
+        "catalog_id": "ELEC-KEY",
+        "description": "palmtop QWERTY keyboard",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        0.0,
+        77.3,
+        640.0,
+        479.8
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        0.0,
+        0.0,
+        640.0,
+        478.1
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "a7e5d2727af4299d",
+    "session_id": "openimages-test-a7e5d2727af4299d",
+    "image_path": "data/distill/images/a7e5d2727af4299d.jpg",
+    "width": 640,
+    "height": 478,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "ELEC-KEY",
+    "category_key": "ELEC-KEY:Computer keyboard",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c6.staticflickr.com/9/8150/6990021012_b3b2b2e68c_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          340.7,
+          252.2,
+          624.6,
+          317.7
+        ],
+        "class": "part",
+        "catalog_id": "ELEC-KEY",
+        "description": "white wireless Apple keyboard",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        340.7,
+        252.2,
+        624.6,
+        317.7
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        0.0,
+        0.0,
+        528.0,
+        478.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "1eeda2f2e8f31933",
+    "session_id": "openimages-test-1eeda2f2e8f31933",
+    "image_path": "data/distill/images/1eeda2f2e8f31933.jpg",
+    "width": 640,
+    "height": 474,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "ELEC-HDP",
+    "category_key": "ELEC-HDP:Headphones",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm4.staticflickr.com/3438/3202208642_8b31344f5e_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          64.0,
+          48.3,
+          415.4,
+          472.1
+        ],
+        "class": "part",
+        "catalog_id": "ELEC-HDP",
+        "description": "a collection of earphones with different colors and designs",
+        "confidence": 0.98
+      },
+      {
+        "bbox": [
+          434.6,
+          136.5,
+          602.9,
+          473.5
+        ],
+        "class": "part",
+        "catalog_id": "ELEC-HDP",
+        "description": "a black earphone with a metallic stem",
+        "confidence": 0.97
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        0.2,
+        31.8,
+        602.0,
+        474.0
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        64.0,
+        48.3,
+        415.4,
+        472.1
+      ],
+      [
+        434.6,
+        136.5,
+        602.9,
+        473.5
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "ea1f6d8b3ad4a5dd",
+    "session_id": "openimages-test-ea1f6d8b3ad4a5dd",
+    "image_path": "data/distill/images/ea1f6d8b3ad4a5dd.jpg",
+    "width": 640,
+    "height": 480,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "ELEC-HDP",
+    "category_key": "ELEC-HDP:Headphones",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c6.staticflickr.com/5/4140/4751971982_75a0413863_o.jpg",
+    "label_source": "raw_parent_fallback",
+    "annotations": [
+      {
+        "bbox": [
+          7.0,
+          91.7,
+          365.4,
+          479.5
+        ],
+        "class": "part",
+        "catalog_id": "CONT-BTL",
+        "description": "black bottle-shaped cake with Hennessy logo",
+        "confidence": 0.98
+      },
+      {
+        "bbox": [
+          38.4,
+          26.9,
+          327.0,
+          211.7
+        ],
+        "class": "part",
+        "catalog_id": "ELEC-HDP",
+        "description": "black headphones with silver accents",
+        "confidence": 0.97
+      },
+      {
+        "bbox": [
+          391.0,
+          170.9,
+          597.8,
+          307.7
+        ],
+        "class": "part",
+        "catalog_id": "ELEC-HDP",
+        "description": "black-framed glasses on a cake",
+        "confidence": 0.96
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        36.6,
+        29.5,
+        299.3,
+        203.7
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        7.0,
+        91.7,
+        365.4,
+        479.5
+      ],
+      [
+        38.4,
+        26.9,
+        327.0,
+        211.7
+      ],
+      [
+        391.0,
+        170.9,
+        597.8,
+        307.7
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "1b6dc7e27f160fc5",
+    "session_id": "openimages-test-1b6dc7e27f160fc5",
+    "image_path": "data/distill/images/1b6dc7e27f160fc5.jpg",
+    "width": 960,
+    "height": 643,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "PPE-HLM",
+    "category_key": "PPE-HLM:Helmet",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm6.staticflickr.com/8264/8641750484_008a022164_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          128.6,
+          41.2,
+          855.4,
+          619.9
+        ],
+        "class": "part",
+        "catalog_id": "PPE-HLM",
+        "description": "white and black motorcycle helmet with clear visor",
+        "confidence": 0.98
+      },
+      {
+        "bbox": [
+          0.0,
+          413.4,
+          960.0,
+          642.4
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "wooden table surface",
+        "confidence": 0.97
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        123.5,
+        39.1,
+        854.2,
+        639.0
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        128.6,
+        41.2,
+        855.4,
+        619.9
+      ],
+      [
+        0.0,
+        413.4,
+        960.0,
+        642.4
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "afd7b94fad92003a",
+    "session_id": "openimages-test-afd7b94fad92003a",
+    "image_path": "data/distill/images/afd7b94fad92003a.jpg",
+    "width": 960,
+    "height": 636,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "PPE-HLM",
+    "category_key": "PPE-HLM:Helmet",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c3.staticflickr.com/4/3666/11614579006_c7dbcbe1c0_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          314.3,
+          29.7,
+          698.5,
+          483.9
+        ],
+        "class": "part",
+        "catalog_id": "PPE-HLM",
+        "description": "NASA astronaut EVA helmet",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        314.3,
+        29.7,
+        698.5,
+        483.9
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        0.0,
+        19.7,
+        960.0,
+        635.4
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "19c9b309c8709868",
+    "session_id": "openimages-test-19c9b309c8709868",
+    "image_path": "data/distill/images/19c9b309c8709868.jpg",
+    "width": 640,
+    "height": 640,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "EQP-LMP",
+    "category_key": "EQP-LMP:Lamp",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c1.staticflickr.com/4/3881/14468253702_469a94d497_o.jpg",
+    "label_source": "raw_parent_fallback",
+    "annotations": [
+      {
+        "bbox": [
+          39.0,
+          88.3,
+          605.4,
+          396.2
+        ],
+        "class": "part",
+        "catalog_id": "IND-AUT",
+        "description": "metallic fire pit with mesh cover and flames inside",
+        "confidence": 0.95
+      },
+      {
+        "bbox": [
+          172.8,
+          142.1,
+          391.0,
+          316.2
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "flames of fire burning in a fire pit",
+        "confidence": 0.95
+      },
+      {
+        "bbox": [
+          137.0,
+          365.4,
+          521.0,
+          557.4
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "dark base of the fire pit",
+        "confidence": 0.95
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        37.3,
+        88.8,
+        616.8,
+        554.5
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        39.0,
+        88.3,
+        605.4,
+        396.2
+      ],
+      [
+        172.8,
+        142.1,
+        391.0,
+        316.2
+      ],
+      [
+        137.0,
+        365.4,
+        521.0,
+        557.4
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "9fbfc457317811cf",
+    "session_id": "openimages-test-9fbfc457317811cf",
+    "image_path": "data/distill/images/9fbfc457317811cf.jpg",
+    "width": 650,
+    "height": 721,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "EQP-LMP",
+    "category_key": "EQP-LMP:Lamp",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c8.staticflickr.com/9/8461/8047167161_0dfcc89e1b_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          52.2,
+          27.1,
+          614.0,
+          719.0
+        ],
+        "class": "part",
+        "catalog_id": "EQP-LMP",
+        "description": "sculptural white ribbed table lamp on wire legs",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        52.2,
+        27.1,
+        614.0,
+        719.0
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        117.7,
+        28.1,
+        598.6,
+        551.6
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "3d2580d59f499cce",
+    "session_id": "openimages-test-3d2580d59f499cce",
+    "image_path": "data/distill/images/3d2580d59f499cce.jpg",
+    "width": 612,
+    "height": 612,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "ELEC-PHN",
+    "category_key": "ELEC-PHN:Mobile phone",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c7.staticflickr.com/4/3747/9718047231_d488fec8a2_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          312.7,
+          14.7,
+          596.1,
+          604.7
+        ],
+        "class": "part",
+        "catalog_id": "ELEC-PHN",
+        "description": "white smartphone with home screen",
+        "confidence": 0.98
+      },
+      {
+        "bbox": [
+          14.7,
+          14.7,
+          294.4,
+          604.7
+        ],
+        "class": "part",
+        "catalog_id": "ELEC-PHN",
+        "description": "gold-colored back of iPhone with Apple logo",
+        "confidence": 0.98
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        11.6,
+        18.8,
+        289.4,
+        598.6
+      ],
+      [
+        313.7,
+        16.2,
+        594.9,
+        598.2
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        312.7,
+        14.7,
+        596.1,
+        604.7
+      ],
+      [
+        14.7,
+        14.7,
+        294.4,
+        604.7
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "cdd09c6c115ca5be",
+    "session_id": "openimages-test-cdd09c6c115ca5be",
+    "image_path": "data/distill/images/cdd09c6c115ca5be.jpg",
+    "width": 640,
+    "height": 640,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "ELEC-PHN",
+    "category_key": "ELEC-PHN:Mobile phone",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c7.staticflickr.com/6/5558/15022214708_d4e491c05a_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          178.6,
+          73.0,
+          487.0,
+          175.4
+        ],
+        "class": "part",
+        "catalog_id": "ELEC-PHN",
+        "description": "black smartphone",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          64.6,
+          219.5,
+          585.0,
+          474.2
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "Brookstone portable DLP pico projector",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        176.6,
+        72.3,
+        485.4,
+        179.0
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        64.6,
+        219.5,
+        585.0,
+        474.2
+      ],
+      [
+        178.6,
+        73.0,
+        487.0,
+        175.4
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "e80757ce12a8b6f7",
+    "session_id": "openimages-test-e80757ce12a8b6f7",
+    "image_path": "data/distill/images/e80757ce12a8b6f7.jpg",
+    "width": 960,
+    "height": 720,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "STAT-PEN",
+    "category_key": "STAT-PEN:Pen",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm8.staticflickr.com/7419/8965024289_d1dbe2522e_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          93.1,
+          65.5,
+          960.0,
+          589.7
+        ],
+        "class": "part",
+        "catalog_id": "STAT-PEN",
+        "description": "gold and black fountain pen with gold nib",
+        "confidence": 0.98
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        89.6,
+        63.6,
+        960.0,
+        588.4
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        93.1,
+        65.5,
+        960.0,
+        589.7
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "f44cdd2942011550",
+    "session_id": "openimages-test-f44cdd2942011550",
+    "image_path": "data/distill/images/f44cdd2942011550.jpg",
+    "width": 612,
+    "height": 612,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "STAT-PEN",
+    "category_key": "STAT-PEN:Pen",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm1.staticflickr.com/5337/8883004354_b0a6db50db_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          222.8,
+          80.2,
+          574.1,
+          612.0
+        ],
+        "class": "part",
+        "catalog_id": "STAT-PEN",
+        "description": "black pen with blue tip",
+        "confidence": 0.98
+      },
+      {
+        "bbox": [
+          61.8,
+          23.3,
+          126.1,
+          224.6
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "metallic paper clip",
+        "confidence": 0.97
+      },
+      {
+        "bbox": [
+          0.0,
+          14.7,
+          612.0,
+          612.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "white paper with IDG logo",
+        "confidence": 0.96
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        224.1,
+        79.7,
+        575.9,
+        612.0
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        222.8,
+        80.2,
+        574.1,
+        612.0
+      ],
+      [
+        61.8,
+        23.3,
+        126.1,
+        224.6
+      ],
+      [
+        0.0,
+        14.7,
+        612.0,
+        612.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "379af54f8557b9ae",
+    "session_id": "openimages-test-379af54f8557b9ae",
+    "image_path": "data/distill/images/379af54f8557b9ae.jpg",
+    "width": 494,
+    "height": 494,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "IND-TIR",
+    "category_key": "IND-TIR:Tire",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c7.staticflickr.com/1/658/20682488820_69ba10bebd_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          410.3,
+          322.6,
+          471.6,
+          444.1
+        ],
+        "class": "part",
+        "catalog_id": "IND-TIR",
+        "description": "front-right car tire",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          36.6,
+          394.2,
+          105.7,
+          445.6
+        ],
+        "class": "part",
+        "catalog_id": "IND-TIR",
+        "description": "front-left car tire",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        410.3,
+        322.6,
+        471.6,
+        444.1
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        36.6,
+        130.4,
+        477.2,
+        445.6
+      ],
+      [
+        36.6,
+        394.2,
+        105.7,
+        445.6
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "423cba4a904f4ccc",
+    "session_id": "openimages-test-423cba4a904f4ccc",
+    "image_path": "data/distill/images/423cba4a904f4ccc.jpg",
+    "width": 800,
+    "height": 533,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "IND-TIR",
+    "category_key": "IND-TIR:Tire",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c5.staticflickr.com/3/2244/2187181179_ac3047105a_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          207.8,
+          389.8,
+          400.9,
+          531.0
+        ],
+        "class": "part",
+        "catalog_id": "IND-TIR",
+        "description": "car front rubber tire",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        207.8,
+        389.8,
+        400.9,
+        531.0
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        0.0,
+        37.8,
+        710.4,
+        533.0
+      ],
+      [
+        569.6,
+        24.5,
+        777.6,
+        195.6
+      ],
+      [
+        219.2,
+        389.6,
+        404.8,
+        533.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "674e9f7974913cdd",
+    "session_id": "openimages-test-674e9f7974913cdd",
+    "image_path": "data/distill/images/674e9f7974913cdd.jpg",
+    "width": 640,
+    "height": 400,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "IND-WHL",
+    "category_key": "IND-WHL:Wheel",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c6.staticflickr.com/4/3944/15359120768_924cb41fa2_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          110.0,
+          215.0,
+          176.9,
+          375.9
+        ],
+        "class": "part",
+        "catalog_id": "IND-WHL",
+        "description": "car front alloy wheel",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        110.0,
+        215.0,
+        176.9,
+        375.9
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        55.7,
+        26.8,
+        577.3,
+        376.4
+      ],
+      [
+        109.4,
+        217.6,
+        172.8,
+        376.4
+      ],
+      [
+        109.4,
+        217.6,
+        172.8,
+        376.4
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "77a054a7d143f763",
+    "session_id": "openimages-test-77a054a7d143f763",
+    "image_path": "data/distill/images/77a054a7d143f763.jpg",
+    "width": 640,
+    "height": 400,
+    "lighting": "normal",
+    "is_unknown": false,
+    "gt_catalog_id": "IND-WHL",
+    "category_key": "IND-WHL:Wheel",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm4.staticflickr.com/7548/16051784880_bf232bd292_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          513.8,
+          280.8,
+          599.9,
+          387.8
+        ],
+        "class": "part",
+        "catalog_id": "IND-WHL",
+        "description": "car front-right alloy wheel",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          131.8,
+          0.0,
+          437.1,
+          273.2
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "cloverleaf triangle decal",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        513.8,
+        280.8,
+        599.9,
+        387.8
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        279.7,
+        185.6,
+        640.0,
+        399.6
+      ],
+      [
+        0.0,
+        208.4,
+        279.7,
+        399.6
+      ],
+      [
+        131.8,
+        0.0,
+        437.1,
+        273.2
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "a3f411c71003a34a",
+    "session_id": "openimages-test-a3f411c71003a34a",
+    "image_path": "data/distill/images/a3f411c71003a34a.jpg",
+    "width": 480,
+    "height": 640,
+    "lighting": "normal",
+    "is_unknown": true,
+    "gt_catalog_id": "unknown",
+    "category_key": "unknown:Camera",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c3.staticflickr.com/1/94/219155763_d6887f69d7_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          131.6,
+          222.6,
+          479.8,
+          568.5
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "black camera with lens and strap",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          59.5,
+          0.0,
+          227.5,
+          245.8
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "black fabric strap with pattern",
+        "confidence": 0.95
+      },
+      {
+        "bbox": [
+          0.0,
+          0.0,
+          293.3,
+          640.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "patterned shirt with geometric design",
+        "confidence": 0.95
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        131.6,
+        222.6,
+        479.8,
+        568.5
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        132.5,
+        235.5,
+        480.0,
+        565.8
+      ],
+      [
+        59.5,
+        0.0,
+        227.5,
+        245.8
+      ],
+      [
+        0.0,
+        0.0,
+        293.3,
+        640.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "e094bd19a8cef8a8",
+    "session_id": "openimages-test-e094bd19a8cef8a8",
+    "image_path": "data/distill/images/e094bd19a8cef8a8.jpg",
+    "width": 640,
+    "height": 640,
+    "lighting": "normal",
+    "is_unknown": true,
+    "gt_catalog_id": "unknown",
+    "category_key": "unknown:Camera",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c1.staticflickr.com/8/7194/13623880024_c5c5961c4f_o.jpg",
+    "label_source": "human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          288.6,
+          163.8,
+          585.0,
+          487.0
+        ],
+        "class": "part",
+        "catalog_id": "ELEC-PHN",
+        "description": "silver and blue camera with a leather strap",
+        "confidence": 0.95
+      },
+      {
+        "bbox": [
+          138.9,
+          45.4,
+          320.0,
+          426.2
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "blue and tan fabric strap",
+        "confidence": 0.95
+      },
+      {
+        "bbox": [
+          0.0,
+          0.0,
+          640.0,
+          640.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "wooden surface with visible grain",
+        "confidence": 0.98
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        286.8,
+        160.3,
+        576.0,
+        503.1
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        288.6,
+        163.8,
+        585.0,
+        487.0
+      ],
+      [
+        138.9,
+        45.4,
+        320.0,
+        426.2
+      ],
+      [
+        0.0,
+        0.0,
+        640.0,
+        640.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "289082c48549ab9d",
+    "session_id": "openimages-test-289082c48549ab9d",
+    "image_path": "data/distill/images/289082c48549ab9d.jpg",
+    "width": 640,
+    "height": 640,
+    "lighting": "normal",
+    "is_unknown": true,
+    "gt_catalog_id": "unknown",
+    "category_key": "unknown:Clock",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c6.staticflickr.com/9/8652/15330324384_1d38709e64_o.jpg",
+    "label_source": "raw_parent_fallback",
+    "annotations": [
+      {
+        "bbox": [
+          0.0,
+          43.5,
+          463.4,
+          605.4
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "antique brass pocket watch with intricate design and chain",
+        "confidence": 0.98
+      },
+      {
+        "bbox": [
+          297.0,
+          50.6,
+          640.0,
+          640.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "metallic chain link",
+        "confidence": 0.97
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        43.0,
+        186.6,
+        407.6,
+        536.1
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        0.0,
+        43.5,
+        463.4,
+        605.4
+      ],
+      [
+        297.0,
+        50.6,
+        640.0,
+        640.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "fef54ede1354f96b",
+    "session_id": "openimages-test-fef54ede1354f96b",
+    "image_path": "data/distill/images/fef54ede1354f96b.jpg",
+    "width": 472,
+    "height": 640,
+    "lighting": "normal",
+    "is_unknown": true,
+    "gt_catalog_id": "unknown",
+    "category_key": "unknown:Clock",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c4.staticflickr.com/6/5488/12186780835_ce8fb9d071_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          98.2,
+          124.2,
+          231.8,
+          391.0
+        ],
+        "class": "part",
+        "catalog_id": "EQP-LMP",
+        "description": "table lamp on sideboard",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          302.6,
+          124.2,
+          407.8,
+          222.7
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "antique grandfather clock dial",
+        "confidence": 1.0
+      },
+      {
+        "bbox": [
+          0.0,
+          384.6,
+          292.2,
+          640.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "wooden sideboard cabinet",
+        "confidence": 1.0
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        313.8,
+        110.8,
+        410.8,
+        220.0
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        98.2,
+        124.2,
+        231.8,
+        391.0
+      ],
+      [
+        302.6,
+        124.2,
+        407.8,
+        222.7
+      ],
+      [
+        0.0,
+        384.6,
+        292.2,
+        640.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "7049936bc7534a2c",
+    "session_id": "openimages-test-7049936bc7534a2c",
+    "image_path": "data/distill/images/7049936bc7534a2c.jpg",
+    "width": 640,
+    "height": 640,
+    "lighting": "normal",
+    "is_unknown": true,
+    "gt_catalog_id": "unknown",
+    "category_key": "unknown:Coffee cup",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://c5.staticflickr.com/8/7599/16249622144_02ab831f2a_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          19.8,
+          149.8,
+          501.8,
+          639.4
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "a cup of coffee with latte art",
+        "confidence": 0.95
+      },
+      {
+        "bbox": [
+          320.0,
+          0.0,
+          640.0,
+          265.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "a dark blue bag with white text",
+        "confidence": 0.98
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        19.7,
+        152.8,
+        495.9,
+        640.0
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        19.8,
+        149.8,
+        501.8,
+        639.4
+      ],
+      [
+        320.0,
+        0.0,
+        640.0,
+        265.0
+      ]
+    ],
+    "synthetic": false
+  },
+  {
+    "frame_id": "f65bae4da0211211",
+    "session_id": "openimages-test-f65bae4da0211211",
+    "image_path": "data/distill/images/f65bae4da0211211.jpg",
+    "width": 640,
+    "height": 640,
+    "lighting": "normal",
+    "is_unknown": true,
+    "gt_catalog_id": "unknown",
+    "category_key": "unknown:Coffee cup",
+    "license_url": "https://creativecommons.org/licenses/by/2.0/",
+    "original_url": "https://farm2.staticflickr.com/5496/11857999366_02805948e4_o.jpg",
+    "label_source": "automated_candidate_NOT_human_verified",
+    "annotations": [
+      {
+        "bbox": [
+          239.4,
+          329.0,
+          447.4,
+          478.7
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "white ceramic teacup with blue dashed line",
+        "confidence": 0.95
+      },
+      {
+        "bbox": [
+          183.0,
+          399.4,
+          455.0,
+          524.2
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "white ceramic saucer with blue dashed line",
+        "confidence": 0.94
+      },
+      {
+        "bbox": [
+          119.0,
+          49.9,
+          435.8,
+          348.2
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "dried plant in a teacup",
+        "confidence": 0.98
+      }
+    ],
+    "reference_boxes_px": [
+      [
+        245.0,
+        312.8,
+        449.7,
+        476.2
+      ]
+    ],
+    "raw_parent_boxes_px": [
+      [
+        239.4,
+        329.0,
+        447.4,
+        478.7
+      ],
+      [
+        183.0,
+        399.4,
+        455.0,
+        524.2
+      ],
+      [
+        119.0,
+        49.9,
+        435.8,
+        348.2
+      ]
+    ],
+    "synthetic": false
+  }
+]
