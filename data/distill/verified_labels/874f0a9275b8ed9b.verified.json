@@ -1,0 +1,263 @@
+{
+  "image_id": "874f0a9275b8ed9b",
+  "image_path": "data/distill/images/874f0a9275b8ed9b.jpg",
+  "split": "train",
+  "category_key": "CONT-BTL:Bottle",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c4.staticflickr.com/9/8522/8538709738_64b8258e6f_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:37:39.859601+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Bottle",
+      "bbox_px": [
+        279.6,
+        9.6,
+        658.0,
+        206.8
+      ],
+      "short_description": "green wine bottle",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "wine glass",
+      "bbox_px": [
+        135.5,
+        62.5,
+        336.2,
+        368.9
+      ],
+      "short_description": "glass filled with red wine",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Red fabric background",
+      "bbox_px": [
+        0.0,
+        0.0,
+        658.0,
+        370.0
+      ],
+      "short_description": "red satin backdrop",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/874f0a9275b8ed9b.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"874f0a9275b8ed9b\", \"objects\": [{\"part_name\": \"Bottle (container)\", \"bbox\": [425, 26, 1000, 559], \"short_description\": \"green bottle pouring red wine\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"Glass (wine glass)\", \"bbox\": [206, 169, 511, 997], \"short_description\": \"transparent wine glass with red liquid\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.97}, {\"part_name\": \"Red fabric background\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"red satin-like fabric\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          425,
+          26,
+          1000,
+          559
+        ],
+        "short_description": "green bottle pouring red wine",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          425,
+          26,
+          1000,
+          559
+        ],
+        "bbox_px": [
+          279.6,
+          9.6,
+          658.0,
+          206.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.955
+      },
+      {
+        "part_name": "Glass (wine glass)",
+        "bbox": [
+          206,
+          169,
+          511,
+          997
+        ],
+        "short_description": "transparent wine glass with red liquid",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          206,
+          169,
+          511,
+          997
+        ],
+        "bbox_px": [
+          135.5,
+          62.5,
+          336.2,
+          368.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0607
+      },
+      {
+        "part_name": "Red fabric background",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "red satin-like fabric",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          658.0,
+          370.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3178
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          425,
+          26,
+          1000,
+          559
+        ],
+        "short_description": "green bottle pouring red wine",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          425,
+          26,
+          1000,
+          559
+        ],
+        "bbox_px": [
+          279.6,
+          9.6,
+          658.0,
+          206.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.955
+      },
+      {
+        "part_name": "Glass (wine glass)",
+        "bbox": [
+          206,
+          169,
+          511,
+          997
+        ],
+        "short_description": "transparent wine glass with red liquid",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          206,
+          169,
+          511,
+          997
+        ],
+        "bbox_px": [
+          135.5,
+          62.5,
+          336.2,
+          368.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0607
+      },
+      {
+        "part_name": "Red fabric background",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "red satin-like fabric",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          658.0,
+          370.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3178
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Red fabric background",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "Bottle (container)",
+        "other_catalog_id": "CONT-BTL",
+        "iou": 0.3065,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Red fabric background",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "Glass (wine glass)",
+        "other_catalog_id": "CONT-BTL",
+        "iou": 0.2526,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:37:39.859601+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "CONT-BTL",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

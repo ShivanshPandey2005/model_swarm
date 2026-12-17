@@ -1,0 +1,255 @@
+{
+  "image_id": "d0f4244d04835dc4",
+  "image_path": "data/distill/images/d0f4244d04835dc4.jpg",
+  "split": "train",
+  "category_key": "ELEC-KEY:Computer keyboard",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm5.staticflickr.com/8298/7906051834_b059b0ebbe_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:42.315373+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox_px": [
+        117.3,
+        184.7,
+        585.5,
+        386.1
+      ],
+      "short_description": "MacBook Pro keyboard",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/d0f4244d04835dc4.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"d0f4244d04835dc4\", \"objects\": [{\"part_name\": \"MacBook Pro\", \"bbox\": [0, 0, 1000, 708], \"short_description\": \"laptop with a colorful screen and black keyboard\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 1000, 708], \"short_description\": \"laptop with a colorful screen and black keyboard\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 1000, 708], \"short_description\": \"laptop with a colorful screen and black keyboard\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "MacBook Pro",
+        "bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "short_description": "laptop with a colorful screen and black keyboard",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          600.0,
+          283.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2115
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "short_description": "laptop with a colorful screen and black keyboard",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          600.0,
+          283.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2115
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "short_description": "laptop with a colorful screen and black keyboard",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          600.0,
+          283.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2115
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "MacBook Pro",
+        "bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "short_description": "laptop with a colorful screen and black keyboard",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          600.0,
+          283.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2115
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "short_description": "laptop with a colorful screen and black keyboard",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          600.0,
+          283.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2115,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "MacBook Pro",
+          "parent_bbox_px": [
+            0.0,
+            0.0,
+            600.0,
+            283.2
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "short_description": "laptop with a colorful screen and black keyboard",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          708
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          600.0,
+          283.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2115,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "MacBook Pro",
+          "parent_bbox_px": [
+            0.0,
+            0.0,
+            600.0,
+            283.2
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:42.167819+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-KEY"
+      ]
+    },
+    {
+      "timestamp": "2026-12-17T16:35:42.315373+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-KEY"
+      ]
+    }
+  ]
+}

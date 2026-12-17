@@ -1,0 +1,246 @@
+{
+  "image_id": "dcdbabe52cb921f4",
+  "image_path": "data/distill/images/dcdbabe52cb921f4.jpg",
+  "split": "train",
+  "category_key": "unknown:Coffee cup",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm5.staticflickr.com/5259/5423247351_47f8da85d8_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:34:39.890461+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed",
+    "false_known_on_unknown_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "mug",
+      "bbox_px": [
+        29.4,
+        181.8,
+        443.2,
+        629.8
+      ],
+      "short_description": "steaming white Starbucks coffee mug",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "steam",
+      "bbox_px": [
+        210.9,
+        93.4,
+        255.4,
+        169.0
+      ],
+      "short_description": "rising steam",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/dcdbabe52cb921f4.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"dcdbabe52cb921f4\", \"objects\": [{\"part_name\": \"mug\", \"bbox\": [66, 284, 996, 984], \"short_description\": \"white ceramic mug with Starbucks logo\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"cup\", \"bbox\": [66, 284, 996, 984], \"short_description\": \"white ceramic mug with Starbucks logo\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"steam\", \"bbox\": [474, 146, 574, 264], \"short_description\": \"steam rising from the mug\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "mug",
+        "bbox": [
+          66,
+          284,
+          996,
+          984
+        ],
+        "short_description": "white ceramic mug with Starbucks logo",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          66,
+          284,
+          996,
+          984
+        ],
+        "bbox_px": [
+          29.4,
+          181.8,
+          443.2,
+          629.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8271
+      },
+      {
+        "part_name": "cup",
+        "bbox": [
+          66,
+          284,
+          996,
+          984
+        ],
+        "short_description": "white ceramic mug with Starbucks logo",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          66,
+          284,
+          996,
+          984
+        ],
+        "bbox_px": [
+          29.4,
+          181.8,
+          443.2,
+          629.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8271
+      },
+      {
+        "part_name": "steam",
+        "bbox": [
+          474,
+          146,
+          574,
+          264
+        ],
+        "short_description": "steam rising from the mug",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          474,
+          146,
+          574,
+          264
+        ],
+        "bbox_px": [
+          210.9,
+          93.4,
+          255.4,
+          169.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "mug",
+        "bbox": [
+          66,
+          284,
+          996,
+          984
+        ],
+        "short_description": "white ceramic mug with Starbucks logo",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          66,
+          284,
+          996,
+          984
+        ],
+        "bbox_px": [
+          29.4,
+          181.8,
+          443.2,
+          629.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8271
+      },
+      {
+        "part_name": "steam",
+        "bbox": [
+          474,
+          146,
+          574,
+          264
+        ],
+        "short_description": "steam rising from the mug",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          474,
+          146,
+          574,
+          264
+        ],
+        "bbox_px": [
+          210.9,
+          93.4,
+          255.4,
+          169.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "cup",
+        "bbox": [
+          66,
+          284,
+          996,
+          984
+        ],
+        "short_description": "white ceramic mug with Starbucks logo",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          66,
+          284,
+          996,
+          984
+        ],
+        "bbox_px": [
+          29.4,
+          181.8,
+          443.2,
+          629.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8271,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "mug",
+          "parent_bbox_px": [
+            29.4,
+            181.8,
+            443.2,
+            629.8
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:34:39.890461+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed",
+        "false_known_on_unknown_source"
+      ],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

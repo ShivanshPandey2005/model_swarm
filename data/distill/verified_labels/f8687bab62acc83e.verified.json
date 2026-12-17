@@ -1,0 +1,240 @@
+{
+  "image_id": "f8687bab62acc83e",
+  "image_path": "data/distill/images/f8687bab62acc83e.jpg",
+  "split": "train",
+  "category_key": "ELEC-PHN:Mobile phone",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c7.staticflickr.com/1/31/51723409_f5abe1772f_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:41:03.717009+00:00",
+  "notes": "",
+  "audit_flags_at_review": [],
+  "verified_objects": [
+    {
+      "part_name": "electronic device",
+      "bbox_px": [
+        73.0,
+        79.7,
+        265.0,
+        416.6
+      ],
+      "short_description": "electronic device with a screen and control buttons",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "electronic device",
+      "bbox_px": [
+        258.6,
+        79.7,
+        440.3,
+        374.9
+      ],
+      "short_description": "silver flip phone with a glossy finish",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "electronic device",
+      "bbox_px": [
+        431.4,
+        73.0,
+        604.2,
+        349.9
+      ],
+      "short_description": "black mobile phone with a glossy finish",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/f8687bab62acc83e.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"f8687bab62acc83e\", \"objects\": [{\"part_name\": \"electronic device\", \"bbox\": [114, 166, 414, 868], \"short_description\": \"electronic device with a screen and control buttons\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"electronic device\", \"bbox\": [404, 166, 688, 781], \"short_description\": \"silver flip phone with a glossy finish\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"electronic device\", \"bbox\": [674, 152, 944, 729], \"short_description\": \"black mobile phone with a glossy finish\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "electronic device",
+        "bbox": [
+          114,
+          166,
+          414,
+          868
+        ],
+        "short_description": "electronic device with a screen and control buttons",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          114,
+          166,
+          414,
+          868
+        ],
+        "bbox_px": [
+          73.0,
+          79.7,
+          265.0,
+          416.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9779
+      },
+      {
+        "part_name": "electronic device",
+        "bbox": [
+          404,
+          166,
+          688,
+          781
+        ],
+        "short_description": "silver flip phone with a glossy finish",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          404,
+          166,
+          688,
+          781
+        ],
+        "bbox_px": [
+          258.6,
+          79.7,
+          440.3,
+          374.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9311
+      },
+      {
+        "part_name": "electronic device",
+        "bbox": [
+          674,
+          152,
+          944,
+          729
+        ],
+        "short_description": "black mobile phone with a glossy finish",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          674,
+          152,
+          944,
+          729
+        ],
+        "bbox_px": [
+          431.4,
+          73.0,
+          604.2,
+          349.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9518
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "electronic device",
+        "bbox": [
+          114,
+          166,
+          414,
+          868
+        ],
+        "short_description": "electronic device with a screen and control buttons",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          114,
+          166,
+          414,
+          868
+        ],
+        "bbox_px": [
+          73.0,
+          79.7,
+          265.0,
+          416.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9779
+      },
+      {
+        "part_name": "electronic device",
+        "bbox": [
+          404,
+          166,
+          688,
+          781
+        ],
+        "short_description": "silver flip phone with a glossy finish",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          404,
+          166,
+          688,
+          781
+        ],
+        "bbox_px": [
+          258.6,
+          79.7,
+          440.3,
+          374.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9311
+      },
+      {
+        "part_name": "electronic device",
+        "bbox": [
+          674,
+          152,
+          944,
+          729
+        ],
+        "short_description": "black mobile phone with a glossy finish",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          674,
+          152,
+          944,
+          729
+        ],
+        "bbox_px": [
+          431.4,
+          73.0,
+          604.2,
+          349.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9518
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:41:03.717009+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [],
+      "verified_catalog_ids": [
+        "ELEC-PHN",
+        "ELEC-PHN",
+        "ELEC-PHN"
+      ]
+    }
+  ]
+}

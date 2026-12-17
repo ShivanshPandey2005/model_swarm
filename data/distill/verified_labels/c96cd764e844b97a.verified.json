@@ -1,0 +1,244 @@
+{
+  "image_id": "c96cd764e844b97a",
+  "image_path": "data/distill/images/c96cd764e844b97a.jpg",
+  "split": "train",
+  "category_key": "unknown:Camera",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c3.staticflickr.com/9/8328/8405979425_1ec2fc2f06_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:21:57.087379+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "false_known_on_unknown_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Camera",
+      "bbox_px": [
+        152.4,
+        163.6,
+        529.1,
+        584.0
+      ],
+      "short_description": "black digital camera with a blue origami crane on top",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "blue origami crane",
+      "bbox_px": [
+        59.4,
+        9.2,
+        357.4,
+        326.8
+      ],
+      "short_description": "blue paper crane with a long tail",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    },
+    {
+      "part_name": "wires",
+      "bbox_px": [
+        0.0,
+        6.7,
+        388.0,
+        167.7
+      ],
+      "short_description": "white and gray cables on a wooden surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/c96cd764e844b97a.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"c96cd764e844b97a\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [248, 274, 944, 944], \"short_description\": \"black digital camera with a blue origami crane on top\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"blue origami crane\", \"bbox\": [97, 15, 584, 534], \"short_description\": \"blue paper crane with a long tail\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"wires\", \"bbox\": [0, 11, 634, 274], \"short_description\": \"white and gray cables on a wooden surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "camera",
+        "bbox": [
+          248,
+          274,
+          944,
+          944
+        ],
+        "short_description": "black digital camera with a blue origami crane on top",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          248,
+          274,
+          944,
+          944
+        ],
+        "bbox_px": [
+          151.8,
+          167.7,
+          577.7,
+          577.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8651
+      },
+      {
+        "part_name": "blue origami crane",
+        "bbox": [
+          97,
+          15,
+          584,
+          534
+        ],
+        "short_description": "blue paper crane with a long tail",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          97,
+          15,
+          584,
+          534
+        ],
+        "bbox_px": [
+          59.4,
+          9.2,
+          357.4,
+          326.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1524
+      },
+      {
+        "part_name": "wires",
+        "bbox": [
+          0,
+          11,
+          634,
+          274
+        ],
+        "short_description": "white and gray cables on a wooden surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          11,
+          634,
+          274
+        ],
+        "bbox_px": [
+          0.0,
+          6.7,
+          388.0,
+          167.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0044
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "camera",
+        "bbox": [
+          248,
+          274,
+          944,
+          944
+        ],
+        "short_description": "black digital camera with a blue origami crane on top",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          248,
+          274,
+          944,
+          944
+        ],
+        "bbox_px": [
+          151.8,
+          167.7,
+          577.7,
+          577.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8651
+      },
+      {
+        "part_name": "blue origami crane",
+        "bbox": [
+          97,
+          15,
+          584,
+          534
+        ],
+        "short_description": "blue paper crane with a long tail",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          97,
+          15,
+          584,
+          534
+        ],
+        "bbox_px": [
+          59.4,
+          9.2,
+          357.4,
+          326.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1524
+      },
+      {
+        "part_name": "wires",
+        "bbox": [
+          0,
+          11,
+          634,
+          274
+        ],
+        "short_description": "white and gray cables on a wooden surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          11,
+          634,
+          274
+        ],
+        "bbox_px": [
+          0.0,
+          6.7,
+          388.0,
+          167.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0044
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:21:57.087379+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "false_known_on_unknown_source"
+      ],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

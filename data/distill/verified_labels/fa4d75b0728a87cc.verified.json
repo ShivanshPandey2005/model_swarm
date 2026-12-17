@@ -1,0 +1,244 @@
+{
+  "image_id": "fa4d75b0728a87cc",
+  "image_path": "data/distill/images/fa4d75b0728a87cc.jpg",
+  "split": "train",
+  "category_key": "CONT-BOX:Box",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c5.staticflickr.com/3/2155/2395594760_5d33f46f41_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:30.514437+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "wooden box",
+      "bbox_px": [
+        159.2,
+        140.4,
+        660.0,
+        424.2
+      ],
+      "short_description": "wooden box with a metal lock",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "white pedestal",
+      "bbox_px": [
+        37.6,
+        338.4,
+        764.0,
+        600.0
+      ],
+      "short_description": "white display pedestal",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/fa4d75b0728a87cc.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"fa4d75b0728a87cc\", \"objects\": [{\"part_name\": \"wooden box\", \"bbox\": [199, 234, 825, 707], \"short_description\": \"wooden box with a metal lock\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"white pedestal\", \"bbox\": [47, 564, 955, 1000], \"short_description\": \"white display pedestal\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"wooden box\", \"bbox\": [199, 234, 825, 707], \"short_description\": \"wooden box with a metal lock\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "wooden box",
+        "bbox": [
+          199,
+          234,
+          825,
+          707
+        ],
+        "short_description": "wooden box with a metal lock",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          199,
+          234,
+          825,
+          707
+        ],
+        "bbox_px": [
+          159.2,
+          140.4,
+          660.0,
+          424.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9916
+      },
+      {
+        "part_name": "white pedestal",
+        "bbox": [
+          47,
+          564,
+          955,
+          1000
+        ],
+        "short_description": "white display pedestal",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          47,
+          564,
+          955,
+          1000
+        ],
+        "bbox_px": [
+          37.6,
+          338.4,
+          764.0,
+          600.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1493
+      },
+      {
+        "part_name": "wooden box",
+        "bbox": [
+          199,
+          234,
+          825,
+          707
+        ],
+        "short_description": "wooden box with a metal lock",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          199,
+          234,
+          825,
+          707
+        ],
+        "bbox_px": [
+          159.2,
+          140.4,
+          660.0,
+          424.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9916
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "wooden box",
+        "bbox": [
+          199,
+          234,
+          825,
+          707
+        ],
+        "short_description": "wooden box with a metal lock",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          199,
+          234,
+          825,
+          707
+        ],
+        "bbox_px": [
+          159.2,
+          140.4,
+          660.0,
+          424.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9916
+      },
+      {
+        "part_name": "white pedestal",
+        "bbox": [
+          47,
+          564,
+          955,
+          1000
+        ],
+        "short_description": "white display pedestal",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          47,
+          564,
+          955,
+          1000
+        ],
+        "bbox_px": [
+          37.6,
+          338.4,
+          764.0,
+          600.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1493
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "wooden box",
+        "bbox": [
+          199,
+          234,
+          825,
+          707
+        ],
+        "short_description": "wooden box with a metal lock",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          199,
+          234,
+          825,
+          707
+        ],
+        "bbox_px": [
+          159.2,
+          140.4,
+          660.0,
+          424.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9916,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "wooden box",
+          "parent_bbox_px": [
+            159.2,
+            140.4,
+            660.0,
+            424.2
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:30.514437+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "CONT-BOX",
+        "unknown"
+      ]
+    }
+  ]
+}

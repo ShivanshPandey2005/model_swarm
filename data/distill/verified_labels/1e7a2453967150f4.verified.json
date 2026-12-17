@@ -1,0 +1,255 @@
+{
+  "image_id": "1e7a2453967150f4",
+  "image_path": "data/distill/images/1e7a2453967150f4.jpg",
+  "split": "train",
+  "category_key": "PPE-HLM:Helmet",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm5.staticflickr.com/3065/3367750006_98c2d0f4ed_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:59.535324+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Helmet",
+      "bbox_px": [
+        31.7,
+        29.8,
+        695.5,
+        951.4
+      ],
+      "short_description": "white and black motorcycle helmet with tribal design",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/1e7a2453967150f4.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"1e7a2453967150f4\", \"objects\": [{\"part_name\": \"Helmet\", \"bbox\": [44, 31, 966, 991], \"short_description\": \"white and black motorcycle helmet with tribal design\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"Helmet\", \"bbox\": [44, 31, 966, 991], \"short_description\": \"white and black motorcycle helmet with tribal design\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"Helmet\", \"bbox\": [44, 31, 966, 991], \"short_description\": \"white and black motorcycle helmet with tribal design\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "Helmet",
+        "bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "short_description": "white and black motorcycle helmet with tribal design",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "bbox_px": [
+          31.7,
+          29.8,
+          695.5,
+          951.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9759
+      },
+      {
+        "part_name": "Helmet",
+        "bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "short_description": "white and black motorcycle helmet with tribal design",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "bbox_px": [
+          31.7,
+          29.8,
+          695.5,
+          951.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9759
+      },
+      {
+        "part_name": "Helmet",
+        "bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "short_description": "white and black motorcycle helmet with tribal design",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "bbox_px": [
+          31.7,
+          29.8,
+          695.5,
+          951.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9759
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Helmet",
+        "bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "short_description": "white and black motorcycle helmet with tribal design",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "bbox_px": [
+          31.7,
+          29.8,
+          695.5,
+          951.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9759
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "Helmet",
+        "bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "short_description": "white and black motorcycle helmet with tribal design",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "bbox_px": [
+          31.7,
+          29.8,
+          695.5,
+          951.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9759,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "Helmet",
+          "parent_bbox_px": [
+            31.7,
+            29.8,
+            695.5,
+            951.4
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "Helmet",
+        "bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "short_description": "white and black motorcycle helmet with tribal design",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          44,
+          31,
+          966,
+          991
+        ],
+        "bbox_px": [
+          31.7,
+          29.8,
+          695.5,
+          951.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9759,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "Helmet",
+          "parent_bbox_px": [
+            31.7,
+            29.8,
+            695.5,
+            951.4
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:59.369305+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "PPE-HLM"
+      ]
+    },
+    {
+      "timestamp": "2026-12-17T16:35:59.535324+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "PPE-HLM"
+      ]
+    }
+  ]
+}

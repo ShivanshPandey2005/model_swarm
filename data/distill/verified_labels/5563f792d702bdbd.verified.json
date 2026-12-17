@@ -1,0 +1,308 @@
+{
+  "image_id": "5563f792d702bdbd",
+  "image_path": "data/distill/images/5563f792d702bdbd.jpg",
+  "split": "train",
+  "category_key": "CONT-BOX:Box",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c6.staticflickr.com/5/4032/4649221536_57e863eaf8_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:37:24.683289+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Carl's Jr. box",
+      "bbox": [
+        15,
+        31,
+        966,
+        966
+      ],
+      "short_description": "yellow cardboard box with logo and text",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        15,
+        31,
+        966,
+        966
+      ],
+      "bbox_px": [
+        8.9,
+        15.6,
+        574.8,
+        486.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9832
+    },
+    {
+      "part_name": "handle",
+      "bbox": [
+        296,
+        138,
+        686,
+        264
+      ],
+      "short_description": "white handle on the box",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        296,
+        138,
+        686,
+        264
+      ],
+      "bbox_px": [
+        176.1,
+        69.6,
+        408.2,
+        133.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.055
+    },
+    {
+      "part_name": "star logo",
+      "bbox": [
+        576,
+        534,
+        874,
+        744
+      ],
+      "short_description": "red star with face and hamburger",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        576,
+        534,
+        874,
+        744
+      ],
+      "bbox_px": [
+        342.7,
+        269.1,
+        520.0,
+        375.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0701
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/5563f792d702bdbd.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"5563f792d702bdbd\", \"objects\": [{\"part_name\": \"Carl's Jr. box\", \"bbox\": [15, 31, 966, 966], \"short_description\": \"yellow cardboard box with logo and text\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"handle\", \"bbox\": [296, 138, 686, 264], \"short_description\": \"white handle on the box\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"star logo\", \"bbox\": [576, 534, 874, 744], \"short_description\": \"red star with face and hamburger\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "Carl's Jr. box",
+        "bbox": [
+          15,
+          31,
+          966,
+          966
+        ],
+        "short_description": "yellow cardboard box with logo and text",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          15,
+          31,
+          966,
+          966
+        ],
+        "bbox_px": [
+          8.9,
+          15.6,
+          574.8,
+          486.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9832
+      },
+      {
+        "part_name": "handle",
+        "bbox": [
+          296,
+          138,
+          686,
+          264
+        ],
+        "short_description": "white handle on the box",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          296,
+          138,
+          686,
+          264
+        ],
+        "bbox_px": [
+          176.1,
+          69.6,
+          408.2,
+          133.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.055
+      },
+      {
+        "part_name": "star logo",
+        "bbox": [
+          576,
+          534,
+          874,
+          744
+        ],
+        "short_description": "red star with face and hamburger",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          576,
+          534,
+          874,
+          744
+        ],
+        "bbox_px": [
+          342.7,
+          269.1,
+          520.0,
+          375.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0701
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Carl's Jr. box",
+        "bbox": [
+          15,
+          31,
+          966,
+          966
+        ],
+        "short_description": "yellow cardboard box with logo and text",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          15,
+          31,
+          966,
+          966
+        ],
+        "bbox_px": [
+          8.9,
+          15.6,
+          574.8,
+          486.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9832
+      },
+      {
+        "part_name": "handle",
+        "bbox": [
+          296,
+          138,
+          686,
+          264
+        ],
+        "short_description": "white handle on the box",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          296,
+          138,
+          686,
+          264
+        ],
+        "bbox_px": [
+          176.1,
+          69.6,
+          408.2,
+          133.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.055
+      },
+      {
+        "part_name": "star logo",
+        "bbox": [
+          576,
+          534,
+          874,
+          744
+        ],
+        "short_description": "red star with face and hamburger",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          576,
+          534,
+          874,
+          744
+        ],
+        "bbox_px": [
+          342.7,
+          269.1,
+          520.0,
+          375.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0701
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Carl's Jr. box",
+        "kept_catalog_id": "CONT-BOX",
+        "other_part_name": "star logo",
+        "other_catalog_id": "unknown",
+        "iou": 0.0704,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Carl's Jr. box",
+        "kept_catalog_id": "CONT-BOX",
+        "other_part_name": "handle",
+        "other_catalog_id": "unknown",
+        "iou": 0.0553,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:37:24.683289+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "CONT-BOX",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "image_id": "72b7a8f287f4616c",
+  "image_path": "data/distill/images/72b7a8f287f4616c.jpg",
+  "split": "train",
+  "category_key": "IND-WHL:Wheel",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c5.staticflickr.com/1/27/43167226_aa3978cef7_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:34:26.346647+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "top1_differs_from_source_target"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Wheel",
+      "bbox_px": [
+        115.2,
+        315.0,
+        240.0,
+        414.6
+      ],
+      "short_description": "front alloy wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Wheel",
+      "bbox_px": [
+        551.4,
+        311.3,
+        667.9,
+        423.6
+      ],
+      "short_description": "rear alloy wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/72b7a8f287f4616c.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"72b7a8f287f4616c\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [64, 298, 932, 691], \"short_description\": \"silver coupe car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [144, 525, 300, 691], \"short_description\": \"silver multi-spoke wheel\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"wheel\", \"bbox\": [688, 525, 842, 691], \"short_description\": \"silver multi-spoke wheel\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          64,
+          298,
+          932,
+          691
+        ],
+        "short_description": "silver coupe car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          64,
+          298,
+          932,
+          691
+        ],
+        "bbox_px": [
+          51.2,
+          178.8,
+          745.6,
+          414.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.073
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          144,
+          525,
+          300,
+          691
+        ],
+        "short_description": "silver multi-spoke wheel",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          144,
+          525,
+          300,
+          691
+        ],
+        "bbox_px": [
+          115.2,
+          315.0,
+          240.0,
+          414.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          688,
+          525,
+          842,
+          691
+        ],
+        "short_description": "silver multi-spoke wheel",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          688,
+          525,
+          842,
+          691
+        ],
+        "bbox_px": [
+          550.4,
+          315.0,
+          673.6,
+          414.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8439
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          64,
+          298,
+          932,
+          691
+        ],
+        "short_description": "silver coupe car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          64,
+          298,
+          932,
+          691
+        ],
+        "bbox_px": [
+          51.2,
+          178.8,
+          745.6,
+          414.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.073
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          144,
+          525,
+          300,
+          691
+        ],
+        "short_description": "silver multi-spoke wheel",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          144,
+          525,
+          300,
+          691
+        ],
+        "bbox_px": [
+          115.2,
+          315.0,
+          240.0,
+          414.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          688,
+          525,
+          842,
+          691
+        ],
+        "short_description": "silver multi-spoke wheel",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          688,
+          525,
+          842,
+          691
+        ],
+        "bbox_px": [
+          550.4,
+          315.0,
+          673.6,
+          414.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8439
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0759,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0749,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:34:26.346647+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "top1_differs_from_source_target"
+      ],
+      "verified_catalog_ids": [
+        "IND-WHL",
+        "IND-WHL"
+      ]
+    }
+  ]
+}

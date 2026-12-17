@@ -1,0 +1,274 @@
+{
+  "image_id": "9c14f9bf3d3f68de",
+  "image_path": "data/distill/images/9c14f9bf3d3f68de.jpg",
+  "split": "train",
+  "category_key": "unknown:Coffee cup",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c7.staticflickr.com/6/5110/5625787211_79c166facd_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:36:28.746354+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "latte art",
+      "bbox": [
+        114,
+        74,
+        907,
+        841
+      ],
+      "short_description": "leaf-shaped foam pattern in coffee",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        114,
+        74,
+        907,
+        841
+      ],
+      "bbox_px": [
+        69.8,
+        45.3,
+        555.1,
+        514.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8165
+    },
+    {
+      "part_name": "metal table",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "metallic gray surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.99,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        612.0,
+        612.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7449
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/9c14f9bf3d3f68de.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"9c14f9bf3d3f68de\", \"objects\": [{\"part_name\": \"coffee cup\", \"bbox\": [74, 44, 944, 907], \"short_description\": \"white ceramic cup with latte art\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"latte art\", \"bbox\": [114, 74, 907, 841], \"short_description\": \"leaf-shaped foam pattern in coffee\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"metal table\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"metallic gray surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.99}]}",
+    "raw_objects": [
+      {
+        "part_name": "coffee cup",
+        "bbox": [
+          74,
+          44,
+          944,
+          907
+        ],
+        "short_description": "white ceramic cup with latte art",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          74,
+          44,
+          944,
+          907
+        ],
+        "bbox_px": [
+          45.3,
+          26.9,
+          577.7,
+          555.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9667
+      },
+      {
+        "part_name": "latte art",
+        "bbox": [
+          114,
+          74,
+          907,
+          841
+        ],
+        "short_description": "leaf-shaped foam pattern in coffee",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          114,
+          74,
+          907,
+          841
+        ],
+        "bbox_px": [
+          69.8,
+          45.3,
+          555.1,
+          514.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8165
+      },
+      {
+        "part_name": "metal table",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "metallic gray surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.99,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          612.0,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7449
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "latte art",
+        "bbox": [
+          114,
+          74,
+          907,
+          841
+        ],
+        "short_description": "leaf-shaped foam pattern in coffee",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          114,
+          74,
+          907,
+          841
+        ],
+        "bbox_px": [
+          69.8,
+          45.3,
+          555.1,
+          514.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8165
+      },
+      {
+        "part_name": "metal table",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "metallic gray surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.99,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          612.0,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7449
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "coffee cup",
+        "bbox": [
+          74,
+          44,
+          944,
+          907
+        ],
+        "short_description": "white ceramic cup with latte art",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          74,
+          44,
+          944,
+          907
+        ],
+        "bbox_px": [
+          45.3,
+          26.9,
+          577.7,
+          555.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9667,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "metal table",
+          "parent_bbox_px": [
+            0.0,
+            0.0,
+            612.0,
+            612.0
+          ],
+          "iou": 0.7508,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:36:28.746354+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

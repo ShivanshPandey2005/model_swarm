@@ -1,0 +1,216 @@
+{
+  "image_id": "1735d6aa0d62cb00",
+  "image_path": "data/distill/images/1735d6aa0d62cb00.jpg",
+  "split": "train",
+  "category_key": "ELEC-KEY:Computer keyboard",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm1.staticflickr.com/3058/3037733438_66d313769e_o.jpg",
+  "review_status": "rejected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:40.542806+00:00",
+  "notes": "Rejected in Streamlit review",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/1735d6aa0d62cb00.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"1735d6aa0d62cb00\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [0, 275, 1000, 887], \"short_description\": \"white computer keyboard with various keys and symbols\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"monitor\", \"bbox\": [143, 0, 1000, 281], \"short_description\": \"white monitor with green power light\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.97}, {\"part_name\": \"keyboard\", \"bbox\": [0, 275, 1000, 887], \"short_description\": \"white computer keyboard with various keys and symbols\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "short_description": "white computer keyboard with various keys and symbols",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "bbox_px": [
+          0.0,
+          132.0,
+          640.0,
+          425.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9896
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          143,
+          0,
+          1000,
+          281
+        ],
+        "short_description": "white monitor with green power light",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.97,
+        "raw_bbox": [
+          143,
+          0,
+          1000,
+          281
+        ],
+        "bbox_px": [
+          91.5,
+          0.0,
+          640.0,
+          134.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.004
+      },
+      {
+        "part_name": "keyboard",
+        "bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "short_description": "white computer keyboard with various keys and symbols",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "bbox_px": [
+          0.0,
+          132.0,
+          640.0,
+          425.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9896
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "short_description": "white computer keyboard with various keys and symbols",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "bbox_px": [
+          0.0,
+          132.0,
+          640.0,
+          425.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9896
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          143,
+          0,
+          1000,
+          281
+        ],
+        "short_description": "white monitor with green power light",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.97,
+        "raw_bbox": [
+          143,
+          0,
+          1000,
+          281
+        ],
+        "bbox_px": [
+          91.5,
+          0.0,
+          640.0,
+          134.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.004
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "keyboard",
+        "bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "short_description": "white computer keyboard with various keys and symbols",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "bbox_px": [
+          0.0,
+          132.0,
+          640.0,
+          425.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9896,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "computer keyboard",
+          "parent_bbox_px": [
+            0.0,
+            132.0,
+            640.0,
+            425.8
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:40.542806+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "rejected",
+      "notes": "Rejected in Streamlit review",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": []
+    }
+  ]
+}

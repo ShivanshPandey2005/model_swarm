@@ -1,0 +1,295 @@
+{
+  "image_id": "f8f2ccd1466b7238",
+  "image_path": "data/distill/images/f8f2ccd1466b7238.jpg",
+  "split": "val",
+  "category_key": "PPE-BOT:Boot",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c1.staticflickr.com/8/7408/13998011879_0269e1f3fd_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:36:48.867727+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "subpart_contained_same_class_suppressed",
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "boot",
+      "bbox": [
+        324,
+        101,
+        654,
+        999
+      ],
+      "short_description": "brown leather shoe with laces",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.95,
+      "raw_bbox": [
+        324,
+        101,
+        654,
+        999
+      ],
+      "bbox_px": [
+        311.0,
+        54.5,
+        627.8,
+        539.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5854
+    },
+    {
+      "part_name": "floor",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "gray carpeted floor",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        960.0,
+        540.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5063
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/f8f2ccd1466b7238.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"f8f2ccd1466b7238\", \"objects\": [{\"part_name\": \"boot\", \"bbox\": [324, 101, 654, 999], \"short_description\": \"brown leather shoe with laces\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.95}, {\"part_name\": \"sock\", \"bbox\": [388, 101, 654, 311], \"short_description\": \"green corduroy sock\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.95}, {\"part_name\": \"floor\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"gray carpeted floor\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          324,
+          101,
+          654,
+          999
+        ],
+        "short_description": "brown leather shoe with laces",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          324,
+          101,
+          654,
+          999
+        ],
+        "bbox_px": [
+          311.0,
+          54.5,
+          627.8,
+          539.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5854
+      },
+      {
+        "part_name": "sock",
+        "bbox": [
+          388,
+          101,
+          654,
+          311
+        ],
+        "short_description": "green corduroy sock",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          388,
+          101,
+          654,
+          311
+        ],
+        "bbox_px": [
+          372.5,
+          54.5,
+          627.8,
+          167.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1103
+      },
+      {
+        "part_name": "floor",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "gray carpeted floor",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          960.0,
+          540.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5063
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          324,
+          101,
+          654,
+          999
+        ],
+        "short_description": "brown leather shoe with laces",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          324,
+          101,
+          654,
+          999
+        ],
+        "bbox_px": [
+          311.0,
+          54.5,
+          627.8,
+          539.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5854
+      },
+      {
+        "part_name": "floor",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "gray carpeted floor",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          960.0,
+          540.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5063
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "sock",
+        "bbox": [
+          388,
+          101,
+          654,
+          311
+        ],
+        "short_description": "green corduroy sock",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          388,
+          101,
+          654,
+          311
+        ],
+        "bbox_px": [
+          372.5,
+          54.5,
+          627.8,
+          167.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1103,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "boot",
+          "parent_bbox_px": [
+            311.0,
+            54.5,
+            627.8,
+            539.5
+          ],
+          "iou": 0.1884,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "floor",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "boot",
+        "other_catalog_id": "PPE-BOT",
+        "iou": 0.2964,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "floor",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "sock",
+        "other_catalog_id": "PPE-BOT",
+        "iou": 0.0558,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:36:48.867727+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "subpart_contained_same_class_suppressed",
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "PPE-BOT",
+        "unknown"
+      ]
+    }
+  ]
+}

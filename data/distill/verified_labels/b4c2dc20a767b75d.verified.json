@@ -1,0 +1,240 @@
+{
+  "image_id": "b4c2dc20a767b75d",
+  "image_path": "data/distill/images/b4c2dc20a767b75d.jpg",
+  "split": "val",
+  "category_key": "unknown:Clock",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c6.staticflickr.com/3/2089/1917738098_fa97f0f9a8_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:41:30.576515+00:00",
+  "notes": "",
+  "audit_flags_at_review": [],
+  "verified_objects": [
+    {
+      "part_name": "clock tower",
+      "bbox_px": [
+        84.2,
+        72.3,
+        365.1,
+        640.0
+      ],
+      "short_description": "stone clock tower with a green roof and a large clock face",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "moon",
+      "bbox_px": [
+        102.4,
+        120.3,
+        118.6,
+        137.0
+      ],
+      "short_description": "a crescent moon in the sky",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    },
+    {
+      "part_name": "clock face",
+      "bbox_px": [
+        166.2,
+        337.9,
+        273.7,
+        423.0
+      ],
+      "short_description": "a white clock face with black Roman numerals and hands",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/b4c2dc20a767b75d.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"clock tower\", \"bbox\": [198, 113, 859, 1000], \"short_description\": \"stone clock tower with a green roof and a large clock face\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"moon\", \"bbox\": [241, 188, 279, 214], \"short_description\": \"a crescent moon in the sky\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"clock face\", \"bbox\": [391, 528, 644, 661], \"short_description\": \"a white clock face with black Roman numerals and hands\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "clock tower",
+        "bbox": [
+          198,
+          113,
+          859,
+          1000
+        ],
+        "short_description": "stone clock tower with a green roof and a large clock face",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          198,
+          113,
+          859,
+          1000
+        ],
+        "bbox_px": [
+          84.2,
+          72.3,
+          365.1,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0526
+      },
+      {
+        "part_name": "moon",
+        "bbox": [
+          241,
+          188,
+          279,
+          214
+        ],
+        "short_description": "a crescent moon in the sky",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          241,
+          188,
+          279,
+          214
+        ],
+        "bbox_px": [
+          102.4,
+          120.3,
+          118.6,
+          137.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "clock face",
+        "bbox": [
+          391,
+          528,
+          644,
+          661
+        ],
+        "short_description": "a white clock face with black Roman numerals and hands",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          391,
+          528,
+          644,
+          661
+        ],
+        "bbox_px": [
+          166.2,
+          337.9,
+          273.7,
+          423.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.873
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "clock tower",
+        "bbox": [
+          198,
+          113,
+          859,
+          1000
+        ],
+        "short_description": "stone clock tower with a green roof and a large clock face",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          198,
+          113,
+          859,
+          1000
+        ],
+        "bbox_px": [
+          84.2,
+          72.3,
+          365.1,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0526
+      },
+      {
+        "part_name": "moon",
+        "bbox": [
+          241,
+          188,
+          279,
+          214
+        ],
+        "short_description": "a crescent moon in the sky",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          241,
+          188,
+          279,
+          214
+        ],
+        "bbox_px": [
+          102.4,
+          120.3,
+          118.6,
+          137.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "clock face",
+        "bbox": [
+          391,
+          528,
+          644,
+          661
+        ],
+        "short_description": "a white clock face with black Roman numerals and hands",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          391,
+          528,
+          644,
+          661
+        ],
+        "bbox_px": [
+          166.2,
+          337.9,
+          273.7,
+          423.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.873
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:41:30.576515+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

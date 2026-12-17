@@ -1,0 +1,270 @@
+{
+  "image_id": "a483bc16bb58bc08",
+  "image_path": "data/distill/images/a483bc16bb58bc08.jpg",
+  "split": "train",
+  "category_key": "PPE-HLM:Helmet",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c1.staticflickr.com/9/8102/8655096907_38064206b8_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:36:03.284270+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "helmet",
+      "bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "short_description": "red helmet with black trim and yellow hair",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "bbox_px": [
+        34.5,
+        58.6,
+        823.5,
+        835.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8697
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/a483bc16bb58bc08.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"a483bc16bb58bc08\", \"objects\": [{\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697
+      },
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697
+      },
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "helmet",
+          "parent_bbox_px": [
+            34.5,
+            58.6,
+            823.5,
+            835.2
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "helmet",
+          "parent_bbox_px": [
+            34.5,
+            58.6,
+            823.5,
+            835.2
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:36:03.065331+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "PPE-HLM"
+      ]
+    },
+    {
+      "timestamp": "2026-12-17T16:36:03.284270+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "PPE-HLM"
+      ]
+    }
+  ]
+}

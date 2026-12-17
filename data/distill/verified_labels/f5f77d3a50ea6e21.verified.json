@@ -1,0 +1,254 @@
+{
+  "image_id": "f5f77d3a50ea6e21",
+  "image_path": "data/distill/images/f5f77d3a50ea6e21.jpg",
+  "split": "train",
+  "category_key": "ELEC-KEY:Computer keyboard",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm2.staticflickr.com/3040/2544333973_05a1ac5fe4_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:37:48.602747+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox_px": [
+        32.6,
+        317.8,
+        373.8,
+        398.9
+      ],
+      "short_description": "white Apple computer keyboard",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "monitor",
+      "bbox_px": [
+        178.6,
+        58.6,
+        449.3,
+        261.1
+      ],
+      "short_description": "Samsung LCD monitor",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "desk",
+      "bbox_px": [
+        18.6,
+        261.1,
+        549.8,
+        478.1
+      ],
+      "short_description": "wooden studio desk",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/f5f77d3a50ea6e21.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [51, 662, 584, 831], \"short_description\": \"white computer keyboard on desk\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.95}, {\"part_name\": \"monitor\", \"bbox\": [279, 122, 702, 544], \"short_description\": \"black monitor displaying audio software\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.95}, {\"part_name\": \"desk\", \"bbox\": [29, 544, 859, 996], \"short_description\": \"wooden desk with various equipment\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          51,
+          662,
+          584,
+          831
+        ],
+        "short_description": "white computer keyboard on desk",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.95,
+        "raw_bbox": [
+          51,
+          662,
+          584,
+          831
+        ],
+        "bbox_px": [
+          32.6,
+          317.8,
+          373.8,
+          398.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9423
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          279,
+          122,
+          702,
+          544
+        ],
+        "short_description": "black monitor displaying audio software",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.95,
+        "raw_bbox": [
+          279,
+          122,
+          702,
+          544
+        ],
+        "bbox_px": [
+          178.6,
+          58.6,
+          449.3,
+          261.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "desk",
+        "bbox": [
+          29,
+          544,
+          859,
+          996
+        ],
+        "short_description": "wooden desk with various equipment",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          29,
+          544,
+          859,
+          996
+        ],
+        "bbox_px": [
+          18.6,
+          261.1,
+          549.8,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2296
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          51,
+          662,
+          584,
+          831
+        ],
+        "short_description": "white computer keyboard on desk",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.95,
+        "raw_bbox": [
+          51,
+          662,
+          584,
+          831
+        ],
+        "bbox_px": [
+          32.6,
+          317.8,
+          373.8,
+          398.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9423
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          279,
+          122,
+          702,
+          544
+        ],
+        "short_description": "black monitor displaying audio software",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.95,
+        "raw_bbox": [
+          279,
+          122,
+          702,
+          544
+        ],
+        "bbox_px": [
+          178.6,
+          58.6,
+          449.3,
+          261.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "desk",
+        "bbox": [
+          29,
+          544,
+          859,
+          996
+        ],
+        "short_description": "wooden desk with various equipment",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          29,
+          544,
+          859,
+          996
+        ],
+        "bbox_px": [
+          18.6,
+          261.1,
+          549.8,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2296
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "desk",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "computer keyboard",
+        "other_catalog_id": "ELEC-KEY",
+        "iou": 0.2401,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:37:48.602747+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-KEY",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

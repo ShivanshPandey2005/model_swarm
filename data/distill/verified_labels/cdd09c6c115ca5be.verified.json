@@ -1,0 +1,244 @@
+{
+  "image_id": "cdd09c6c115ca5be",
+  "image_path": "data/distill/images/cdd09c6c115ca5be.jpg",
+  "split": "test",
+  "category_key": "ELEC-PHN:Mobile phone",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c7.staticflickr.com/6/5558/15022214708_d4e491c05a_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:37:04.850866+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "subpart_contained_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "mobile phone",
+      "bbox_px": [
+        178.6,
+        73.0,
+        487.0,
+        175.4
+      ],
+      "short_description": "black smartphone",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "projector",
+      "bbox_px": [
+        64.6,
+        219.5,
+        585.0,
+        474.2
+      ],
+      "short_description": "Brookstone portable DLP pico projector",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/cdd09c6c115ca5be.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"cdd09c6c115ca5be\", \"objects\": [{\"part_name\": \"projector\", \"bbox\": [101, 343, 914, 741], \"short_description\": \"black electronic device with lens and ventilation\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"mobile phone\", \"bbox\": [279, 114, 761, 274], \"short_description\": \"black smartphone with charging cable\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.97}, {\"part_name\": \"projector light\", \"bbox\": [474, 591, 589, 741], \"short_description\": \"projector light emitting beam\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "projector",
+        "bbox": [
+          101,
+          343,
+          914,
+          741
+        ],
+        "short_description": "black electronic device with lens and ventilation",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          101,
+          343,
+          914,
+          741
+        ],
+        "bbox_px": [
+          64.6,
+          219.5,
+          585.0,
+          474.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "mobile phone",
+        "bbox": [
+          279,
+          114,
+          761,
+          274
+        ],
+        "short_description": "black smartphone with charging cable",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.97,
+        "raw_bbox": [
+          279,
+          114,
+          761,
+          274
+        ],
+        "bbox_px": [
+          178.6,
+          73.0,
+          487.0,
+          175.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9488
+      },
+      {
+        "part_name": "projector light",
+        "bbox": [
+          474,
+          591,
+          589,
+          741
+        ],
+        "short_description": "projector light emitting beam",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.96,
+        "raw_bbox": [
+          474,
+          591,
+          589,
+          741
+        ],
+        "bbox_px": [
+          303.4,
+          378.2,
+          377.0,
+          474.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "projector",
+        "bbox": [
+          101,
+          343,
+          914,
+          741
+        ],
+        "short_description": "black electronic device with lens and ventilation",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          101,
+          343,
+          914,
+          741
+        ],
+        "bbox_px": [
+          64.6,
+          219.5,
+          585.0,
+          474.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "mobile phone",
+        "bbox": [
+          279,
+          114,
+          761,
+          274
+        ],
+        "short_description": "black smartphone with charging cable",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.97,
+        "raw_bbox": [
+          279,
+          114,
+          761,
+          274
+        ],
+        "bbox_px": [
+          178.6,
+          73.0,
+          487.0,
+          175.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9488
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "projector light",
+        "bbox": [
+          474,
+          591,
+          589,
+          741
+        ],
+        "short_description": "projector light emitting beam",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.96,
+        "raw_bbox": [
+          474,
+          591,
+          589,
+          741
+        ],
+        "bbox_px": [
+          303.4,
+          378.2,
+          377.0,
+          474.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "projector",
+          "parent_bbox_px": [
+            64.6,
+            219.5,
+            585.0,
+            474.2
+          ],
+          "iou": 0.0533,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:37:04.850866+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "subpart_contained_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-PHN",
+        "unknown"
+      ]
+    }
+  ]
+}

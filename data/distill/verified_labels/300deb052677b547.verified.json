@@ -1,0 +1,240 @@
+{
+  "image_id": "300deb052677b547",
+  "image_path": "data/distill/images/300deb052677b547.jpg",
+  "split": "test",
+  "category_key": "CONT-BTL:Bottle",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm8.staticflickr.com/30/48275209_29af8e26a0_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:40:58.579737+00:00",
+  "notes": "",
+  "audit_flags_at_review": [],
+  "verified_objects": [
+    {
+      "part_name": "Bottle (container)",
+      "bbox_px": [
+        112.3,
+        21.3,
+        179.9,
+        235.0
+      ],
+      "short_description": "yellow liquid bottle with black cap",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "Bottle (container)",
+      "bbox_px": [
+        178.1,
+        32.0,
+        242.5,
+        235.0
+      ],
+      "short_description": "brown liquid bottle with white label and black cap",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "glass",
+      "bbox_px": [
+        242.5,
+        92.4,
+        352.0,
+        287.7
+      ],
+      "short_description": "transparent glass cup",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/300deb052677b547.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"300deb052677b547\", \"objects\": [{\"part_name\": \"Bottle (container)\", \"bbox\": [319, 74, 511, 816], \"short_description\": \"yellow liquid bottle with black cap\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.95}, {\"part_name\": \"Bottle (container)\", \"bbox\": [506, 111, 689, 816], \"short_description\": \"brown liquid bottle with white label and black cap\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.95}, {\"part_name\": \"glass\", \"bbox\": [689, 321, 1000, 999], \"short_description\": \"transparent glass cup\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          319,
+          74,
+          511,
+          816
+        ],
+        "short_description": "yellow liquid bottle with black cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          319,
+          74,
+          511,
+          816
+        ],
+        "bbox_px": [
+          112.3,
+          21.3,
+          179.9,
+          235.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.665
+      },
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          506,
+          111,
+          689,
+          816
+        ],
+        "short_description": "brown liquid bottle with white label and black cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          506,
+          111,
+          689,
+          816
+        ],
+        "bbox_px": [
+          178.1,
+          32.0,
+          242.5,
+          235.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6982
+      },
+      {
+        "part_name": "glass",
+        "bbox": [
+          689,
+          321,
+          1000,
+          999
+        ],
+        "short_description": "transparent glass cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          689,
+          321,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          242.5,
+          92.4,
+          352.0,
+          287.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          319,
+          74,
+          511,
+          816
+        ],
+        "short_description": "yellow liquid bottle with black cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          319,
+          74,
+          511,
+          816
+        ],
+        "bbox_px": [
+          112.3,
+          21.3,
+          179.9,
+          235.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.665
+      },
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          506,
+          111,
+          689,
+          816
+        ],
+        "short_description": "brown liquid bottle with white label and black cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          506,
+          111,
+          689,
+          816
+        ],
+        "bbox_px": [
+          178.1,
+          32.0,
+          242.5,
+          235.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6982
+      },
+      {
+        "part_name": "glass",
+        "bbox": [
+          689,
+          321,
+          1000,
+          999
+        ],
+        "short_description": "transparent glass cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          689,
+          321,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          242.5,
+          92.4,
+          352.0,
+          287.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:40:58.579737+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [],
+      "verified_catalog_ids": [
+        "CONT-BTL",
+        "CONT-BTL",
+        "unknown"
+      ]
+    }
+  ]
+}

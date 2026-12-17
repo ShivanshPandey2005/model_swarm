@@ -1,0 +1,248 @@
+{
+  "image_id": "674e9f7974913cdd",
+  "image_path": "data/distill/images/674e9f7974913cdd.jpg",
+  "split": "test",
+  "category_key": "IND-WHL:Wheel",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c6.staticflickr.com/4/3944/15359120768_924cb41fa2_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:34:12.682417+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "top1_differs_from_source_target"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Wheel",
+      "bbox_px": [
+        110.0,
+        215.0,
+        176.9,
+        375.9
+      ],
+      "short_description": "car front alloy wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/674e9f7974913cdd.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"674e9f7974913cdd\", \"objects\": [{\"part_name\": \"Toyota Corolla\", \"bbox\": [87, 67, 902, 941], \"short_description\": \"silver sedan car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [171, 544, 270, 941], \"short_description\": \"silver car wheel\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"tire\", \"bbox\": [171, 544, 270, 941], \"short_description\": \"silver car tire\", \"candidate_catalog_id\": \"IND-TIR\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "Toyota Corolla",
+        "bbox": [
+          87,
+          67,
+          902,
+          941
+        ],
+        "short_description": "silver sedan car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          87,
+          67,
+          902,
+          941
+        ],
+        "bbox_px": [
+          55.7,
+          26.8,
+          577.3,
+          376.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.059
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          171,
+          544,
+          270,
+          941
+        ],
+        "short_description": "silver car wheel",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          171,
+          544,
+          270,
+          941
+        ],
+        "bbox_px": [
+          109.4,
+          217.6,
+          172.8,
+          376.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9128
+      },
+      {
+        "part_name": "tire",
+        "bbox": [
+          171,
+          544,
+          270,
+          941
+        ],
+        "short_description": "silver car tire",
+        "candidate_catalog_id": "IND-TIR",
+        "confidence": 0.96,
+        "raw_bbox": [
+          171,
+          544,
+          270,
+          941
+        ],
+        "bbox_px": [
+          109.4,
+          217.6,
+          172.8,
+          376.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9128
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Toyota Corolla",
+        "bbox": [
+          87,
+          67,
+          902,
+          941
+        ],
+        "short_description": "silver sedan car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          87,
+          67,
+          902,
+          941
+        ],
+        "bbox_px": [
+          55.7,
+          26.8,
+          577.3,
+          376.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.059
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          171,
+          544,
+          270,
+          941
+        ],
+        "short_description": "silver car wheel",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          171,
+          544,
+          270,
+          941
+        ],
+        "bbox_px": [
+          109.4,
+          217.6,
+          172.8,
+          376.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9128
+      },
+      {
+        "part_name": "tire",
+        "bbox": [
+          171,
+          544,
+          270,
+          941
+        ],
+        "short_description": "silver car tire",
+        "candidate_catalog_id": "IND-TIR",
+        "confidence": 0.96,
+        "raw_bbox": [
+          171,
+          544,
+          270,
+          941
+        ],
+        "bbox_px": [
+          109.4,
+          217.6,
+          172.8,
+          376.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9128
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Toyota Corolla",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0552,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Toyota Corolla",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "tire",
+        "other_catalog_id": "IND-TIR",
+        "iou": 0.0552,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "wheel",
+        "kept_catalog_id": "IND-WHL",
+        "other_part_name": "tire",
+        "other_catalog_id": "IND-TIR",
+        "iou": 1.0,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:34:12.682417+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "top1_differs_from_source_target"
+      ],
+      "verified_catalog_ids": [
+        "IND-WHL"
+      ]
+    }
+  ]
+}

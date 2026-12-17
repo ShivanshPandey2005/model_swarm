@@ -1,0 +1,244 @@
+{
+  "image_id": "aaca2745929bc274",
+  "image_path": "data/distill/images/aaca2745929bc274.jpg",
+  "split": "train",
+  "category_key": "EQP-LMP:Lamp",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm5.staticflickr.com/7172/6667134371_50c0ab7d88_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:30:52.488678+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "subpart_contained_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Lamp",
+      "bbox_px": [
+        9.0,
+        21.6,
+        532.8,
+        782.4
+      ],
+      "short_description": "stained glass lamp with a hexagonal base",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "Table",
+      "bbox_px": [
+        0.0,
+        592.8,
+        600.0,
+        800.0
+      ],
+      "short_description": "wooden table surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/aaca2745929bc274.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"aaca2745929bc274\", \"objects\": [{\"part_name\": \"Lamp\", \"bbox\": [15, 27, 888, 978], \"short_description\": \"stained glass lamp with a hexagonal base\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.98}, {\"part_name\": \"Table\", \"bbox\": [0, 741, 1000, 1000], \"short_description\": \"wooden table surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"Lamp base\", \"bbox\": [225, 629, 666, 978], \"short_description\": \"metallic hexagonal base of the lamp\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "Lamp",
+        "bbox": [
+          15,
+          27,
+          888,
+          978
+        ],
+        "short_description": "stained glass lamp with a hexagonal base",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          15,
+          27,
+          888,
+          978
+        ],
+        "bbox_px": [
+          9.0,
+          21.6,
+          532.8,
+          782.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9793
+      },
+      {
+        "part_name": "Table",
+        "bbox": [
+          0,
+          741,
+          1000,
+          1000
+        ],
+        "short_description": "wooden table surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          741,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          592.8,
+          600.0,
+          800.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2324
+      },
+      {
+        "part_name": "Lamp base",
+        "bbox": [
+          225,
+          629,
+          666,
+          978
+        ],
+        "short_description": "metallic hexagonal base of the lamp",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.97,
+        "raw_bbox": [
+          225,
+          629,
+          666,
+          978
+        ],
+        "bbox_px": [
+          135.0,
+          503.2,
+          399.6,
+          782.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1838
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Lamp",
+        "bbox": [
+          15,
+          27,
+          888,
+          978
+        ],
+        "short_description": "stained glass lamp with a hexagonal base",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          15,
+          27,
+          888,
+          978
+        ],
+        "bbox_px": [
+          9.0,
+          21.6,
+          532.8,
+          782.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9793
+      },
+      {
+        "part_name": "Table",
+        "bbox": [
+          0,
+          741,
+          1000,
+          1000
+        ],
+        "short_description": "wooden table surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          741,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          592.8,
+          600.0,
+          800.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2324
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "Lamp base",
+        "bbox": [
+          225,
+          629,
+          666,
+          978
+        ],
+        "short_description": "metallic hexagonal base of the lamp",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.97,
+        "raw_bbox": [
+          225,
+          629,
+          666,
+          978
+        ],
+        "bbox_px": [
+          135.0,
+          503.2,
+          399.6,
+          782.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1838,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "Lamp",
+          "parent_bbox_px": [
+            9.0,
+            21.6,
+            532.8,
+            782.4
+          ],
+          "iou": 0.1854,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:30:52.488678+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "subpart_contained_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "EQP-LMP",
+        "unknown"
+      ]
+    }
+  ]
+}

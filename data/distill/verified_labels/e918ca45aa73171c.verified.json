@@ -1,0 +1,240 @@
+{
+  "image_id": "e918ca45aa73171c",
+  "image_path": "data/distill/images/e918ca45aa73171c.jpg",
+  "split": "val",
+  "category_key": "ELEC-KEY:Computer keyboard",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c5.staticflickr.com/1/210/443477863_3812f3e4ab_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:41:02.597017+00:00",
+  "notes": "",
+  "audit_flags_at_review": [],
+  "verified_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox_px": [
+        0.0,
+        53.0,
+        640.0,
+        380.3
+      ],
+      "short_description": "white computer keyboard with visible keys and layout",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "desk",
+      "bbox_px": [
+        0.0,
+        380.3,
+        640.0,
+        482.0
+      ],
+      "short_description": "dark wooden desk with decorative gold trim",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "paper",
+      "bbox_px": [
+        432.0,
+        0.0,
+        640.0,
+        48.2
+      ],
+      "short_description": "white paper with text and logo",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/e918ca45aa73171c.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [0, 110, 1000, 789], \"short_description\": \"white computer keyboard with visible keys and layout\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"desk\", \"bbox\": [0, 789, 1000, 1000], \"short_description\": \"dark wooden desk with decorative gold trim\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"paper\", \"bbox\": [675, 0, 1000, 100], \"short_description\": \"white paper with text and logo\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          0,
+          110,
+          1000,
+          789
+        ],
+        "short_description": "white computer keyboard with visible keys and layout",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          110,
+          1000,
+          789
+        ],
+        "bbox_px": [
+          0.0,
+          53.0,
+          640.0,
+          380.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9565
+      },
+      {
+        "part_name": "desk",
+        "bbox": [
+          0,
+          789,
+          1000,
+          1000
+        ],
+        "short_description": "dark wooden desk with decorative gold trim",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          789,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          380.3,
+          640.0,
+          482.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0146
+      },
+      {
+        "part_name": "paper",
+        "bbox": [
+          675,
+          0,
+          1000,
+          100
+        ],
+        "short_description": "white paper with text and logo",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          675,
+          0,
+          1000,
+          100
+        ],
+        "bbox_px": [
+          432.0,
+          0.0,
+          640.0,
+          48.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0034
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          0,
+          110,
+          1000,
+          789
+        ],
+        "short_description": "white computer keyboard with visible keys and layout",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          110,
+          1000,
+          789
+        ],
+        "bbox_px": [
+          0.0,
+          53.0,
+          640.0,
+          380.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9565
+      },
+      {
+        "part_name": "desk",
+        "bbox": [
+          0,
+          789,
+          1000,
+          1000
+        ],
+        "short_description": "dark wooden desk with decorative gold trim",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          789,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          380.3,
+          640.0,
+          482.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0146
+      },
+      {
+        "part_name": "paper",
+        "bbox": [
+          675,
+          0,
+          1000,
+          100
+        ],
+        "short_description": "white paper with text and logo",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          675,
+          0,
+          1000,
+          100
+        ],
+        "bbox_px": [
+          432.0,
+          0.0,
+          640.0,
+          48.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0034
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:41:02.597017+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [],
+      "verified_catalog_ids": [
+        "ELEC-KEY",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "image_id": "00a36f96e31731c4",
+  "image_path": "data/distill/images/00a36f96e31731c4.jpg",
+  "split": "train",
+  "category_key": "CONT-BTL:Bottle",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm5.staticflickr.com/8207/8289365270_38b682a286_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:02.753990+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "catalog_id_mismatch_vs_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "laptop",
+      "bbox": [
+        146,
+        531,
+        374,
+        788
+      ],
+      "short_description": "white laptop with open screen",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        146,
+        531,
+        374,
+        788
+      ],
+      "bbox_px": [
+        140.2,
+        382.3,
+        359.0,
+        567.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "tablet",
+      "bbox": [
+        364,
+        581,
+        557,
+        798
+      ],
+      "short_description": "black tablet with open screen",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        364,
+        581,
+        557,
+        798
+      ],
+      "bbox_px": [
+        349.4,
+        418.3,
+        534.7,
+        574.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "computer monitor",
+      "bbox": [
+        331,
+        220,
+        711,
+        698
+      ],
+      "short_description": "large computer monitor with open webpage",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        331,
+        220,
+        711,
+        698
+      ],
+      "bbox_px": [
+        317.8,
+        158.4,
+        682.6,
+        502.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/00a36f96e31731c4.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"00a36f96e31731c4\", \"objects\": [{\"part_name\": \"laptop\", \"bbox\": [146, 531, 374, 788], \"short_description\": \"white laptop with open screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"tablet\", \"bbox\": [364, 581, 557, 798], \"short_description\": \"black tablet with open screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"computer monitor\", \"bbox\": [331, 220, 711, 698], \"short_description\": \"large computer monitor with open webpage\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "laptop",
+        "bbox": [
+          146,
+          531,
+          374,
+          788
+        ],
+        "short_description": "white laptop with open screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          146,
+          531,
+          374,
+          788
+        ],
+        "bbox_px": [
+          140.2,
+          382.3,
+          359.0,
+          567.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "tablet",
+        "bbox": [
+          364,
+          581,
+          557,
+          798
+        ],
+        "short_description": "black tablet with open screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          364,
+          581,
+          557,
+          798
+        ],
+        "bbox_px": [
+          349.4,
+          418.3,
+          534.7,
+          574.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "computer monitor",
+        "bbox": [
+          331,
+          220,
+          711,
+          698
+        ],
+        "short_description": "large computer monitor with open webpage",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          331,
+          220,
+          711,
+          698
+        ],
+        "bbox_px": [
+          317.8,
+          158.4,
+          682.6,
+          502.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "laptop",
+        "bbox": [
+          146,
+          531,
+          374,
+          788
+        ],
+        "short_description": "white laptop with open screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          146,
+          531,
+          374,
+          788
+        ],
+        "bbox_px": [
+          140.2,
+          382.3,
+          359.0,
+          567.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "tablet",
+        "bbox": [
+          364,
+          581,
+          557,
+          798
+        ],
+        "short_description": "black tablet with open screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          364,
+          581,
+          557,
+          798
+        ],
+        "bbox_px": [
+          349.4,
+          418.3,
+          534.7,
+          574.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "computer monitor",
+        "bbox": [
+          331,
+          220,
+          711,
+          698
+        ],
+        "short_description": "large computer monitor with open webpage",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          331,
+          220,
+          711,
+          698
+        ],
+        "bbox_px": [
+          317.8,
+          158.4,
+          682.6,
+          502.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:02.753990+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "catalog_id_mismatch_vs_source"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-PHN",
+        "ELEC-PHN",
+        "ELEC-HDP"
+      ]
+    }
+  ]
+}

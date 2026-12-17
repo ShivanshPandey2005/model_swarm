@@ -1,0 +1,244 @@
+{
+  "image_id": "808a6b0e7b762db5",
+  "image_path": "data/distill/images/808a6b0e7b762db5.jpg",
+  "split": "train",
+  "category_key": "ELEC-PHN:Mobile phone",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm6.staticflickr.com/21/33224451_ce9b4dc8ce_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:29:46.294761+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox_px": [
+        163.8,
+        30.7,
+        450.6,
+        480.0
+      ],
+      "short_description": "silver mobile phone with screen displaying calendar",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "Hand",
+      "bbox_px": [
+        186.2,
+        0.0,
+        303.4,
+        48.0
+      ],
+      "short_description": "finger of person holding phone",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/808a6b0e7b762db5.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"808a6b0e7b762db5\", \"objects\": [{\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [256, 64, 704, 1000], \"short_description\": \"silver mobile phone with screen displaying calendar\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Hand\", \"bbox\": [291, 0, 474, 100], \"short_description\": \"finger of person holding phone\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"Laptop\", \"bbox\": [291, 0, 474, 100], \"short_description\": \"part of person's hand holding phone\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          256,
+          64,
+          704,
+          1000
+        ],
+        "short_description": "silver mobile phone with screen displaying calendar",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          256,
+          64,
+          704,
+          1000
+        ],
+        "bbox_px": [
+          163.8,
+          30.7,
+          450.6,
+          480.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9806
+      },
+      {
+        "part_name": "Hand",
+        "bbox": [
+          291,
+          0,
+          474,
+          100
+        ],
+        "short_description": "finger of person holding phone",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          291,
+          0,
+          474,
+          100
+        ],
+        "bbox_px": [
+          186.2,
+          0.0,
+          303.4,
+          48.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0192
+      },
+      {
+        "part_name": "Laptop",
+        "bbox": [
+          291,
+          0,
+          474,
+          100
+        ],
+        "short_description": "part of person's hand holding phone",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          291,
+          0,
+          474,
+          100
+        ],
+        "bbox_px": [
+          186.2,
+          0.0,
+          303.4,
+          48.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0192
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          256,
+          64,
+          704,
+          1000
+        ],
+        "short_description": "silver mobile phone with screen displaying calendar",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          256,
+          64,
+          704,
+          1000
+        ],
+        "bbox_px": [
+          163.8,
+          30.7,
+          450.6,
+          480.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9806
+      },
+      {
+        "part_name": "Hand",
+        "bbox": [
+          291,
+          0,
+          474,
+          100
+        ],
+        "short_description": "finger of person holding phone",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          291,
+          0,
+          474,
+          100
+        ],
+        "bbox_px": [
+          186.2,
+          0.0,
+          303.4,
+          48.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0192
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "Laptop",
+        "bbox": [
+          291,
+          0,
+          474,
+          100
+        ],
+        "short_description": "part of person's hand holding phone",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          291,
+          0,
+          474,
+          100
+        ],
+        "bbox_px": [
+          186.2,
+          0.0,
+          303.4,
+          48.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0192,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "Hand",
+          "parent_bbox_px": [
+            186.2,
+            0.0,
+            303.4,
+            48.0
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:29:46.294761+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-PHN",
+        "unknown"
+      ]
+    }
+  ]
+}

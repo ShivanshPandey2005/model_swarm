@@ -1,0 +1,285 @@
+{
+  "image_id": "f286d9d21ea84aac",
+  "image_path": "data/distill/images/f286d9d21ea84aac.jpg",
+  "split": "train",
+  "category_key": "unknown:Camera",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c5.staticflickr.com/8/7444/9193062185_939c9998da_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:40:50.380730+00:00",
+  "notes": "",
+  "audit_flags_at_review": [],
+  "verified_objects": [
+    {
+      "part_name": "camera",
+      "bbox": [
+        0,
+        134,
+        1000,
+        1000
+      ],
+      "short_description": "black camera with lens and flash",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        134,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        82.0,
+        612.0,
+        612.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4155
+    },
+    {
+      "part_name": "camera",
+      "bbox": [
+        500,
+        181,
+        1000,
+        666
+      ],
+      "short_description": "black camera with lens and flash",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        500,
+        181,
+        1000,
+        666
+      ],
+      "bbox_px": [
+        306.0,
+        110.8,
+        612.0,
+        407.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9788
+    },
+    {
+      "part_name": "camera",
+      "bbox": [
+        0,
+        342,
+        500,
+        1000
+      ],
+      "short_description": "black camera with lens and flash",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        342,
+        500,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        209.3,
+        306.0,
+        612.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9143
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/f286d9d21ea84aac.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"f286d9d21ea84aac\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [0, 134, 1000, 1000], \"short_description\": \"black camera with lens and flash\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"camera\", \"bbox\": [500, 181, 1000, 666], \"short_description\": \"black camera with lens and flash\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"camera\", \"bbox\": [0, 342, 500, 1000], \"short_description\": \"black camera with lens and flash\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "camera",
+        "bbox": [
+          0,
+          134,
+          1000,
+          1000
+        ],
+        "short_description": "black camera with lens and flash",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          134,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          82.0,
+          612.0,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.4155
+      },
+      {
+        "part_name": "camera",
+        "bbox": [
+          500,
+          181,
+          1000,
+          666
+        ],
+        "short_description": "black camera with lens and flash",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          500,
+          181,
+          1000,
+          666
+        ],
+        "bbox_px": [
+          306.0,
+          110.8,
+          612.0,
+          407.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9788
+      },
+      {
+        "part_name": "camera",
+        "bbox": [
+          0,
+          342,
+          500,
+          1000
+        ],
+        "short_description": "black camera with lens and flash",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          342,
+          500,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          209.3,
+          306.0,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9143
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "camera",
+        "bbox": [
+          0,
+          134,
+          1000,
+          1000
+        ],
+        "short_description": "black camera with lens and flash",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          134,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          82.0,
+          612.0,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.4155
+      },
+      {
+        "part_name": "camera",
+        "bbox": [
+          500,
+          181,
+          1000,
+          666
+        ],
+        "short_description": "black camera with lens and flash",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          500,
+          181,
+          1000,
+          666
+        ],
+        "bbox_px": [
+          306.0,
+          110.8,
+          612.0,
+          407.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9788
+      },
+      {
+        "part_name": "camera",
+        "bbox": [
+          0,
+          342,
+          500,
+          1000
+        ],
+        "short_description": "black camera with lens and flash",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          342,
+          500,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          209.3,
+          306.0,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9143
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:40:50.380730+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

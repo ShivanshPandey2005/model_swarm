@@ -1,0 +1,240 @@
+{
+  "image_id": "891eb3db70a678e8",
+  "image_path": "data/distill/images/891eb3db70a678e8.jpg",
+  "split": "train",
+  "category_key": "EQP-LMP:Lamp",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c1.staticflickr.com/4/3075/2731425009_a963e0f449_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:41:05.874844+00:00",
+  "notes": "",
+  "audit_flags_at_review": [],
+  "verified_objects": [
+    {
+      "part_name": "Lamp",
+      "bbox_px": [
+        59.1,
+        45.1,
+        575.2,
+        836.2
+      ],
+      "short_description": "decorative lamp with floral lampshade and brass base",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "Book",
+      "bbox_px": [
+        336.0,
+        478.1,
+        672.0,
+        759.4
+      ],
+      "short_description": "book with text and cover featuring a person's face",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "Eyeglasses",
+      "bbox_px": [
+        96.8,
+        792.0,
+        291.6,
+        959.0
+      ],
+      "short_description": "glasses with brown frames and clear lenses",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/891eb3db70a678e8.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"891eb3db70a678e8\", \"objects\": [{\"part_name\": \"Lamp\", \"bbox\": [88, 47, 856, 871], \"short_description\": \"decorative lamp with floral lampshade and brass base\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.95}, {\"part_name\": \"Book\", \"bbox\": [500, 498, 1000, 791], \"short_description\": \"book with text and cover featuring a person's face\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"Eyeglasses\", \"bbox\": [144, 825, 434, 999], \"short_description\": \"glasses with brown frames and clear lenses\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "Lamp",
+        "bbox": [
+          88,
+          47,
+          856,
+          871
+        ],
+        "short_description": "decorative lamp with floral lampshade and brass base",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          88,
+          47,
+          856,
+          871
+        ],
+        "bbox_px": [
+          59.1,
+          45.1,
+          575.2,
+          836.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9707
+      },
+      {
+        "part_name": "Book",
+        "bbox": [
+          500,
+          498,
+          1000,
+          791
+        ],
+        "short_description": "book with text and cover featuring a person's face",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          500,
+          498,
+          1000,
+          791
+        ],
+        "bbox_px": [
+          336.0,
+          478.1,
+          672.0,
+          759.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1521
+      },
+      {
+        "part_name": "Eyeglasses",
+        "bbox": [
+          144,
+          825,
+          434,
+          999
+        ],
+        "short_description": "glasses with brown frames and clear lenses",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          144,
+          825,
+          434,
+          999
+        ],
+        "bbox_px": [
+          96.8,
+          792.0,
+          291.6,
+          959.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0163
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Lamp",
+        "bbox": [
+          88,
+          47,
+          856,
+          871
+        ],
+        "short_description": "decorative lamp with floral lampshade and brass base",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          88,
+          47,
+          856,
+          871
+        ],
+        "bbox_px": [
+          59.1,
+          45.1,
+          575.2,
+          836.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9707
+      },
+      {
+        "part_name": "Book",
+        "bbox": [
+          500,
+          498,
+          1000,
+          791
+        ],
+        "short_description": "book with text and cover featuring a person's face",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          500,
+          498,
+          1000,
+          791
+        ],
+        "bbox_px": [
+          336.0,
+          478.1,
+          672.0,
+          759.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1521
+      },
+      {
+        "part_name": "Eyeglasses",
+        "bbox": [
+          144,
+          825,
+          434,
+          999
+        ],
+        "short_description": "glasses with brown frames and clear lenses",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          144,
+          825,
+          434,
+          999
+        ],
+        "bbox_px": [
+          96.8,
+          792.0,
+          291.6,
+          959.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0163
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:41:05.874844+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [],
+      "verified_catalog_ids": [
+        "EQP-LMP",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

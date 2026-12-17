@@ -1,0 +1,240 @@
+{
+  "image_id": "90cb3140198a4085",
+  "image_path": "data/distill/images/90cb3140198a4085.jpg",
+  "split": "train",
+  "category_key": "EQP-LMP:Lamp",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm6.staticflickr.com/360/19543938695_c2e1d11818_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:41:07.967063+00:00",
+  "notes": "",
+  "audit_flags_at_review": [],
+  "verified_objects": [
+    {
+      "part_name": "Lamp",
+      "bbox_px": [
+        307.2,
+        39.4,
+        678.7,
+        863.0
+      ],
+      "short_description": "decorative lamp with floral patterned shade",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "Scissors",
+      "bbox_px": [
+        736.3,
+        673.0,
+        822.7,
+        769.0
+      ],
+      "short_description": "green-handled scissors in a cup",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "Cup",
+      "bbox_px": [
+        672.0,
+        759.4,
+        797.8,
+        928.3
+      ],
+      "short_description": "white cup holding pens and scissors",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/90cb3140198a4085.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"90cb3140198a4085\", \"objects\": [{\"part_name\": \"Lamp\", \"bbox\": [320, 41, 707, 899], \"short_description\": \"decorative lamp with floral patterned shade\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.95}, {\"part_name\": \"Scissors\", \"bbox\": [767, 701, 857, 801], \"short_description\": \"green-handled scissors in a cup\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"Cup\", \"bbox\": [700, 791, 831, 967], \"short_description\": \"white cup holding pens and scissors\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "Lamp",
+        "bbox": [
+          320,
+          41,
+          707,
+          899
+        ],
+        "short_description": "decorative lamp with floral patterned shade",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          320,
+          41,
+          707,
+          899
+        ],
+        "bbox_px": [
+          307.2,
+          39.4,
+          678.7,
+          863.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9836
+      },
+      {
+        "part_name": "Scissors",
+        "bbox": [
+          767,
+          701,
+          857,
+          801
+        ],
+        "short_description": "green-handled scissors in a cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          767,
+          701,
+          857,
+          801
+        ],
+        "bbox_px": [
+          736.3,
+          673.0,
+          822.7,
+          769.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "Cup",
+        "bbox": [
+          700,
+          791,
+          831,
+          967
+        ],
+        "short_description": "white cup holding pens and scissors",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          700,
+          791,
+          831,
+          967
+        ],
+        "bbox_px": [
+          672.0,
+          759.4,
+          797.8,
+          928.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0021
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Lamp",
+        "bbox": [
+          320,
+          41,
+          707,
+          899
+        ],
+        "short_description": "decorative lamp with floral patterned shade",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          320,
+          41,
+          707,
+          899
+        ],
+        "bbox_px": [
+          307.2,
+          39.4,
+          678.7,
+          863.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9836
+      },
+      {
+        "part_name": "Scissors",
+        "bbox": [
+          767,
+          701,
+          857,
+          801
+        ],
+        "short_description": "green-handled scissors in a cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          767,
+          701,
+          857,
+          801
+        ],
+        "bbox_px": [
+          736.3,
+          673.0,
+          822.7,
+          769.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "Cup",
+        "bbox": [
+          700,
+          791,
+          831,
+          967
+        ],
+        "short_description": "white cup holding pens and scissors",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          700,
+          791,
+          831,
+          967
+        ],
+        "bbox_px": [
+          672.0,
+          759.4,
+          797.8,
+          928.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0021
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:41:07.967063+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [],
+      "verified_catalog_ids": [
+        "EQP-LMP",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "image_id": "5c3b156a7de138d8",
+  "image_path": "data/distill/images/5c3b156a7de138d8.jpg",
+  "split": "train",
+  "category_key": "ELEC-PHN:Mobile phone",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c1.staticflickr.com/9/8143/7162065292_caf059f0d8_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:37:50.747299+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Mobile phone",
+      "bbox_px": [
+        17.0,
+        10.2,
+        76.1,
+        491.9
+      ],
+      "short_description": "Samsung touchscreen mobile phone view",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Mobile phone",
+      "bbox_px": [
+        81.3,
+        11.5,
+        329.3,
+        493.2
+      ],
+      "short_description": "Samsung touchscreen mobile phone view",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Mobile phone",
+      "bbox_px": [
+        333.5,
+        9.7,
+        585.3,
+        492.7
+      ],
+      "short_description": "Samsung touchscreen mobile phone view",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/5c3b156a7de138d8.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"5c3b156a7de138d8\", \"objects\": [{\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [146, 19, 579, 975], \"short_description\": \"black smartphone with a screen displaying a clock and music app\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [579, 19, 1000, 975], \"short_description\": \"black back cover of a mobile phone with a camera and flash\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Battery\", \"bbox\": [411, 199, 461, 248], \"short_description\": \"battery icon on the phone screen\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          146,
+          19,
+          579,
+          975
+        ],
+        "short_description": "black smartphone with a screen displaying a clock and music app",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          146,
+          19,
+          579,
+          975
+        ],
+        "bbox_px": [
+          87.6,
+          9.6,
+          347.4,
+          490.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8999
+      },
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          579,
+          19,
+          1000,
+          975
+        ],
+        "short_description": "black back cover of a mobile phone with a camera and flash",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          579,
+          19,
+          1000,
+          975
+        ],
+        "bbox_px": [
+          347.4,
+          9.6,
+          600.0,
+          490.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8885
+      },
+      {
+        "part_name": "Battery",
+        "bbox": [
+          411,
+          199,
+          461,
+          248
+        ],
+        "short_description": "battery icon on the phone screen",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          411,
+          199,
+          461,
+          248
+        ],
+        "bbox_px": [
+          246.6,
+          100.1,
+          276.6,
+          124.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0062
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          146,
+          19,
+          579,
+          975
+        ],
+        "short_description": "black smartphone with a screen displaying a clock and music app",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          146,
+          19,
+          579,
+          975
+        ],
+        "bbox_px": [
+          87.6,
+          9.6,
+          347.4,
+          490.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8999
+      },
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          579,
+          19,
+          1000,
+          975
+        ],
+        "short_description": "black back cover of a mobile phone with a camera and flash",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          579,
+          19,
+          1000,
+          975
+        ],
+        "bbox_px": [
+          347.4,
+          9.6,
+          600.0,
+          490.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8885
+      },
+      {
+        "part_name": "Battery",
+        "bbox": [
+          411,
+          199,
+          461,
+          248
+        ],
+        "short_description": "battery icon on the phone screen",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          411,
+          199,
+          461,
+          248
+        ],
+        "bbox_px": [
+          246.6,
+          100.1,
+          276.6,
+          124.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0062
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Mobile phone (handheld_device)",
+        "kept_catalog_id": "ELEC-PHN",
+        "other_part_name": "Battery",
+        "other_catalog_id": "unknown",
+        "iou": 0.0059,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:37:50.747299+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-PHN",
+        "ELEC-PHN",
+        "ELEC-PHN"
+      ]
+    }
+  ]
+}

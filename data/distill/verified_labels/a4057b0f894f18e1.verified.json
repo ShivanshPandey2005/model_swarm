@@ -1,0 +1,255 @@
+{
+  "image_id": "a4057b0f894f18e1",
+  "image_path": "data/distill/images/a4057b0f894f18e1.jpg",
+  "split": "train",
+  "category_key": "STAT-PEN:Pen",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm2.staticflickr.com/8180/7892594740_e092ed1a42_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:36:10.250545+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "pen",
+      "bbox_px": [
+        268.8,
+        49.8,
+        330.6,
+        540.6
+      ],
+      "short_description": "black and silver pen with decorative cap",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/a4057b0f894f18e1.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"a4057b0f894f18e1\", \"objects\": [{\"part_name\": \"pen\", \"bbox\": [448, 83, 551, 901], \"short_description\": \"black and silver pen with decorative cap\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}, {\"part_name\": \"pen\", \"bbox\": [448, 83, 551, 901], \"short_description\": \"black and silver pen with decorative cap\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}, {\"part_name\": \"pen\", \"bbox\": [448, 83, 551, 901], \"short_description\": \"black and silver pen with decorative cap\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "pen",
+        "bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "short_description": "black and silver pen with decorative cap",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "bbox_px": [
+          268.8,
+          49.8,
+          330.6,
+          540.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8477
+      },
+      {
+        "part_name": "pen",
+        "bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "short_description": "black and silver pen with decorative cap",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "bbox_px": [
+          268.8,
+          49.8,
+          330.6,
+          540.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8477
+      },
+      {
+        "part_name": "pen",
+        "bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "short_description": "black and silver pen with decorative cap",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "bbox_px": [
+          268.8,
+          49.8,
+          330.6,
+          540.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8477
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "pen",
+        "bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "short_description": "black and silver pen with decorative cap",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "bbox_px": [
+          268.8,
+          49.8,
+          330.6,
+          540.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8477
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "pen",
+        "bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "short_description": "black and silver pen with decorative cap",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "bbox_px": [
+          268.8,
+          49.8,
+          330.6,
+          540.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8477,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "pen",
+          "parent_bbox_px": [
+            268.8,
+            49.8,
+            330.6,
+            540.6
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "pen",
+        "bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "short_description": "black and silver pen with decorative cap",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          448,
+          83,
+          551,
+          901
+        ],
+        "bbox_px": [
+          268.8,
+          49.8,
+          330.6,
+          540.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8477,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "pen",
+          "parent_bbox_px": [
+            268.8,
+            49.8,
+            330.6,
+            540.6
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:36:10.105242+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "STAT-PEN"
+      ]
+    },
+    {
+      "timestamp": "2026-12-17T16:36:10.250545+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "STAT-PEN"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,310 @@
+{
+  "image_id": "4e7f4119d1e0c7ca",
+  "image_path": "data/distill/images/4e7f4119d1e0c7ca.jpg",
+  "split": "train",
+  "category_key": "IND-WHL:Wheel",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c3.staticflickr.com/8/7330/16363583091_96c1964ca2_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:34:24.527395+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "top1_differs_from_source_target"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        176,
+        343,
+        834,
+        940
+      ],
+      "short_description": "white sports car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        176,
+        343,
+        834,
+        940
+      ],
+      "bbox_px": [
+        112.6,
+        137.2,
+        533.8,
+        376.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0933
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        379,
+        564,
+        521,
+        898
+      ],
+      "short_description": "black and silver wheel with yellow brake calipers",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        379,
+        564,
+        521,
+        898
+      ],
+      "bbox_px": [
+        242.6,
+        225.6,
+        333.4,
+        359.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7316
+    },
+    {
+      "part_name": "tire",
+      "bbox": [
+        176,
+        564,
+        300,
+        781
+      ],
+      "short_description": "black tire on a car",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.96,
+      "raw_bbox": [
+        176,
+        564,
+        300,
+        781
+      ],
+      "bbox_px": [
+        112.6,
+        225.6,
+        192.0,
+        312.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/4e7f4119d1e0c7ca.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"4e7f4119d1e0c7ca\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [176, 343, 834, 940], \"short_description\": \"white sports car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [379, 564, 521, 898], \"short_description\": \"black and silver wheel with yellow brake calipers\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"tire\", \"bbox\": [176, 564, 300, 781], \"short_description\": \"black tire on a car\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          176,
+          343,
+          834,
+          940
+        ],
+        "short_description": "white sports car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          176,
+          343,
+          834,
+          940
+        ],
+        "bbox_px": [
+          112.6,
+          137.2,
+          533.8,
+          376.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0933
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          379,
+          564,
+          521,
+          898
+        ],
+        "short_description": "black and silver wheel with yellow brake calipers",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          379,
+          564,
+          521,
+          898
+        ],
+        "bbox_px": [
+          242.6,
+          225.6,
+          333.4,
+          359.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7316
+      },
+      {
+        "part_name": "tire",
+        "bbox": [
+          176,
+          564,
+          300,
+          781
+        ],
+        "short_description": "black tire on a car",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.96,
+        "raw_bbox": [
+          176,
+          564,
+          300,
+          781
+        ],
+        "bbox_px": [
+          112.6,
+          225.6,
+          192.0,
+          312.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          176,
+          343,
+          834,
+          940
+        ],
+        "short_description": "white sports car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          176,
+          343,
+          834,
+          940
+        ],
+        "bbox_px": [
+          112.6,
+          137.2,
+          533.8,
+          376.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0933
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          379,
+          564,
+          521,
+          898
+        ],
+        "short_description": "black and silver wheel with yellow brake calipers",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          379,
+          564,
+          521,
+          898
+        ],
+        "bbox_px": [
+          242.6,
+          225.6,
+          333.4,
+          359.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7316
+      },
+      {
+        "part_name": "tire",
+        "bbox": [
+          176,
+          564,
+          300,
+          781
+        ],
+        "short_description": "black tire on a car",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.96,
+        "raw_bbox": [
+          176,
+          564,
+          300,
+          781
+        ],
+        "bbox_px": [
+          112.6,
+          225.6,
+          192.0,
+          312.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.1206,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "tire",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0685,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:34:24.527395+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "top1_differs_from_source_target"
+      ],
+      "verified_catalog_ids": [
+        "IND-AUT",
+        "IND-WHL",
+        "IND-WHL"
+      ]
+    }
+  ]
+}

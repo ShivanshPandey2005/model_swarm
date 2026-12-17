@@ -1,0 +1,254 @@
+{
+  "image_id": "ed4fcc1defe53f54",
+  "image_path": "data/distill/images/ed4fcc1defe53f54.jpg",
+  "split": "train",
+  "category_key": "ELEC-KEY:Computer keyboard",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm5.staticflickr.com/5512/10796440786_c737114e75_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:37:47.667589+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox_px": [
+        121.0,
+        133.1,
+        432.5,
+        219.5
+      ],
+      "short_description": "black computer keyboard on a table",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "table",
+      "bbox_px": [
+        0.0,
+        115.8,
+        480.0,
+        640.0
+      ],
+      "short_description": "dark wooden table with a keyboard and mouse",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    },
+    {
+      "part_name": "monitor",
+      "bbox_px": [
+        0.0,
+        0.0,
+        261.1,
+        141.4
+      ],
+      "short_description": "black monitor on a desk",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/ed4fcc1defe53f54.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"ed4fcc1defe53f54\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [252, 208, 901, 343], \"short_description\": \"black computer keyboard on a table\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"table\", \"bbox\": [0, 181, 1000, 1000], \"short_description\": \"dark wooden table with a keyboard and mouse\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"monitor\", \"bbox\": [0, 0, 544, 221], \"short_description\": \"black monitor on a desk\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          252,
+          208,
+          901,
+          343
+        ],
+        "short_description": "black computer keyboard on a table",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          252,
+          208,
+          901,
+          343
+        ],
+        "bbox_px": [
+          121.0,
+          133.1,
+          432.5,
+          219.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9397
+      },
+      {
+        "part_name": "table",
+        "bbox": [
+          0,
+          181,
+          1000,
+          1000
+        ],
+        "short_description": "dark wooden table with a keyboard and mouse",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          181,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          115.8,
+          480.0,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1065
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          0,
+          0,
+          544,
+          221
+        ],
+        "short_description": "black monitor on a desk",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          0,
+          544,
+          221
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          261.1,
+          141.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0148
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          252,
+          208,
+          901,
+          343
+        ],
+        "short_description": "black computer keyboard on a table",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          252,
+          208,
+          901,
+          343
+        ],
+        "bbox_px": [
+          121.0,
+          133.1,
+          432.5,
+          219.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9397
+      },
+      {
+        "part_name": "table",
+        "bbox": [
+          0,
+          181,
+          1000,
+          1000
+        ],
+        "short_description": "dark wooden table with a keyboard and mouse",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          181,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          115.8,
+          480.0,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1065
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          0,
+          0,
+          544,
+          221
+        ],
+        "short_description": "black monitor on a desk",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          0,
+          544,
+          221
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          261.1,
+          141.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0148
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "table",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "computer keyboard",
+        "other_catalog_id": "ELEC-KEY",
+        "iou": 0.107,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:37:47.667589+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-KEY",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

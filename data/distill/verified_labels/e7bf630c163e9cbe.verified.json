@@ -1,0 +1,289 @@
+{
+  "image_id": "e7bf630c163e9cbe",
+  "image_path": "data/distill/images/e7bf630c163e9cbe.jpg",
+  "split": "train",
+  "category_key": "STAT-PEN:Pen",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c7.staticflickr.com/8/7288/16731670197_e0681d1b36_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:08.845182+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "top1_differs_from_source_target"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "wooden mouse",
+      "bbox": [
+        79,
+        398,
+        888,
+        891
+      ],
+      "short_description": "wooden computer mouse with natural grain pattern",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        79,
+        398,
+        888,
+        891
+      ],
+      "bbox_px": [
+        50.6,
+        254.7,
+        568.3,
+        570.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "pen",
+      "bbox": [
+        596,
+        238,
+        1000,
+        375
+      ],
+      "short_description": "black pen with gold band",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.97,
+      "raw_bbox": [
+        596,
+        238,
+        1000,
+        375
+      ],
+      "bbox_px": [
+        381.4,
+        152.3,
+        640.0,
+        240.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9328
+    },
+    {
+      "part_name": "paper house",
+      "bbox": [
+        166,
+        0,
+        484,
+        334
+      ],
+      "short_description": "small green paper house with door and label",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        166,
+        0,
+        484,
+        334
+      ],
+      "bbox_px": [
+        106.2,
+        0.0,
+        309.8,
+        213.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/e7bf630c163e9cbe.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"e7bf630c163e9cbe\", \"objects\": [{\"part_name\": \"wooden mouse\", \"bbox\": [79, 398, 888, 891], \"short_description\": \"wooden computer mouse with natural grain pattern\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"pen\", \"bbox\": [596, 238, 1000, 375], \"short_description\": \"black pen with gold band\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.97}, {\"part_name\": \"paper house\", \"bbox\": [166, 0, 484, 334], \"short_description\": \"small green paper house with door and label\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "wooden mouse",
+        "bbox": [
+          79,
+          398,
+          888,
+          891
+        ],
+        "short_description": "wooden computer mouse with natural grain pattern",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          79,
+          398,
+          888,
+          891
+        ],
+        "bbox_px": [
+          50.6,
+          254.7,
+          568.3,
+          570.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "pen",
+        "bbox": [
+          596,
+          238,
+          1000,
+          375
+        ],
+        "short_description": "black pen with gold band",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.97,
+        "raw_bbox": [
+          596,
+          238,
+          1000,
+          375
+        ],
+        "bbox_px": [
+          381.4,
+          152.3,
+          640.0,
+          240.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9328
+      },
+      {
+        "part_name": "paper house",
+        "bbox": [
+          166,
+          0,
+          484,
+          334
+        ],
+        "short_description": "small green paper house with door and label",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          166,
+          0,
+          484,
+          334
+        ],
+        "bbox_px": [
+          106.2,
+          0.0,
+          309.8,
+          213.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "wooden mouse",
+        "bbox": [
+          79,
+          398,
+          888,
+          891
+        ],
+        "short_description": "wooden computer mouse with natural grain pattern",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          79,
+          398,
+          888,
+          891
+        ],
+        "bbox_px": [
+          50.6,
+          254.7,
+          568.3,
+          570.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "pen",
+        "bbox": [
+          596,
+          238,
+          1000,
+          375
+        ],
+        "short_description": "black pen with gold band",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.97,
+        "raw_bbox": [
+          596,
+          238,
+          1000,
+          375
+        ],
+        "bbox_px": [
+          381.4,
+          152.3,
+          640.0,
+          240.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9328
+      },
+      {
+        "part_name": "paper house",
+        "bbox": [
+          166,
+          0,
+          484,
+          334
+        ],
+        "short_description": "small green paper house with door and label",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          166,
+          0,
+          484,
+          334
+        ],
+        "bbox_px": [
+          106.2,
+          0.0,
+          309.8,
+          213.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:08.845182+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "top1_differs_from_source_target"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-PHN",
+        "STAT-PEN",
+        "unknown"
+      ]
+    }
+  ]
+}

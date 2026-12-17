@@ -1,0 +1,243 @@
+{
+  "image_id": "de2cc2501157a173",
+  "image_path": "data/distill/images/de2cc2501157a173.jpg",
+  "split": "train",
+  "category_key": "ELEC-PHN:Mobile phone",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm4.staticflickr.com/5174/5405954178_eac4a38134_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:47.724276+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "mobile phone",
+      "bbox_px": [
+        178.7,
+        28.5,
+        432.3,
+        479.3
+      ],
+      "short_description": "car-mounted mobile phone displaying GPS navigation",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/de2cc2501157a173.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"de2cc2501157a173\", \"objects\": [{\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [296, 70, 674, 996], \"short_description\": \"black mobile phone with navigation screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Workshop equipment\", \"bbox\": [203, 70, 674, 996], \"short_description\": \"black handheld device with navigation screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Workshop equipment\", \"bbox\": [203, 70, 674, 996], \"short_description\": \"black handheld device with navigation screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          296,
+          70,
+          674,
+          996
+        ],
+        "short_description": "black mobile phone with navigation screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          296,
+          70,
+          674,
+          996
+        ],
+        "bbox_px": [
+          189.4,
+          33.6,
+          431.4,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9409
+      },
+      {
+        "part_name": "Workshop equipment",
+        "bbox": [
+          203,
+          70,
+          674,
+          996
+        ],
+        "short_description": "black handheld device with navigation screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          203,
+          70,
+          674,
+          996
+        ],
+        "bbox_px": [
+          129.9,
+          33.6,
+          431.4,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8258
+      },
+      {
+        "part_name": "Workshop equipment",
+        "bbox": [
+          203,
+          70,
+          674,
+          996
+        ],
+        "short_description": "black handheld device with navigation screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          203,
+          70,
+          674,
+          996
+        ],
+        "bbox_px": [
+          129.9,
+          33.6,
+          431.4,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8258
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Workshop equipment",
+        "bbox": [
+          203,
+          70,
+          674,
+          996
+        ],
+        "short_description": "black handheld device with navigation screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          203,
+          70,
+          674,
+          996
+        ],
+        "bbox_px": [
+          129.9,
+          33.6,
+          431.4,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8258
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "Workshop equipment",
+        "bbox": [
+          203,
+          70,
+          674,
+          996
+        ],
+        "short_description": "black handheld device with navigation screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          203,
+          70,
+          674,
+          996
+        ],
+        "bbox_px": [
+          129.9,
+          33.6,
+          431.4,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8258,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "Workshop equipment",
+          "parent_bbox_px": [
+            129.9,
+            33.6,
+            431.4,
+            478.1
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          296,
+          70,
+          674,
+          996
+        ],
+        "short_description": "black mobile phone with navigation screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          296,
+          70,
+          674,
+          996
+        ],
+        "bbox_px": [
+          189.4,
+          33.6,
+          431.4,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9409,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "Workshop equipment",
+          "parent_bbox_px": [
+            129.9,
+            33.6,
+            431.4,
+            478.1
+          ],
+          "iou": 0.8027,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:47.724276+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-PHN"
+      ]
+    }
+  ]
+}

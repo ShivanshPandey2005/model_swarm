@@ -1,0 +1,254 @@
+{
+  "image_id": "f44cdd2942011550",
+  "image_path": "data/distill/images/f44cdd2942011550.jpg",
+  "split": "test",
+  "category_key": "STAT-PEN:Pen",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm1.staticflickr.com/5337/8883004354_b0a6db50db_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:38:06.283379+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "pen",
+      "bbox_px": [
+        222.8,
+        80.2,
+        574.1,
+        612.0
+      ],
+      "short_description": "black pen with blue tip",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "clip",
+      "bbox_px": [
+        61.8,
+        23.3,
+        126.1,
+        224.6
+      ],
+      "short_description": "metallic paper clip",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    },
+    {
+      "part_name": "paper",
+      "bbox_px": [
+        0.0,
+        14.7,
+        612.0,
+        612.0
+      ],
+      "short_description": "white paper with IDG logo",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/f44cdd2942011550.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"f44cdd2942011550\", \"objects\": [{\"part_name\": \"pen\", \"bbox\": [364, 131, 938, 1000], \"short_description\": \"black pen with blue tip\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}, {\"part_name\": \"clip\", \"bbox\": [101, 38, 206, 367], \"short_description\": \"metallic paper clip\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"paper\", \"bbox\": [0, 24, 1000, 1000], \"short_description\": \"white paper with IDG logo\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "pen",
+        "bbox": [
+          364,
+          131,
+          938,
+          1000
+        ],
+        "short_description": "black pen with blue tip",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          364,
+          131,
+          938,
+          1000
+        ],
+        "bbox_px": [
+          222.8,
+          80.2,
+          574.1,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9903
+      },
+      {
+        "part_name": "clip",
+        "bbox": [
+          101,
+          38,
+          206,
+          367
+        ],
+        "short_description": "metallic paper clip",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          101,
+          38,
+          206,
+          367
+        ],
+        "bbox_px": [
+          61.8,
+          23.3,
+          126.1,
+          224.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "paper",
+        "bbox": [
+          0,
+          24,
+          1000,
+          1000
+        ],
+        "short_description": "white paper with IDG logo",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          24,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          14.7,
+          612.0,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5123
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "pen",
+        "bbox": [
+          364,
+          131,
+          938,
+          1000
+        ],
+        "short_description": "black pen with blue tip",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          364,
+          131,
+          938,
+          1000
+        ],
+        "bbox_px": [
+          222.8,
+          80.2,
+          574.1,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9903
+      },
+      {
+        "part_name": "clip",
+        "bbox": [
+          101,
+          38,
+          206,
+          367
+        ],
+        "short_description": "metallic paper clip",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          101,
+          38,
+          206,
+          367
+        ],
+        "bbox_px": [
+          61.8,
+          23.3,
+          126.1,
+          224.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "paper",
+        "bbox": [
+          0,
+          24,
+          1000,
+          1000
+        ],
+        "short_description": "white paper with IDG logo",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          24,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          14.7,
+          612.0,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5123
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "paper",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "pen",
+        "other_catalog_id": "STAT-PEN",
+        "iou": 0.5111,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:38:06.283379+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "STAT-PEN",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "image_id": "702dc4764e530967",
+  "image_path": "data/distill/images/702dc4764e530967.jpg",
+  "split": "train",
+  "category_key": "STAT-PEN:Pen",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm8.staticflickr.com/8126/8675692858_ac9a2e8c99_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:38:09.679950+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Gel Ink Refill",
+      "bbox_px": [
+        118.1,
+        250.6,
+        288.7,
+        889.9
+      ],
+      "short_description": "Cross Gel Ink Refill",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Pen",
+      "bbox_px": [
+        425.5,
+        269.8,
+        720.0,
+        865.0
+      ],
+      "short_description": "silver and black pen",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Packaging",
+      "bbox_px": [
+        0.0,
+        0.0,
+        605.5,
+        960.0
+      ],
+      "short_description": "flat cardboard blister hang-card",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/702dc4764e530967.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"702dc4764e530967\", \"objects\": [{\"part_name\": \"Gel Ink Refill\", \"bbox\": [164, 261, 401, 927], \"short_description\": \"black gel ink refill in packaging\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.95}, {\"part_name\": \"Pen\", \"bbox\": [591, 281, 1000, 901], \"short_description\": \"pen with black and silver body\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.95}, {\"part_name\": \"Packaging\", \"bbox\": [0, 0, 841, 1000], \"short_description\": \"pen refill packaging with cross brand\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "Gel Ink Refill",
+        "bbox": [
+          164,
+          261,
+          401,
+          927
+        ],
+        "short_description": "black gel ink refill in packaging",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          164,
+          261,
+          401,
+          927
+        ],
+        "bbox_px": [
+          118.1,
+          250.6,
+          288.7,
+          889.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8001
+      },
+      {
+        "part_name": "Pen",
+        "bbox": [
+          591,
+          281,
+          1000,
+          901
+        ],
+        "short_description": "pen with black and silver body",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          591,
+          281,
+          1000,
+          901
+        ],
+        "bbox_px": [
+          425.5,
+          269.8,
+          720.0,
+          865.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9851
+      },
+      {
+        "part_name": "Packaging",
+        "bbox": [
+          0,
+          0,
+          841,
+          1000
+        ],
+        "short_description": "pen refill packaging with cross brand",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          0,
+          841,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          605.5,
+          960.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1672
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Gel Ink Refill",
+        "bbox": [
+          164,
+          261,
+          401,
+          927
+        ],
+        "short_description": "black gel ink refill in packaging",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          164,
+          261,
+          401,
+          927
+        ],
+        "bbox_px": [
+          118.1,
+          250.6,
+          288.7,
+          889.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8001
+      },
+      {
+        "part_name": "Pen",
+        "bbox": [
+          591,
+          281,
+          1000,
+          901
+        ],
+        "short_description": "pen with black and silver body",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          591,
+          281,
+          1000,
+          901
+        ],
+        "bbox_px": [
+          425.5,
+          269.8,
+          720.0,
+          865.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9851
+      },
+      {
+        "part_name": "Packaging",
+        "bbox": [
+          0,
+          0,
+          841,
+          1000
+        ],
+        "short_description": "pen refill packaging with cross brand",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          0,
+          841,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          605.5,
+          960.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1672
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Packaging",
+        "kept_catalog_id": "CONT-BOX",
+        "other_part_name": "Gel Ink Refill",
+        "other_catalog_id": "STAT-PEN",
+        "iou": 0.1876,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:38:09.679950+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "STAT-PEN",
+        "STAT-PEN",
+        "unknown"
+      ]
+    }
+  ]
+}

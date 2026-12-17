@@ -1,0 +1,244 @@
+{
+  "image_id": "1b6dc7e27f160fc5",
+  "image_path": "data/distill/images/1b6dc7e27f160fc5.jpg",
+  "split": "test",
+  "category_key": "PPE-HLM:Helmet",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm6.staticflickr.com/8264/8641750484_008a022164_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:37:11.456874+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "subpart_contained_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "helmet",
+      "bbox_px": [
+        128.6,
+        41.2,
+        855.4,
+        619.9
+      ],
+      "short_description": "white and black motorcycle helmet with clear visor",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "table",
+      "bbox_px": [
+        0.0,
+        413.4,
+        960.0,
+        642.4
+      ],
+      "short_description": "wooden table surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/1b6dc7e27f160fc5.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"1b6dc7e27f160fc5\", \"objects\": [{\"part_name\": \"helmet\", \"bbox\": [134, 64, 891, 964], \"short_description\": \"white and black motorcycle helmet with clear visor\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet mouthpiece\", \"bbox\": [577, 631, 891, 999], \"short_description\": \"black helmet mouthpiece\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"table\", \"bbox\": [0, 643, 1000, 999], \"short_description\": \"wooden table surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "helmet",
+        "bbox": [
+          134,
+          64,
+          891,
+          964
+        ],
+        "short_description": "white and black motorcycle helmet with clear visor",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          134,
+          64,
+          891,
+          964
+        ],
+        "bbox_px": [
+          128.6,
+          41.2,
+          855.4,
+          619.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9564
+      },
+      {
+        "part_name": "helmet mouthpiece",
+        "bbox": [
+          577,
+          631,
+          891,
+          999
+        ],
+        "short_description": "black helmet mouthpiece",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          577,
+          631,
+          891,
+          999
+        ],
+        "bbox_px": [
+          553.9,
+          405.7,
+          855.4,
+          642.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1594
+      },
+      {
+        "part_name": "table",
+        "bbox": [
+          0,
+          643,
+          1000,
+          999
+        ],
+        "short_description": "wooden table surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          643,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          413.4,
+          960.0,
+          642.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3341
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "helmet",
+        "bbox": [
+          134,
+          64,
+          891,
+          964
+        ],
+        "short_description": "white and black motorcycle helmet with clear visor",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          134,
+          64,
+          891,
+          964
+        ],
+        "bbox_px": [
+          128.6,
+          41.2,
+          855.4,
+          619.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9564
+      },
+      {
+        "part_name": "table",
+        "bbox": [
+          0,
+          643,
+          1000,
+          999
+        ],
+        "short_description": "wooden table surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          643,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          413.4,
+          960.0,
+          642.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3341
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "helmet mouthpiece",
+        "bbox": [
+          577,
+          631,
+          891,
+          999
+        ],
+        "short_description": "black helmet mouthpiece",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          577,
+          631,
+          891,
+          999
+        ],
+        "bbox_px": [
+          553.9,
+          405.7,
+          855.4,
+          642.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1594,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "helmet",
+          "parent_bbox_px": [
+            128.6,
+            41.2,
+            855.4,
+            619.9
+          ],
+          "iou": 0.1511,
+          "containment": 0.9049
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:37:11.456874+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "subpart_contained_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "PPE-HLM",
+        "unknown"
+      ]
+    }
+  ]
+}

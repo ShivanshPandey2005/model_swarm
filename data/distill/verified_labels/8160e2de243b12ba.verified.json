@@ -1,0 +1,243 @@
+{
+  "image_id": "8160e2de243b12ba",
+  "image_path": "data/distill/images/8160e2de243b12ba.jpg",
+  "split": "train",
+  "category_key": "PPE-BOT:Boot",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c3.staticflickr.com/8/7063/6845102289_6a43b4d09c_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:15.986338+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "low_confidence"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "boot",
+      "bbox_px": [
+        59.5,
+        44.0,
+        233.0,
+        466.0
+      ],
+      "short_description": "black leather boot with buckle straps and platform sole",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "boot",
+      "bbox_px": [
+        237.0,
+        55.5,
+        423.0,
+        466.0
+      ],
+      "short_description": "black leather boot with buckle straps and platform sole",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/8160e2de243b12ba.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"8160e2de243b12ba\", \"objects\": [{\"part_name\": \"boot\", \"bbox\": [119, 88, 466, 932], \"short_description\": \"black leather boot with buckle straps and platform sole\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"boot\", \"bbox\": [474, 111, 846, 932], \"short_description\": \"black leather boot with buckle straps and platform sole\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"unknown\", \"bbox\": [119, 88, 466, 932], \"short_description\": \"black leather boot with buckle straps and platform sole\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.02}]}",
+    "raw_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          119,
+          88,
+          466,
+          932
+        ],
+        "short_description": "black leather boot with buckle straps and platform sole",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          119,
+          88,
+          466,
+          932
+        ],
+        "bbox_px": [
+          59.5,
+          44.0,
+          233.0,
+          466.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9383
+      },
+      {
+        "part_name": "boot",
+        "bbox": [
+          474,
+          111,
+          846,
+          932
+        ],
+        "short_description": "black leather boot with buckle straps and platform sole",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          474,
+          111,
+          846,
+          932
+        ],
+        "bbox_px": [
+          237.0,
+          55.5,
+          423.0,
+          466.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9719
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          119,
+          88,
+          466,
+          932
+        ],
+        "short_description": "black leather boot with buckle straps and platform sole",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.02,
+        "raw_bbox": [
+          119,
+          88,
+          466,
+          932
+        ],
+        "bbox_px": [
+          59.5,
+          44.0,
+          233.0,
+          466.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9383
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          119,
+          88,
+          466,
+          932
+        ],
+        "short_description": "black leather boot with buckle straps and platform sole",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          119,
+          88,
+          466,
+          932
+        ],
+        "bbox_px": [
+          59.5,
+          44.0,
+          233.0,
+          466.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9383
+      },
+      {
+        "part_name": "boot",
+        "bbox": [
+          474,
+          111,
+          846,
+          932
+        ],
+        "short_description": "black leather boot with buckle straps and platform sole",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          474,
+          111,
+          846,
+          932
+        ],
+        "bbox_px": [
+          237.0,
+          55.5,
+          423.0,
+          466.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9719
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          119,
+          88,
+          466,
+          932
+        ],
+        "short_description": "black leather boot with buckle straps and platform sole",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.02,
+        "raw_bbox": [
+          119,
+          88,
+          466,
+          932
+        ],
+        "bbox_px": [
+          59.5,
+          44.0,
+          233.0,
+          466.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9383
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "boot",
+        "kept_catalog_id": "PPE-BOT",
+        "other_part_name": "unknown",
+        "other_catalog_id": "unknown",
+        "iou": 1.0,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:15.986338+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "low_confidence"
+      ],
+      "verified_catalog_ids": [
+        "PPE-BOT",
+        "PPE-BOT"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,252 @@
+{
+  "image_id": "614b2fa406f95777",
+  "image_path": "data/distill/images/614b2fa406f95777.jpg",
+  "split": "val",
+  "category_key": "IND-TIR:Tire",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm8.staticflickr.com/3674/19226795804_7623227f9e_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:33:04.506372+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "catalog_id_mismatch_vs_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Tire",
+      "bbox_px": [
+        20.9,
+        244.3,
+        95.0,
+        351.1
+      ],
+      "short_description": "car rubber tire",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Tire",
+      "bbox_px": [
+        238.6,
+        245.9,
+        325.8,
+        382.5
+      ],
+      "short_description": "car rubber tire",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/614b2fa406f95777.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"614b2fa406f95777\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [0, 161, 1000, 875], \"short_description\": \"red two-door sedan\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [521, 544, 711, 875], \"short_description\": \"silver multi-spoke tire with black rubber\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"wheel\", \"bbox\": [41, 571, 211, 811], \"short_description\": \"silver multi-spoke tire with black rubber\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          0,
+          161,
+          1000,
+          875
+        ],
+        "short_description": "red two-door sedan",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          161,
+          1000,
+          875
+        ],
+        "bbox_px": [
+          0.0,
+          70.2,
+          436.0,
+          381.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0871
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          521,
+          544,
+          711,
+          875
+        ],
+        "short_description": "silver multi-spoke tire with black rubber",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          521,
+          544,
+          711,
+          875
+        ],
+        "bbox_px": [
+          227.2,
+          237.2,
+          310.0,
+          381.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6829
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          41,
+          571,
+          211,
+          811
+        ],
+        "short_description": "silver multi-spoke tire with black rubber",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.96,
+        "raw_bbox": [
+          41,
+          571,
+          211,
+          811
+        ],
+        "bbox_px": [
+          17.9,
+          249.0,
+          92.0,
+          353.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8636
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          0,
+          161,
+          1000,
+          875
+        ],
+        "short_description": "red two-door sedan",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          161,
+          1000,
+          875
+        ],
+        "bbox_px": [
+          0.0,
+          70.2,
+          436.0,
+          381.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0871
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          521,
+          544,
+          711,
+          875
+        ],
+        "short_description": "silver multi-spoke tire with black rubber",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          521,
+          544,
+          711,
+          875
+        ],
+        "bbox_px": [
+          227.2,
+          237.2,
+          310.0,
+          381.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6829
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          41,
+          571,
+          211,
+          811
+        ],
+        "short_description": "silver multi-spoke tire with black rubber",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.96,
+        "raw_bbox": [
+          41,
+          571,
+          211,
+          811
+        ],
+        "bbox_px": [
+          17.9,
+          249.0,
+          92.0,
+          353.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8636
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.088,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0571,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:33:04.506372+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "catalog_id_mismatch_vs_source"
+      ],
+      "verified_catalog_ids": [
+        "IND-TIR",
+        "IND-TIR"
+      ]
+    }
+  ]
+}

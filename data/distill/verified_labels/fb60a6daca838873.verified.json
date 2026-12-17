@@ -1,0 +1,250 @@
+{
+  "image_id": "fb60a6daca838873",
+  "image_path": "data/distill/images/fb60a6daca838873.jpg",
+  "split": "val",
+  "category_key": "STAT-PEN:Pen",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm4.staticflickr.com/2900/14587212453_eb5a52f985_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:38:10.895428+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "pen",
+      "bbox_px": [
+        573.5,
+        300.1,
+        746.0,
+        467.8
+      ],
+      "short_description": "blue ballpoint pen held in hand",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "business model canvas",
+      "bbox_px": [
+        27.8,
+        68.4,
+        960.0,
+        638.4
+      ],
+      "short_description": "Business Model Canvas chart",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/fb60a6daca838873.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"fb60a6daca838873\", \"objects\": [{\"part_name\": \"pen\", \"bbox\": [594, 441, 774, 641], \"short_description\": \"blue pen\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}, {\"part_name\": \"business model canvas\", \"bbox\": [29, 107, 1000, 999], \"short_description\": \"white board with sections and sticky notes\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"hand\", \"bbox\": [600, 441, 774, 641], \"short_description\": \"person's hand holding a pen\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "pen",
+        "bbox": [
+          594,
+          441,
+          774,
+          641
+        ],
+        "short_description": "blue pen",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          594,
+          441,
+          774,
+          641
+        ],
+        "bbox_px": [
+          570.2,
+          281.8,
+          743.0,
+          409.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5719
+      },
+      {
+        "part_name": "business model canvas",
+        "bbox": [
+          29,
+          107,
+          1000,
+          999
+        ],
+        "short_description": "white board with sections and sticky notes",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          29,
+          107,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          27.8,
+          68.4,
+          960.0,
+          638.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0544
+      },
+      {
+        "part_name": "hand",
+        "bbox": [
+          600,
+          441,
+          774,
+          641
+        ],
+        "short_description": "person's hand holding a pen",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          600,
+          441,
+          774,
+          641
+        ],
+        "bbox_px": [
+          576.0,
+          281.8,
+          743.0,
+          409.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5717
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "pen",
+        "bbox": [
+          594,
+          441,
+          774,
+          641
+        ],
+        "short_description": "blue pen",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          594,
+          441,
+          774,
+          641
+        ],
+        "bbox_px": [
+          570.2,
+          281.8,
+          743.0,
+          409.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5719
+      },
+      {
+        "part_name": "business model canvas",
+        "bbox": [
+          29,
+          107,
+          1000,
+          999
+        ],
+        "short_description": "white board with sections and sticky notes",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          29,
+          107,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          27.8,
+          68.4,
+          960.0,
+          638.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0544
+      },
+      {
+        "part_name": "hand",
+        "bbox": [
+          600,
+          441,
+          774,
+          641
+        ],
+        "short_description": "person's hand holding a pen",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          600,
+          441,
+          774,
+          641
+        ],
+        "bbox_px": [
+          576.0,
+          281.8,
+          743.0,
+          409.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5717
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "business model canvas",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "pen",
+        "other_catalog_id": "STAT-PEN",
+        "iou": 0.0416,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "pen",
+        "kept_catalog_id": "STAT-PEN",
+        "other_part_name": "hand",
+        "other_catalog_id": "unknown",
+        "iou": 0.9664,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:38:10.895428+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "STAT-PEN",
+        "unknown"
+      ]
+    }
+  ]
+}

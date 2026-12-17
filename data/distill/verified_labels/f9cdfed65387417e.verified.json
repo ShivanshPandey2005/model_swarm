@@ -1,0 +1,271 @@
+{
+  "image_id": "f9cdfed65387417e",
+  "image_path": "data/distill/images/f9cdfed65387417e.jpg",
+  "split": "train",
+  "category_key": "unknown:Coffee cup",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c7.staticflickr.com/9/8455/8012119159_a5b7761dd3_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:34:40.837239+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "false_known_on_unknown_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "coffee mug",
+      "bbox_px": [
+        71.6,
+        63.0,
+        612.0,
+        569.8
+      ],
+      "short_description": "ceramic mug containing coffee beans",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "coffee beans",
+      "bbox_px": [
+        139.5,
+        284.0,
+        366.6,
+        415.5
+      ],
+      "short_description": "roasted coffee beans",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "dark container",
+      "bbox_px": [
+        0.0,
+        0.0,
+        222.8,
+        228.9
+      ],
+      "short_description": "dark ceramic vessel",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/f9cdfed65387417e.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"f9cdfed65387417e\", \"objects\": [{\"part_name\": \"coffee mug\", \"bbox\": [117, 103, 1000, 931], \"short_description\": \"brown and white coffee mug with coffee beans inside\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"coffee beans\", \"bbox\": [228, 464, 599, 679], \"short_description\": \"dark brown coffee beans in a mug\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"dark container\", \"bbox\": [0, 0, 364, 374], \"short_description\": \"dark cylindrical container, possibly a mug or cup\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "coffee mug",
+        "bbox": [
+          117,
+          103,
+          1000,
+          931
+        ],
+        "short_description": "brown and white coffee mug with coffee beans inside",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          117,
+          103,
+          1000,
+          931
+        ],
+        "bbox_px": [
+          71.6,
+          63.0,
+          612.0,
+          569.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9867
+      },
+      {
+        "part_name": "coffee beans",
+        "bbox": [
+          228,
+          464,
+          599,
+          679
+        ],
+        "short_description": "dark brown coffee beans in a mug",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          228,
+          464,
+          599,
+          679
+        ],
+        "bbox_px": [
+          139.5,
+          284.0,
+          366.6,
+          415.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1086
+      },
+      {
+        "part_name": "dark container",
+        "bbox": [
+          0,
+          0,
+          364,
+          374
+        ],
+        "short_description": "dark cylindrical container, possibly a mug or cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          0,
+          364,
+          374
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          222.8,
+          228.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0859
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "coffee mug",
+        "bbox": [
+          117,
+          103,
+          1000,
+          931
+        ],
+        "short_description": "brown and white coffee mug with coffee beans inside",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          117,
+          103,
+          1000,
+          931
+        ],
+        "bbox_px": [
+          71.6,
+          63.0,
+          612.0,
+          569.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9867
+      },
+      {
+        "part_name": "coffee beans",
+        "bbox": [
+          228,
+          464,
+          599,
+          679
+        ],
+        "short_description": "dark brown coffee beans in a mug",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          228,
+          464,
+          599,
+          679
+        ],
+        "bbox_px": [
+          139.5,
+          284.0,
+          366.6,
+          415.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1086
+      },
+      {
+        "part_name": "dark container",
+        "bbox": [
+          0,
+          0,
+          364,
+          374
+        ],
+        "short_description": "dark cylindrical container, possibly a mug or cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          0,
+          364,
+          374
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          222.8,
+          228.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0859
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "coffee mug",
+        "kept_catalog_id": "CONT-BTL",
+        "other_part_name": "coffee beans",
+        "other_catalog_id": "unknown",
+        "iou": 0.109,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:34:40.639806+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "false_known_on_unknown_source"
+      ],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    },
+    {
+      "timestamp": "2026-12-17T16:34:40.837239+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "false_known_on_unknown_source"
+      ],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

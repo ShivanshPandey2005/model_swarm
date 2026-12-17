@@ -1,0 +1,243 @@
+{
+  "image_id": "c55c4cc3caf27f42",
+  "image_path": "data/distill/images/c55c4cc3caf27f42.jpg",
+  "split": "train",
+  "category_key": "ELEC-PHN:Mobile phone",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm3.staticflickr.com/8324/8436271988_1d17fd893a_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:29:08.143812+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "low_confidence"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox_px": [
+        307.1,
+        72.7,
+        533.7,
+        548.9
+      ],
+      "short_description": "black mobile phone displaying text and font selection",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox_px": [
+        74.5,
+        72.7,
+        299.3,
+        548.9
+      ],
+      "short_description": "black mobile phone displaying text and font selection",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/c55c4cc3caf27f42.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"c55c4cc3caf27f42\", \"objects\": [{\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [511, 118, 888, 891], \"short_description\": \"black mobile phone displaying text and font selection\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [124, 118, 498, 891], \"short_description\": \"black mobile phone displaying text and font selection\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"unknown\", \"bbox\": [124, 118, 498, 891], \"short_description\": \"black mobile phone displaying text and font selection\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}]}",
+    "raw_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          511,
+          118,
+          888,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          511,
+          118,
+          888,
+          891
+        ],
+        "bbox_px": [
+          307.1,
+          72.7,
+          533.7,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9654
+      },
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "bbox_px": [
+          74.5,
+          72.7,
+          299.3,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9511
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "bbox_px": [
+          74.5,
+          72.7,
+          299.3,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9511
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          511,
+          118,
+          888,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          511,
+          118,
+          888,
+          891
+        ],
+        "bbox_px": [
+          307.1,
+          72.7,
+          533.7,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9654
+      },
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "bbox_px": [
+          74.5,
+          72.7,
+          299.3,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9511
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "bbox_px": [
+          74.5,
+          72.7,
+          299.3,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9511
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Mobile phone (handheld_device)",
+        "kept_catalog_id": "ELEC-PHN",
+        "other_part_name": "unknown",
+        "other_catalog_id": "unknown",
+        "iou": 1.0,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:29:08.143812+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "low_confidence"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-PHN",
+        "ELEC-PHN"
+      ]
+    }
+  ]
+}

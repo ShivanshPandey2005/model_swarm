@@ -1,0 +1,243 @@
+{
+  "image_id": "1b5e5603ab49b166",
+  "image_path": "data/distill/images/1b5e5603ab49b166.jpg",
+  "split": "train",
+  "category_key": "IND-WHL:Wheel",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm7.staticflickr.com/16/22686494_7b1f964b6a_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:34:17.978738+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "top1_differs_from_source_target"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Wheel",
+      "bbox_px": [
+        193.9,
+        150.2,
+        248.5,
+        224.4
+      ],
+      "short_description": "alloy car front wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "platform",
+      "bbox_px": [
+        0.0,
+        171.3,
+        400.0,
+        299.7
+      ],
+      "short_description": "auto show display platform",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/1b5e5603ab49b166.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"1b5e5603ab49b166\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [127, 277, 911, 719], \"short_description\": \"silver coupe car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [477, 491, 641, 719], \"short_description\": \"silver alloy wheel\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"platform\", \"bbox\": [0, 571, 1000, 999], \"short_description\": \"metallic display platform\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          127,
+          277,
+          911,
+          719
+        ],
+        "short_description": "silver coupe car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          127,
+          277,
+          911,
+          719
+        ],
+        "bbox_px": [
+          50.8,
+          83.1,
+          364.4,
+          215.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.085
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          477,
+          491,
+          641,
+          719
+        ],
+        "short_description": "silver alloy wheel",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          477,
+          491,
+          641,
+          719
+        ],
+        "bbox_px": [
+          190.8,
+          147.3,
+          256.4,
+          215.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7207
+      },
+      {
+        "part_name": "platform",
+        "bbox": [
+          0,
+          571,
+          1000,
+          999
+        ],
+        "short_description": "metallic display platform",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          571,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          171.3,
+          400.0,
+          299.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0552
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          127,
+          277,
+          911,
+          719
+        ],
+        "short_description": "silver coupe car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          127,
+          277,
+          911,
+          719
+        ],
+        "bbox_px": [
+          50.8,
+          83.1,
+          364.4,
+          215.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.085
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          477,
+          491,
+          641,
+          719
+        ],
+        "short_description": "silver alloy wheel",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          477,
+          491,
+          641,
+          719
+        ],
+        "bbox_px": [
+          190.8,
+          147.3,
+          256.4,
+          215.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7207
+      },
+      {
+        "part_name": "platform",
+        "bbox": [
+          0,
+          571,
+          1000,
+          999
+        ],
+        "short_description": "metallic display platform",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          571,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          171.3,
+          400.0,
+          299.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0552
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.1079,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:34:17.978738+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "top1_differs_from_source_target"
+      ],
+      "verified_catalog_ids": [
+        "IND-WHL",
+        "unknown"
+      ]
+    }
+  ]
+}

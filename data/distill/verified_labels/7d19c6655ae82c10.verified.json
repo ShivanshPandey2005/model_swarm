@@ -1,0 +1,259 @@
+{
+  "image_id": "7d19c6655ae82c10",
+  "image_path": "data/distill/images/7d19c6655ae82c10.jpg",
+  "split": "train",
+  "category_key": "CONT-BOX:Box",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm1.staticflickr.com/7193/13450729483_8c62a971b2_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:10.314663+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed",
+    "cross_class_containment_warning",
+    "low_confidence"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Box",
+      "bbox_px": [
+        23.7,
+        43.5,
+        542.7,
+        559.4
+      ],
+      "short_description": "pallet of cardboard archival boxes",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/7d19c6655ae82c10.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"7d19c6655ae82c10\", \"objects\": [{\"part_name\": \"CONT-BOX\", \"bbox\": [37, 68, 848, 874], \"short_description\": \"stack of brown cardboard boxes\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.95}, {\"part_name\": \"unknown\", \"bbox\": [29, 68, 848, 874], \"short_description\": \"stack of brown cardboard boxes\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}, {\"part_name\": \"unknown\", \"bbox\": [29, 68, 848, 874], \"short_description\": \"stack of brown cardboard boxes\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}]}",
+    "raw_objects": [
+      {
+        "part_name": "CONT-BOX",
+        "bbox": [
+          37,
+          68,
+          848,
+          874
+        ],
+        "short_description": "stack of brown cardboard boxes",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.95,
+        "raw_bbox": [
+          37,
+          68,
+          848,
+          874
+        ],
+        "bbox_px": [
+          23.7,
+          43.5,
+          542.7,
+          559.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9754
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          29,
+          68,
+          848,
+          874
+        ],
+        "short_description": "stack of brown cardboard boxes",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          29,
+          68,
+          848,
+          874
+        ],
+        "bbox_px": [
+          18.6,
+          43.5,
+          542.7,
+          559.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9768
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          29,
+          68,
+          848,
+          874
+        ],
+        "short_description": "stack of brown cardboard boxes",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          29,
+          68,
+          848,
+          874
+        ],
+        "bbox_px": [
+          18.6,
+          43.5,
+          542.7,
+          559.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9768
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "CONT-BOX",
+        "bbox": [
+          37,
+          68,
+          848,
+          874
+        ],
+        "short_description": "stack of brown cardboard boxes",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.95,
+        "raw_bbox": [
+          37,
+          68,
+          848,
+          874
+        ],
+        "bbox_px": [
+          23.7,
+          43.5,
+          542.7,
+          559.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9754
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          29,
+          68,
+          848,
+          874
+        ],
+        "short_description": "stack of brown cardboard boxes",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          29,
+          68,
+          848,
+          874
+        ],
+        "bbox_px": [
+          18.6,
+          43.5,
+          542.7,
+          559.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9768
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "unknown",
+        "bbox": [
+          29,
+          68,
+          848,
+          874
+        ],
+        "short_description": "stack of brown cardboard boxes",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          29,
+          68,
+          848,
+          874
+        ],
+        "bbox_px": [
+          18.6,
+          43.5,
+          542.7,
+          559.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9768,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "unknown",
+          "parent_bbox_px": [
+            18.6,
+            43.5,
+            542.7,
+            559.4
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "unknown",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "CONT-BOX",
+        "other_catalog_id": "CONT-BOX",
+        "iou": 0.9903,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:10.180357+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed",
+        "cross_class_containment_warning",
+        "low_confidence"
+      ],
+      "verified_catalog_ids": [
+        "CONT-BOX"
+      ]
+    },
+    {
+      "timestamp": "2026-12-17T16:35:10.314663+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed",
+        "cross_class_containment_warning",
+        "low_confidence"
+      ],
+      "verified_catalog_ids": [
+        "CONT-BOX"
+      ]
+    }
+  ]
+}

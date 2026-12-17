@@ -1,0 +1,240 @@
+{
+  "image_id": "f65bae4da0211211",
+  "image_path": "data/distill/images/f65bae4da0211211.jpg",
+  "split": "test",
+  "category_key": "unknown:Coffee cup",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm2.staticflickr.com/5496/11857999366_02805948e4_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:41:33.541605+00:00",
+  "notes": "",
+  "audit_flags_at_review": [],
+  "verified_objects": [
+    {
+      "part_name": "teacup",
+      "bbox_px": [
+        239.4,
+        329.0,
+        447.4,
+        478.7
+      ],
+      "short_description": "white ceramic teacup with blue dashed line",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "saucer",
+      "bbox_px": [
+        183.0,
+        399.4,
+        455.0,
+        524.2
+      ],
+      "short_description": "white ceramic saucer with blue dashed line",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.94
+    },
+    {
+      "part_name": "plant",
+      "bbox_px": [
+        119.0,
+        49.9,
+        435.8,
+        348.2
+      ],
+      "short_description": "dried plant in a teacup",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/f65bae4da0211211.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"f65bae4da0211211\", \"objects\": [{\"part_name\": \"teacup\", \"bbox\": [374, 514, 699, 748], \"short_description\": \"white ceramic teacup with blue dashed line\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"saucer\", \"bbox\": [286, 624, 711, 819], \"short_description\": \"white ceramic saucer with blue dashed line\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.94}, {\"part_name\": \"plant\", \"bbox\": [186, 78, 681, 544], \"short_description\": \"dried plant in a teacup\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "teacup",
+        "bbox": [
+          374,
+          514,
+          699,
+          748
+        ],
+        "short_description": "white ceramic teacup with blue dashed line",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          374,
+          514,
+          699,
+          748
+        ],
+        "bbox_px": [
+          239.4,
+          329.0,
+          447.4,
+          478.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8563
+      },
+      {
+        "part_name": "saucer",
+        "bbox": [
+          286,
+          624,
+          711,
+          819
+        ],
+        "short_description": "white ceramic saucer with blue dashed line",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.94,
+        "raw_bbox": [
+          286,
+          624,
+          711,
+          819
+        ],
+        "bbox_px": [
+          183.0,
+          399.4,
+          455.0,
+          524.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3042
+      },
+      {
+        "part_name": "plant",
+        "bbox": [
+          186,
+          78,
+          681,
+          544
+        ],
+        "short_description": "dried plant in a teacup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          186,
+          78,
+          681,
+          544
+        ],
+        "bbox_px": [
+          119.0,
+          49.9,
+          435.8,
+          348.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0557
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "teacup",
+        "bbox": [
+          374,
+          514,
+          699,
+          748
+        ],
+        "short_description": "white ceramic teacup with blue dashed line",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          374,
+          514,
+          699,
+          748
+        ],
+        "bbox_px": [
+          239.4,
+          329.0,
+          447.4,
+          478.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8563
+      },
+      {
+        "part_name": "saucer",
+        "bbox": [
+          286,
+          624,
+          711,
+          819
+        ],
+        "short_description": "white ceramic saucer with blue dashed line",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.94,
+        "raw_bbox": [
+          286,
+          624,
+          711,
+          819
+        ],
+        "bbox_px": [
+          183.0,
+          399.4,
+          455.0,
+          524.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3042
+      },
+      {
+        "part_name": "plant",
+        "bbox": [
+          186,
+          78,
+          681,
+          544
+        ],
+        "short_description": "dried plant in a teacup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          186,
+          78,
+          681,
+          544
+        ],
+        "bbox_px": [
+          119.0,
+          49.9,
+          435.8,
+          348.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0557
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:41:33.541605+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "image_id": "b0b4407a9ec06def",
+  "image_path": "data/distill/images/b0b4407a9ec06def.jpg",
+  "split": "test",
+  "category_key": "CONT-BTL:Bottle",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c8.staticflickr.com/1/453/20285860192_9b3ed892ba_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:37:33.805060+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Bottle (container)",
+      "bbox_px": [
+        227.8,
+        0.0,
+        426.2,
+        640.0
+      ],
+      "short_description": "dark brown beer bottle with yellow label",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "Hand",
+      "bbox_px": [
+        0.0,
+        189.4,
+        263.0,
+        640.0
+      ],
+      "short_description": "human hand holding a bottle",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    },
+    {
+      "part_name": "Beer label",
+      "bbox_px": [
+        248.3,
+        297.0,
+        416.6,
+        576.0
+      ],
+      "short_description": "yellow and black label with a man's portrait and text",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/b0b4407a9ec06def.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"b0b4407a9ec06def\", \"objects\": [{\"part_name\": \"Bottle (container)\", \"bbox\": [356, 0, 666, 1000], \"short_description\": \"dark brown beer bottle with yellow label\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"Hand\", \"bbox\": [0, 296, 411, 1000], \"short_description\": \"human hand holding a bottle\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"Beer label\", \"bbox\": [388, 464, 651, 900], \"short_description\": \"yellow and black label with a man's portrait and text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          356,
+          0,
+          666,
+          1000
+        ],
+        "short_description": "dark brown beer bottle with yellow label",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          356,
+          0,
+          666,
+          1000
+        ],
+        "bbox_px": [
+          227.8,
+          0.0,
+          426.2,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.983
+      },
+      {
+        "part_name": "Hand",
+        "bbox": [
+          0,
+          296,
+          411,
+          1000
+        ],
+        "short_description": "human hand holding a bottle",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          296,
+          411,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          189.4,
+          263.0,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0696
+      },
+      {
+        "part_name": "Beer label",
+        "bbox": [
+          388,
+          464,
+          651,
+          900
+        ],
+        "short_description": "yellow and black label with a man's portrait and text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          388,
+          464,
+          651,
+          900
+        ],
+        "bbox_px": [
+          248.3,
+          297.0,
+          416.6,
+          576.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3758
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          356,
+          0,
+          666,
+          1000
+        ],
+        "short_description": "dark brown beer bottle with yellow label",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          356,
+          0,
+          666,
+          1000
+        ],
+        "bbox_px": [
+          227.8,
+          0.0,
+          426.2,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.983
+      },
+      {
+        "part_name": "Hand",
+        "bbox": [
+          0,
+          296,
+          411,
+          1000
+        ],
+        "short_description": "human hand holding a bottle",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          296,
+          411,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          189.4,
+          263.0,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0696
+      },
+      {
+        "part_name": "Beer label",
+        "bbox": [
+          388,
+          464,
+          651,
+          900
+        ],
+        "short_description": "yellow and black label with a man's portrait and text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          388,
+          464,
+          651,
+          900
+        ],
+        "bbox_px": [
+          248.3,
+          297.0,
+          416.6,
+          576.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3758
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Bottle (container)",
+        "kept_catalog_id": "CONT-BTL",
+        "other_part_name": "Beer label",
+        "other_catalog_id": "unknown",
+        "iou": 0.3698,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:37:33.805060+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "CONT-BTL",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

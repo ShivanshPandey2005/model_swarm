@@ -1,0 +1,244 @@
+{
+  "image_id": "6347108949f5cbe2",
+  "image_path": "data/distill/images/6347108949f5cbe2.jpg",
+  "split": "train",
+  "category_key": "STAT-PEN:Pen",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm3.staticflickr.com/4112/5028156867_79bb6d25ed_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:36:08.232875+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "pen",
+      "bbox_px": [
+        107.5,
+        118.5,
+        608.0,
+        237.1
+      ],
+      "short_description": "multi-color ballpoint pen",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "remote control",
+      "bbox_px": [
+        6.4,
+        203.2,
+        608.0,
+        475.1
+      ],
+      "short_description": "Logitech wireless presentation clicker",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/6347108949f5cbe2.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"6347108949f5cbe2\", \"objects\": [{\"part_name\": \"pen\", \"bbox\": [168, 248, 950, 496], \"short_description\": \"transparent pen with gray grip\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}, {\"part_name\": \"remote control\", \"bbox\": [10, 425, 950, 994], \"short_description\": \"black electronic pointer device\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.97}, {\"part_name\": \"pen\", \"bbox\": [168, 248, 950, 496], \"short_description\": \"transparent pen with gray grip\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "pen",
+        "bbox": [
+          168,
+          248,
+          950,
+          496
+        ],
+        "short_description": "transparent pen with gray grip",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          168,
+          248,
+          950,
+          496
+        ],
+        "bbox_px": [
+          107.5,
+          118.5,
+          608.0,
+          237.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9696
+      },
+      {
+        "part_name": "remote control",
+        "bbox": [
+          10,
+          425,
+          950,
+          994
+        ],
+        "short_description": "black electronic pointer device",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.97,
+        "raw_bbox": [
+          10,
+          425,
+          950,
+          994
+        ],
+        "bbox_px": [
+          6.4,
+          203.2,
+          608.0,
+          475.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0795
+      },
+      {
+        "part_name": "pen",
+        "bbox": [
+          168,
+          248,
+          950,
+          496
+        ],
+        "short_description": "transparent pen with gray grip",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          168,
+          248,
+          950,
+          496
+        ],
+        "bbox_px": [
+          107.5,
+          118.5,
+          608.0,
+          237.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9696
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "pen",
+        "bbox": [
+          168,
+          248,
+          950,
+          496
+        ],
+        "short_description": "transparent pen with gray grip",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          168,
+          248,
+          950,
+          496
+        ],
+        "bbox_px": [
+          107.5,
+          118.5,
+          608.0,
+          237.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9696
+      },
+      {
+        "part_name": "remote control",
+        "bbox": [
+          10,
+          425,
+          950,
+          994
+        ],
+        "short_description": "black electronic pointer device",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.97,
+        "raw_bbox": [
+          10,
+          425,
+          950,
+          994
+        ],
+        "bbox_px": [
+          6.4,
+          203.2,
+          608.0,
+          475.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0795
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "pen",
+        "bbox": [
+          168,
+          248,
+          950,
+          496
+        ],
+        "short_description": "transparent pen with gray grip",
+        "candidate_catalog_id": "STAT-PEN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          168,
+          248,
+          950,
+          496
+        ],
+        "bbox_px": [
+          107.5,
+          118.5,
+          608.0,
+          237.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9696,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "pen",
+          "parent_bbox_px": [
+            107.5,
+            118.5,
+            608.0,
+            237.1
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:36:08.232875+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "STAT-PEN",
+        "unknown"
+      ]
+    }
+  ]
+}

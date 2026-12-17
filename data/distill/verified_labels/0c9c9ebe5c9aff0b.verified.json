@@ -1,0 +1,254 @@
+{
+  "image_id": "0c9c9ebe5c9aff0b",
+  "image_path": "data/distill/images/0c9c9ebe5c9aff0b.jpg",
+  "split": "train",
+  "category_key": "CONT-BOX:Box",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c4.staticflickr.com/4/3630/3567256638_1a735809f5_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:37:23.364523+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "MacBook box",
+      "bbox_px": [
+        61.4,
+        34.6,
+        923.5,
+        537.8
+      ],
+      "short_description": "white box with 'MacBook' text",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "knife",
+      "bbox_px": [
+        760.3,
+        410.9,
+        960.0,
+        494.6
+      ],
+      "short_description": "metallic knife blade",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    },
+    {
+      "part_name": "plastic bag",
+      "bbox_px": [
+        183.4,
+        0.0,
+        461.8,
+        92.3
+      ],
+      "short_description": "transparent plastic bag",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/0c9c9ebe5c9aff0b.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"0c9c9ebe5c9aff0b\", \"objects\": [{\"part_name\": \"MacBook box\", \"bbox\": [64, 64, 962, 996], \"short_description\": \"white box with 'MacBook' text\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"knife\", \"bbox\": [792, 761, 1000, 916], \"short_description\": \"metallic knife blade\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"plastic bag\", \"bbox\": [191, 0, 481, 171], \"short_description\": \"transparent plastic bag\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "MacBook box",
+        "bbox": [
+          64,
+          64,
+          962,
+          996
+        ],
+        "short_description": "white box with 'MacBook' text",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          64,
+          64,
+          962,
+          996
+        ],
+        "bbox_px": [
+          61.4,
+          34.6,
+          923.5,
+          537.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9797
+      },
+      {
+        "part_name": "knife",
+        "bbox": [
+          792,
+          761,
+          1000,
+          916
+        ],
+        "short_description": "metallic knife blade",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          792,
+          761,
+          1000,
+          916
+        ],
+        "bbox_px": [
+          760.3,
+          410.9,
+          960.0,
+          494.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0301
+      },
+      {
+        "part_name": "plastic bag",
+        "bbox": [
+          191,
+          0,
+          481,
+          171
+        ],
+        "short_description": "transparent plastic bag",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          191,
+          0,
+          481,
+          171
+        ],
+        "bbox_px": [
+          183.4,
+          0.0,
+          461.8,
+          92.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0384
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "MacBook box",
+        "bbox": [
+          64,
+          64,
+          962,
+          996
+        ],
+        "short_description": "white box with 'MacBook' text",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          64,
+          64,
+          962,
+          996
+        ],
+        "bbox_px": [
+          61.4,
+          34.6,
+          923.5,
+          537.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9797
+      },
+      {
+        "part_name": "knife",
+        "bbox": [
+          792,
+          761,
+          1000,
+          916
+        ],
+        "short_description": "metallic knife blade",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          792,
+          761,
+          1000,
+          916
+        ],
+        "bbox_px": [
+          760.3,
+          410.9,
+          960.0,
+          494.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0301
+      },
+      {
+        "part_name": "plastic bag",
+        "bbox": [
+          191,
+          0,
+          481,
+          171
+        ],
+        "short_description": "transparent plastic bag",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          191,
+          0,
+          481,
+          171
+        ],
+        "bbox_px": [
+          183.4,
+          0.0,
+          461.8,
+          92.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0384
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "MacBook box",
+        "kept_catalog_id": "CONT-BOX",
+        "other_part_name": "knife",
+        "other_catalog_id": "unknown",
+        "iou": 0.0313,
+        "containment_in_kept": 0.8172
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:37:23.364523+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "CONT-BOX",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

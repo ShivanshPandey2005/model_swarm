@@ -1,0 +1,244 @@
+{
+  "image_id": "487815c82c579830",
+  "image_path": "data/distill/images/487815c82c579830.jpg",
+  "split": "train",
+  "category_key": "CONT-BTL:Bottle",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm1.staticflickr.com/2097/2258189812_98f8dcc2f1_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:31.069178+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Bottle (container)",
+      "bbox_px": [
+        417.6,
+        25.6,
+        562.4,
+        528.7
+      ],
+      "short_description": "bottle with label and gold cap",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "Glass",
+      "bbox_px": [
+        593.6,
+        115.1,
+        710.4,
+        422.1
+      ],
+      "short_description": "clear wine glass",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/487815c82c579830.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"487815c82c579830\", \"objects\": [{\"part_name\": \"Bottle (container)\", \"bbox\": [522, 48, 703, 992], \"short_description\": \"bottle with label and gold cap\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.95}, {\"part_name\": \"Glass\", \"bbox\": [742, 216, 888, 792], \"short_description\": \"clear wine glass\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"Bottle (container)\", \"bbox\": [522, 48, 703, 992], \"short_description\": \"bottle with label and gold cap\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          522,
+          48,
+          703,
+          992
+        ],
+        "short_description": "bottle with label and gold cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          522,
+          48,
+          703,
+          992
+        ],
+        "bbox_px": [
+          417.6,
+          25.6,
+          562.4,
+          528.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9571
+      },
+      {
+        "part_name": "Glass",
+        "bbox": [
+          742,
+          216,
+          888,
+          792
+        ],
+        "short_description": "clear wine glass",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          742,
+          216,
+          888,
+          792
+        ],
+        "bbox_px": [
+          593.6,
+          115.1,
+          710.4,
+          422.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          522,
+          48,
+          703,
+          992
+        ],
+        "short_description": "bottle with label and gold cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          522,
+          48,
+          703,
+          992
+        ],
+        "bbox_px": [
+          417.6,
+          25.6,
+          562.4,
+          528.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9571
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          522,
+          48,
+          703,
+          992
+        ],
+        "short_description": "bottle with label and gold cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          522,
+          48,
+          703,
+          992
+        ],
+        "bbox_px": [
+          417.6,
+          25.6,
+          562.4,
+          528.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9571
+      },
+      {
+        "part_name": "Glass",
+        "bbox": [
+          742,
+          216,
+          888,
+          792
+        ],
+        "short_description": "clear wine glass",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          742,
+          216,
+          888,
+          792
+        ],
+        "bbox_px": [
+          593.6,
+          115.1,
+          710.4,
+          422.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          522,
+          48,
+          703,
+          992
+        ],
+        "short_description": "bottle with label and gold cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          522,
+          48,
+          703,
+          992
+        ],
+        "bbox_px": [
+          417.6,
+          25.6,
+          562.4,
+          528.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9571,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "Bottle (container)",
+          "parent_bbox_px": [
+            417.6,
+            25.6,
+            562.4,
+            528.7
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:31.069178+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "CONT-BTL",
+        "unknown"
+      ]
+    }
+  ]
+}

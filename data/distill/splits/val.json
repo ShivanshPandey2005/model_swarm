@@ -11,7 +11,7 @@
     "category_key": "IND-AUT:Auto part",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://c2.staticflickr.com/1/47/183518177_8b4cdc1ac0_o.jpg",
-    "label_source": "automated_candidate_NOT_human_verified",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -110,7 +110,7 @@
     "category_key": "PPE-BOT:Boot",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://c1.staticflickr.com/8/7408/13998011879_0269e1f3fd_o.jpg",
-    "label_source": "raw_parent_fallback",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -173,7 +173,7 @@
     "category_key": "CONT-BTL:Bottle",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://farm5.staticflickr.com/16/22570277_aa3b3b6ed7_o.jpg",
-    "label_source": "raw_parent_fallback",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -254,7 +254,7 @@
     "category_key": "CONT-BOX:Box",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://c7.staticflickr.com/1/22/31339662_99d7648ae0_o.jpg",
-    "label_source": "automated_candidate_NOT_human_verified",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -279,6 +279,18 @@
         "catalog_id": "CONT-BOX",
         "description": "yellow box",
         "confidence": 0.98
+      },
+      {
+        "bbox": [
+          141.2,
+          0.0,
+          414.0,
+          452.0
+        ],
+        "class": "part",
+        "catalog_id": "unknown",
+        "description": "green and yellow box",
+        "confidence": 0.02
       }
     ],
     "reference_boxes_px": [
@@ -329,7 +341,7 @@
     "category_key": "ELEC-KEY:Computer keyboard",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://c5.staticflickr.com/1/210/443477863_3812f3e4ab_o.jpg",
-    "label_source": "automated_candidate_NOT_human_verified",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -410,7 +422,7 @@
     "category_key": "ELEC-HDP:Headphones",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://c5.staticflickr.com/1/32/46329607_b8e753145b_o.jpg",
-    "label_source": "automated_candidate_NOT_human_verified",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -473,7 +485,7 @@
     "category_key": "PPE-HLM:Helmet",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://c3.staticflickr.com/4/3504/3318381982_1acc12e1c7_o.jpg",
-    "label_source": "automated_candidate_NOT_human_verified",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -554,7 +566,7 @@
     "category_key": "EQP-LMP:Lamp",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://c7.staticflickr.com/4/3051/2801538657_9e72dc1f17_o.jpg",
-    "label_source": "automated_candidate_NOT_human_verified",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -647,7 +659,7 @@
     "category_key": "ELEC-PHN:Mobile phone",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://c5.staticflickr.com/8/7060/6931696713_3c95c0a136_o.jpg",
-    "label_source": "automated_candidate_NOT_human_verified",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -710,7 +722,7 @@
     "category_key": "STAT-PEN:Pen",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://farm4.staticflickr.com/2900/14587212453_eb5a52f985_o.jpg",
-    "label_source": "automated_candidate_NOT_human_verified",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -779,7 +791,7 @@
     "category_key": "IND-TIR:Tire",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://farm8.staticflickr.com/3674/19226795804_7623227f9e_o.jpg",
-    "label_source": "automated_candidate_NOT_human_verified",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -854,43 +866,31 @@
     "category_key": "IND-WHL:Wheel",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://farm2.staticflickr.com/3816/9600546327_059d9f366e_o.jpg",
-    "label_source": "raw_parent_fallback",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
-          15.5,
-          32.5,
-          483.0,
-          217.1
-        ],
-        "class": "part",
-        "catalog_id": "IND-AUT",
-        "description": "red sports car",
-        "confidence": 0.98
-      },
-      {
-        "bbox": [
-          14.5,
-          105.8,
-          85.5,
-          179.0
+          22.1,
+          103.3,
+          68.9,
+          182.8
         ],
         "class": "part",
         "catalog_id": "IND-WHL",
-        "description": "silver and red wheel with yellow center",
-        "confidence": 0.97
+        "description": "car wheel",
+        "confidence": 1.0
       },
       {
         "bbox": [
-          85.5,
-          120.4,
-          155.5,
-          179.0
+          195.8,
+          118.4,
+          256.4,
+          212.5
         ],
         "class": "part",
-        "catalog_id": "IND-TIR",
-        "description": "red tire with black rubber",
-        "confidence": 0.96
+        "catalog_id": "IND-WHL",
+        "description": "car wheel",
+        "confidence": 1.0
       }
     ],
     "reference_boxes_px": [
@@ -986,7 +986,7 @@
     "category_key": "unknown:Clock",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://c6.staticflickr.com/3/2089/1917738098_fa97f0f9a8_o.jpg",
-    "label_source": "automated_candidate_NOT_human_verified",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -1067,7 +1067,7 @@
     "category_key": "unknown:Coffee cup",
     "license_url": "https://creativecommons.org/licenses/by/2.0/",
     "original_url": "https://farm1.staticflickr.com/289/20091318402_42c3010e1d_o.jpg",
-    "label_source": "automated_candidate_NOT_human_verified",
+    "label_source": "human_verified",
     "annotations": [
       {
         "bbox": [
@@ -1077,9 +1077,9 @@
           639.4
         ],
         "class": "part",
-        "catalog_id": "unknown",
-        "description": "white cappuccino cup with latte art",
-        "confidence": 1.0
+        "catalog_id": "CONT-BTL",
+        "description": "white ceramic coffee cup with heart latte art",
+        "confidence": 0.98
       },
       {
         "bbox": [
@@ -1090,8 +1090,8 @@
         ],
         "class": "part",
         "catalog_id": "unknown",
-        "description": "white ceramic saucer",
-        "confidence": 1.0
+        "description": "white ceramic saucer with coffee cup",
+        "confidence": 0.96
       },
       {
         "bbox": [
@@ -1102,8 +1102,8 @@
         ],
         "class": "part",
         "catalog_id": "unknown",
-        "description": "metal spoon",
-        "confidence": 1.0
+        "description": "metallic spoon on saucer",
+        "confidence": 0.95
       }
     ],
     "reference_boxes_px": [

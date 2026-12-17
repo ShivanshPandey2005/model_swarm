@@ -1,0 +1,231 @@
+{
+  "image_id": "b4c3b7b7d76b2bf2",
+  "image_path": "data/distill/images/b4c3b7b7d76b2bf2.jpg",
+  "split": "train",
+  "category_key": "ELEC-HDP:Headphones",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm3.staticflickr.com/4093/4865410766_f1f7c6d44c_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:37:01.339749+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "subpart_contained_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "headphones",
+      "bbox_px": [
+        0.0,
+        0.0,
+        640.0,
+        376.6
+      ],
+      "short_description": "retro grey and white over-ear headphones",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/b4c3b7b7d76b2bf2.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"b4c3b7b7d76b2bf2\", \"objects\": [{\"part_name\": \"headphones\", \"bbox\": [101, 141, 921, 779], \"short_description\": \"white and light blue headphones with a speaker\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"speaker\", \"bbox\": [461, 141, 921, 779], \"short_description\": \"round speaker with a mesh grille\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.97}, {\"part_name\": \"speaker\", \"bbox\": [0, 74, 278, 579], \"short_description\": \"part of a speaker on the left\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "headphones",
+        "bbox": [
+          101,
+          141,
+          921,
+          779
+        ],
+        "short_description": "white and light blue headphones with a speaker",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          101,
+          141,
+          921,
+          779
+        ],
+        "bbox_px": [
+          64.6,
+          67.7,
+          589.4,
+          373.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6667
+      },
+      {
+        "part_name": "speaker",
+        "bbox": [
+          461,
+          141,
+          921,
+          779
+        ],
+        "short_description": "round speaker with a mesh grille",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.97,
+        "raw_bbox": [
+          461,
+          141,
+          921,
+          779
+        ],
+        "bbox_px": [
+          295.0,
+          67.7,
+          589.4,
+          373.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.374
+      },
+      {
+        "part_name": "speaker",
+        "bbox": [
+          0,
+          74,
+          278,
+          579
+        ],
+        "short_description": "part of a speaker on the left",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          74,
+          278,
+          579
+        ],
+        "bbox_px": [
+          0.0,
+          35.5,
+          177.9,
+          277.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1789
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "headphones",
+        "bbox": [
+          101,
+          141,
+          921,
+          779
+        ],
+        "short_description": "white and light blue headphones with a speaker",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          101,
+          141,
+          921,
+          779
+        ],
+        "bbox_px": [
+          64.6,
+          67.7,
+          589.4,
+          373.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6667
+      },
+      {
+        "part_name": "speaker",
+        "bbox": [
+          0,
+          74,
+          278,
+          579
+        ],
+        "short_description": "part of a speaker on the left",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          74,
+          278,
+          579
+        ],
+        "bbox_px": [
+          0.0,
+          35.5,
+          177.9,
+          277.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1789
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "speaker",
+        "bbox": [
+          461,
+          141,
+          921,
+          779
+        ],
+        "short_description": "round speaker with a mesh grille",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.97,
+        "raw_bbox": [
+          461,
+          141,
+          921,
+          779
+        ],
+        "bbox_px": [
+          295.0,
+          67.7,
+          589.4,
+          373.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.374,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "headphones",
+          "parent_bbox_px": [
+            64.6,
+            67.7,
+            589.4,
+            373.9
+          ],
+          "iou": 0.561,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:37:01.339749+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "subpart_contained_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-HDP"
+      ]
+    }
+  ]
+}

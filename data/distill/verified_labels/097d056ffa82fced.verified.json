@@ -1,0 +1,240 @@
+{
+  "image_id": "097d056ffa82fced",
+  "image_path": "data/distill/images/097d056ffa82fced.jpg",
+  "split": "train",
+  "category_key": "unknown:Clock",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c6.staticflickr.com/4/3841/15205925462_f129a4434e_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:41:22.274709+00:00",
+  "notes": "",
+  "audit_flags_at_review": [],
+  "verified_objects": [
+    {
+      "part_name": "clock",
+      "bbox_px": [
+        224.6,
+        206.0,
+        391.0,
+        290.5
+      ],
+      "short_description": "large clock with Roman numerals",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "tower",
+      "bbox_px": [
+        78.7,
+        4.7,
+        542.7,
+        426.7
+      ],
+      "short_description": "ancient stone tower with clock",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "weather vane",
+      "bbox_px": [
+        280.3,
+        0.0,
+        320.0,
+        62.5
+      ],
+      "short_description": "metallic cross-shaped weather vane on top of tower",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/097d056ffa82fced.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"097d056ffa82fced\", \"objects\": [{\"part_name\": \"clock\", \"bbox\": [351, 478, 611, 674], \"short_description\": \"large clock with Roman numerals\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"tower\", \"bbox\": [123, 11, 848, 990], \"short_description\": \"ancient stone tower with clock\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"weather vane\", \"bbox\": [438, 0, 500, 145], \"short_description\": \"metallic cross-shaped weather vane on top of tower\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "clock",
+        "bbox": [
+          351,
+          478,
+          611,
+          674
+        ],
+        "short_description": "large clock with Roman numerals",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          351,
+          478,
+          611,
+          674
+        ],
+        "bbox_px": [
+          224.6,
+          206.0,
+          391.0,
+          290.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9108
+      },
+      {
+        "part_name": "tower",
+        "bbox": [
+          123,
+          11,
+          848,
+          990
+        ],
+        "short_description": "ancient stone tower with clock",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          123,
+          11,
+          848,
+          990
+        ],
+        "bbox_px": [
+          78.7,
+          4.7,
+          542.7,
+          426.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.067
+      },
+      {
+        "part_name": "weather vane",
+        "bbox": [
+          438,
+          0,
+          500,
+          145
+        ],
+        "short_description": "metallic cross-shaped weather vane on top of tower",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          438,
+          0,
+          500,
+          145
+        ],
+        "bbox_px": [
+          280.3,
+          0.0,
+          320.0,
+          62.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "clock",
+        "bbox": [
+          351,
+          478,
+          611,
+          674
+        ],
+        "short_description": "large clock with Roman numerals",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          351,
+          478,
+          611,
+          674
+        ],
+        "bbox_px": [
+          224.6,
+          206.0,
+          391.0,
+          290.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9108
+      },
+      {
+        "part_name": "tower",
+        "bbox": [
+          123,
+          11,
+          848,
+          990
+        ],
+        "short_description": "ancient stone tower with clock",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          123,
+          11,
+          848,
+          990
+        ],
+        "bbox_px": [
+          78.7,
+          4.7,
+          542.7,
+          426.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.067
+      },
+      {
+        "part_name": "weather vane",
+        "bbox": [
+          438,
+          0,
+          500,
+          145
+        ],
+        "short_description": "metallic cross-shaped weather vane on top of tower",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          438,
+          0,
+          500,
+          145
+        ],
+        "bbox_px": [
+          280.3,
+          0.0,
+          320.0,
+          62.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:41:22.274709+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

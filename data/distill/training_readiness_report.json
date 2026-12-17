@@ -1,26 +1,24 @@
 {
-  "generated_at": "2026-12-17T13:15:22.194803+00:00",
-  "ready_for_student_training": false,
-  "blockers": [
-    "143 items remain pending human verification."
-  ],
+  "generated_at": "2026-12-17T16:41:47.486446+00:00",
+  "ready_for_student_training": true,
+  "blockers": [],
   "overall_status_counts": {
     "total": 150,
-    "accepted": 5,
-    "corrected": 1,
-    "rejected": 1,
-    "pending_review": 143,
-    "verified_for_training_train_val": 5
+    "accepted": 51,
+    "corrected": 96,
+    "rejected": 3,
+    "pending_review": 0,
+    "verified_for_training_train_val": 117
   },
   "decision_audit": {
-    "verified_files_found": 7,
-    "valid_records_with_full_provenance": 7,
+    "verified_files_found": 150,
+    "valid_records_with_full_provenance": 150,
     "status_counts": {
-      "accepted": 5,
-      "corrected": 1,
-      "rejected": 1
+      "accepted": 51,
+      "corrected": 96,
+      "rejected": 3
     },
-    "audit_trail_entries_total": 7,
+    "audit_trail_entries_total": 162,
     "missing_audit_trail_count": 0,
     "missing_parent_provenance_count": 0,
     "unknown_image_ids": []
@@ -29,10 +27,10 @@
     "source_train_images": 105,
     "source_val_images": 15,
     "source_test_images": 30,
-    "verified_train_images": 4,
-    "verified_val_images": 1,
+    "verified_train_images": 102,
+    "verified_val_images": 15,
     "heldout_test_manifest_total": 30,
-    "heldout_test_manifest_verified_isolated": 1,
+    "heldout_test_manifest_verified_isolated": 30,
     "source_leakage_check": {
       "overlapping_image_ids": 0,
       "overlapping_urls": 0,
@@ -43,7 +41,7 @@
     "pending_or_rejected_in_training_manifest": 0,
     "unverified_in_training_manifest": 0,
     "test_split_in_training_manifest": 0,
-    "heldout_test_isolated_count": 1,
+    "heldout_test_isolated_count": 30,
     "heldout_test_total_count": 30
   },
   "image_integrity": {
@@ -61,26 +59,26 @@
   ],
   "per_split": {
     "train": {
-      "accepted": 3,
-      "corrected": 1,
-      "rejected": 1,
-      "pending_review": 100,
+      "accepted": 33,
+      "corrected": 69,
+      "rejected": 3,
+      "pending_review": 0,
       "total": 105,
       "isolated_from_training": false
     },
     "val": {
-      "accepted": 1,
-      "corrected": 0,
+      "accepted": 4,
+      "corrected": 11,
       "rejected": 0,
-      "pending_review": 14,
+      "pending_review": 0,
       "total": 15,
       "isolated_from_training": false
     },
     "test": {
-      "accepted": 1,
-      "corrected": 0,
+      "accepted": 14,
+      "corrected": 16,
       "rejected": 0,
-      "pending_review": 29,
+      "pending_review": 0,
       "total": 30,
       "isolated_from_training": true
     }
@@ -92,30 +90,30 @@
       "flagged": 8,
       "clean": 2,
       "accepted": 0,
-      "corrected": 0,
-      "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "corrected": 9,
+      "rejected": 1,
+      "pending_review": 0,
+      "verified_for_training": 7,
       "by_split": {
         "train": {
           "accepted": 0,
-          "corrected": 0,
-          "rejected": 0,
-          "pending_review": 7,
+          "corrected": 6,
+          "rejected": 1,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 2,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -125,31 +123,31 @@
       "total": 10,
       "flagged": 10,
       "clean": 0,
-      "accepted": 0,
-      "corrected": 0,
+      "accepted": 3,
+      "corrected": 7,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 3,
+          "corrected": 4,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 2,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -159,31 +157,31 @@
       "total": 10,
       "flagged": 10,
       "clean": 0,
-      "accepted": 0,
-      "corrected": 0,
+      "accepted": 3,
+      "corrected": 7,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 2,
+          "corrected": 5,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 1,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -193,17 +191,17 @@
       "total": 10,
       "flagged": 9,
       "clean": 1,
-      "accepted": 5,
-      "corrected": 1,
+      "accepted": 6,
+      "corrected": 3,
       "rejected": 1,
-      "pending_review": 3,
-      "verified_for_training": 5,
+      "pending_review": 0,
+      "verified_for_training": 7,
       "by_split": {
         "train": {
-          "accepted": 3,
-          "corrected": 1,
+          "accepted": 4,
+          "corrected": 2,
           "rejected": 1,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
@@ -215,9 +213,9 @@
         },
         "test": {
           "accepted": 1,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -227,31 +225,31 @@
       "total": 10,
       "flagged": 10,
       "clean": 0,
-      "accepted": 0,
-      "corrected": 0,
+      "accepted": 7,
+      "corrected": 3,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 4,
+          "corrected": 3,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
-          "accepted": 0,
+          "accepted": 1,
           "corrected": 0,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
-          "accepted": 0,
+          "accepted": 2,
           "corrected": 0,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -261,31 +259,31 @@
       "total": 10,
       "flagged": 8,
       "clean": 2,
-      "accepted": 0,
-      "corrected": 0,
+      "accepted": 3,
+      "corrected": 7,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 3,
+          "corrected": 4,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 2,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -295,31 +293,31 @@
       "total": 10,
       "flagged": 10,
       "clean": 0,
-      "accepted": 0,
-      "corrected": 0,
+      "accepted": 4,
+      "corrected": 6,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 2,
+          "corrected": 5,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
-          "accepted": 0,
+          "accepted": 2,
           "corrected": 0,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -329,31 +327,31 @@
       "total": 10,
       "flagged": 9,
       "clean": 1,
-      "accepted": 0,
-      "corrected": 0,
-      "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "accepted": 3,
+      "corrected": 6,
+      "rejected": 1,
+      "pending_review": 0,
+      "verified_for_training": 7,
       "by_split": {
         "train": {
-          "accepted": 0,
-          "corrected": 0,
-          "rejected": 0,
-          "pending_review": 7,
+          "accepted": 1,
+          "corrected": 5,
+          "rejected": 1,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
-          "accepted": 0,
+          "accepted": 2,
           "corrected": 0,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -364,30 +362,30 @@
       "flagged": 9,
       "clean": 1,
       "accepted": 0,
-      "corrected": 0,
+      "corrected": 10,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 7,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 2,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -398,30 +396,30 @@
       "flagged": 8,
       "clean": 2,
       "accepted": 0,
-      "corrected": 0,
+      "corrected": 10,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 7,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 2,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -431,31 +429,31 @@
       "total": 10,
       "flagged": 9,
       "clean": 1,
-      "accepted": 0,
-      "corrected": 0,
+      "accepted": 2,
+      "corrected": 8,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 7,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
-          "accepted": 0,
+          "accepted": 1,
           "corrected": 0,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 1,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -465,31 +463,31 @@
       "total": 10,
       "flagged": 10,
       "clean": 0,
-      "accepted": 0,
-      "corrected": 0,
+      "accepted": 7,
+      "corrected": 3,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 6,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 1,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -499,31 +497,31 @@
       "total": 10,
       "flagged": 9,
       "clean": 1,
-      "accepted": 0,
-      "corrected": 0,
+      "accepted": 3,
+      "corrected": 7,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 2,
+          "corrected": 5,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 1,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -533,31 +531,31 @@
       "total": 10,
       "flagged": 5,
       "clean": 5,
-      "accepted": 0,
-      "corrected": 0,
+      "accepted": 6,
+      "corrected": 4,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 4,
+          "corrected": 3,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
           "accepted": 0,
-          "corrected": 0,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
-          "accepted": 0,
+          "accepted": 2,
           "corrected": 0,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }
@@ -567,31 +565,31 @@
       "total": 10,
       "flagged": 6,
       "clean": 4,
-      "accepted": 0,
-      "corrected": 0,
+      "accepted": 4,
+      "corrected": 6,
       "rejected": 0,
-      "pending_review": 10,
-      "verified_for_training": 0,
+      "pending_review": 0,
+      "verified_for_training": 8,
       "by_split": {
         "train": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 2,
+          "corrected": 5,
           "rejected": 0,
-          "pending_review": 7,
+          "pending_review": 0,
           "total": 7
         },
         "val": {
-          "accepted": 0,
+          "accepted": 1,
           "corrected": 0,
           "rejected": 0,
-          "pending_review": 1,
+          "pending_review": 0,
           "total": 1
         },
         "test": {
-          "accepted": 0,
-          "corrected": 0,
+          "accepted": 1,
+          "corrected": 1,
           "rejected": 0,
-          "pending_review": 2,
+          "pending_review": 0,
           "total": 2
         }
       }

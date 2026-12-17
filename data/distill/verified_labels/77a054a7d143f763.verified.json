@@ -1,0 +1,289 @@
+{
+  "image_id": "77a054a7d143f763",
+  "image_path": "data/distill/images/77a054a7d143f763.jpg",
+  "split": "test",
+  "category_key": "IND-WHL:Wheel",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm4.staticflickr.com/7548/16051784880_bf232bd292_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:33:27.374488+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "catalog_id_mismatch_vs_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        437,
+        464,
+        1000,
+        999
+      ],
+      "short_description": "silver car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        437,
+        464,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        279.7,
+        185.6,
+        640.0,
+        399.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1195
+    },
+    {
+      "part_name": "car",
+      "bbox": [
+        0,
+        521,
+        437,
+        999
+      ],
+      "short_description": "silver car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        521,
+        437,
+        999
+      ],
+      "bbox_px": [
+        0.0,
+        208.4,
+        279.7,
+        399.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "triangle",
+      "bbox": [
+        206,
+        0,
+        683,
+        683
+      ],
+      "short_description": "large triangle with green clover",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.99,
+      "raw_bbox": [
+        206,
+        0,
+        683,
+        683
+      ],
+      "bbox_px": [
+        131.8,
+        0.0,
+        437.1,
+        273.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/77a054a7d143f763.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"77a054a7d143f763\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [437, 464, 1000, 999], \"short_description\": \"silver car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"car\", \"bbox\": [0, 521, 437, 999], \"short_description\": \"silver car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.97}, {\"part_name\": \"triangle\", \"bbox\": [206, 0, 683, 683], \"short_description\": \"large triangle with green clover\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.99}]}",
+    "raw_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          437,
+          464,
+          1000,
+          999
+        ],
+        "short_description": "silver car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          437,
+          464,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          279.7,
+          185.6,
+          640.0,
+          399.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1195
+      },
+      {
+        "part_name": "car",
+        "bbox": [
+          0,
+          521,
+          437,
+          999
+        ],
+        "short_description": "silver car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          521,
+          437,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          208.4,
+          279.7,
+          399.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "triangle",
+        "bbox": [
+          206,
+          0,
+          683,
+          683
+        ],
+        "short_description": "large triangle with green clover",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.99,
+        "raw_bbox": [
+          206,
+          0,
+          683,
+          683
+        ],
+        "bbox_px": [
+          131.8,
+          0.0,
+          437.1,
+          273.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          437,
+          464,
+          1000,
+          999
+        ],
+        "short_description": "silver car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          437,
+          464,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          279.7,
+          185.6,
+          640.0,
+          399.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1195
+      },
+      {
+        "part_name": "car",
+        "bbox": [
+          0,
+          521,
+          437,
+          999
+        ],
+        "short_description": "silver car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          521,
+          437,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          208.4,
+          279.7,
+          399.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "triangle",
+        "bbox": [
+          206,
+          0,
+          683,
+          683
+        ],
+        "short_description": "large triangle with green clover",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.99,
+        "raw_bbox": [
+          206,
+          0,
+          683,
+          683
+        ],
+        "bbox_px": [
+          131.8,
+          0.0,
+          437.1,
+          273.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:33:27.374488+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "catalog_id_mismatch_vs_source"
+      ],
+      "verified_catalog_ids": [
+        "IND-AUT",
+        "IND-AUT",
+        "unknown"
+      ]
+    }
+  ]
+}

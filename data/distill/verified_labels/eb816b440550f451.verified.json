@@ -1,0 +1,258 @@
+{
+  "image_id": "eb816b440550f451",
+  "image_path": "data/distill/images/eb816b440550f451.jpg",
+  "split": "train",
+  "category_key": "CONT-BOX:Box",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm2.staticflickr.com/2102/2383629452_31fff7e233_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:28.563141+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "duplicate_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "wooden box",
+      "bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "short_description": "wooden box with wooden lid and handle",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "bbox_px": [
+        126.3,
+        13.9,
+        631.0,
+        446.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9874
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/eb816b440550f451.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"eb816b440550f451\", \"objects\": [{\"part_name\": \"wooden box\", \"bbox\": [175, 29, 874, 931], \"short_description\": \"wooden box with wooden lid and handle\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"wooden box\", \"bbox\": [175, 29, 874, 931], \"short_description\": \"wooden box with wooden lid and handle\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"wooden box\", \"bbox\": [175, 29, 874, 931], \"short_description\": \"wooden box with wooden lid and handle\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "wooden box",
+        "bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "short_description": "wooden box with wooden lid and handle",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "bbox_px": [
+          126.3,
+          13.9,
+          631.0,
+          446.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9874
+      },
+      {
+        "part_name": "wooden box",
+        "bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "short_description": "wooden box with wooden lid and handle",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "bbox_px": [
+          126.3,
+          13.9,
+          631.0,
+          446.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9874
+      },
+      {
+        "part_name": "wooden box",
+        "bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "short_description": "wooden box with wooden lid and handle",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "bbox_px": [
+          126.3,
+          13.9,
+          631.0,
+          446.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9874
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "wooden box",
+        "bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "short_description": "wooden box with wooden lid and handle",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "bbox_px": [
+          126.3,
+          13.9,
+          631.0,
+          446.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9874
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "wooden box",
+        "bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "short_description": "wooden box with wooden lid and handle",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "bbox_px": [
+          126.3,
+          13.9,
+          631.0,
+          446.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9874,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "wooden box",
+          "parent_bbox_px": [
+            126.3,
+            13.9,
+            631.0,
+            446.9
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "wooden box",
+        "bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "short_description": "wooden box with wooden lid and handle",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          175,
+          29,
+          874,
+          931
+        ],
+        "bbox_px": [
+          126.3,
+          13.9,
+          631.0,
+          446.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9874,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "wooden box",
+          "parent_bbox_px": [
+            126.3,
+            13.9,
+            631.0,
+            446.9
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:28.563141+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "duplicate_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "CONT-BOX"
+      ]
+    }
+  ]
+}

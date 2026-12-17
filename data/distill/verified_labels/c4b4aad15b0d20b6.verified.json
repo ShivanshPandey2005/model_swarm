@@ -1,0 +1,260 @@
+{
+  "image_id": "c4b4aad15b0d20b6",
+  "image_path": "data/distill/images/c4b4aad15b0d20b6.jpg",
+  "split": "train",
+  "category_key": "IND-TIR:Tire",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm7.staticflickr.com/4066/4459523775_67f3bfe846_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:32:47.486427+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "subpart_contained_same_class_suppressed",
+    "catalog_id_mismatch_vs_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Ford truck",
+      "bbox": [
+        48,
+        83,
+        960,
+        927
+      ],
+      "short_description": "white Ford pickup truck",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        48,
+        83,
+        960,
+        927
+      ],
+      "bbox_px": [
+        38.4,
+        55.1,
+        768.0,
+        615.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.066
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/c4b4aad15b0d20b6.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"c4b4aad15b0d20b6\", \"objects\": [{\"part_name\": \"Ford truck\", \"bbox\": [48, 83, 960, 927], \"short_description\": \"white Ford pickup truck\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"headlight\", \"bbox\": [77, 342, 244, 488], \"short_description\": \"left headlight of white truck\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.97}, {\"part_name\": \"bumper\", \"bbox\": [48, 607, 960, 788], \"short_description\": \"chrome bumper with license plate\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "Ford truck",
+        "bbox": [
+          48,
+          83,
+          960,
+          927
+        ],
+        "short_description": "white Ford pickup truck",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          48,
+          83,
+          960,
+          927
+        ],
+        "bbox_px": [
+          38.4,
+          55.1,
+          768.0,
+          615.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.066
+      },
+      {
+        "part_name": "headlight",
+        "bbox": [
+          77,
+          342,
+          244,
+          488
+        ],
+        "short_description": "left headlight of white truck",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.97,
+        "raw_bbox": [
+          77,
+          342,
+          244,
+          488
+        ],
+        "bbox_px": [
+          61.6,
+          227.1,
+          195.2,
+          324.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "bumper",
+        "bbox": [
+          48,
+          607,
+          960,
+          788
+        ],
+        "short_description": "chrome bumper with license plate",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.96,
+        "raw_bbox": [
+          48,
+          607,
+          960,
+          788
+        ],
+        "bbox_px": [
+          38.4,
+          403.0,
+          768.0,
+          523.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.151
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Ford truck",
+        "bbox": [
+          48,
+          83,
+          960,
+          927
+        ],
+        "short_description": "white Ford pickup truck",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          48,
+          83,
+          960,
+          927
+        ],
+        "bbox_px": [
+          38.4,
+          55.1,
+          768.0,
+          615.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.066
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "bumper",
+        "bbox": [
+          48,
+          607,
+          960,
+          788
+        ],
+        "short_description": "chrome bumper with license plate",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.96,
+        "raw_bbox": [
+          48,
+          607,
+          960,
+          788
+        ],
+        "bbox_px": [
+          38.4,
+          403.0,
+          768.0,
+          523.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.151,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "Ford truck",
+          "parent_bbox_px": [
+            38.4,
+            55.1,
+            768.0,
+            615.5
+          ],
+          "iou": 0.2145,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "headlight",
+        "bbox": [
+          77,
+          342,
+          244,
+          488
+        ],
+        "short_description": "left headlight of white truck",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.97,
+        "raw_bbox": [
+          77,
+          342,
+          244,
+          488
+        ],
+        "bbox_px": [
+          61.6,
+          227.1,
+          195.2,
+          324.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "Ford truck",
+          "parent_bbox_px": [
+            38.4,
+            55.1,
+            768.0,
+            615.5
+          ],
+          "iou": 0.0317,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:32:47.486427+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "subpart_contained_same_class_suppressed",
+        "catalog_id_mismatch_vs_source"
+      ],
+      "verified_catalog_ids": [
+        "IND-AUT"
+      ]
+    }
+  ]
+}

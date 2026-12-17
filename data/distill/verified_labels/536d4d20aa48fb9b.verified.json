@@ -1,0 +1,240 @@
+{
+  "image_id": "536d4d20aa48fb9b",
+  "image_path": "data/distill/images/536d4d20aa48fb9b.jpg",
+  "split": "train",
+  "category_key": "unknown:Coffee cup",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c4.staticflickr.com/6/5474/14126608078_c323774333_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:41:46.921244+00:00",
+  "notes": "",
+  "audit_flags_at_review": [],
+  "verified_objects": [
+    {
+      "part_name": "coffee cup",
+      "bbox_px": [
+        82.6,
+        181.1,
+        350.7,
+        400.0
+      ],
+      "short_description": "white ceramic cup with dark coffee",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "glass of water",
+      "bbox_px": [
+        410.9,
+        74.9,
+        625.9,
+        394.9
+      ],
+      "short_description": "transparent glass with water",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "saucer",
+      "bbox_px": [
+        15.4,
+        184.3,
+        391.0,
+        517.8
+      ],
+      "short_description": "white ceramic saucer with coffee cup",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/536d4d20aa48fb9b.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"536d4d20aa48fb9b\", \"objects\": [{\"part_name\": \"coffee cup\", \"bbox\": [129, 283, 548, 625], \"short_description\": \"white ceramic cup with dark coffee\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"glass of water\", \"bbox\": [642, 117, 978, 617], \"short_description\": \"transparent glass with water\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"saucer\", \"bbox\": [24, 288, 611, 809], \"short_description\": \"white ceramic saucer with coffee cup\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "coffee cup",
+        "bbox": [
+          129,
+          283,
+          548,
+          625
+        ],
+        "short_description": "white ceramic cup with dark coffee",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          129,
+          283,
+          548,
+          625
+        ],
+        "bbox_px": [
+          82.6,
+          181.1,
+          350.7,
+          400.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9718
+      },
+      {
+        "part_name": "glass of water",
+        "bbox": [
+          642,
+          117,
+          978,
+          617
+        ],
+        "short_description": "transparent glass with water",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          642,
+          117,
+          978,
+          617
+        ],
+        "bbox_px": [
+          410.9,
+          74.9,
+          625.9,
+          394.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "saucer",
+        "bbox": [
+          24,
+          288,
+          611,
+          809
+        ],
+        "short_description": "white ceramic saucer with coffee cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          24,
+          288,
+          611,
+          809
+        ],
+        "bbox_px": [
+          15.4,
+          184.3,
+          391.0,
+          517.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.4675
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "coffee cup",
+        "bbox": [
+          129,
+          283,
+          548,
+          625
+        ],
+        "short_description": "white ceramic cup with dark coffee",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          129,
+          283,
+          548,
+          625
+        ],
+        "bbox_px": [
+          82.6,
+          181.1,
+          350.7,
+          400.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9718
+      },
+      {
+        "part_name": "glass of water",
+        "bbox": [
+          642,
+          117,
+          978,
+          617
+        ],
+        "short_description": "transparent glass with water",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          642,
+          117,
+          978,
+          617
+        ],
+        "bbox_px": [
+          410.9,
+          74.9,
+          625.9,
+          394.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "saucer",
+        "bbox": [
+          24,
+          288,
+          611,
+          809
+        ],
+        "short_description": "white ceramic saucer with coffee cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          24,
+          288,
+          611,
+          809
+        ],
+        "bbox_px": [
+          15.4,
+          184.3,
+          391.0,
+          517.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.4675
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:41:46.921244+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "image_id": "116cb9c709ca88e7",
+  "image_path": "data/distill/images/116cb9c709ca88e7.jpg",
+  "split": "train",
+  "category_key": "unknown:Coffee cup",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm8.staticflickr.com/3458/4568750899_331181309c_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:41:38.269362+00:00",
+  "notes": "",
+  "audit_flags_at_review": [],
+  "verified_objects": [
+    {
+      "part_name": "coffee mug",
+      "bbox_px": [
+        139.5,
+        71.6,
+        559.4,
+        402.1
+      ],
+      "short_description": "black and white coffee mug with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "coffee",
+      "bbox_px": [
+        163.8,
+        85.2,
+        510.7,
+        319.5
+      ],
+      "short_description": "latte with leaf pattern and brown topping",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "cup",
+      "bbox_px": [
+        576.6,
+        74.5,
+        640.0,
+        425.6
+      ],
+      "short_description": "white cup with vertical lines",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/116cb9c709ca88e7.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"116cb9c709ca88e7\", \"objects\": [{\"part_name\": \"coffee mug\", \"bbox\": [218, 168, 874, 944], \"short_description\": \"black and white coffee mug with latte art\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"coffee\", \"bbox\": [256, 200, 798, 750], \"short_description\": \"latte with leaf pattern and brown topping\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"cup\", \"bbox\": [901, 175, 1000, 999], \"short_description\": \"white cup with vertical lines\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "coffee mug",
+        "bbox": [
+          218,
+          168,
+          874,
+          944
+        ],
+        "short_description": "black and white coffee mug with latte art",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          218,
+          168,
+          874,
+          944
+        ],
+        "bbox_px": [
+          139.5,
+          71.6,
+          559.4,
+          402.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9709
+      },
+      {
+        "part_name": "coffee",
+        "bbox": [
+          256,
+          200,
+          798,
+          750
+        ],
+        "short_description": "latte with leaf pattern and brown topping",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          256,
+          200,
+          798,
+          750
+        ],
+        "bbox_px": [
+          163.8,
+          85.2,
+          510.7,
+          319.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5872
+      },
+      {
+        "part_name": "cup",
+        "bbox": [
+          901,
+          175,
+          1000,
+          999
+        ],
+        "short_description": "white cup with vertical lines",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          901,
+          175,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          576.6,
+          74.5,
+          640.0,
+          425.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7418
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "coffee mug",
+        "bbox": [
+          218,
+          168,
+          874,
+          944
+        ],
+        "short_description": "black and white coffee mug with latte art",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          218,
+          168,
+          874,
+          944
+        ],
+        "bbox_px": [
+          139.5,
+          71.6,
+          559.4,
+          402.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9709
+      },
+      {
+        "part_name": "coffee",
+        "bbox": [
+          256,
+          200,
+          798,
+          750
+        ],
+        "short_description": "latte with leaf pattern and brown topping",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          256,
+          200,
+          798,
+          750
+        ],
+        "bbox_px": [
+          163.8,
+          85.2,
+          510.7,
+          319.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5872
+      },
+      {
+        "part_name": "cup",
+        "bbox": [
+          901,
+          175,
+          1000,
+          999
+        ],
+        "short_description": "white cup with vertical lines",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          901,
+          175,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          576.6,
+          74.5,
+          640.0,
+          425.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7418
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:41:38.269362+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

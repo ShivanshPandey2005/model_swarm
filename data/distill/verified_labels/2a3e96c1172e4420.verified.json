@@ -1,0 +1,308 @@
+{
+  "image_id": "2a3e96c1172e4420",
+  "image_path": "data/distill/images/2a3e96c1172e4420.jpg",
+  "split": "train",
+  "category_key": "PPE-HLM:Helmet",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm1.staticflickr.com/7404/16280050678_af6e969b99_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:37:58.401945+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "helmet",
+      "bbox": [
+        498,
+        268,
+        682,
+        444
+      ],
+      "short_description": "black helmet with white logo",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        498,
+        268,
+        682,
+        444
+      ],
+      "bbox_px": [
+        318.7,
+        171.5,
+        436.5,
+        284.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8865
+    },
+    {
+      "part_name": "go-kart",
+      "bbox": [
+        37,
+        83,
+        884,
+        819
+      ],
+      "short_description": "black and red go-kart with number 17",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.94,
+      "raw_bbox": [
+        37,
+        83,
+        884,
+        819
+      ],
+      "bbox_px": [
+        23.7,
+        53.1,
+        565.8,
+        524.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0499
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        417,
+        498,
+        511,
+        640
+      ],
+      "short_description": "green and black tire on go-kart",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.92,
+      "raw_bbox": [
+        417,
+        498,
+        511,
+        640
+      ],
+      "bbox_px": [
+        266.9,
+        318.7,
+        327.0,
+        409.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/2a3e96c1172e4420.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"2a3e96c1172e4420\", \"objects\": [{\"part_name\": \"helmet\", \"bbox\": [498, 268, 682, 444], \"short_description\": \"black helmet with white logo\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.95}, {\"part_name\": \"go-kart\", \"bbox\": [37, 83, 884, 819], \"short_description\": \"black and red go-kart with number 17\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.94}, {\"part_name\": \"wheel\", \"bbox\": [417, 498, 511, 640], \"short_description\": \"green and black tire on go-kart\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.92}]}",
+    "raw_objects": [
+      {
+        "part_name": "helmet",
+        "bbox": [
+          498,
+          268,
+          682,
+          444
+        ],
+        "short_description": "black helmet with white logo",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.95,
+        "raw_bbox": [
+          498,
+          268,
+          682,
+          444
+        ],
+        "bbox_px": [
+          318.7,
+          171.5,
+          436.5,
+          284.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8865
+      },
+      {
+        "part_name": "go-kart",
+        "bbox": [
+          37,
+          83,
+          884,
+          819
+        ],
+        "short_description": "black and red go-kart with number 17",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.94,
+        "raw_bbox": [
+          37,
+          83,
+          884,
+          819
+        ],
+        "bbox_px": [
+          23.7,
+          53.1,
+          565.8,
+          524.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0499
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          417,
+          498,
+          511,
+          640
+        ],
+        "short_description": "green and black tire on go-kart",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.92,
+        "raw_bbox": [
+          417,
+          498,
+          511,
+          640
+        ],
+        "bbox_px": [
+          266.9,
+          318.7,
+          327.0,
+          409.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "helmet",
+        "bbox": [
+          498,
+          268,
+          682,
+          444
+        ],
+        "short_description": "black helmet with white logo",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.95,
+        "raw_bbox": [
+          498,
+          268,
+          682,
+          444
+        ],
+        "bbox_px": [
+          318.7,
+          171.5,
+          436.5,
+          284.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8865
+      },
+      {
+        "part_name": "go-kart",
+        "bbox": [
+          37,
+          83,
+          884,
+          819
+        ],
+        "short_description": "black and red go-kart with number 17",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.94,
+        "raw_bbox": [
+          37,
+          83,
+          884,
+          819
+        ],
+        "bbox_px": [
+          23.7,
+          53.1,
+          565.8,
+          524.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0499
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          417,
+          498,
+          511,
+          640
+        ],
+        "short_description": "green and black tire on go-kart",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.92,
+        "raw_bbox": [
+          417,
+          498,
+          511,
+          640
+        ],
+        "bbox_px": [
+          266.9,
+          318.7,
+          327.0,
+          409.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "go-kart",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "helmet",
+        "other_catalog_id": "PPE-HLM",
+        "iou": 0.052,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "go-kart",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0214,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:37:58.401945+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "PPE-HLM",
+        "IND-AUT",
+        "IND-WHL"
+      ]
+    }
+  ]
+}

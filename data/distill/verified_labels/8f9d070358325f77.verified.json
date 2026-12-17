@@ -1,0 +1,269 @@
+{
+  "image_id": "8f9d070358325f77",
+  "image_path": "data/distill/images/8f9d070358325f77.jpg",
+  "split": "test",
+  "category_key": "PPE-BOT:Boot",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm8.staticflickr.com/7050/6933057609_fd69f624bc_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:36:43.843768+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "subpart_contained_same_class_suppressed",
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "boot",
+      "bbox_px": [
+        22.7,
+        35.9,
+        564.1,
+        594.5
+      ],
+      "short_description": "brown leather lace-up work boot (front)",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "boot",
+      "bbox_px": [
+        73.6,
+        13.0,
+        589.3,
+        417.0
+      ],
+      "short_description": "brown leather lace-up work boot (rear)",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "stool",
+      "bbox_px": [
+        64.9,
+        394.1,
+        596.1,
+        612.0
+      ],
+      "short_description": "grey round stool",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/8f9d070358325f77.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"8f9d070358325f77\", \"objects\": [{\"part_name\": \"boot\", \"bbox\": [67, 31, 964, 966], \"short_description\": \"brown leather boot with laces\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"boot\", \"bbox\": [346, 78, 964, 666], \"short_description\": \"brown leather boot with laces\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.95}, {\"part_name\": \"stool\", \"bbox\": [106, 644, 974, 1000], \"short_description\": \"gray stool with boots on it\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          67,
+          31,
+          964,
+          966
+        ],
+        "short_description": "brown leather boot with laces",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          67,
+          31,
+          964,
+          966
+        ],
+        "bbox_px": [
+          41.0,
+          19.0,
+          590.0,
+          591.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8908
+      },
+      {
+        "part_name": "boot",
+        "bbox": [
+          346,
+          78,
+          964,
+          666
+        ],
+        "short_description": "brown leather boot with laces",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          346,
+          78,
+          964,
+          666
+        ],
+        "bbox_px": [
+          211.8,
+          47.7,
+          590.0,
+          407.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6513
+      },
+      {
+        "part_name": "stool",
+        "bbox": [
+          106,
+          644,
+          974,
+          1000
+        ],
+        "short_description": "gray stool with boots on it",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          106,
+          644,
+          974,
+          1000
+        ],
+        "bbox_px": [
+          64.9,
+          394.1,
+          596.1,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3145
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          67,
+          31,
+          964,
+          966
+        ],
+        "short_description": "brown leather boot with laces",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          67,
+          31,
+          964,
+          966
+        ],
+        "bbox_px": [
+          41.0,
+          19.0,
+          590.0,
+          591.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8908
+      },
+      {
+        "part_name": "stool",
+        "bbox": [
+          106,
+          644,
+          974,
+          1000
+        ],
+        "short_description": "gray stool with boots on it",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          106,
+          644,
+          974,
+          1000
+        ],
+        "bbox_px": [
+          64.9,
+          394.1,
+          596.1,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3145
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          346,
+          78,
+          964,
+          666
+        ],
+        "short_description": "brown leather boot with laces",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          346,
+          78,
+          964,
+          666
+        ],
+        "bbox_px": [
+          211.8,
+          47.7,
+          590.0,
+          407.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6513,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "boot",
+          "parent_bbox_px": [
+            41.0,
+            19.0,
+            590.0,
+            591.2
+          ],
+          "iou": 0.4333,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "boot",
+        "kept_catalog_id": "PPE-BOT",
+        "other_part_name": "stool",
+        "other_catalog_id": "unknown",
+        "iou": 0.3171,
+        "containment_in_kept": 0.8942
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:36:43.843768+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "subpart_contained_same_class_suppressed",
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "PPE-BOT",
+        "PPE-BOT",
+        "unknown"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "image_id": "19c9b309c8709868",
+  "image_path": "data/distill/images/19c9b309c8709868.jpg",
+  "split": "test",
+  "category_key": "EQP-LMP:Lamp",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c1.staticflickr.com/4/3881/14468253702_469a94d497_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:30:28.226894+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "catalog_id_mismatch_vs_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "fire pit",
+      "bbox_px": [
+        37.3,
+        88.8,
+        616.8,
+        554.5
+      ],
+      "short_description": "outdoor burning mesh wood fire pit",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "fire",
+      "bbox_px": [
+        172.8,
+        142.1,
+        391.0,
+        316.2
+      ],
+      "short_description": "fire flames",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/19c9b309c8709868.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"19c9b309c8709868\", \"objects\": [{\"part_name\": \"fire pit\", \"bbox\": [61, 138, 946, 619], \"short_description\": \"metallic fire pit with mesh cover and flames inside\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.95}, {\"part_name\": \"fire\", \"bbox\": [270, 222, 611, 494], \"short_description\": \"flames of fire burning in a fire pit\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"fire pit base\", \"bbox\": [214, 571, 814, 871], \"short_description\": \"dark base of the fire pit\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "fire pit",
+        "bbox": [
+          61,
+          138,
+          946,
+          619
+        ],
+        "short_description": "metallic fire pit with mesh cover and flames inside",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          61,
+          138,
+          946,
+          619
+        ],
+        "bbox_px": [
+          39.0,
+          88.3,
+          605.4,
+          396.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6445
+      },
+      {
+        "part_name": "fire",
+        "bbox": [
+          270,
+          222,
+          611,
+          494
+        ],
+        "short_description": "flames of fire burning in a fire pit",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          270,
+          222,
+          611,
+          494
+        ],
+        "bbox_px": [
+          172.8,
+          142.1,
+          391.0,
+          316.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1408
+      },
+      {
+        "part_name": "fire pit base",
+        "bbox": [
+          214,
+          571,
+          814,
+          871
+        ],
+        "short_description": "dark base of the fire pit",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          214,
+          571,
+          814,
+          871
+        ],
+        "bbox_px": [
+          137.0,
+          365.4,
+          521.0,
+          557.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.268
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "fire pit",
+        "bbox": [
+          61,
+          138,
+          946,
+          619
+        ],
+        "short_description": "metallic fire pit with mesh cover and flames inside",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          61,
+          138,
+          946,
+          619
+        ],
+        "bbox_px": [
+          39.0,
+          88.3,
+          605.4,
+          396.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6445
+      },
+      {
+        "part_name": "fire",
+        "bbox": [
+          270,
+          222,
+          611,
+          494
+        ],
+        "short_description": "flames of fire burning in a fire pit",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          270,
+          222,
+          611,
+          494
+        ],
+        "bbox_px": [
+          172.8,
+          142.1,
+          391.0,
+          316.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1408
+      },
+      {
+        "part_name": "fire pit base",
+        "bbox": [
+          214,
+          571,
+          814,
+          871
+        ],
+        "short_description": "dark base of the fire pit",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          214,
+          571,
+          814,
+          871
+        ],
+        "bbox_px": [
+          137.0,
+          365.4,
+          521.0,
+          557.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.268
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "fire pit",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "fire",
+        "other_catalog_id": "unknown",
+        "iou": 0.2178,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:30:28.226894+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "catalog_id_mismatch_vs_source"
+      ],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "image_id": "968de9af03d2b759",
+  "image_path": "data/distill/images/968de9af03d2b759.jpg",
+  "split": "train",
+  "category_key": "IND-AUT:Auto part",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c2.staticflickr.com/6/5101/5589135760_d1e6cb654e_o.jpg",
+  "review_status": "rejected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:31:58.946991+00:00",
+  "notes": "Rejected in Streamlit review",
+  "audit_flags_at_review": [
+    "false_unknown_on_known_source"
+  ],
+  "verified_objects": [],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/968de9af03d2b759.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"968de9af03d2b759\", \"objects\": [{\"part_name\": \"sign\", \"bbox\": [191, 46, 391, 256], \"short_description\": \"dark sign with white text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"banner\", \"bbox\": [87, 306, 798, 634], \"short_description\": \"red banner with roses and text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"car\", \"bbox\": [31, 484, 264, 744], \"short_description\": \"black car partially visible\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "sign",
+        "bbox": [
+          191,
+          46,
+          391,
+          256
+        ],
+        "short_description": "dark sign with white text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          191,
+          46,
+          391,
+          256
+        ],
+        "bbox_px": [
+          116.9,
+          28.2,
+          239.3,
+          156.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "banner",
+        "bbox": [
+          87,
+          306,
+          798,
+          634
+        ],
+        "short_description": "red banner with roses and text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          87,
+          306,
+          798,
+          634
+        ],
+        "bbox_px": [
+          53.2,
+          187.3,
+          488.4,
+          388.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "car",
+        "bbox": [
+          31,
+          484,
+          264,
+          744
+        ],
+        "short_description": "black car partially visible",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          31,
+          484,
+          264,
+          744
+        ],
+        "bbox_px": [
+          19.0,
+          296.2,
+          161.6,
+          455.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3714
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "sign",
+        "bbox": [
+          191,
+          46,
+          391,
+          256
+        ],
+        "short_description": "dark sign with white text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          191,
+          46,
+          391,
+          256
+        ],
+        "bbox_px": [
+          116.9,
+          28.2,
+          239.3,
+          156.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "banner",
+        "bbox": [
+          87,
+          306,
+          798,
+          634
+        ],
+        "short_description": "red banner with roses and text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          87,
+          306,
+          798,
+          634
+        ],
+        "bbox_px": [
+          53.2,
+          187.3,
+          488.4,
+          388.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "car",
+        "bbox": [
+          31,
+          484,
+          264,
+          744
+        ],
+        "short_description": "black car partially visible",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          31,
+          484,
+          264,
+          744
+        ],
+        "bbox_px": [
+          19.0,
+          296.2,
+          161.6,
+          455.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3714
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:31:58.946991+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "rejected",
+      "notes": "Rejected in Streamlit review",
+      "flags_seen": [
+        "false_unknown_on_known_source"
+      ],
+      "verified_catalog_ids": []
+    }
+  ]
+}

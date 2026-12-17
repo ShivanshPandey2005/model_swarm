@@ -1,0 +1,244 @@
+{
+  "image_id": "c75dc9a0a71f5bf5",
+  "image_path": "data/distill/images/c75dc9a0a71f5bf5.jpg",
+  "split": "train",
+  "category_key": "IND-AUT:Auto part",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm6.staticflickr.com/6026/5941810073_2f2106498e_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:34:36.490410+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "subpart_contained_same_class_suppressed"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "car",
+      "bbox_px": [
+        78.1,
+        113.8,
+        319.7,
+        239.8
+      ],
+      "short_description": "blue damaged car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "car",
+      "bbox_px": [
+        0.0,
+        136.1,
+        54.7,
+        170.6
+      ],
+      "short_description": "white car on the left",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/c75dc9a0a71f5bf5.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"c75dc9a0a71f5bf5\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [244, 474, 999, 999], \"short_description\": \"blue damaged car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.95}, {\"part_name\": \"car\", \"bbox\": [364, 500, 711, 711], \"short_description\": \"yellow car behind the blue car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.95}, {\"part_name\": \"car\", \"bbox\": [0, 567, 171, 711], \"short_description\": \"white car on the left\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          244,
+          474,
+          999,
+          999
+        ],
+        "short_description": "blue damaged car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          244,
+          474,
+          999,
+          999
+        ],
+        "bbox_px": [
+          78.1,
+          113.8,
+          319.7,
+          239.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2449
+      },
+      {
+        "part_name": "car",
+        "bbox": [
+          364,
+          500,
+          711,
+          711
+        ],
+        "short_description": "yellow car behind the blue car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          364,
+          500,
+          711,
+          711
+        ],
+        "bbox_px": [
+          116.5,
+          120.0,
+          227.5,
+          170.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2462
+      },
+      {
+        "part_name": "car",
+        "bbox": [
+          0,
+          567,
+          171,
+          711
+        ],
+        "short_description": "white car on the left",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          567,
+          171,
+          711
+        ],
+        "bbox_px": [
+          0.0,
+          136.1,
+          54.7,
+          170.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          244,
+          474,
+          999,
+          999
+        ],
+        "short_description": "blue damaged car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          244,
+          474,
+          999,
+          999
+        ],
+        "bbox_px": [
+          78.1,
+          113.8,
+          319.7,
+          239.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2449
+      },
+      {
+        "part_name": "car",
+        "bbox": [
+          0,
+          567,
+          171,
+          711
+        ],
+        "short_description": "white car on the left",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          567,
+          171,
+          711
+        ],
+        "bbox_px": [
+          0.0,
+          136.1,
+          54.7,
+          170.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          364,
+          500,
+          711,
+          711
+        ],
+        "short_description": "yellow car behind the blue car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          364,
+          500,
+          711,
+          711
+        ],
+        "bbox_px": [
+          116.5,
+          120.0,
+          227.5,
+          170.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2462,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "car",
+          "parent_bbox_px": [
+            78.1,
+            113.8,
+            319.7,
+            239.8
+          ],
+          "iou": 0.1845,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:34:36.490410+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "subpart_contained_same_class_suppressed"
+      ],
+      "verified_catalog_ids": [
+        "IND-AUT",
+        "IND-AUT"
+      ]
+    }
+  ]
+}

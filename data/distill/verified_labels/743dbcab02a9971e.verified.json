@@ -1,0 +1,263 @@
+{
+  "image_id": "743dbcab02a9971e",
+  "image_path": "data/distill/images/743dbcab02a9971e.jpg",
+  "split": "val",
+  "category_key": "EQP-LMP:Lamp",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c7.staticflickr.com/4/3051/2801538657_9e72dc1f17_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:31:52.455257+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "pendant lamp",
+      "bbox_px": [
+        94.9,
+        198.6,
+        224.0,
+        382.7
+      ],
+      "short_description": "perforated metal canister pendant lamp",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "pendant lamp",
+      "bbox_px": [
+        157.1,
+        281.8,
+        289.0,
+        472.9
+      ],
+      "short_description": "perforated metal canister pendant lamp",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "pendant lamp",
+      "bbox_px": [
+        226.0,
+        452.4,
+        327.7,
+        587.9
+      ],
+      "short_description": "perforated metal canister pendant lamp",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/743dbcab02a9971e.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"743dbcab02a9971e\", \"objects\": [{\"part_name\": \"lamp\", \"bbox\": [204, 51, 699, 949], \"short_description\": \"three-tiered metal pendant lamp with perforated design\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.95}, {\"part_name\": \"sugar container\", \"bbox\": [204, 314, 494, 620], \"short_description\": \"metallic cylindrical container with perforated pattern and text\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.95}, {\"part_name\": \"sugar container\", \"bbox\": [334, 464, 614, 761], \"short_description\": \"metallic cylindrical container with perforated pattern and text\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "lamp",
+        "bbox": [
+          204,
+          51,
+          699,
+          949
+        ],
+        "short_description": "three-tiered metal pendant lamp with perforated design",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          204,
+          51,
+          699,
+          949
+        ],
+        "bbox_px": [
+          94.9,
+          31.6,
+          325.0,
+          588.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1967
+      },
+      {
+        "part_name": "sugar container",
+        "bbox": [
+          204,
+          314,
+          494,
+          620
+        ],
+        "short_description": "metallic cylindrical container with perforated pattern and text",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          204,
+          314,
+          494,
+          620
+        ],
+        "bbox_px": [
+          94.9,
+          194.7,
+          229.7,
+          384.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9294
+      },
+      {
+        "part_name": "sugar container",
+        "bbox": [
+          334,
+          464,
+          614,
+          761
+        ],
+        "short_description": "metallic cylindrical container with perforated pattern and text",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          334,
+          464,
+          614,
+          761
+        ],
+        "bbox_px": [
+          155.3,
+          287.7,
+          285.5,
+          471.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9256
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "lamp",
+        "bbox": [
+          204,
+          51,
+          699,
+          949
+        ],
+        "short_description": "three-tiered metal pendant lamp with perforated design",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          204,
+          51,
+          699,
+          949
+        ],
+        "bbox_px": [
+          94.9,
+          31.6,
+          325.0,
+          588.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1967
+      },
+      {
+        "part_name": "sugar container",
+        "bbox": [
+          204,
+          314,
+          494,
+          620
+        ],
+        "short_description": "metallic cylindrical container with perforated pattern and text",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          204,
+          314,
+          494,
+          620
+        ],
+        "bbox_px": [
+          94.9,
+          194.7,
+          229.7,
+          384.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9294
+      },
+      {
+        "part_name": "sugar container",
+        "bbox": [
+          334,
+          464,
+          614,
+          761
+        ],
+        "short_description": "metallic cylindrical container with perforated pattern and text",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          334,
+          464,
+          614,
+          761
+        ],
+        "bbox_px": [
+          155.3,
+          287.7,
+          285.5,
+          471.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9256
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "lamp",
+        "kept_catalog_id": "EQP-LMP",
+        "other_part_name": "sugar container",
+        "other_catalog_id": "CONT-BTL",
+        "iou": 0.1996,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "lamp",
+        "kept_catalog_id": "EQP-LMP",
+        "other_part_name": "sugar container",
+        "other_catalog_id": "CONT-BTL",
+        "iou": 0.1871,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:31:52.455257+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning"
+      ],
+      "verified_catalog_ids": [
+        "EQP-LMP",
+        "EQP-LMP",
+        "EQP-LMP"
+      ]
+    }
+  ]
+}

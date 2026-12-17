@@ -1,0 +1,289 @@
+{
+  "image_id": "ea1f6d8b3ad4a5dd",
+  "image_path": "data/distill/images/ea1f6d8b3ad4a5dd.jpg",
+  "split": "test",
+  "category_key": "ELEC-HDP:Headphones",
+  "risk_tier": "standard",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c6.staticflickr.com/5/4140/4751971982_75a0413863_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:35:05.642273+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "top1_differs_from_source_target"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Hennessy bottle cake",
+      "bbox": [
+        11,
+        191,
+        571,
+        999
+      ],
+      "short_description": "black bottle-shaped cake with Hennessy logo",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98,
+      "raw_bbox": [
+        11,
+        191,
+        571,
+        999
+      ],
+      "bbox_px": [
+        7.0,
+        91.7,
+        365.4,
+        479.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1894
+    },
+    {
+      "part_name": "headphones",
+      "bbox": [
+        60,
+        56,
+        511,
+        441
+      ],
+      "short_description": "black headphones with silver accents",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.97,
+      "raw_bbox": [
+        60,
+        56,
+        511,
+        441
+      ],
+      "bbox_px": [
+        38.4,
+        26.9,
+        327.0,
+        211.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8472
+    },
+    {
+      "part_name": "glasses",
+      "bbox": [
+        611,
+        356,
+        934,
+        641
+      ],
+      "short_description": "black-framed glasses on a cake",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.96,
+      "raw_bbox": [
+        611,
+        356,
+        934,
+        641
+      ],
+      "bbox_px": [
+        391.0,
+        170.9,
+        597.8,
+        307.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/ea1f6d8b3ad4a5dd.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"Hennessy bottle cake\", \"bbox\": [11, 191, 571, 999], \"short_description\": \"black bottle-shaped cake with Hennessy logo\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"headphones\", \"bbox\": [60, 56, 511, 441], \"short_description\": \"black headphones with silver accents\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.97}, {\"part_name\": \"glasses\", \"bbox\": [611, 356, 934, 641], \"short_description\": \"black-framed glasses on a cake\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "Hennessy bottle cake",
+        "bbox": [
+          11,
+          191,
+          571,
+          999
+        ],
+        "short_description": "black bottle-shaped cake with Hennessy logo",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          11,
+          191,
+          571,
+          999
+        ],
+        "bbox_px": [
+          7.0,
+          91.7,
+          365.4,
+          479.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1894
+      },
+      {
+        "part_name": "headphones",
+        "bbox": [
+          60,
+          56,
+          511,
+          441
+        ],
+        "short_description": "black headphones with silver accents",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.97,
+        "raw_bbox": [
+          60,
+          56,
+          511,
+          441
+        ],
+        "bbox_px": [
+          38.4,
+          26.9,
+          327.0,
+          211.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8472
+      },
+      {
+        "part_name": "glasses",
+        "bbox": [
+          611,
+          356,
+          934,
+          641
+        ],
+        "short_description": "black-framed glasses on a cake",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.96,
+        "raw_bbox": [
+          611,
+          356,
+          934,
+          641
+        ],
+        "bbox_px": [
+          391.0,
+          170.9,
+          597.8,
+          307.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Hennessy bottle cake",
+        "bbox": [
+          11,
+          191,
+          571,
+          999
+        ],
+        "short_description": "black bottle-shaped cake with Hennessy logo",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          11,
+          191,
+          571,
+          999
+        ],
+        "bbox_px": [
+          7.0,
+          91.7,
+          365.4,
+          479.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1894
+      },
+      {
+        "part_name": "headphones",
+        "bbox": [
+          60,
+          56,
+          511,
+          441
+        ],
+        "short_description": "black headphones with silver accents",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.97,
+        "raw_bbox": [
+          60,
+          56,
+          511,
+          441
+        ],
+        "bbox_px": [
+          38.4,
+          26.9,
+          327.0,
+          211.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8472
+      },
+      {
+        "part_name": "glasses",
+        "bbox": [
+          611,
+          356,
+          934,
+          641
+        ],
+        "short_description": "black-framed glasses on a cake",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.96,
+        "raw_bbox": [
+          611,
+          356,
+          934,
+          641
+        ],
+        "bbox_px": [
+          391.0,
+          170.9,
+          597.8,
+          307.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:35:05.642273+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "top1_differs_from_source_target"
+      ],
+      "verified_catalog_ids": [
+        "CONT-BTL",
+        "ELEC-HDP",
+        "ELEC-HDP"
+      ]
+    }
+  ]
+}

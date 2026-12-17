@@ -1,0 +1,252 @@
+{
+  "image_id": "5581a1b7d2f0f2b4",
+  "image_path": "data/distill/images/5581a1b7d2f0f2b4.jpg",
+  "split": "train",
+  "category_key": "IND-TIR:Tire",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm5.staticflickr.com/8020/7244335072_7e2f64829c_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:32:42.544640+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "catalog_id_mismatch_vs_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "Tire",
+      "bbox_px": [
+        427.9,
+        363.8,
+        523.6,
+        473.7
+      ],
+      "short_description": "front-right black car tire",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "license plate",
+      "bbox_px": [
+        253.4,
+        371.5,
+        343.3,
+        414.9
+      ],
+      "short_description": "car front license plate",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/5581a1b7d2f0f2b4.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"5581a1b7d2f0f2b4\", \"objects\": [{\"part_name\": \"Audi car\", \"bbox\": [143, 348, 861, 778], \"short_description\": \"silver sedan with license plate\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [688, 588, 856, 778], \"short_description\": \"black tire and rim\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"license plate\", \"bbox\": [414, 607, 561, 678], \"short_description\": \"white license plate with black text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "Audi car",
+        "bbox": [
+          143,
+          348,
+          861,
+          778
+        ],
+        "short_description": "silver sedan with license plate",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          143,
+          348,
+          861,
+          778
+        ],
+        "bbox_px": [
+          87.5,
+          213.0,
+          526.9,
+          476.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.091
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          688,
+          588,
+          856,
+          778
+        ],
+        "short_description": "black tire and rim",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          688,
+          588,
+          856,
+          778
+        ],
+        "bbox_px": [
+          421.1,
+          359.9,
+          523.9,
+          476.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8805
+      },
+      {
+        "part_name": "license plate",
+        "bbox": [
+          414,
+          607,
+          561,
+          678
+        ],
+        "short_description": "white license plate with black text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          414,
+          607,
+          561,
+          678
+        ],
+        "bbox_px": [
+          253.4,
+          371.5,
+          343.3,
+          414.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Audi car",
+        "bbox": [
+          143,
+          348,
+          861,
+          778
+        ],
+        "short_description": "silver sedan with license plate",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          143,
+          348,
+          861,
+          778
+        ],
+        "bbox_px": [
+          87.5,
+          213.0,
+          526.9,
+          476.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.091
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          688,
+          588,
+          856,
+          778
+        ],
+        "short_description": "black tire and rim",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          688,
+          588,
+          856,
+          778
+        ],
+        "bbox_px": [
+          421.1,
+          359.9,
+          523.9,
+          476.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8805
+      },
+      {
+        "part_name": "license plate",
+        "bbox": [
+          414,
+          607,
+          561,
+          678
+        ],
+        "short_description": "white license plate with black text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          414,
+          607,
+          561,
+          678
+        ],
+        "bbox_px": [
+          253.4,
+          371.5,
+          343.3,
+          414.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Audi car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.1033,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Audi car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "license plate",
+        "other_catalog_id": "unknown",
+        "iou": 0.0337,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:32:42.544640+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "catalog_id_mismatch_vs_source"
+      ],
+      "verified_catalog_ids": [
+        "IND-TIR",
+        "unknown"
+      ]
+    }
+  ]
+}

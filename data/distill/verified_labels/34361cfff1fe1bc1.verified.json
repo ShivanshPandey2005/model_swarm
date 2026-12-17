@@ -1,0 +1,246 @@
+{
+  "image_id": "34361cfff1fe1bc1",
+  "image_path": "data/distill/images/34361cfff1fe1bc1.jpg",
+  "split": "train",
+  "category_key": "IND-AUT:Auto part",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm2.staticflickr.com/79/218405745_60bbfbab1a_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:32:31.070981+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "subpart_contained_same_class_suppressed",
+    "catalog_id_mismatch_vs_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "flanged valve (Auto part)",
+      "bbox_px": [
+        368.3,
+        0.0,
+        763.0,
+        476.8
+      ],
+      "short_description": "black cast-iron flanged valve",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "fire extinguisher",
+      "bbox_px": [
+        26.7,
+        1.0,
+        348.7,
+        507.0
+      ],
+      "short_description": "red fire extinguishers",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/34361cfff1fe1bc1.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"34361cfff1fe1bc1\", \"objects\": [{\"part_name\": \"fire extinguisher\", \"bbox\": [35, 2, 457, 996], \"short_description\": \"red fire extinguisher\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"fire extinguisher\", \"bbox\": [250, 2, 465, 956], \"short_description\": \"red fire extinguisher\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"pipe fitting\", \"bbox\": [478, 0, 1000, 946], \"short_description\": \"black metal pipe fitting\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "fire extinguisher",
+        "bbox": [
+          35,
+          2,
+          457,
+          996
+        ],
+        "short_description": "red fire extinguisher",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          35,
+          2,
+          457,
+          996
+        ],
+        "bbox_px": [
+          26.7,
+          1.0,
+          348.7,
+          507.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "fire extinguisher",
+        "bbox": [
+          250,
+          2,
+          465,
+          956
+        ],
+        "short_description": "red fire extinguisher",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          250,
+          2,
+          465,
+          956
+        ],
+        "bbox_px": [
+          190.8,
+          1.0,
+          354.8,
+          486.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "pipe fitting",
+        "bbox": [
+          478,
+          0,
+          1000,
+          946
+        ],
+        "short_description": "black metal pipe fitting",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          478,
+          0,
+          1000,
+          946
+        ],
+        "bbox_px": [
+          364.7,
+          0.0,
+          763.0,
+          481.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9813
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "fire extinguisher",
+        "bbox": [
+          35,
+          2,
+          457,
+          996
+        ],
+        "short_description": "red fire extinguisher",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          35,
+          2,
+          457,
+          996
+        ],
+        "bbox_px": [
+          26.7,
+          1.0,
+          348.7,
+          507.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "pipe fitting",
+        "bbox": [
+          478,
+          0,
+          1000,
+          946
+        ],
+        "short_description": "black metal pipe fitting",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          478,
+          0,
+          1000,
+          946
+        ],
+        "bbox_px": [
+          364.7,
+          0.0,
+          763.0,
+          481.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9813
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "fire extinguisher",
+        "bbox": [
+          250,
+          2,
+          465,
+          956
+        ],
+        "short_description": "red fire extinguisher",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          250,
+          2,
+          465,
+          956
+        ],
+        "bbox_px": [
+          190.8,
+          1.0,
+          354.8,
+          486.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "fire extinguisher",
+          "parent_bbox_px": [
+            26.7,
+            1.0,
+            348.7,
+            507.0
+          ],
+          "iou": 0.4622,
+          "containment": 0.9628
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:32:31.070981+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "subpart_contained_same_class_suppressed",
+        "catalog_id_mismatch_vs_source"
+      ],
+      "verified_catalog_ids": [
+        "IND-AUT",
+        "unknown"
+      ]
+    }
+  ]
+}

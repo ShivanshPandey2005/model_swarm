@@ -1,0 +1,244 @@
+{
+  "image_id": "48b248b79058099b",
+  "image_path": "data/distill/images/48b248b79058099b.jpg",
+  "split": "train",
+  "category_key": "IND-AUT:Auto part",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c4.staticflickr.com/8/7013/6487171269_d5b0dbf317_o.jpg",
+  "review_status": "corrected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T16:28:21.186884+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "false_unknown_on_known_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "vinyl record",
+      "bbox_px": [
+        0.0,
+        0.0,
+        612.0,
+        612.0
+      ],
+      "short_description": "black vinyl record with white text and design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "vinyl record label",
+      "bbox_px": [
+        0.0,
+        211.1,
+        501.2,
+        612.0
+      ],
+      "short_description": "white circular label with metallic center and bird design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "vinyl record surface",
+      "bbox_px": [
+        0.0,
+        0.0,
+        612.0,
+        374.5
+      ],
+      "short_description": "black surface of vinyl record with writing and design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/48b248b79058099b.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"48b248b79058099b\", \"objects\": [{\"part_name\": \"vinyl record\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"black vinyl record with white text and design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"vinyl record label\", \"bbox\": [0, 345, 819, 1000], \"short_description\": \"white circular label with metallic center and bird design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"vinyl record surface\", \"bbox\": [0, 0, 1000, 612], \"short_description\": \"black surface of vinyl record with writing and design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "vinyl record",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "black vinyl record with white text and design",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          612.0,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.046
+      },
+      {
+        "part_name": "vinyl record label",
+        "bbox": [
+          0,
+          345,
+          819,
+          1000
+        ],
+        "short_description": "white circular label with metallic center and bird design",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          345,
+          819,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          211.1,
+          501.2,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "vinyl record surface",
+        "bbox": [
+          0,
+          0,
+          1000,
+          612
+        ],
+        "short_description": "black surface of vinyl record with writing and design",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          612
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          612.0,
+          374.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0751
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "vinyl record",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "black vinyl record with white text and design",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          612.0,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.046
+      },
+      {
+        "part_name": "vinyl record label",
+        "bbox": [
+          0,
+          345,
+          819,
+          1000
+        ],
+        "short_description": "white circular label with metallic center and bird design",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          345,
+          819,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          211.1,
+          501.2,
+          612.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "vinyl record surface",
+        "bbox": [
+          0,
+          0,
+          1000,
+          612
+        ],
+        "short_description": "black surface of vinyl record with writing and design",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          612
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          612.0,
+          374.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0751
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T16:28:21.186884+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "corrected",
+      "notes": "",
+      "flags_seen": [
+        "false_unknown_on_known_source"
+      ],
+      "verified_catalog_ids": [
+        "unknown",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}
