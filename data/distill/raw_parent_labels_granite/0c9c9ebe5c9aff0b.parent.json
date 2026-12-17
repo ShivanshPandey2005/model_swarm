@@ -1,0 +1,187 @@
+{
+  "image_id": "0c9c9ebe5c9aff0b",
+  "image_path": "data/distill/images/0c9c9ebe5c9aff0b.jpg",
+  "width": 960,
+  "height": 540,
+  "parent_model": "granite3.2-vision:2b",
+  "raw_response_text": "{\n  \"image_id\": \"0c9c9ebe5c9aff0b\",\n  \"objects\": [\n    {\n      \"bbox\": [100, 100, 200, 200],\n      \"candidate_catalog_id\": \"CONT-BOX\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Box (packaging)\",\n      \"short_description\": \"White box with a black lid and handle on a dark background.\"\n    },\n    {\n      \"bbox\": [200, 100, 300, 200],\n      \"candidate_catalog_id\": \"CONT-BTL\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Bottle (container)\",\n      \"short_description\": \"White bottle with a black cap and label on a dark background.\"\n    },\n    {\n      \"bbox\": [300, 100, 400, 200],\n      \"candidate_catalog_id\": \"ELEC-PHN\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Mobile phone (handheld device)\",\n      \"short_description\": \"White smartphone with a black screen and camera on a dark background.\"\n    },\n    {\n      \"bbox\": [400, 100, 500, 200],\n      \"candidate_catalog_id\": \"IND-AUT\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Auto part (mechanical component)\",\n      \"short_description\": \"White metal part with a black surface and screws on a dark background.\"\n    },\n    {\n      \"bbox\": [500, 100, 600, 200],\n      \"candidate_catalog_id\": \"PPE-HLM\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Helmet (safety gear)\",\n      \"short_description\": \"White helmet with a black visor and straps on a dark background.\"\n    },\n    {\n      \"bbox\": [600, 100, 700, 200],\n      \"candidate_catalog_id\": \"unknown\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Object does not match any listed catalog item\",\n      \"short_description\": \"White box with a black lid and handle on a dark background.\"\n    }\n  ]\n}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.0118,
+  "top_candidate_matches_manifest": true,
+  "predicted_unknown": false,
+  "latency_ms": 100654.16,
+  "objects": [
+    {
+      "bbox": [
+        100,
+        100,
+        200,
+        200
+      ],
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 1.0,
+      "part_name": "Box (packaging)",
+      "short_description": "White box with a black lid and handle on a dark background.",
+      "raw_bbox": [
+        100,
+        100,
+        200,
+        200
+      ],
+      "bbox_px": [
+        96.0,
+        54.0,
+        192.0,
+        108.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        200,
+        100,
+        300,
+        200
+      ],
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 1.0,
+      "part_name": "Bottle (container)",
+      "short_description": "White bottle with a black cap and label on a dark background.",
+      "raw_bbox": [
+        200,
+        100,
+        300,
+        200
+      ],
+      "bbox_px": [
+        192.0,
+        54.0,
+        288.0,
+        108.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        300,
+        100,
+        400,
+        200
+      ],
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 1.0,
+      "part_name": "Mobile phone (handheld device)",
+      "short_description": "White smartphone with a black screen and camera on a dark background.",
+      "raw_bbox": [
+        300,
+        100,
+        400,
+        200
+      ],
+      "bbox_px": [
+        288.0,
+        54.0,
+        384.0,
+        108.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        400,
+        100,
+        500,
+        200
+      ],
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 1.0,
+      "part_name": "Auto part (mechanical component)",
+      "short_description": "White metal part with a black surface and screws on a dark background.",
+      "raw_bbox": [
+        400,
+        100,
+        500,
+        200
+      ],
+      "bbox_px": [
+        384.0,
+        54.0,
+        480.0,
+        108.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        500,
+        100,
+        600,
+        200
+      ],
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 1.0,
+      "part_name": "Helmet (safety gear)",
+      "short_description": "White helmet with a black visor and straps on a dark background.",
+      "raw_bbox": [
+        500,
+        100,
+        600,
+        200
+      ],
+      "bbox_px": [
+        480.0,
+        54.0,
+        576.0,
+        108.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        600,
+        100,
+        700,
+        200
+      ],
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0,
+      "part_name": "Object does not match any listed catalog item",
+      "short_description": "White box with a black lid and handle on a dark background.",
+      "raw_bbox": [
+        600,
+        100,
+        700,
+        200
+      ],
+      "bbox_px": [
+        576.0,
+        54.0,
+        672.0,
+        108.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    }
+  ],
+  "compact": {
+    "idx": 3,
+    "image_id": "0c9c9ebe5c9aff0b",
+    "expected_catalog_id": "CONT-BOX",
+    "expected_class": "Box",
+    "top_predicted_catalog_id": "CONT-BOX",
+    "num_objects": 6,
+    "json_valid": true,
+    "bbox_sane": true,
+    "best_ref_iou": 0.0118,
+    "latency_ms": 100654.16,
+    "ollama_rss_mb": 2975.69,
+    "error": null
+  }
+}

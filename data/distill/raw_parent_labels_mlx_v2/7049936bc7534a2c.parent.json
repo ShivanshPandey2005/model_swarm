@@ -1,0 +1,224 @@
+{
+  "image_id": "7049936bc7534a2c",
+  "image_path": "data/distill/images/7049936bc7534a2c.jpg",
+  "split": "test",
+  "width": 640,
+  "height": 640,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Coffee cup",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      19.7,
+      152.8,
+      495.9,
+      640.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"7049936bc7534a2c\", \"objects\": [{\"part_name\": \"coffee cup\", \"bbox\": [31, 234, 784, 999], \"short_description\": \"a cup of coffee with latte art\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"saucer\", \"bbox\": [0, 425, 834, 1000], \"short_description\": \"a blue and white patterned saucer\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.92}, {\"part_name\": \"bag\", \"bbox\": [500, 0, 1000, 414], \"short_description\": \"a dark blue bag with white text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9803,
+  "raw_best_ref_iou": 0.9803,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": true,
+  "template_copying_suspected": false,
+  "inference_ms": 13056.58,
+  "generation_meta": {
+    "prompt_tokens": 825,
+    "generation_tokens": 207,
+    "total_tokens": 1032,
+    "prompt_tps": 182.3,
+    "generation_tps": 24.47,
+    "mlx_result_peak_memory_gb": 2.4414,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "coffee cup",
+      "bbox": [
+        31,
+        234,
+        784,
+        999
+      ],
+      "short_description": "a cup of coffee with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        31,
+        234,
+        784,
+        999
+      ],
+      "bbox_px": [
+        19.8,
+        149.8,
+        501.8,
+        639.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9803
+    },
+    {
+      "part_name": "saucer",
+      "bbox": [
+        0,
+        425,
+        834,
+        1000
+      ],
+      "short_description": "a blue and white patterned saucer",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.92,
+      "raw_bbox": [
+        0,
+        425,
+        834,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        272.0,
+        533.8,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6921
+    },
+    {
+      "part_name": "bag",
+      "bbox": [
+        500,
+        0,
+        1000,
+        414
+      ],
+      "short_description": "a dark blue bag with white text",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        500,
+        0,
+        1000,
+        414
+      ],
+      "bbox_px": [
+        320.0,
+        0.0,
+        640.0,
+        265.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0664
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "coffee cup",
+      "bbox": [
+        31,
+        234,
+        784,
+        999
+      ],
+      "short_description": "a cup of coffee with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        31,
+        234,
+        784,
+        999
+      ],
+      "bbox_px": [
+        19.8,
+        149.8,
+        501.8,
+        639.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9803
+    },
+    {
+      "part_name": "bag",
+      "bbox": [
+        500,
+        0,
+        1000,
+        414
+      ],
+      "short_description": "a dark blue bag with white text",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        500,
+        0,
+        1000,
+        414
+      ],
+      "bbox_px": [
+        320.0,
+        0.0,
+        640.0,
+        265.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0664
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "saucer",
+      "bbox": [
+        0,
+        425,
+        834,
+        1000
+      ],
+      "short_description": "a blue and white patterned saucer",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.92,
+      "raw_bbox": [
+        0,
+        425,
+        834,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        272.0,
+        533.8,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6921,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "coffee cup",
+        "parent_bbox_px": [
+          19.8,
+          149.8,
+          501.8,
+          639.4
+        ],
+        "iou": 0.6935,
+        "containment": 0.9015
+      }
+    }
+  ],
+  "containment_warnings": []
+}

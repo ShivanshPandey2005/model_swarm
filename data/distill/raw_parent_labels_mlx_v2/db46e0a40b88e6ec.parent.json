@@ -1,0 +1,224 @@
+{
+  "image_id": "db46e0a40b88e6ec",
+  "image_path": "data/distill/images/db46e0a40b88e6ec.jpg",
+  "split": "val",
+  "width": 640,
+  "height": 479,
+  "expected_catalog_id": "ELEC-HDP",
+  "expected_class": "Headphones",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      38.4,
+      33.6,
+      640.0,
+      377.8
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"headphones\", \"bbox\": [62, 69, 704, 774], \"short_description\": \"over-ear headphones with a microphone\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"microphone\", \"bbox\": [62, 202, 214, 395], \"short_description\": \"black foam microphone attached to headphones\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"cable\", \"bbox\": [494, 500, 1000, 724], \"short_description\": \"black cable extending from headphones\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.6683,
+  "raw_best_ref_iou": 0.6683,
+  "top_predicted_catalog_id": "ELEC-HDP",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11237.36,
+  "generation_meta": {
+    "prompt_tokens": 723,
+    "generation_tokens": 198,
+    "total_tokens": 921,
+    "prompt_tps": 195.7,
+    "generation_tps": 26.6,
+    "mlx_result_peak_memory_gb": 2.3455,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "headphones",
+      "bbox": [
+        62,
+        69,
+        704,
+        774
+      ],
+      "short_description": "over-ear headphones with a microphone",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        62,
+        69,
+        704,
+        774
+      ],
+      "bbox_px": [
+        39.7,
+        33.1,
+        450.6,
+        370.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6683
+    },
+    {
+      "part_name": "microphone",
+      "bbox": [
+        62,
+        202,
+        214,
+        395
+      ],
+      "short_description": "black foam microphone attached to headphones",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        62,
+        202,
+        214,
+        395
+      ],
+      "bbox_px": [
+        39.7,
+        96.8,
+        137.0,
+        189.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0434
+    },
+    {
+      "part_name": "cable",
+      "bbox": [
+        494,
+        500,
+        1000,
+        724
+      ],
+      "short_description": "black cable extending from headphones",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        494,
+        500,
+        1000,
+        724
+      ],
+      "bbox_px": [
+        316.2,
+        239.5,
+        640.0,
+        346.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1678
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "headphones",
+      "bbox": [
+        62,
+        69,
+        704,
+        774
+      ],
+      "short_description": "over-ear headphones with a microphone",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        62,
+        69,
+        704,
+        774
+      ],
+      "bbox_px": [
+        39.7,
+        33.1,
+        450.6,
+        370.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6683
+    },
+    {
+      "part_name": "cable",
+      "bbox": [
+        494,
+        500,
+        1000,
+        724
+      ],
+      "short_description": "black cable extending from headphones",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        494,
+        500,
+        1000,
+        724
+      ],
+      "bbox_px": [
+        316.2,
+        239.5,
+        640.0,
+        346.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1678
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "microphone",
+      "bbox": [
+        62,
+        202,
+        214,
+        395
+      ],
+      "short_description": "black foam microphone attached to headphones",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        62,
+        202,
+        214,
+        395
+      ],
+      "bbox_px": [
+        39.7,
+        96.8,
+        137.0,
+        189.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0434,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "headphones",
+        "parent_bbox_px": [
+          39.7,
+          33.1,
+          450.6,
+          370.7
+        ],
+        "iou": 0.0648,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

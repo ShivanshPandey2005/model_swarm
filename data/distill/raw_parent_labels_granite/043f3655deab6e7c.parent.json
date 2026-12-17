@@ -1,0 +1,187 @@
+{
+  "image_id": "043f3655deab6e7c",
+  "image_path": "data/distill/images/043f3655deab6e7c.jpg",
+  "width": 960,
+  "height": 638,
+  "parent_model": "granite3.2-vision:2b",
+  "raw_response_text": "{\n  \"image_id\": \"043f365deab6e7c\",\n  \"objects\": [\n    {\n      \"bbox\": [100, 100, 200, 200],\n      \"candidate_catalog_id\": \"CONT-BOX\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Box (packaging)\",\n      \"short_description\": \"A box with a label on it is shown in the image.\"\n    },\n    {\n      \"bbox\": [200, 100, 300, 200],\n      \"candidate_catalog_id\": \"CONT-BTL\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Bottle (container)\",\n      \"short_description\": \"A bottle with a label on it is shown in the image.\"\n    },\n    {\n      \"bbox\": [300, 100, 400, 200],\n      \"candidate_catalog_id\": \"ELEC-PHN\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Mobile phone (handheld_device)\",\n      \"short_description\": \"A mobile phone is shown in the image.\"\n    },\n    {\n      \"bbox\": [400, 100, 500, 200],\n      \"candidate_catalog_id\": \"IND-AUT\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Auto part (mechanical_component)\",\n      \"short_description\": \"An auto part is shown in the image.\"\n    },\n    {\n      \"bbox\": [500, 100, 600, 200],\n      \"candidate_catalog_id\": \"PPE-HLM\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Helmet (safety_gear)\",\n      \"short_description\": \"A helmet is shown in the image.\"\n    },\n    {\n      \"bbox\": [600, 100, 700, 200],\n      \"candidate_catalog_id\": \"unknown\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Unknown\",\n      \"short_description\": \"An object that does not match any of the listed categories is shown in the image.\"\n    }\n  ]\n}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.03,
+  "top_candidate_matches_manifest": true,
+  "predicted_unknown": false,
+  "latency_ms": 99130.28,
+  "objects": [
+    {
+      "bbox": [
+        100,
+        100,
+        200,
+        200
+      ],
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 1.0,
+      "part_name": "Box (packaging)",
+      "short_description": "A box with a label on it is shown in the image.",
+      "raw_bbox": [
+        100,
+        100,
+        200,
+        200
+      ],
+      "bbox_px": [
+        96.0,
+        63.8,
+        192.0,
+        127.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        200,
+        100,
+        300,
+        200
+      ],
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 1.0,
+      "part_name": "Bottle (container)",
+      "short_description": "A bottle with a label on it is shown in the image.",
+      "raw_bbox": [
+        200,
+        100,
+        300,
+        200
+      ],
+      "bbox_px": [
+        192.0,
+        63.8,
+        288.0,
+        127.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        300,
+        100,
+        400,
+        200
+      ],
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 1.0,
+      "part_name": "Mobile phone (handheld_device)",
+      "short_description": "A mobile phone is shown in the image.",
+      "raw_bbox": [
+        300,
+        100,
+        400,
+        200
+      ],
+      "bbox_px": [
+        288.0,
+        63.8,
+        384.0,
+        127.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        400,
+        100,
+        500,
+        200
+      ],
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 1.0,
+      "part_name": "Auto part (mechanical_component)",
+      "short_description": "An auto part is shown in the image.",
+      "raw_bbox": [
+        400,
+        100,
+        500,
+        200
+      ],
+      "bbox_px": [
+        384.0,
+        63.8,
+        480.0,
+        127.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        500,
+        100,
+        600,
+        200
+      ],
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 1.0,
+      "part_name": "Helmet (safety_gear)",
+      "short_description": "A helmet is shown in the image.",
+      "raw_bbox": [
+        500,
+        100,
+        600,
+        200
+      ],
+      "bbox_px": [
+        480.0,
+        63.8,
+        576.0,
+        127.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        600,
+        100,
+        700,
+        200
+      ],
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0,
+      "part_name": "Unknown",
+      "short_description": "An object that does not match any of the listed categories is shown in the image.",
+      "raw_bbox": [
+        600,
+        100,
+        700,
+        200
+      ],
+      "bbox_px": [
+        576.0,
+        63.8,
+        672.0,
+        127.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    }
+  ],
+  "compact": {
+    "idx": 5,
+    "image_id": "043f3655deab6e7c",
+    "expected_catalog_id": "ELEC-PHN",
+    "expected_class": "Mobile phone",
+    "top_predicted_catalog_id": "CONT-BOX",
+    "num_objects": 6,
+    "json_valid": true,
+    "bbox_sane": true,
+    "best_ref_iou": 0.03,
+    "latency_ms": 99130.28,
+    "ollama_rss_mb": 2977.12,
+    "error": null
+  }
+}

@@ -1,0 +1,234 @@
+{
+  "image_id": "7d19c6655ae82c10",
+  "image_path": "data/distill/images/7d19c6655ae82c10.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 640,
+  "expected_catalog_id": "CONT-BOX",
+  "expected_class": "Box",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      20.8,
+      42.6,
+      542.3,
+      568.2
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"7d19c6655ae82c10\", \"objects\": [{\"part_name\": \"CONT-BOX\", \"bbox\": [37, 68, 848, 874], \"short_description\": \"stack of brown cardboard boxes\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.95}, {\"part_name\": \"unknown\", \"bbox\": [29, 68, 848, 874], \"short_description\": \"stack of brown cardboard boxes\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}, {\"part_name\": \"unknown\", \"bbox\": [29, 68, 848, 874], \"short_description\": \"stack of brown cardboard boxes\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9768,
+  "raw_best_ref_iou": 0.9768,
+  "top_predicted_catalog_id": "CONT-BOX",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 13424.9,
+  "generation_meta": {
+    "prompt_tokens": 825,
+    "generation_tokens": 196,
+    "total_tokens": 1021,
+    "prompt_tps": 170.15,
+    "generation_tps": 23.09,
+    "mlx_result_peak_memory_gb": 2.4414,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "CONT-BOX",
+      "bbox": [
+        37,
+        68,
+        848,
+        874
+      ],
+      "short_description": "stack of brown cardboard boxes",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.95,
+      "raw_bbox": [
+        37,
+        68,
+        848,
+        874
+      ],
+      "bbox_px": [
+        23.7,
+        43.5,
+        542.7,
+        559.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9754
+    },
+    {
+      "part_name": "unknown",
+      "bbox": [
+        29,
+        68,
+        848,
+        874
+      ],
+      "short_description": "stack of brown cardboard boxes",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.0,
+      "raw_bbox": [
+        29,
+        68,
+        848,
+        874
+      ],
+      "bbox_px": [
+        18.6,
+        43.5,
+        542.7,
+        559.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9768
+    },
+    {
+      "part_name": "unknown",
+      "bbox": [
+        29,
+        68,
+        848,
+        874
+      ],
+      "short_description": "stack of brown cardboard boxes",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.0,
+      "raw_bbox": [
+        29,
+        68,
+        848,
+        874
+      ],
+      "bbox_px": [
+        18.6,
+        43.5,
+        542.7,
+        559.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9768
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "CONT-BOX",
+      "bbox": [
+        37,
+        68,
+        848,
+        874
+      ],
+      "short_description": "stack of brown cardboard boxes",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.95,
+      "raw_bbox": [
+        37,
+        68,
+        848,
+        874
+      ],
+      "bbox_px": [
+        23.7,
+        43.5,
+        542.7,
+        559.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9754
+    },
+    {
+      "part_name": "unknown",
+      "bbox": [
+        29,
+        68,
+        848,
+        874
+      ],
+      "short_description": "stack of brown cardboard boxes",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.0,
+      "raw_bbox": [
+        29,
+        68,
+        848,
+        874
+      ],
+      "bbox_px": [
+        18.6,
+        43.5,
+        542.7,
+        559.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9768
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "unknown",
+      "bbox": [
+        29,
+        68,
+        848,
+        874
+      ],
+      "short_description": "stack of brown cardboard boxes",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.0,
+      "raw_bbox": [
+        29,
+        68,
+        848,
+        874
+      ],
+      "bbox_px": [
+        18.6,
+        43.5,
+        542.7,
+        559.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9768,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "unknown",
+        "parent_bbox_px": [
+          18.6,
+          43.5,
+          542.7,
+          559.4
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "unknown",
+      "kept_catalog_id": "unknown",
+      "other_part_name": "CONT-BOX",
+      "other_catalog_id": "CONT-BOX",
+      "iou": 0.9903,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

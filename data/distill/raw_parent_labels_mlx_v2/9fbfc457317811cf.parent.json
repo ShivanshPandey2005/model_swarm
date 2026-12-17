@@ -1,0 +1,236 @@
+{
+  "image_id": "9fbfc457317811cf",
+  "image_path": "data/distill/images/9fbfc457317811cf.jpg",
+  "split": "test",
+  "width": 650,
+  "height": 721,
+  "expected_catalog_id": "EQP-LMP",
+  "expected_class": "Lamp",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      52.2,
+      27.1,
+      614.0,
+      719.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"9fbfc457317811cf\", \"objects\": [{\"part_name\": \"Lamp\", \"bbox\": [181, 39, 921, 765], \"short_description\": \"white pleated lamp with black metal base\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.98}, {\"part_name\": \"Lamp base\", \"bbox\": [181, 39, 921, 765], \"short_description\": \"black metal base with spherical feet\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.98}, {\"part_name\": \"Lamp shade\", \"bbox\": [181, 39, 921, 765], \"short_description\": \"white pleated lamp shade\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.6477,
+  "raw_best_ref_iou": 0.6477,
+  "top_predicted_catalog_id": "EQP-LMP",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 12638.67,
+  "generation_meta": {
+    "prompt_tokens": 883,
+    "generation_tokens": 213,
+    "total_tokens": 1096,
+    "prompt_tps": 178.86,
+    "generation_tps": 28.01,
+    "mlx_result_peak_memory_gb": 2.4825,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Lamp",
+      "bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "short_description": "white pleated lamp with black metal base",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "bbox_px": [
+        117.7,
+        28.1,
+        598.6,
+        551.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6477
+    },
+    {
+      "part_name": "Lamp base",
+      "bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "short_description": "black metal base with spherical feet",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "bbox_px": [
+        117.7,
+        28.1,
+        598.6,
+        551.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6477
+    },
+    {
+      "part_name": "Lamp shade",
+      "bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "short_description": "white pleated lamp shade",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "bbox_px": [
+        117.7,
+        28.1,
+        598.6,
+        551.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6477
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Lamp",
+      "bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "short_description": "white pleated lamp with black metal base",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "bbox_px": [
+        117.7,
+        28.1,
+        598.6,
+        551.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6477
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "Lamp base",
+      "bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "short_description": "black metal base with spherical feet",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "bbox_px": [
+        117.7,
+        28.1,
+        598.6,
+        551.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6477,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "Lamp",
+        "parent_bbox_px": [
+          117.7,
+          28.1,
+          598.6,
+          551.6
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    },
+    {
+      "part_name": "Lamp shade",
+      "bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "short_description": "white pleated lamp shade",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        181,
+        39,
+        921,
+        765
+      ],
+      "bbox_px": [
+        117.7,
+        28.1,
+        598.6,
+        551.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6477,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "Lamp",
+        "parent_bbox_px": [
+          117.7,
+          28.1,
+          598.6,
+          551.6
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

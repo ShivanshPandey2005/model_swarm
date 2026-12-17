@@ -1,0 +1,236 @@
+{
+  "image_id": "a483bc16bb58bc08",
+  "image_path": "data/distill/images/a483bc16bb58bc08.jpg",
+  "split": "train",
+  "width": 842,
+  "height": 960,
+  "expected_catalog_id": "PPE-HLM",
+  "expected_class": "Helmet",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      50.9,
+      61.1,
+      822.4,
+      751.8
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"a483bc16bb58bc08\", \"objects\": [{\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.8697,
+  "raw_best_ref_iou": 0.8697,
+  "top_predicted_catalog_id": "PPE-HLM",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 15662.56,
+  "generation_meta": {
+    "prompt_tokens": 1202,
+    "generation_tokens": 213,
+    "total_tokens": 1415,
+    "prompt_tps": 156.38,
+    "generation_tps": 26.96,
+    "mlx_result_peak_memory_gb": 2.6278,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "helmet",
+      "bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "short_description": "red helmet with black trim and yellow hair",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "bbox_px": [
+        34.5,
+        58.6,
+        823.5,
+        835.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8697
+    },
+    {
+      "part_name": "helmet",
+      "bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "short_description": "red helmet with black trim and yellow hair",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "bbox_px": [
+        34.5,
+        58.6,
+        823.5,
+        835.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8697
+    },
+    {
+      "part_name": "helmet",
+      "bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "short_description": "red helmet with black trim and yellow hair",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "bbox_px": [
+        34.5,
+        58.6,
+        823.5,
+        835.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8697
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "helmet",
+      "bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "short_description": "red helmet with black trim and yellow hair",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "bbox_px": [
+        34.5,
+        58.6,
+        823.5,
+        835.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8697
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "helmet",
+      "bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "short_description": "red helmet with black trim and yellow hair",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "bbox_px": [
+        34.5,
+        58.6,
+        823.5,
+        835.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8697,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "helmet",
+        "parent_bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    },
+    {
+      "part_name": "helmet",
+      "bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "short_description": "red helmet with black trim and yellow hair",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        41,
+        61,
+        978,
+        870
+      ],
+      "bbox_px": [
+        34.5,
+        58.6,
+        823.5,
+        835.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8697,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "helmet",
+        "parent_bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

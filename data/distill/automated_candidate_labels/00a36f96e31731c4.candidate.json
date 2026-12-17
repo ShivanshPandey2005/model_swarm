@@ -1,0 +1,298 @@
+{
+  "image_id": "00a36f96e31731c4",
+  "image_path": "data/distill/images/00a36f96e31731c4.jpg",
+  "width": 960,
+  "height": 720,
+  "split": "train",
+  "category_key": "CONT-BTL:Bottle",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.98,
+  "ai_reason": "Desk with dark wine bottle on right ([827.6,306.1,904.0,592.3]); parent missed bottle & tagged laptop/tablet ELEC-PHN and iMac ELEC-HDP. Set CONT-BTL [827.6,306.1,904.0,592.3] and fix false ELEC-PHN/ELEC-HDP.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 960,
+    "height": 720,
+    "dimension_match": true,
+    "mean_luma": 0.3437,
+    "contrast_std": 0.2862,
+    "laplacian_var": 200.08,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-PHN",
+      "ELEC-PHN",
+      "ELEC-HDP"
+    ],
+    "best_ref_iou": 0.0,
+    "matched_refs": 0,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "missing_expected_catalog_id:CONT-BTL",
+      "low_ref_alignment:0.000"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 4,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BTL",
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 1.0,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Bottle",
+      "bbox_px": [
+        827.6,
+        306.1,
+        904.0,
+        592.3
+      ],
+      "short_description": "dark glass wine bottle on desk",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "laptop",
+      "bbox_px": [
+        140.2,
+        382.3,
+        359.0,
+        567.4
+      ],
+      "short_description": "laptop on desk",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "tablet",
+      "bbox_px": [
+        349.4,
+        418.3,
+        534.7,
+        574.6
+      ],
+      "short_description": "tablet on desk",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "desktop monitor",
+      "bbox_px": [
+        317.8,
+        158.4,
+        682.6,
+        502.6
+      ],
+      "short_description": "desktop monitor on desk",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/00a36f96e31731c4.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"00a36f96e31731c4\", \"objects\": [{\"part_name\": \"laptop\", \"bbox\": [146, 531, 374, 788], \"short_description\": \"white laptop with open screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"tablet\", \"bbox\": [364, 581, 557, 798], \"short_description\": \"black tablet with open screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"computer monitor\", \"bbox\": [331, 220, 711, 698], \"short_description\": \"large computer monitor with open webpage\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "laptop",
+        "bbox": [
+          146,
+          531,
+          374,
+          788
+        ],
+        "short_description": "white laptop with open screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          146,
+          531,
+          374,
+          788
+        ],
+        "bbox_px": [
+          140.2,
+          382.3,
+          359.0,
+          567.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "tablet",
+        "bbox": [
+          364,
+          581,
+          557,
+          798
+        ],
+        "short_description": "black tablet with open screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          364,
+          581,
+          557,
+          798
+        ],
+        "bbox_px": [
+          349.4,
+          418.3,
+          534.7,
+          574.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "computer monitor",
+        "bbox": [
+          331,
+          220,
+          711,
+          698
+        ],
+        "short_description": "large computer monitor with open webpage",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          331,
+          220,
+          711,
+          698
+        ],
+        "bbox_px": [
+          317.8,
+          158.4,
+          682.6,
+          502.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "laptop",
+        "bbox": [
+          146,
+          531,
+          374,
+          788
+        ],
+        "short_description": "white laptop with open screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          146,
+          531,
+          374,
+          788
+        ],
+        "bbox_px": [
+          140.2,
+          382.3,
+          359.0,
+          567.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "tablet",
+        "bbox": [
+          364,
+          581,
+          557,
+          798
+        ],
+        "short_description": "black tablet with open screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          364,
+          581,
+          557,
+          798
+        ],
+        "bbox_px": [
+          349.4,
+          418.3,
+          534.7,
+          574.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "computer monitor",
+        "bbox": [
+          331,
+          220,
+          711,
+          698
+        ],
+        "short_description": "large computer monitor with open webpage",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          331,
+          220,
+          711,
+          698
+        ],
+        "bbox_px": [
+          317.8,
+          158.4,
+          682.6,
+          502.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [],
+    "best_ref_iou": 0.0
+  },
+  "source_target": {
+    "catalog_id": "CONT-BTL",
+    "class_name": "Bottle",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        827.6,
+        306.1,
+        904.0,
+        592.3
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.377271+00:00"
+}

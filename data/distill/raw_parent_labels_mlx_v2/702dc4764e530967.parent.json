@@ -1,0 +1,227 @@
+{
+  "image_id": "702dc4764e530967",
+  "image_path": "data/distill/images/702dc4764e530967.jpg",
+  "split": "train",
+  "width": 720,
+  "height": 960,
+  "expected_catalog_id": "STAT-PEN",
+  "expected_class": "Pen",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      127.8,
+      257.9,
+      267.1,
+      884.3
+    ],
+    [
+      423.0,
+      268.1,
+      719.9,
+      863.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"702dc4764e530967\", \"objects\": [{\"part_name\": \"Gel Ink Refill\", \"bbox\": [164, 261, 401, 927], \"short_description\": \"black gel ink refill in packaging\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.95}, {\"part_name\": \"Pen\", \"bbox\": [591, 281, 1000, 901], \"short_description\": \"pen with black and silver body\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.95}, {\"part_name\": \"Packaging\", \"bbox\": [0, 0, 841, 1000], \"short_description\": \"pen refill packaging with cross brand\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9851,
+  "raw_best_ref_iou": 0.9851,
+  "top_predicted_catalog_id": "STAT-PEN",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14927.1,
+  "generation_meta": {
+    "prompt_tokens": 1085,
+    "generation_tokens": 212,
+    "total_tokens": 1297,
+    "prompt_tps": 162.44,
+    "generation_tps": 25.92,
+    "mlx_result_peak_memory_gb": 2.5659,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Gel Ink Refill",
+      "bbox": [
+        164,
+        261,
+        401,
+        927
+      ],
+      "short_description": "black gel ink refill in packaging",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        164,
+        261,
+        401,
+        927
+      ],
+      "bbox_px": [
+        118.1,
+        250.6,
+        288.7,
+        889.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8001
+    },
+    {
+      "part_name": "Pen",
+      "bbox": [
+        591,
+        281,
+        1000,
+        901
+      ],
+      "short_description": "pen with black and silver body",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        591,
+        281,
+        1000,
+        901
+      ],
+      "bbox_px": [
+        425.5,
+        269.8,
+        720.0,
+        865.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9851
+    },
+    {
+      "part_name": "Packaging",
+      "bbox": [
+        0,
+        0,
+        841,
+        1000
+      ],
+      "short_description": "pen refill packaging with cross brand",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        0,
+        841,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        605.5,
+        960.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1672
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Gel Ink Refill",
+      "bbox": [
+        164,
+        261,
+        401,
+        927
+      ],
+      "short_description": "black gel ink refill in packaging",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        164,
+        261,
+        401,
+        927
+      ],
+      "bbox_px": [
+        118.1,
+        250.6,
+        288.7,
+        889.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8001
+    },
+    {
+      "part_name": "Pen",
+      "bbox": [
+        591,
+        281,
+        1000,
+        901
+      ],
+      "short_description": "pen with black and silver body",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        591,
+        281,
+        1000,
+        901
+      ],
+      "bbox_px": [
+        425.5,
+        269.8,
+        720.0,
+        865.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9851
+    },
+    {
+      "part_name": "Packaging",
+      "bbox": [
+        0,
+        0,
+        841,
+        1000
+      ],
+      "short_description": "pen refill packaging with cross brand",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        0,
+        841,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        605.5,
+        960.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1672
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Packaging",
+      "kept_catalog_id": "CONT-BOX",
+      "other_part_name": "Gel Ink Refill",
+      "other_catalog_id": "STAT-PEN",
+      "iou": 0.1876,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

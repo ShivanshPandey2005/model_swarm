@@ -1,0 +1,279 @@
+{
+  "image_id": "8e95a33ddc1c093d",
+  "image_path": "data/distill/images/8e95a33ddc1c093d.jpg",
+  "width": 640,
+  "height": 426,
+  "split": "train",
+  "category_key": "ELEC-HDP:Headphones",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.975,
+  "ai_reason": "White/black headphones (ELEC-HDP, IoU 0.9823, 2 earcups suppressed).",
+  "image_evidence": {
+    "decoded": true,
+    "width": 640,
+    "height": 426,
+    "dimension_match": true,
+    "mean_luma": 0.4021,
+    "contrast_std": 0.2339,
+    "laplacian_var": 251.01,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-HDP"
+    ],
+    "best_ref_iou": 0.9823,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-HDP"
+    ],
+    "best_ref_iou": 0.9823,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "headphones",
+      "bbox_px": [
+        65.9,
+        74.1,
+        640.0,
+        426.0
+      ],
+      "short_description": "white and black headphones with ear cups",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/8e95a33ddc1c093d.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"8e95a33ddc1c093d\", \"objects\": [{\"part_name\": \"headphones\", \"bbox\": [103, 174, 1000, 1000], \"short_description\": \"white and black headphones with ear cups\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"headphone\", \"bbox\": [688, 164, 1000, 774], \"short_description\": \"black earcup of headphones\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"headphone\", \"bbox\": [214, 174, 688, 774], \"short_description\": \"white and black headphones with ear cups\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "headphones",
+        "bbox": [
+          103,
+          174,
+          1000,
+          1000
+        ],
+        "short_description": "white and black headphones with ear cups",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          103,
+          174,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          65.9,
+          74.1,
+          640.0,
+          426.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9823
+      },
+      {
+        "part_name": "headphone",
+        "bbox": [
+          688,
+          164,
+          1000,
+          774
+        ],
+        "short_description": "black earcup of headphones",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          688,
+          164,
+          1000,
+          774
+        ],
+        "bbox_px": [
+          440.3,
+          69.9,
+          640.0,
+          329.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2508
+      },
+      {
+        "part_name": "headphone",
+        "bbox": [
+          214,
+          174,
+          688,
+          774
+        ],
+        "short_description": "white and black headphones with ear cups",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          214,
+          174,
+          688,
+          774
+        ],
+        "bbox_px": [
+          137.0,
+          74.1,
+          440.3,
+          329.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3772
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "headphones",
+        "bbox": [
+          103,
+          174,
+          1000,
+          1000
+        ],
+        "short_description": "white and black headphones with ear cups",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          103,
+          174,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          65.9,
+          74.1,
+          640.0,
+          426.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9823
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "headphone",
+        "bbox": [
+          214,
+          174,
+          688,
+          774
+        ],
+        "short_description": "white and black headphones with ear cups",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          214,
+          174,
+          688,
+          774
+        ],
+        "bbox_px": [
+          137.0,
+          74.1,
+          440.3,
+          329.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3772,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "headphones",
+          "parent_bbox_px": [
+            65.9,
+            74.1,
+            640.0,
+            426.0
+          ],
+          "iou": 0.3837,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "headphone",
+        "bbox": [
+          688,
+          164,
+          1000,
+          774
+        ],
+        "short_description": "black earcup of headphones",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          688,
+          164,
+          1000,
+          774
+        ],
+        "bbox_px": [
+          440.3,
+          69.9,
+          640.0,
+          329.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2508,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "headphones",
+          "parent_bbox_px": [
+            65.9,
+            74.1,
+            640.0,
+            426.0
+          ],
+          "iou": 0.2516,
+          "containment": 0.9838
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9823
+  },
+  "source_target": {
+    "catalog_id": "ELEC-HDP",
+    "class_name": "Headphones",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        60.5,
+        71.2,
+        640.0,
+        425.9
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.419330+00:00"
+}

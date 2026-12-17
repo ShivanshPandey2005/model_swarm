@@ -1,0 +1,224 @@
+{
+  "image_id": "6347108949f5cbe2",
+  "image_path": "data/distill/images/6347108949f5cbe2.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 478,
+  "expected_catalog_id": "STAT-PEN",
+  "expected_class": "Pen",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      102.9,
+      117.4,
+      608.8,
+      235.8
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"6347108949f5cbe2\", \"objects\": [{\"part_name\": \"pen\", \"bbox\": [168, 248, 950, 496], \"short_description\": \"transparent pen with gray grip\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}, {\"part_name\": \"remote control\", \"bbox\": [10, 425, 950, 994], \"short_description\": \"black electronic pointer device\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.97}, {\"part_name\": \"pen\", \"bbox\": [168, 248, 950, 496], \"short_description\": \"transparent pen with gray grip\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9696,
+  "raw_best_ref_iou": 0.9696,
+  "top_predicted_catalog_id": "STAT-PEN",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 10858.13,
+  "generation_meta": {
+    "prompt_tokens": 725,
+    "generation_tokens": 206,
+    "total_tokens": 931,
+    "prompt_tps": 202.83,
+    "generation_tps": 28.49,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "pen",
+      "bbox": [
+        168,
+        248,
+        950,
+        496
+      ],
+      "short_description": "transparent pen with gray grip",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        168,
+        248,
+        950,
+        496
+      ],
+      "bbox_px": [
+        107.5,
+        118.5,
+        608.0,
+        237.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9696
+    },
+    {
+      "part_name": "remote control",
+      "bbox": [
+        10,
+        425,
+        950,
+        994
+      ],
+      "short_description": "black electronic pointer device",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.97,
+      "raw_bbox": [
+        10,
+        425,
+        950,
+        994
+      ],
+      "bbox_px": [
+        6.4,
+        203.2,
+        608.0,
+        475.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0795
+    },
+    {
+      "part_name": "pen",
+      "bbox": [
+        168,
+        248,
+        950,
+        496
+      ],
+      "short_description": "transparent pen with gray grip",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        168,
+        248,
+        950,
+        496
+      ],
+      "bbox_px": [
+        107.5,
+        118.5,
+        608.0,
+        237.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9696
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "pen",
+      "bbox": [
+        168,
+        248,
+        950,
+        496
+      ],
+      "short_description": "transparent pen with gray grip",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        168,
+        248,
+        950,
+        496
+      ],
+      "bbox_px": [
+        107.5,
+        118.5,
+        608.0,
+        237.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9696
+    },
+    {
+      "part_name": "remote control",
+      "bbox": [
+        10,
+        425,
+        950,
+        994
+      ],
+      "short_description": "black electronic pointer device",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.97,
+      "raw_bbox": [
+        10,
+        425,
+        950,
+        994
+      ],
+      "bbox_px": [
+        6.4,
+        203.2,
+        608.0,
+        475.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0795
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "pen",
+      "bbox": [
+        168,
+        248,
+        950,
+        496
+      ],
+      "short_description": "transparent pen with gray grip",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        168,
+        248,
+        950,
+        496
+      ],
+      "bbox_px": [
+        107.5,
+        118.5,
+        608.0,
+        237.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9696,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "pen",
+        "parent_bbox_px": [
+          107.5,
+          118.5,
+          608.0,
+          237.1
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

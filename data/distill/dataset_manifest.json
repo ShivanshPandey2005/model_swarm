@@ -1,0 +1,4230 @@
+{
+  "dataset": "Open Images V7 Validation Subset (Real Photographs)",
+  "metadata_license": "CC BY 4.0 (Google Research)",
+  "image_license_policy": "Explicit permissive CC-BY / CC0 verified per ImageID; no NC/ND",
+  "total_images": 150,
+  "known_images": 120,
+  "unknown_images": 30,
+  "split_counts": {
+    "train": 105,
+    "val": 15,
+    "test": 30
+  },
+  "split_percentages": {
+    "train": 70.0,
+    "val": 10.0,
+    "test": 20.0
+  },
+  "per_class_splits": {
+    "Auto part": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Boot": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Bottle": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Box": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Computer keyboard": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Headphones": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Helmet": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Lamp": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Mobile phone": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Pen": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Tire": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Wheel": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Camera": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Clock": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    },
+    "Coffee cup": {
+      "train": 7,
+      "val": 1,
+      "test": 2
+    }
+  },
+  "leakage_check": {
+    "overlapping_image_ids": 0,
+    "overlapping_urls": 0,
+    "near_duplicate_phash_cross_split": 0
+  },
+  "downloaded_transfer_mb": 9.92,
+  "stored_images_mb": 10.32,
+  "license_breakdown": {
+    "https://creativecommons.org/licenses/by/2.0/": 150
+  },
+  "class_distribution": {
+    "CONT-BOX:Box": 10,
+    "CONT-BTL:Bottle": 10,
+    "ELEC-HDP:Headphones": 10,
+    "ELEC-KEY:Computer keyboard": 10,
+    "ELEC-PHN:Mobile phone": 10,
+    "EQP-LMP:Lamp": 10,
+    "IND-AUT:Auto part": 10,
+    "IND-TIR:Tire": 10,
+    "IND-WHL:Wheel": 10,
+    "PPE-BOT:Boot": 10,
+    "PPE-HLM:Helmet": 10,
+    "STAT-PEN:Pen": 10,
+    "unknown:Camera": 10,
+    "unknown:Clock": 10,
+    "unknown:Coffee cup": 10
+  },
+  "download_failures_count": 61,
+  "images": [
+    {
+      "image_id": "0022e32008e479cb",
+      "image_path": "data/distill/images/0022e32008e479cb.jpg",
+      "width": 960,
+      "height": 642,
+      "class_id": "/m/08dz3q",
+      "class_name": "Auto part",
+      "catalog_id": "IND-AUT",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Weldon Warren",
+      "original_url": "https://c4.staticflickr.com/6/5554/14831520944_3c15854683_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/44400574@N05/14831520944/",
+      "reference_boxes_px": [
+        [
+          0.0,
+          18.3,
+          955.6,
+          461.0
+        ],
+        [
+          34.1,
+          276.5,
+          567.7,
+          307.8
+        ],
+        [
+          316.0,
+          294.5,
+          888.4,
+          520.6
+        ]
+      ],
+      "phash": "ce47ae2625ba0597",
+      "split": "train"
+    },
+    {
+      "image_id": "34361cfff1fe1bc1",
+      "image_path": "data/distill/images/34361cfff1fe1bc1.jpg",
+      "width": 763,
+      "height": 509,
+      "phash": "a4ad9d46bb68d550",
+      "class_id": "/m/08dz3q",
+      "class_name": "Auto part",
+      "catalog_id": "IND-AUT",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "allen LI",
+      "original_url": "https://farm2.staticflickr.com/79/218405745_60bbfbab1a_o.jpg",
+      "fetched_url": "https://farm2.staticflickr.com/79/218405745_60bbfbab1a_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/mag-cafe/218405745",
+      "reference_boxes_px": [
+        [
+          368.3,
+          0.0,
+          763.0,
+          476.8
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "483ac6e281e1ece5",
+      "image_path": "data/distill/images/483ac6e281e1ece5.jpg",
+      "width": 800,
+      "height": 533,
+      "phash": "a3ad5e8d30193379",
+      "class_id": "/m/08dz3q",
+      "class_name": "Auto part",
+      "catalog_id": "IND-AUT",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Andy / Andrew Fogg",
+      "original_url": "https://farm6.staticflickr.com/2903/14037241500_2e42f0a11b_o.jpg",
+      "fetched_url": "https://farm6.staticflickr.com/2903/14037241500_2e42f0a11b_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/ndrwfgg/14037241500",
+      "reference_boxes_px": [
+        [
+          274.7,
+          105.4,
+          437.8,
+          402.5
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "48b248b79058099b",
+      "image_path": "data/distill/images/48b248b79058099b.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "d22525b6e3872537",
+      "class_id": "/m/08dz3q",
+      "class_name": "Auto part",
+      "catalog_id": "IND-AUT",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Freenerd",
+      "original_url": "https://c4.staticflickr.com/8/7013/6487171269_d5b0dbf317_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/8/7013/6487171269_d5b0dbf317_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/freenerd/6487171269",
+      "reference_boxes_px": [
+        [
+          147.8,
+          0.6,
+          459.6,
+          55.8
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "85f7b5e14866c5e0",
+      "image_path": "data/distill/images/85f7b5e14866c5e0.jpg",
+      "width": 620,
+      "height": 437,
+      "phash": "ad055ab5912eda6a",
+      "class_id": "/m/08dz3q",
+      "class_name": "Auto part",
+      "catalog_id": "IND-AUT",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "German Medeot",
+      "original_url": "https://farm1.staticflickr.com/8372/8473000757_5ff616bc84_o.jpg",
+      "fetched_url": "https://farm1.staticflickr.com/8372/8473000757_5ff616bc84_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/motosclasicas/8473000757",
+      "reference_boxes_px": [
+        [
+          170.7,
+          64.3,
+          455.9,
+          155.5
+        ],
+        [
+          198.2,
+          182.7,
+          433.2,
+          268.4
+        ],
+        [
+          201.7,
+          305.2,
+          433.7,
+          343.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "968de9af03d2b759",
+      "image_path": "data/distill/images/968de9af03d2b759.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "d0d03c9fc762434f",
+      "class_id": "/m/08dz3q",
+      "class_name": "Auto part",
+      "catalog_id": "IND-AUT",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Albert Alien",
+      "original_url": "https://c2.staticflickr.com/6/5101/5589135760_d1e6cb654e_o.jpg",
+      "fetched_url": "https://c2.staticflickr.com/6/5101/5589135760_d1e6cb654e_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/aalien/5589135760",
+      "reference_boxes_px": [
+        [
+          27.9,
+          389.2,
+          159.9,
+          461.4
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "ad63304a8d6f9628",
+      "image_path": "data/distill/images/ad63304a8d6f9628.jpg",
+      "width": 500,
+      "height": 331,
+      "phash": "96e6856a107f6a95",
+      "class_id": "/m/08dz3q",
+      "class_name": "Auto part",
+      "catalog_id": "IND-AUT",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "SOCIALisBETTER",
+      "original_url": "https://c1.staticflickr.com/4/3524/3887317044_8450ff5378_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/4/3524/3887317044_8450ff5378_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/27620885@N02/3887317044",
+      "reference_boxes_px": [
+        [
+          79.2,
+          106.4,
+          193.6,
+          225.8
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "c75dc9a0a71f5bf5",
+      "image_path": "data/distill/images/c75dc9a0a71f5bf5.jpg",
+      "width": 320,
+      "height": 240,
+      "phash": "fa87f1d5c014aee0",
+      "class_id": "/m/08dz3q",
+      "class_name": "Auto part",
+      "catalog_id": "IND-AUT",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Brian Eager",
+      "original_url": "https://farm6.staticflickr.com/6026/5941810073_2f2106498e_o.jpg",
+      "fetched_url": "https://farm6.staticflickr.com/6026/5941810073_2f2106498e_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/brian395/5941810073",
+      "reference_boxes_px": [
+        [
+          93.0,
+          137.4,
+          194.3,
+          211.0
+        ],
+        [
+          235.0,
+          142.1,
+          270.0,
+          222.5
+        ],
+        [
+          263.2,
+          141.1,
+          296.6,
+          213.6
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "d657b9e208b3cfe9",
+      "image_path": "data/distill/images/d657b9e208b3cfe9.jpg",
+      "width": 800,
+      "height": 600,
+      "phash": "bd45132f2c3c651d",
+      "class_id": "/m/08dz3q",
+      "class_name": "Auto part",
+      "catalog_id": "IND-AUT",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "verbeek_dennis",
+      "original_url": "https://c2.staticflickr.com/1/47/183518177_8b4cdc1ac0_o.jpg",
+      "fetched_url": "https://c2.staticflickr.com/1/47/183518177_8b4cdc1ac0_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/dennnis/183518177",
+      "reference_boxes_px": [
+        [
+          92.5,
+          433.1,
+          439.8,
+          501.4
+        ],
+        [
+          511.0,
+          85.8,
+          585.2,
+          362.6
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "f12e65d5291fc8ab",
+      "image_path": "data/distill/images/f12e65d5291fc8ab.jpg",
+      "width": 960,
+      "height": 736,
+      "phash": "a2a89d9c87dde0b8",
+      "class_id": "/m/08dz3q",
+      "class_name": "Auto part",
+      "catalog_id": "IND-AUT",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Fat Bear Photography",
+      "original_url": "https://c4.staticflickr.com/6/5836/21782084515_bf378ce6b9_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/6/5836/21782084515_bf378ce6b9_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/fatbearphotography/21782084515",
+      "reference_boxes_px": [
+        [
+          139.5,
+          24.2,
+          866.2,
+          735.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "45c8bbdeeeb8560c",
+      "image_path": "data/distill/images/45c8bbdeeeb8560c.jpg",
+      "width": 624,
+      "height": 600,
+      "phash": "beb3c94c844a8de6",
+      "class_id": "/m/01b638",
+      "class_name": "Boot",
+      "catalog_id": "PPE-BOT",
+      "category": "safety_footwear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Fernando Carrizo",
+      "original_url": "https://c5.staticflickr.com/9/8245/8560698660_e268f49da2_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/9/8245/8560698660_e268f49da2_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/fernandocarrizo/8560698660",
+      "reference_boxes_px": [
+        [
+          61.1,
+          39.9,
+          578.5,
+          562.9
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "507352fd8f8977ed",
+      "image_path": "data/distill/images/507352fd8f8977ed.jpg",
+      "width": 298,
+      "height": 367,
+      "phash": "ecca93359730c792",
+      "class_id": "/m/01b638",
+      "class_name": "Boot",
+      "catalog_id": "PPE-BOT",
+      "category": "safety_footwear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Lou Shoe",
+      "original_url": "https://c6.staticflickr.com/8/7165/6759212831_ded2efe8c8_o.jpg",
+      "fetched_url": "https://c6.staticflickr.com/8/7165/6759212831_ded2efe8c8_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/lousshoes/6759212831",
+      "reference_boxes_px": [
+        [
+          68.9,
+          39.5,
+          257.4,
+          329.5
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "5c39c04c7c73675a",
+      "image_path": "data/distill/images/5c39c04c7c73675a.jpg",
+      "width": 872,
+      "height": 960,
+      "phash": "fe4897718c23d62c",
+      "class_id": "/m/01b638",
+      "class_name": "Boot",
+      "catalog_id": "PPE-BOT",
+      "category": "safety_footwear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "kimvais",
+      "original_url": "https://c3.staticflickr.com/9/8175/8042785710_1119166189_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/9/8175/8042785710_1119166189_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/kimvais/8042785710",
+      "reference_boxes_px": [
+        [
+          39.3,
+          94.2,
+          341.6,
+          887.5
+        ],
+        [
+          313.2,
+          100.1,
+          823.5,
+          834.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "8160e2de243b12ba",
+      "image_path": "data/distill/images/8160e2de243b12ba.jpg",
+      "width": 500,
+      "height": 500,
+      "phash": "adcbf2b4c034cc3c",
+      "class_id": "/m/01b638",
+      "class_name": "Boot",
+      "catalog_id": "PPE-BOT",
+      "category": "safety_footwear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Michelle Yao",
+      "original_url": "https://c3.staticflickr.com/8/7063/6845102289_6a43b4d09c_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/8/7063/6845102289_6a43b4d09c_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/halloweencostumes2011/6845102289",
+      "reference_boxes_px": [
+        [
+          50.1,
+          42.9,
+          234.4,
+          466.3
+        ],
+        [
+          237.2,
+          55.9,
+          426.8,
+          463.4
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "830d22f98dce3247",
+      "image_path": "data/distill/images/830d22f98dce3247.jpg",
+      "width": 454,
+      "height": 302,
+      "phash": "bf98c042e427d32f",
+      "class_id": "/m/01b638",
+      "class_name": "Boot",
+      "catalog_id": "PPE-BOT",
+      "category": "safety_footwear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Kevin Wu",
+      "original_url": "https://farm8.staticflickr.com/5069/5612151141_18551b1bf6_o.jpg",
+      "fetched_url": "https://farm8.staticflickr.com/5069/5612151141_18551b1bf6_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/buyeasyshop/5612151141",
+      "reference_boxes_px": [
+        [
+          16.3,
+          12.1,
+          448.8,
+          271.2
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "8f9d070358325f77",
+      "image_path": "data/distill/images/8f9d070358325f77.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "bf978148c4e4d4cb",
+      "class_id": "/m/01b638",
+      "class_name": "Boot",
+      "catalog_id": "PPE-BOT",
+      "category": "safety_footwear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Eli Naeher",
+      "original_url": "https://farm8.staticflickr.com/7050/6933057609_fd69f624bc_o.jpg",
+      "fetched_url": "https://farm8.staticflickr.com/7050/6933057609_fd69f624bc_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/56883654@N04/6933057609",
+      "reference_boxes_px": [
+        [
+          22.7,
+          35.9,
+          564.1,
+          594.5
+        ],
+        [
+          73.6,
+          13.0,
+          589.3,
+          417.0
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "f0461d834f38999c",
+      "image_path": "data/distill/images/f0461d834f38999c.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "a4c99b869a81df36",
+      "class_id": "/m/01b638",
+      "class_name": "Boot",
+      "catalog_id": "PPE-BOT",
+      "category": "safety_footwear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Dmitry Grigoriev",
+      "original_url": "https://c5.staticflickr.com/3/2942/15170924389_6307c5a97f_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/3/2942/15170924389_6307c5a97f_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/at8eqeq3/15170924389",
+      "reference_boxes_px": [
+        [
+          0.3,
+          66.5,
+          268.8,
+          514.7
+        ],
+        [
+          40.4,
+          64.9,
+          511.8,
+          611.9
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "f701a087f507f731",
+      "image_path": "data/distill/images/f701a087f507f731.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "c7431c3e5a70c36d",
+      "class_id": "/m/01b638",
+      "class_name": "Boot",
+      "catalog_id": "PPE-BOT",
+      "category": "safety_footwear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "uggboots2009",
+      "original_url": "https://farm2.staticflickr.com/2605/4210311514_1787b2f46a_o.jpg",
+      "fetched_url": "https://farm2.staticflickr.com/2605/4210311514_1787b2f46a_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/45266652@N03/4210311514",
+      "reference_boxes_px": [
+        [
+          60.8,
+          99.6,
+          457.5,
+          448.5
+        ],
+        [
+          289.6,
+          50.0,
+          588.5,
+          354.5
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "f8f2ccd1466b7238",
+      "image_path": "data/distill/images/f8f2ccd1466b7238.jpg",
+      "width": 960,
+      "height": 540,
+      "phash": "e523cb6d36596909",
+      "class_id": "/m/01b638",
+      "class_name": "Boot",
+      "catalog_id": "PPE-BOT",
+      "category": "safety_footwear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Unripe Content",
+      "original_url": "https://c1.staticflickr.com/8/7408/13998011879_0269e1f3fd_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/8/7408/13998011879_0269e1f3fd_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/115047932@N02/13998011879",
+      "reference_boxes_px": [
+        [
+          210.8,
+          51.4,
+          748.1,
+          539.9
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "fba69ae4a9e30375",
+      "image_path": "data/distill/images/fba69ae4a9e30375.jpg",
+      "width": 595,
+      "height": 447,
+      "phash": "ae4dd1b3d1b28e11",
+      "class_id": "/m/01b638",
+      "class_name": "Boot",
+      "catalog_id": "PPE-BOT",
+      "category": "safety_footwear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "&quot;T&quot;eresa",
+      "original_url": "https://farm6.staticflickr.com/190/495304274_8555e5dac4_o.jpg",
+      "fetched_url": "https://farm6.staticflickr.com/190/495304274_8555e5dac4_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/teresa-stanton/495304274",
+      "reference_boxes_px": [
+        [
+          10.2,
+          87.1,
+          381.4,
+          392.9
+        ],
+        [
+          273.2,
+          42.6,
+          582.6,
+          278.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "00a36f96e31731c4",
+      "image_path": "data/distill/images/00a36f96e31731c4.jpg",
+      "width": 960,
+      "height": 720,
+      "class_id": "/m/04dr76w",
+      "class_name": "Bottle",
+      "catalog_id": "CONT-BTL",
+      "category": "container",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Johan Larsson",
+      "original_url": "https://farm5.staticflickr.com/8207/8289365270_38b682a286_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/johanl/8289365270",
+      "reference_boxes_px": [
+        [
+          827.6,
+          306.1,
+          904.0,
+          592.3
+        ]
+      ],
+      "phash": "8ab835659b5d88e3",
+      "split": "train"
+    },
+    {
+      "image_id": "300deb052677b547",
+      "image_path": "data/distill/images/300deb052677b547.jpg",
+      "width": 352,
+      "height": 288,
+      "phash": "e16919339e4cdcf0",
+      "class_id": "/m/04dr76w",
+      "class_name": "Bottle",
+      "catalog_id": "CONT-BTL",
+      "category": "container",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Martin Burns",
+      "original_url": "https://farm8.staticflickr.com/30/48275209_29af8e26a0_o.jpg",
+      "fetched_url": "https://farm8.staticflickr.com/30/48275209_29af8e26a0_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/martinb/48275209",
+      "reference_boxes_px": [
+        [
+          127.4,
+          27.1,
+          174.4,
+          231.5
+        ],
+        [
+          168.4,
+          10.3,
+          216.1,
+          216.7
+        ],
+        [
+          184.5,
+          35.2,
+          231.5,
+          243.0
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "487815c82c579830",
+      "image_path": "data/distill/images/487815c82c579830.jpg",
+      "width": 800,
+      "height": 533,
+      "phash": "e49a9b64249b939b",
+      "class_id": "/m/04dr76w",
+      "class_name": "Bottle",
+      "catalog_id": "CONT-BTL",
+      "category": "container",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Kasia",
+      "original_url": "https://farm1.staticflickr.com/2097/2258189812_98f8dcc2f1_o.jpg",
+      "fetched_url": "https://farm1.staticflickr.com/2097/2258189812_98f8dcc2f1_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/mysza/2258189812",
+      "reference_boxes_px": [
+        [
+          418.4,
+          23.2,
+          557.7,
+          528.4
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "53fb8eeae13923c0",
+      "image_path": "data/distill/images/53fb8eeae13923c0.jpg",
+      "width": 533,
+      "height": 800,
+      "phash": "ac4d774dd0348cad",
+      "class_id": "/m/04dr76w",
+      "class_name": "Bottle",
+      "catalog_id": "CONT-BTL",
+      "category": "container",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Nicolai Bangsgaard",
+      "original_url": "https://farm1.staticflickr.com/60/161805343_9fd7081def_o.jpg",
+      "fetched_url": "https://farm1.staticflickr.com/60/161805343_9fd7081def_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/martinamor/161805343",
+      "reference_boxes_px": [
+        [
+          0.0,
+          193.6,
+          507.7,
+          746.1
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "77153a3efa75f4a4",
+      "image_path": "data/distill/images/77153a3efa75f4a4.jpg",
+      "width": 500,
+      "height": 381,
+      "phash": "b7e1da0e643cc827",
+      "class_id": "/m/04dr76w",
+      "class_name": "Bottle",
+      "catalog_id": "CONT-BTL",
+      "category": "container",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Rosi Belo",
+      "original_url": "https://farm5.staticflickr.com/16/22570277_aa3b3b6ed7_o.jpg",
+      "fetched_url": "https://farm5.staticflickr.com/16/22570277_aa3b3b6ed7_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/rosibelo/22570277",
+      "reference_boxes_px": [
+        [
+          12.2,
+          51.1,
+          360.3,
+          331.7
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "7b2089013aedb3c2",
+      "image_path": "data/distill/images/7b2089013aedb3c2.jpg",
+      "width": 533,
+      "height": 600,
+      "phash": "c925c93dc03ec759",
+      "class_id": "/m/04dr76w",
+      "class_name": "Bottle",
+      "catalog_id": "CONT-BTL",
+      "category": "container",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Shimelle Laine",
+      "original_url": "https://farm3.staticflickr.com/3091/2791975421_277d85d054_o.jpg",
+      "fetched_url": "https://farm3.staticflickr.com/3091/2791975421_277d85d054_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/shimelle/2791975421",
+      "reference_boxes_px": [
+        [
+          48.9,
+          0.0,
+          355.1,
+          599.9
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "874f0a9275b8ed9b",
+      "image_path": "data/distill/images/874f0a9275b8ed9b.jpg",
+      "width": 658,
+      "height": 370,
+      "phash": "e3d4aabdc7829189",
+      "class_id": "/m/04dr76w",
+      "class_name": "Bottle",
+      "catalog_id": "CONT-BTL",
+      "category": "container",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Uncalno Tekno",
+      "original_url": "https://c4.staticflickr.com/9/8522/8538709738_64b8258e6f_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/9/8522/8538709738_64b8258e6f_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/uncalno/8538709738",
+      "reference_boxes_px": [
+        [
+          281.5,
+          2.2,
+          658.0,
+          207.7
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "9bd3e32a2337f9bc",
+      "image_path": "data/distill/images/9bd3e32a2337f9bc.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "c09c61d9d6d8b1ad",
+      "class_id": "/m/04dr76w",
+      "class_name": "Bottle",
+      "catalog_id": "CONT-BTL",
+      "category": "container",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Feeling My Age",
+      "original_url": "https://c5.staticflickr.com/6/5575/14956869955_f6ab6cce29_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/6/5575/14956869955_f6ab6cce29_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/feelingmyage/14956869955",
+      "reference_boxes_px": [
+        [
+          157.3,
+          20.2,
+          453.7,
+          588.7
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "b0b4407a9ec06def",
+      "image_path": "data/distill/images/b0b4407a9ec06def.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "c10e3cc927f326d9",
+      "class_id": "/m/04dr76w",
+      "class_name": "Bottle",
+      "catalog_id": "CONT-BTL",
+      "category": "container",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Christopher Piontek",
+      "original_url": "https://c8.staticflickr.com/1/453/20285860192_9b3ed892ba_o.jpg",
+      "fetched_url": "https://c8.staticflickr.com/1/453/20285860192_9b3ed892ba_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/bitpage/20285860192",
+      "reference_boxes_px": [
+        [
+          227.7,
+          0.0,
+          423.5,
+          638.1
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "e11dfeb7dbf842fd",
+      "image_path": "data/distill/images/e11dfeb7dbf842fd.jpg",
+      "width": 637,
+      "height": 800,
+      "phash": "e669994e98376e05",
+      "class_id": "/m/04dr76w",
+      "class_name": "Bottle",
+      "catalog_id": "CONT-BTL",
+      "category": "container",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Katina Rogers",
+      "original_url": "https://c6.staticflickr.com/1/72/163433221_74b6119c2b_o.jpg",
+      "fetched_url": "https://c6.staticflickr.com/1/72/163433221_74b6119c2b_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/katinalynn/163433221/",
+      "reference_boxes_px": [
+        [
+          295.4,
+          8.5,
+          473.9,
+          672.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "0c9c9ebe5c9aff0b",
+      "image_path": "data/distill/images/0c9c9ebe5c9aff0b.jpg",
+      "width": 960,
+      "height": 540,
+      "class_id": "/m/025dyy",
+      "class_name": "Box",
+      "catalog_id": "CONT-BOX",
+      "category": "packaging",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Maurina Rara",
+      "original_url": "https://c4.staticflickr.com/4/3630/3567256638_1a735809f5_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/maurina/3567256638",
+      "reference_boxes_px": [
+        [
+          58.0,
+          30.7,
+          918.9,
+          539.6
+        ]
+      ],
+      "phash": "c4312e4b70e966ed",
+      "split": "train"
+    },
+    {
+      "image_id": "2a3ab4239291c1f8",
+      "image_path": "data/distill/images/2a3ab4239291c1f8.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "8ab4155b27077766",
+      "class_id": "/m/025dyy",
+      "class_name": "Box",
+      "catalog_id": "CONT-BOX",
+      "category": "packaging",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Debbie Tingzon",
+      "original_url": "https://c1.staticflickr.com/8/7712/17219106038_0f7954bf4d_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/8/7712/17219106038_0f7954bf4d_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/ilove9and23/17219106038",
+      "reference_boxes_px": [
+        [
+          419.6,
+          303.6,
+          625.2,
+          628.9
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "5563f792d702bdbd",
+      "image_path": "data/distill/images/5563f792d702bdbd.jpg",
+      "width": 595,
+      "height": 504,
+      "phash": "eeaffc70c0858586",
+      "class_id": "/m/025dyy",
+      "class_name": "Box",
+      "catalog_id": "CONT-BOX",
+      "category": "packaging",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "bigdogLHR",
+      "original_url": "https://c6.staticflickr.com/5/4032/4649221536_57e863eaf8_o.jpg",
+      "fetched_url": "https://c6.staticflickr.com/5/4032/4649221536_57e863eaf8_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/bigdogyvr/4649221536",
+      "reference_boxes_px": [
+        [
+          7.5,
+          11.6,
+          572.2,
+          486.2
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "7a18cc3a0bb314fe",
+      "image_path": "data/distill/images/7a18cc3a0bb314fe.jpg",
+      "width": 414,
+      "height": 452,
+      "phash": "e02e3e77c0c8d355",
+      "class_id": "/m/025dyy",
+      "class_name": "Box",
+      "catalog_id": "CONT-BOX",
+      "category": "packaging",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Claudia de Lucca,  C\u00e1u",
+      "original_url": "https://c7.staticflickr.com/1/22/31339662_99d7648ae0_o.jpg",
+      "fetched_url": "https://c7.staticflickr.com/1/22/31339662_99d7648ae0_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/panoepapel/31339662",
+      "reference_boxes_px": [
+        [
+          3.9,
+          0.0,
+          150.5,
+          448.6
+        ],
+        [
+          151.1,
+          0.0,
+          413.5,
+          449.8
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "7d19c6655ae82c10",
+      "image_path": "data/distill/images/7d19c6655ae82c10.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "daa42dc9b2d8dac4",
+      "class_id": "/m/025dyy",
+      "class_name": "Box",
+      "catalog_id": "CONT-BOX",
+      "category": "packaging",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "barockschloss",
+      "original_url": "https://farm1.staticflickr.com/7193/13450729483_8c62a971b2_o.jpg",
+      "fetched_url": "https://farm1.staticflickr.com/7193/13450729483_8c62a971b2_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/barockschloss/13450729483",
+      "reference_boxes_px": [
+        [
+          20.8,
+          42.6,
+          542.3,
+          568.2
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "98ba97deb0feb657",
+      "image_path": "data/distill/images/98ba97deb0feb657.jpg",
+      "width": 960,
+      "height": 720,
+      "phash": "94763f60d5a1cb13",
+      "class_id": "/m/025dyy",
+      "class_name": "Box",
+      "catalog_id": "CONT-BOX",
+      "category": "packaging",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "smow blog",
+      "original_url": "https://farm8.staticflickr.com/4079/4808715468_0eda78acdf_o.jpg",
+      "fetched_url": "https://farm8.staticflickr.com/4079/4808715468_0eda78acdf_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/smowblog/4808715468",
+      "reference_boxes_px": [
+        [
+          16.5,
+          177.0,
+          935.3,
+          719.6
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "9a52929f906f2729",
+      "image_path": "data/distill/images/9a52929f906f2729.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "9a84946d3d6df81a",
+      "class_id": "/m/025dyy",
+      "class_name": "Box",
+      "catalog_id": "CONT-BOX",
+      "category": "packaging",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Stephen  Heywood",
+      "original_url": "https://c2.staticflickr.com/6/5034/5867431780_4fe4d00590_o.jpg",
+      "fetched_url": "https://c2.staticflickr.com/6/5034/5867431780_4fe4d00590_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/thetechbuzz/5867431780",
+      "reference_boxes_px": [
+        [
+          31.0,
+          26.0,
+          561.8,
+          509.3
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "beafcc5909c27004",
+      "image_path": "data/distill/images/beafcc5909c27004.jpg",
+      "width": 480,
+      "height": 640,
+      "phash": "a003bf19c6c7c2b7",
+      "class_id": "/m/025dyy",
+      "class_name": "Box",
+      "catalog_id": "CONT-BOX",
+      "category": "packaging",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "FoodBankCENC.org",
+      "original_url": "https://farm5.staticflickr.com/7572/16056982752_45b5268e77_o.jpg",
+      "fetched_url": "https://farm5.staticflickr.com/7572/16056982752_45b5268e77_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/foodbankcenc/16056982752",
+      "reference_boxes_px": [
+        [
+          0.0,
+          34.3,
+          421.2,
+          631.2
+        ],
+        [
+          0.0,
+          13.0,
+          92.2,
+          495.1
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "eb816b440550f451",
+      "image_path": "data/distill/images/eb816b440550f451.jpg",
+      "width": 722,
+      "height": 480,
+      "phash": "e86e97a48eb48c9a",
+      "class_id": "/m/025dyy",
+      "class_name": "Box",
+      "catalog_id": "CONT-BOX",
+      "category": "packaging",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Blake Imeson",
+      "original_url": "https://farm2.staticflickr.com/2102/2383629452_31fff7e233_o.jpg",
+      "fetched_url": "https://farm2.staticflickr.com/2102/2383629452_31fff7e233_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/blakeimeson/2383629452",
+      "reference_boxes_px": [
+        [
+          125.3,
+          12.6,
+          627.8,
+          446.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "fa4d75b0728a87cc",
+      "image_path": "data/distill/images/fa4d75b0728a87cc.jpg",
+      "width": 800,
+      "height": 600,
+      "phash": "b99a8685686a3d7a",
+      "class_id": "/m/025dyy",
+      "class_name": "Box",
+      "catalog_id": "CONT-BOX",
+      "category": "packaging",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "superflexnet",
+      "original_url": "https://c5.staticflickr.com/3/2155/2395594760_5d33f46f41_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/3/2155/2395594760_5d33f46f41_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/43916253@N00/2395594760",
+      "reference_boxes_px": [
+        [
+          158.6,
+          139.5,
+          659.0,
+          424.8
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "14be91e9e9170798",
+      "image_path": "data/distill/images/14be91e9e9170798.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "d4f76ac0ed0b1299",
+      "class_id": "/m/01m2v",
+      "class_name": "Computer keyboard",
+      "catalog_id": "ELEC-KEY",
+      "category": "bench_peripheral",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Guwashi999",
+      "original_url": "https://farm3.staticflickr.com/2137/2403410016_922c878c6c_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/3/2137/2403410016_5462f02f1c_z.jpg?zz=1",
+      "original_landing_url": "https://www.flickr.com/photos/guwashi999/2403410016",
+      "reference_boxes_px": [
+        [
+          0.0,
+          77.3,
+          640.0,
+          479.8
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "1735d6aa0d62cb00",
+      "image_path": "data/distill/images/1735d6aa0d62cb00.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "d0505fff25a58585",
+      "class_id": "/m/01m2v",
+      "class_name": "Computer keyboard",
+      "catalog_id": "ELEC-KEY",
+      "category": "bench_peripheral",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Eliazar Parra Cardenas",
+      "original_url": "https://farm1.staticflickr.com/3058/3037733438_66d313769e_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/4/3058/3037733438_8b5a231d4e_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/eliazar/3037733438",
+      "reference_boxes_px": [
+        [
+          0.1,
+          133.0,
+          640.0,
+          423.8
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "a7e5d2727af4299d",
+      "image_path": "data/distill/images/a7e5d2727af4299d.jpg",
+      "width": 640,
+      "height": 478,
+      "phash": "d22d728027fe6995",
+      "class_id": "/m/01m2v",
+      "class_name": "Computer keyboard",
+      "catalog_id": "ELEC-KEY",
+      "category": "bench_peripheral",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "mr.rcollins",
+      "original_url": "https://c6.staticflickr.com/9/8150/6990021012_b3b2b2e68c_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/9/8150/6990021012_b43afc73e6_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/mr_rcollins/6990021012",
+      "reference_boxes_px": [
+        [
+          340.7,
+          252.2,
+          624.6,
+          317.7
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "ba246c102bf13a92",
+      "image_path": "data/distill/images/ba246c102bf13a92.jpg",
+      "width": 482,
+      "height": 640,
+      "phash": "fe748007df8e4b88",
+      "class_id": "/m/01m2v",
+      "class_name": "Computer keyboard",
+      "catalog_id": "ELEC-KEY",
+      "category": "bench_peripheral",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Me-Liss-A",
+      "original_url": "https://farm3.staticflickr.com/6053/6324231116_1b53e1a749_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/7/6053/6324231116_3096c84db3_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/lissjasmin/6324231116",
+      "reference_boxes_px": [
+        [
+          0.1,
+          14.8,
+          482.0,
+          261.8
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "d0f4244d04835dc4",
+      "image_path": "data/distill/images/d0f4244d04835dc4.jpg",
+      "width": 600,
+      "height": 400,
+      "phash": "aa8ad05797354f32",
+      "class_id": "/m/01m2v",
+      "class_name": "Computer keyboard",
+      "catalog_id": "ELEC-KEY",
+      "category": "bench_peripheral",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "wizardjournal",
+      "original_url": "https://farm5.staticflickr.com/8298/7906051834_b059b0ebbe_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/9/8298/7906051834_63c5a1f820_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/85799360@N06/7906051834",
+      "reference_boxes_px": [
+        [
+          117.3,
+          184.7,
+          585.5,
+          386.1
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "d38e1365450ab89e",
+      "image_path": "data/distill/images/d38e1365450ab89e.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "90d83d9b71f269e0",
+      "class_id": "/m/01m2v",
+      "class_name": "Computer keyboard",
+      "catalog_id": "ELEC-KEY",
+      "category": "bench_peripheral",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "ymrl",
+      "original_url": "https://c7.staticflickr.com/6/5203/5350550639_9a733be93d_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/6/5203/5350550639_2a613b025b_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/ymrl/5350550639",
+      "reference_boxes_px": [
+        [
+          0.0,
+          33.0,
+          640.0,
+          197.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "defb4911c2df3880",
+      "image_path": "data/distill/images/defb4911c2df3880.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "dfcdc1c8c0c0c56f",
+      "class_id": "/m/01m2v",
+      "class_name": "Computer keyboard",
+      "catalog_id": "ELEC-KEY",
+      "category": "bench_peripheral",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Morten Skogly",
+      "original_url": "https://farm1.staticflickr.com/56/151147943_cfbdddfa4a_o.jpg",
+      "fetched_url": "https://c7.staticflickr.com/1/56/151147943_cfbdddfa4a_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/mskogly/151147943",
+      "reference_boxes_px": [
+        [
+          0.0,
+          64.9,
+          640.0,
+          479.8
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "e918ca45aa73171c",
+      "image_path": "data/distill/images/e918ca45aa73171c.jpg",
+      "width": 640,
+      "height": 482,
+      "phash": "8cb70cb7372c370c",
+      "class_id": "/m/01m2v",
+      "class_name": "Computer keyboard",
+      "catalog_id": "ELEC-KEY",
+      "category": "bench_peripheral",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Joe Shlabotnik",
+      "original_url": "https://c5.staticflickr.com/1/210/443477863_3812f3e4ab_o.jpg",
+      "fetched_url": "https://c2.staticflickr.com/1/210/443477863_b77e850d06_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/joeshlabotnik/443477863",
+      "reference_boxes_px": [
+        [
+          0.0,
+          44.5,
+          640.0,
+          386.7
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "ed4fcc1defe53f54",
+      "image_path": "data/distill/images/ed4fcc1defe53f54.jpg",
+      "width": 480,
+      "height": 640,
+      "phash": "e6c8f64e9595502d",
+      "class_id": "/m/01m2v",
+      "class_name": "Computer keyboard",
+      "catalog_id": "ELEC-KEY",
+      "category": "bench_peripheral",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Shinji",
+      "original_url": "https://farm5.staticflickr.com/5512/10796440786_c737114e75_o.jpg",
+      "fetched_url": "https://c8.staticflickr.com/6/5512/10796440786_41d5f67cc3_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/cinz/10796440786",
+      "reference_boxes_px": [
+        [
+          118.4,
+          134.9,
+          428.6,
+          221.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "f5f77d3a50ea6e21",
+      "image_path": "data/distill/images/f5f77d3a50ea6e21.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "d8c9e4c52fc80e2f",
+      "class_id": "/m/01m2v",
+      "class_name": "Computer keyboard",
+      "catalog_id": "ELEC-KEY",
+      "category": "bench_peripheral",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Jason Lander",
+      "original_url": "https://farm2.staticflickr.com/3040/2544333973_05a1ac5fe4_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/4/3040/2544333973_b7d86c671c_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/eyeliam/2544333973",
+      "reference_boxes_px": [
+        [
+          33.7,
+          321.1,
+          371.3,
+          399.5
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "0908dd33cf950266",
+      "image_path": "data/distill/images/0908dd33cf950266.jpg",
+      "width": 640,
+      "height": 427,
+      "phash": "a25c8722d99ed965",
+      "class_id": "/m/01b7fy",
+      "class_name": "Headphones",
+      "catalog_id": "ELEC-HDP",
+      "category": "audio_ppe",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Orin Zebest",
+      "original_url": "https://farm7.staticflickr.com/3272/2559333952_d4ee4a70fb_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/4/3272/2559333952_6e1e2565ff_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/orinrobertjohn/2559333952",
+      "reference_boxes_px": [
+        [
+          191.4,
+          38.3,
+          581.6,
+          320.5
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "1eeda2f2e8f31933",
+      "image_path": "data/distill/images/1eeda2f2e8f31933.jpg",
+      "width": 640,
+      "height": 474,
+      "phash": "fe3f8789c84870b2",
+      "class_id": "/m/01b7fy",
+      "class_name": "Headphones",
+      "catalog_id": "ELEC-HDP",
+      "category": "audio_ppe",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Angel Arcones",
+      "original_url": "https://farm4.staticflickr.com/3438/3202208642_8b31344f5e_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/4/3438/3202208642_50a58fc026_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/freddy-click-boy/3202208642",
+      "reference_boxes_px": [
+        [
+          0.2,
+          31.8,
+          602.0,
+          474.0
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "25d9787f2ccde077",
+      "image_path": "data/distill/images/25d9787f2ccde077.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "be70c30f149e9c4d",
+      "class_id": "/m/01b7fy",
+      "class_name": "Headphones",
+      "catalog_id": "ELEC-HDP",
+      "category": "audio_ppe",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Tatsuo Yamashita",
+      "original_url": "https://farm8.staticflickr.com/2836/12672448254_f6bddb4d8d_o.jpg",
+      "fetched_url": "https://c8.staticflickr.com/3/2836/12672448254_8a48ec9182_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/yto/12672448254",
+      "reference_boxes_px": [
+        [
+          52.8,
+          21.8,
+          585.1,
+          466.5
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "47376812f3fd3aa4",
+      "image_path": "data/distill/images/47376812f3fd3aa4.jpg",
+      "width": 640,
+      "height": 426,
+      "phash": "c1c71e3c78387371",
+      "class_id": "/m/01b7fy",
+      "class_name": "Headphones",
+      "catalog_id": "ELEC-HDP",
+      "category": "audio_ppe",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Josep Ma. Rosell",
+      "original_url": "https://farm5.staticflickr.com/1201/1475739236_63419c71d9_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/2/1201/1475739236_f8638db6c3_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/batega/1475739236",
+      "reference_boxes_px": [
+        [
+          0.2,
+          0.0,
+          503.1,
+          381.2
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "63f967b2b0da649d",
+      "image_path": "data/distill/images/63f967b2b0da649d.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "f25ee9b01e181b0f",
+      "class_id": "/m/01b7fy",
+      "class_name": "Headphones",
+      "catalog_id": "ELEC-HDP",
+      "category": "audio_ppe",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Karl Baron",
+      "original_url": "https://c6.staticflickr.com/4/3165/2290818949_9a16b0f6ed_o.jpg",
+      "fetched_url": "https://c6.staticflickr.com/4/3165/2290818949_5fc6d498a7_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/kalleboo/2290818949",
+      "reference_boxes_px": [
+        [
+          0.3,
+          42.2,
+          628.8,
+          401.8
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "8e95a33ddc1c093d",
+      "image_path": "data/distill/images/8e95a33ddc1c093d.jpg",
+      "width": 640,
+      "height": 426,
+      "phash": "daafac30e34e8a98",
+      "class_id": "/m/01b7fy",
+      "class_name": "Headphones",
+      "catalog_id": "ELEC-HDP",
+      "category": "audio_ppe",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "tomemrich",
+      "original_url": "https://c6.staticflickr.com/8/7492/16271647292_22751ca529_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/8/7492/16271647292_55b5867061_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/90941490@N06/16271647292",
+      "reference_boxes_px": [
+        [
+          60.5,
+          71.2,
+          640.0,
+          425.9
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "b4c3b7b7d76b2bf2",
+      "image_path": "data/distill/images/b4c3b7b7d76b2bf2.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "c80ab37d86c73d34",
+      "class_id": "/m/01b7fy",
+      "class_name": "Headphones",
+      "catalog_id": "ELEC-HDP",
+      "category": "audio_ppe",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "bfishadow",
+      "original_url": "https://farm3.staticflickr.com/4093/4865410766_f1f7c6d44c_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/5/4093/4865410766_67a31da462_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/bfishadow/4865410766",
+      "reference_boxes_px": [
+        [
+          0.0,
+          0.0,
+          640.0,
+          376.6
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "d7d770f170f8f333",
+      "image_path": "data/distill/images/d7d770f170f8f333.jpg",
+      "width": 640,
+      "height": 426,
+      "phash": "bfe09293899acec8",
+      "class_id": "/m/01b7fy",
+      "class_name": "Headphones",
+      "catalog_id": "ELEC-HDP",
+      "category": "audio_ppe",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Melinda Seckington",
+      "original_url": "https://farm4.staticflickr.com/8041/8017672989_0967d68851_o.jpg",
+      "fetched_url": "https://c6.staticflickr.com/9/8041/8017672989_9344f92a5d_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/mseckington/8017672989",
+      "reference_boxes_px": [
+        [
+          32.8,
+          23.6,
+          569.0,
+          402.6
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "db46e0a40b88e6ec",
+      "image_path": "data/distill/images/db46e0a40b88e6ec.jpg",
+      "width": 640,
+      "height": 479,
+      "phash": "b70fcc70f1980f83",
+      "class_id": "/m/01b7fy",
+      "class_name": "Headphones",
+      "catalog_id": "ELEC-HDP",
+      "category": "audio_ppe",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Timothy Takemoto",
+      "original_url": "https://c5.staticflickr.com/1/32/46329607_b8e753145b_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/1/32/46329607_b8e753145b_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/nihonbunka/46329607",
+      "reference_boxes_px": [
+        [
+          38.4,
+          33.6,
+          640.0,
+          377.8
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "ea1f6d8b3ad4a5dd",
+      "image_path": "data/distill/images/ea1f6d8b3ad4a5dd.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "bd6d96b162c293e0",
+      "class_id": "/m/01b7fy",
+      "class_name": "Headphones",
+      "catalog_id": "ELEC-HDP",
+      "category": "audio_ppe",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "TipsyCake Chicago",
+      "original_url": "https://c6.staticflickr.com/5/4140/4751971982_75a0413863_o.jpg",
+      "fetched_url": "https://c2.staticflickr.com/5/4140/4751971982_ea338d5d9a_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/23925460@N04/4751971982",
+      "reference_boxes_px": [
+        [
+          36.6,
+          29.5,
+          299.3,
+          203.7
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "1b6dc7e27f160fc5",
+      "image_path": "data/distill/images/1b6dc7e27f160fc5.jpg",
+      "width": 960,
+      "height": 643,
+      "class_id": "/m/0zvk5",
+      "class_name": "Helmet",
+      "catalog_id": "PPE-HLM",
+      "category": "safety_gear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Motorrad-Presse.com",
+      "original_url": "https://farm6.staticflickr.com/8264/8641750484_008a022164_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/motorrad-presse/8641750484/",
+      "reference_boxes_px": [
+        [
+          123.5,
+          39.1,
+          854.2,
+          639.0
+        ]
+      ],
+      "phash": "ba95c93036e3825f",
+      "split": "test"
+    },
+    {
+      "image_id": "1e7a2453967150f4",
+      "image_path": "data/distill/images/1e7a2453967150f4.jpg",
+      "width": 720,
+      "height": 960,
+      "phash": "ab03863d3f96d0f0",
+      "class_id": "/m/0zvk5",
+      "class_name": "Helmet",
+      "catalog_id": "PPE-HLM",
+      "category": "safety_gear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Diabolic Preacher",
+      "original_url": "https://farm5.staticflickr.com/3065/3367750006_98c2d0f4ed_o.jpg",
+      "fetched_url": "https://farm5.staticflickr.com/3065/3367750006_98c2d0f4ed_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/dpreacher/3367750006",
+      "reference_boxes_px": [
+        [
+          25.4,
+          29.1,
+          692.2,
+          960.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "2a3e96c1172e4420",
+      "image_path": "data/distill/images/2a3e96c1172e4420.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "bf14d22bc54852b7",
+      "class_id": "/m/0zvk5",
+      "class_name": "Helmet",
+      "catalog_id": "PPE-HLM",
+      "category": "safety_gear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Lehigh Valley, PA",
+      "original_url": "https://farm1.staticflickr.com/7404/16280050678_af6e969b99_o.jpg",
+      "fetched_url": "https://farm1.staticflickr.com/7404/16280050678_af6e969b99_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/lehighvalleypa/16280050678",
+      "reference_boxes_px": [
+        [
+          322.6,
+          166.8,
+          433.6,
+          281.7
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "56ec4d5373b21e92",
+      "image_path": "data/distill/images/56ec4d5373b21e92.jpg",
+      "width": 638,
+      "height": 960,
+      "phash": "9c217179afca0ee8",
+      "class_id": "/m/0zvk5",
+      "class_name": "Helmet",
+      "catalog_id": "PPE-HLM",
+      "category": "safety_gear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Stefano Mazzone",
+      "original_url": "https://farm3.staticflickr.com/2439/3901615706_4f7d320079_o.jpg",
+      "fetched_url": "https://farm3.staticflickr.com/2439/3901615706_4f7d320079_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/stefanomazzone68/3901615706",
+      "reference_boxes_px": [
+        [
+          0.0,
+          83.9,
+          227.8,
+          346.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "6c3cd6ad51dd1715",
+      "image_path": "data/distill/images/6c3cd6ad51dd1715.jpg",
+      "width": 560,
+      "height": 371,
+      "phash": "d8f96874e58d9684",
+      "class_id": "/m/0zvk5",
+      "class_name": "Helmet",
+      "catalog_id": "PPE-HLM",
+      "category": "safety_gear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "LG\uc804\uc790",
+      "original_url": "https://farm6.staticflickr.com/4086/5101005453_69314c80db_o.jpg",
+      "fetched_url": "https://farm6.staticflickr.com/4086/5101005453_69314c80db_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/lge/5101005453",
+      "reference_boxes_px": [
+        [
+          208.8,
+          51.8,
+          467.8,
+          292.1
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "88fd58f50a5a813a",
+      "image_path": "data/distill/images/88fd58f50a5a813a.jpg",
+      "width": 643,
+      "height": 960,
+      "phash": "baf581c676499721",
+      "class_id": "/m/0zvk5",
+      "class_name": "Helmet",
+      "catalog_id": "PPE-HLM",
+      "category": "safety_gear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "margaretpierson",
+      "original_url": "https://c3.staticflickr.com/4/3504/3318381982_1acc12e1c7_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/4/3504/3318381982_1acc12e1c7_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/margaretpierson/3318381982",
+      "reference_boxes_px": [
+        [
+          49.1,
+          30.5,
+          630.5,
+          903.6
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "95ec6e282332c1dc",
+      "image_path": "data/distill/images/95ec6e282332c1dc.jpg",
+      "width": 640,
+      "height": 960,
+      "phash": "bee09443c91ecdb1",
+      "class_id": "/m/0zvk5",
+      "class_name": "Helmet",
+      "catalog_id": "PPE-HLM",
+      "category": "safety_gear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Stuart Heath",
+      "original_url": "https://c5.staticflickr.com/4/3261/2574479077_38ba34a30b_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/4/3261/2574479077_38ba34a30b_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/misteraitch/2574479077",
+      "reference_boxes_px": [
+        [
+          16.7,
+          101.3,
+          616.3,
+          890.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "9f4c0e5471672b86",
+      "image_path": "data/distill/images/9f4c0e5471672b86.jpg",
+      "width": 960,
+      "height": 720,
+      "phash": "b4378b6424e1675d",
+      "class_id": "/m/0zvk5",
+      "class_name": "Helmet",
+      "catalog_id": "PPE-HLM",
+      "category": "safety_gear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Marcin Wichary",
+      "original_url": "https://farm7.staticflickr.com/2330/2283399556_50894f55a0_o.jpg",
+      "fetched_url": "https://farm7.staticflickr.com/2330/2283399556_50894f55a0_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/mwichary/2283399556",
+      "reference_boxes_px": [
+        [
+          192.7,
+          170.3,
+          691.3,
+          527.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "a483bc16bb58bc08",
+      "image_path": "data/distill/images/a483bc16bb58bc08.jpg",
+      "width": 842,
+      "height": 960,
+      "phash": "c00a6f373e2a39b5",
+      "class_id": "/m/0zvk5",
+      "class_name": "Helmet",
+      "catalog_id": "PPE-HLM",
+      "category": "safety_gear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Karen Roe",
+      "original_url": "https://c1.staticflickr.com/9/8102/8655096907_38064206b8_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/9/8102/8655096907_38064206b8_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/karen_roe/8655096907",
+      "reference_boxes_px": [
+        [
+          50.9,
+          61.1,
+          822.4,
+          751.8
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "afd7b94fad92003a",
+      "image_path": "data/distill/images/afd7b94fad92003a.jpg",
+      "width": 960,
+      "height": 636,
+      "phash": "d6df08e064e5b465",
+      "class_id": "/m/0zvk5",
+      "class_name": "Helmet",
+      "catalog_id": "PPE-HLM",
+      "category": "safety_gear",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Boris Kasimov",
+      "original_url": "https://c3.staticflickr.com/4/3666/11614579006_c7dbcbe1c0_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/4/3666/11614579006_c7dbcbe1c0_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/kasio69/11614579006",
+      "reference_boxes_px": [
+        [
+          314.3,
+          29.7,
+          698.5,
+          483.9
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "19c9b309c8709868",
+      "image_path": "data/distill/images/19c9b309c8709868.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "c1c93f3670c0cf0f",
+      "class_id": "/m/0dtln",
+      "class_name": "Lamp",
+      "catalog_id": "EQP-LMP",
+      "category": "lighting_inspection",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Mathieu Plourde",
+      "original_url": "https://c1.staticflickr.com/4/3881/14468253702_469a94d497_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/4/3881/14468253702_469a94d497_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/mathplourde/14468253702",
+      "reference_boxes_px": [
+        [
+          37.3,
+          88.8,
+          616.8,
+          554.5
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "48942b0a3a3665e8",
+      "image_path": "data/distill/images/48942b0a3a3665e8.jpg",
+      "width": 960,
+      "height": 720,
+      "phash": "9f7866a198c6d932",
+      "class_id": "/m/0dtln",
+      "class_name": "Lamp",
+      "catalog_id": "EQP-LMP",
+      "category": "lighting_inspection",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "DeusXFlorida (9,099,774 views) - thanks guys!",
+      "original_url": "https://c1.staticflickr.com/4/3098/2874692602_461ebaa50d_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/4/3098/2874692602_461ebaa50d_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/8363028@N08/2874692602",
+      "reference_boxes_px": [
+        [
+          139.0,
+          21.2,
+          849.4,
+          720.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "4ef724f847299f70",
+      "image_path": "data/distill/images/4ef724f847299f70.jpg",
+      "width": 645,
+      "height": 960,
+      "phash": "d2de6925c5239e92",
+      "class_id": "/m/0dtln",
+      "class_name": "Lamp",
+      "catalog_id": "EQP-LMP",
+      "category": "lighting_inspection",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Nicol\u00e1s Boullosa",
+      "original_url": "https://farm1.staticflickr.com/6080/6043180593_0aced27dbc_o.jpg",
+      "fetched_url": "https://farm1.staticflickr.com/6080/6043180593_0aced27dbc_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/faircompanies/6043180593",
+      "reference_boxes_px": [
+        [
+          97.6,
+          108.8,
+          557.3,
+          903.7
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "743dbcab02a9971e",
+      "image_path": "data/distill/images/743dbcab02a9971e.jpg",
+      "width": 465,
+      "height": 620,
+      "phash": "b41b4d67321c99e6",
+      "class_id": "/m/0dtln",
+      "class_name": "Lamp",
+      "catalog_id": "EQP-LMP",
+      "category": "lighting_inspection",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Tim Crowe",
+      "original_url": "https://c7.staticflickr.com/4/3051/2801538657_9e72dc1f17_o.jpg",
+      "fetched_url": "https://c7.staticflickr.com/4/3051/2801538657_9e72dc1f17_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/this_could_be_my_house/2801538657",
+      "reference_boxes_px": [
+        [
+          94.9,
+          198.6,
+          224.0,
+          382.7
+        ],
+        [
+          157.1,
+          281.8,
+          289.0,
+          472.9
+        ],
+        [
+          226.0,
+          452.4,
+          327.7,
+          587.9
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "891eb3db70a678e8",
+      "image_path": "data/distill/images/891eb3db70a678e8.jpg",
+      "width": 672,
+      "height": 960,
+      "phash": "8bcbcf39687490b4",
+      "class_id": "/m/0dtln",
+      "class_name": "Lamp",
+      "catalog_id": "EQP-LMP",
+      "category": "lighting_inspection",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Naturaleza",
+      "original_url": "https://c1.staticflickr.com/4/3075/2731425009_a963e0f449_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/4/3075/2731425009_a963e0f449_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/alita/2731425009",
+      "reference_boxes_px": [
+        [
+          56.9,
+          42.7,
+          569.1,
+          827.8
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "90cb3140198a4085",
+      "image_path": "data/distill/images/90cb3140198a4085.jpg",
+      "width": 960,
+      "height": 960,
+      "phash": "97967aa594d22659",
+      "class_id": "/m/0dtln",
+      "class_name": "Lamp",
+      "catalog_id": "EQP-LMP",
+      "category": "lighting_inspection",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Tarra Layne",
+      "original_url": "https://farm6.staticflickr.com/360/19543938695_c2e1d11818_o.jpg",
+      "fetched_url": "https://farm6.staticflickr.com/360/19543938695_c2e1d11818_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/tarralayne/19543938695",
+      "reference_boxes_px": [
+        [
+          308.9,
+          34.4,
+          678.5,
+          867.5
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "9fbfc457317811cf",
+      "image_path": "data/distill/images/9fbfc457317811cf.jpg",
+      "width": 650,
+      "height": 721,
+      "phash": "95886ae71b782c37",
+      "class_id": "/m/0dtln",
+      "class_name": "Lamp",
+      "catalog_id": "EQP-LMP",
+      "category": "lighting_inspection",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "moonoa",
+      "original_url": "https://c8.staticflickr.com/9/8461/8047167161_0dfcc89e1b_o.jpg",
+      "fetched_url": "https://c8.staticflickr.com/9/8461/8047167161_0dfcc89e1b_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/75393944@N03/8047167161",
+      "reference_boxes_px": [
+        [
+          52.2,
+          27.1,
+          614.0,
+          719.0
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "a65e9ea046327e8c",
+      "image_path": "data/distill/images/a65e9ea046327e8c.jpg",
+      "width": 200,
+      "height": 333,
+      "phash": "e26f7f909181dd21",
+      "class_id": "/m/0dtln",
+      "class_name": "Lamp",
+      "catalog_id": "EQP-LMP",
+      "category": "lighting_inspection",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Bill Bradford",
+      "original_url": "https://c5.staticflickr.com/1/51/145838942_3bee550912_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/1/51/145838942_3bee550912_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/mrbill/145838942",
+      "reference_boxes_px": [
+        [
+          15.4,
+          17.8,
+          183.0,
+          313.6
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "aaca2745929bc274",
+      "image_path": "data/distill/images/aaca2745929bc274.jpg",
+      "width": 600,
+      "height": 800,
+      "phash": "c3cb3d343432d32b",
+      "class_id": "/m/0dtln",
+      "class_name": "Lamp",
+      "catalog_id": "EQP-LMP",
+      "category": "lighting_inspection",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "izzyplante",
+      "original_url": "https://farm5.staticflickr.com/7172/6667134371_50c0ab7d88_o.jpg",
+      "fetched_url": "https://farm5.staticflickr.com/7172/6667134371_50c0ab7d88_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/izzyplante/6667134371",
+      "reference_boxes_px": [
+        [
+          3.9,
+          20.2,
+          528.9,
+          780.9
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "b1b39e439466ed24",
+      "image_path": "data/distill/images/b1b39e439466ed24.jpg",
+      "width": 424,
+      "height": 318,
+      "phash": "cf1de3764ca1108f",
+      "class_id": "/m/0dtln",
+      "class_name": "Lamp",
+      "catalog_id": "EQP-LMP",
+      "category": "lighting_inspection",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "neetalparekh",
+      "original_url": "https://farm5.staticflickr.com/4133/4997967132_22500c932a_o.jpg",
+      "fetched_url": "https://farm5.staticflickr.com/4133/4997967132_22500c932a_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/44313045@N08/4997967132",
+      "reference_boxes_px": [
+        [
+          72.1,
+          24.9,
+          266.9,
+          318.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "043f3655deab6e7c",
+      "image_path": "data/distill/images/043f3655deab6e7c.jpg",
+      "width": 960,
+      "height": 638,
+      "class_id": "/m/050k8",
+      "class_name": "Mobile phone",
+      "catalog_id": "ELEC-PHN",
+      "category": "handheld_device",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "David Goehring",
+      "original_url": "https://c5.staticflickr.com/5/4029/4581311847_312c285de6_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/carbonnyc/4581311847",
+      "reference_boxes_px": [
+        [
+          296.4,
+          41.1,
+          661.0,
+          600.4
+        ]
+      ],
+      "phash": "ccdb33e46c31cd18",
+      "split": "train"
+    },
+    {
+      "image_id": "21b65b2f5e02521c",
+      "image_path": "data/distill/images/21b65b2f5e02521c.jpg",
+      "width": 549,
+      "height": 294,
+      "phash": "fed1e20fb12b98a0",
+      "class_id": "/m/050k8",
+      "class_name": "Mobile phone",
+      "catalog_id": "ELEC-PHN",
+      "category": "handheld_device",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Kristof",
+      "original_url": "https://c5.staticflickr.com/8/7060/6931696713_3c95c0a136_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/8/7060/6931696713_817988e748_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/kd89/6931696713",
+      "reference_boxes_px": [
+        [
+          253.0,
+          12.1,
+          541.2,
+          280.7
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "3d2580d59f499cce",
+      "image_path": "data/distill/images/3d2580d59f499cce.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "caca95b5931bec14",
+      "class_id": "/m/050k8",
+      "class_name": "Mobile phone",
+      "catalog_id": "ELEC-PHN",
+      "category": "handheld_device",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "D@LY3D",
+      "original_url": "https://c7.staticflickr.com/4/3747/9718047231_d488fec8a2_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/4/3747/9718047231_d0fb8d20ba_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/daly3d/9718047231",
+      "reference_boxes_px": [
+        [
+          11.6,
+          18.8,
+          289.4,
+          598.6
+        ],
+        [
+          313.7,
+          16.2,
+          594.9,
+          598.2
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "5c3b156a7de138d8",
+      "image_path": "data/distill/images/5c3b156a7de138d8.jpg",
+      "width": 600,
+      "height": 503,
+      "phash": "cad31161cd6dcc3c",
+      "class_id": "/m/050k8",
+      "class_name": "Mobile phone",
+      "catalog_id": "ELEC-PHN",
+      "category": "handheld_device",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "picpic_me",
+      "original_url": "https://c1.staticflickr.com/9/8143/7162065292_caf059f0d8_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/9/8143/7162065292_f7e48e8827_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/78023326@N07/7162065292",
+      "reference_boxes_px": [
+        [
+          17.0,
+          10.2,
+          76.1,
+          491.9
+        ],
+        [
+          81.3,
+          11.5,
+          329.3,
+          493.2
+        ],
+        [
+          333.5,
+          9.7,
+          585.3,
+          492.7
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "808a6b0e7b762db5",
+      "image_path": "data/distill/images/808a6b0e7b762db5.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "91cb636c6c3239b3",
+      "class_id": "/m/050k8",
+      "class_name": "Mobile phone",
+      "catalog_id": "ELEC-PHN",
+      "category": "handheld_device",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "E S Lee",
+      "original_url": "https://farm6.staticflickr.com/21/33224451_ce9b4dc8ce_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/1/21/33224451_ce9b4dc8ce_z.jpg?zz=1",
+      "original_landing_url": "https://www.flickr.com/photos/eeslee82/33224451",
+      "reference_boxes_px": [
+        [
+          163.7,
+          26.4,
+          448.3,
+          479.2
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "a19ea8b9aa84053f",
+      "image_path": "data/distill/images/a19ea8b9aa84053f.jpg",
+      "width": 640,
+      "height": 466,
+      "phash": "bfa1c4b1c493d1d4",
+      "class_id": "/m/050k8",
+      "class_name": "Mobile phone",
+      "catalog_id": "ELEC-PHN",
+      "category": "handheld_device",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Sam Churchill",
+      "original_url": "https://c8.staticflickr.com/8/7427/9100852667_4e97ff0236_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/8/7427/9100852667_8679c73394_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/samchurchill/9100852667",
+      "reference_boxes_px": [
+        [
+          279.2,
+          37.3,
+          545.7,
+          451.8
+        ],
+        [
+          308.0,
+          72.3,
+          507.8,
+          416.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "c55c4cc3caf27f42",
+      "image_path": "data/distill/images/c55c4cc3caf27f42.jpg",
+      "width": 601,
+      "height": 616,
+      "phash": "ee84bc42c179d339",
+      "class_id": "/m/050k8",
+      "class_name": "Mobile phone",
+      "catalog_id": "ELEC-PHN",
+      "category": "handheld_device",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "FontShop",
+      "original_url": "https://farm3.staticflickr.com/8324/8436271988_1d17fd893a_o.jpg",
+      "fetched_url": "https://c7.staticflickr.com/9/8324/8436271988_11904f239a_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/fontshop/8436271988/",
+      "reference_boxes_px": [
+        [
+          69.7,
+          72.8,
+          293.5,
+          547.6
+        ],
+        [
+          305.9,
+          69.7,
+          530.4,
+          544.6
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "cdd09c6c115ca5be",
+      "image_path": "data/distill/images/cdd09c6c115ca5be.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "e8b1d51c9ac68967",
+      "class_id": "/m/050k8",
+      "class_name": "Mobile phone",
+      "catalog_id": "ELEC-PHN",
+      "category": "handheld_device",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Syed Ikhwan",
+      "original_url": "https://c7.staticflickr.com/6/5558/15022214708_d4e491c05a_o.jpg",
+      "fetched_url": "https://c7.staticflickr.com/6/5558/15022214708_8f5f188b67_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/syedikhwan/15022214708",
+      "reference_boxes_px": [
+        [
+          176.6,
+          72.3,
+          485.4,
+          179.0
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "de2cc2501157a173",
+      "image_path": "data/distill/images/de2cc2501157a173.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "b4e24388d7ca8fd8",
+      "class_id": "/m/050k8",
+      "class_name": "Mobile phone",
+      "catalog_id": "ELEC-PHN",
+      "category": "handheld_device",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "\u30d0\u30a4\u30af\u4fbf\u516b\u738b\u5b50\u7acb\u5ddd\u6240\u6ca2",
+      "original_url": "https://farm4.staticflickr.com/5174/5405954178_eac4a38134_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/6/5174/5405954178_2f326bc0ef_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/32926922@N08/5405954178",
+      "reference_boxes_px": [
+        [
+          178.7,
+          28.5,
+          432.3,
+          479.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "f8687bab62acc83e",
+      "image_path": "data/distill/images/f8687bab62acc83e.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "d9c93692c9a63a99",
+      "class_id": "/m/050k8",
+      "class_name": "Mobile phone",
+      "catalog_id": "ELEC-PHN",
+      "category": "handheld_device",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Cesar Cardoso",
+      "original_url": "https://c7.staticflickr.com/1/31/51723409_f5abe1772f_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/1/31/51723409_f5abe1772f_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/cesarcardoso/51723409",
+      "reference_boxes_px": [
+        [
+          73.2,
+          82.5,
+          267.4,
+          416.8
+        ],
+        [
+          261.5,
+          75.7,
+          435.4,
+          379.5
+        ],
+        [
+          432.3,
+          74.4,
+          605.9,
+          358.2
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "0765e6dc62dcca57",
+      "image_path": "data/distill/images/0765e6dc62dcca57.jpg",
+      "width": 900,
+      "height": 710,
+      "phash": "e3d494b59461965b",
+      "class_id": "/m/0k1tl",
+      "class_name": "Pen",
+      "catalog_id": "STAT-PEN",
+      "category": "bench_marking",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Beth",
+      "original_url": "https://farm8.staticflickr.com/8177/7922234638_fb2746e5dd_o.jpg",
+      "fetched_url": "https://farm8.staticflickr.com/8177/7922234638_fb2746e5dd_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/laundry/7922234638/",
+      "reference_boxes_px": [
+        [
+          307.9,
+          209.3,
+          362.2,
+          700.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "2791837e97168d29",
+      "image_path": "data/distill/images/2791837e97168d29.jpg",
+      "width": 700,
+      "height": 465,
+      "phash": "ca3f2ff822448b56",
+      "class_id": "/m/0k1tl",
+      "class_name": "Pen",
+      "catalog_id": "STAT-PEN",
+      "category": "bench_marking",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Sinchen.Lin",
+      "original_url": "https://c2.staticflickr.com/9/8357/8410769372_df0fb9639d_o.jpg",
+      "fetched_url": "https://c2.staticflickr.com/9/8357/8410769372_df0fb9639d_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/linsinchen/8410769372",
+      "reference_boxes_px": [
+        [
+          593.1,
+          345.3,
+          700.0,
+          465.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "6347108949f5cbe2",
+      "image_path": "data/distill/images/6347108949f5cbe2.jpg",
+      "width": 640,
+      "height": 478,
+      "phash": "ea95c237887a3db0",
+      "class_id": "/m/0k1tl",
+      "class_name": "Pen",
+      "catalog_id": "STAT-PEN",
+      "category": "bench_marking",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Motohiko Tokuriki",
+      "original_url": "https://farm3.staticflickr.com/4112/5028156867_79bb6d25ed_o.jpg",
+      "fetched_url": "https://farm3.staticflickr.com/4112/5028156867_79bb6d25ed_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/tokuriki/5028156867",
+      "reference_boxes_px": [
+        [
+          102.9,
+          117.4,
+          608.8,
+          235.8
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "702dc4764e530967",
+      "image_path": "data/distill/images/702dc4764e530967.jpg",
+      "width": 720,
+      "height": 960,
+      "phash": "bf119352494dccd6",
+      "class_id": "/m/0k1tl",
+      "class_name": "Pen",
+      "catalog_id": "STAT-PEN",
+      "category": "bench_marking",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Kansir",
+      "original_url": "https://farm8.staticflickr.com/8126/8675692858_ac9a2e8c99_o.jpg",
+      "fetched_url": "https://farm8.staticflickr.com/8126/8675692858_ac9a2e8c99_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/kansirnet/8675692858",
+      "reference_boxes_px": [
+        [
+          127.8,
+          257.9,
+          267.1,
+          884.3
+        ],
+        [
+          423.0,
+          268.1,
+          719.9,
+          863.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "8fa208a996978dc6",
+      "image_path": "data/distill/images/8fa208a996978dc6.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "9b0fc6e078b6d868",
+      "class_id": "/m/0k1tl",
+      "class_name": "Pen",
+      "catalog_id": "STAT-PEN",
+      "category": "bench_marking",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "budibudz",
+      "original_url": "https://farm7.staticflickr.com/7207/6973196271_1d3591421a_o.jpg",
+      "fetched_url": "https://farm7.staticflickr.com/7207/6973196271_1d3591421a_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/budibudz/6973196271",
+      "reference_boxes_px": [
+        [
+          20.2,
+          57.5,
+          316.6,
+          353.9
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "a4057b0f894f18e1",
+      "image_path": "data/distill/images/a4057b0f894f18e1.jpg",
+      "width": 600,
+      "height": 600,
+      "phash": "b399cc3389cccc33",
+      "class_id": "/m/0k1tl",
+      "class_name": "Pen",
+      "catalog_id": "STAT-PEN",
+      "category": "bench_marking",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "foeoc kannilc",
+      "original_url": "https://farm2.staticflickr.com/8180/7892594740_e092ed1a42_o.jpg",
+      "fetched_url": "https://farm2.staticflickr.com/8180/7892594740_e092ed1a42_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/foeock/7892594740",
+      "reference_boxes_px": [
+        [
+          273.1,
+          51.5,
+          325.8,
+          542.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "e7bf630c163e9cbe",
+      "image_path": "data/distill/images/e7bf630c163e9cbe.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "cd44262fc2374e79",
+      "class_id": "/m/0k1tl",
+      "class_name": "Pen",
+      "catalog_id": "STAT-PEN",
+      "category": "bench_marking",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Daniele Adami",
+      "original_url": "https://c7.staticflickr.com/8/7288/16731670197_e0681d1b36_o.jpg",
+      "fetched_url": "https://c7.staticflickr.com/8/7288/16731670197_e0681d1b36_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/37709691@N05/16731670197",
+      "reference_boxes_px": [
+        [
+          378.3,
+          148.8,
+          640.0,
+          241.7
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "e80757ce12a8b6f7",
+      "image_path": "data/distill/images/e80757ce12a8b6f7.jpg",
+      "width": 960,
+      "height": 720,
+      "phash": "f9d5b124e52d18c3",
+      "class_id": "/m/0k1tl",
+      "class_name": "Pen",
+      "catalog_id": "STAT-PEN",
+      "category": "bench_marking",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Wilson Hui",
+      "original_url": "https://farm8.staticflickr.com/7419/8965024289_d1dbe2522e_o.jpg",
+      "fetched_url": "https://farm8.staticflickr.com/7419/8965024289_d1dbe2522e_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/wilsonhui/8965024289",
+      "reference_boxes_px": [
+        [
+          89.6,
+          63.6,
+          960.0,
+          588.4
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "f44cdd2942011550",
+      "image_path": "data/distill/images/f44cdd2942011550.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "eb9a362c296a3a1e",
+      "class_id": "/m/0k1tl",
+      "class_name": "Pen",
+      "catalog_id": "STAT-PEN",
+      "category": "bench_marking",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Christopher Michel",
+      "original_url": "https://farm1.staticflickr.com/5337/8883004354_b0a6db50db_o.jpg",
+      "fetched_url": "https://farm1.staticflickr.com/5337/8883004354_b0a6db50db_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/cmichel67/8883004354",
+      "reference_boxes_px": [
+        [
+          224.1,
+          79.7,
+          575.9,
+          612.0
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "fb60a6daca838873",
+      "image_path": "data/distill/images/fb60a6daca838873.jpg",
+      "width": 960,
+      "height": 639,
+      "phash": "c5925b2d769b448d",
+      "class_id": "/m/0k1tl",
+      "class_name": "Pen",
+      "catalog_id": "STAT-PEN",
+      "category": "bench_marking",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Startup Mena",
+      "original_url": "https://farm4.staticflickr.com/2900/14587212453_eb5a52f985_o.jpg",
+      "fetched_url": "https://farm4.staticflickr.com/2900/14587212453_eb5a52f985_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/123943225@N07/14587212453/",
+      "reference_boxes_px": [
+        [
+          573.5,
+          300.1,
+          746.0,
+          467.8
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "0403980601a6ee5b",
+      "image_path": "data/distill/images/0403980601a6ee5b.jpg",
+      "width": 720,
+      "height": 540,
+      "phash": "e87e873519b166c4",
+      "class_id": "/m/0h9mv",
+      "class_name": "Tire",
+      "catalog_id": "IND-TIR",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Ellie Mills",
+      "original_url": "https://c4.staticflickr.com/8/7037/13279890365_e6762a269e_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/8/7037/13279890365_e6762a269e_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/120882277@N03/13279890365",
+      "reference_boxes_px": [
+        [
+          177.5,
+          287.5,
+          302.5,
+          417.4
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "2dc9ad95b73a80eb",
+      "image_path": "data/distill/images/2dc9ad95b73a80eb.jpg",
+      "width": 428,
+      "height": 640,
+      "phash": "f3968421e5d9859e",
+      "class_id": "/m/0h9mv",
+      "class_name": "Tire",
+      "catalog_id": "IND-TIR",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Mary deB",
+      "original_url": "https://c4.staticflickr.com/7/6186/6120499557_6ba92e8308_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/7/6186/6120499557_6ba92e8308_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/12807537@N03/6120499557",
+      "reference_boxes_px": [
+        [
+          112.1,
+          385.2,
+          364.6,
+          580.7
+        ],
+        [
+          130.8,
+          258.7,
+          368.7,
+          453.4
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "379af54f8557b9ae",
+      "image_path": "data/distill/images/379af54f8557b9ae.jpg",
+      "width": 494,
+      "height": 494,
+      "phash": "ce0175758f2acc5a",
+      "class_id": "/m/0h9mv",
+      "class_name": "Tire",
+      "catalog_id": "IND-TIR",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "durdaneta",
+      "original_url": "https://c7.staticflickr.com/1/658/20682488820_69ba10bebd_o.jpg",
+      "fetched_url": "https://c7.staticflickr.com/1/658/20682488820_69ba10bebd_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/diego440/20682488820",
+      "reference_boxes_px": [
+        [
+          410.3,
+          322.6,
+          471.6,
+          444.1
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "3cfc5e66bcda493f",
+      "image_path": "data/distill/images/3cfc5e66bcda493f.jpg",
+      "width": 640,
+      "height": 480,
+      "phash": "ffa8833d64641387",
+      "class_id": "/m/0h9mv",
+      "class_name": "Tire",
+      "catalog_id": "IND-TIR",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Jeroen",
+      "original_url": "https://c8.staticflickr.com/4/3543/3475886300_292d35d7da_o.jpg",
+      "fetched_url": "https://c8.staticflickr.com/4/3543/3475886300_292d35d7da_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/jerrroen/3475886300",
+      "reference_boxes_px": [
+        [
+          308.6,
+          285.0,
+          413.2,
+          379.5
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "423cba4a904f4ccc",
+      "image_path": "data/distill/images/423cba4a904f4ccc.jpg",
+      "width": 800,
+      "height": 533,
+      "phash": "96f8b3c78c838639",
+      "class_id": "/m/0h9mv",
+      "class_name": "Tire",
+      "catalog_id": "IND-TIR",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Marc Levin",
+      "original_url": "https://c5.staticflickr.com/3/2244/2187181179_ac3047105a_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/3/2244/2187181179_ac3047105a_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/mil8/2187181179",
+      "reference_boxes_px": [
+        [
+          207.8,
+          389.8,
+          400.9,
+          531.0
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "5581a1b7d2f0f2b4",
+      "image_path": "data/distill/images/5581a1b7d2f0f2b4.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "8080c36fcf7e3633",
+      "class_id": "/m/0h9mv",
+      "class_name": "Tire",
+      "catalog_id": "IND-TIR",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Peter Alfred Hess",
+      "original_url": "https://farm5.staticflickr.com/8020/7244335072_7e2f64829c_o.jpg",
+      "fetched_url": "https://farm5.staticflickr.com/8020/7244335072_7e2f64829c_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/peterhess/7244335072",
+      "reference_boxes_px": [
+        [
+          427.9,
+          363.8,
+          523.6,
+          473.7
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "614b2fa406f95777",
+      "image_path": "data/distill/images/614b2fa406f95777.jpg",
+      "width": 436,
+      "height": 436,
+      "phash": "998c9c1e94cbfba0",
+      "class_id": "/m/0h9mv",
+      "class_name": "Tire",
+      "catalog_id": "IND-TIR",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Wheels ON",
+      "original_url": "https://farm8.staticflickr.com/3674/19226795804_7623227f9e_o.jpg",
+      "fetched_url": "https://farm8.staticflickr.com/3674/19226795804_7623227f9e_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/96774554@N03/19226795804",
+      "reference_boxes_px": [
+        [
+          20.9,
+          244.3,
+          95.0,
+          351.1
+        ],
+        [
+          238.6,
+          245.9,
+          325.8,
+          382.5
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "c4b4aad15b0d20b6",
+      "image_path": "data/distill/images/c4b4aad15b0d20b6.jpg",
+      "width": 800,
+      "height": 664,
+      "phash": "abf42e81e51ad386",
+      "class_id": "/m/0h9mv",
+      "class_name": "Tire",
+      "catalog_id": "IND-TIR",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Automotive Concepts",
+      "original_url": "https://farm7.staticflickr.com/4066/4459523775_67f3bfe846_o.jpg",
+      "fetched_url": "https://farm7.staticflickr.com/4066/4459523775_67f3bfe846_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/automotiveconcepts/4459523775",
+      "reference_boxes_px": [
+        [
+          33.6,
+          414.0,
+          177.4,
+          608.7
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "cb7aec859a4c0c52",
+      "image_path": "data/distill/images/cb7aec859a4c0c52.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "f951a6a89586387d",
+      "class_id": "/m/0h9mv",
+      "class_name": "Tire",
+      "catalog_id": "IND-TIR",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Matt Mylan",
+      "original_url": "https://farm3.staticflickr.com/744/20956046250_03fa0b76e5_o.jpg",
+      "fetched_url": "https://farm3.staticflickr.com/744/20956046250_03fa0b76e5_o.jpg",
+      "original_landing_url": "https://flickr.com/131303648@N05/20956046250",
+      "reference_boxes_px": [
+        [
+          212.5,
+          345.5,
+          329.4,
+          504.1
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "e145ce78ff504edb",
+      "image_path": "data/distill/images/e145ce78ff504edb.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "eec1903e97e0d923",
+      "class_id": "/m/0h9mv",
+      "class_name": "Tire",
+      "catalog_id": "IND-TIR",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Kyle Harris",
+      "original_url": "https://c4.staticflickr.com/1/428/20464127425_51b0a38bde_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/1/428/20464127425_51b0a38bde_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/bluespringsfordparts/20464127425",
+      "reference_boxes_px": [
+        [
+          225.1,
+          378.3,
+          412.8,
+          569.6
+        ],
+        [
+          518.9,
+          280.5,
+          633.2,
+          417.5
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "1b5e5603ab49b166",
+      "image_path": "data/distill/images/1b5e5603ab49b166.jpg",
+      "width": 400,
+      "height": 300,
+      "phash": "db37612896d56a70",
+      "class_id": "/m/083wq",
+      "class_name": "Wheel",
+      "catalog_id": "IND-WHL",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Matt",
+      "original_url": "https://farm7.staticflickr.com/16/22686494_7b1f964b6a_o.jpg",
+      "fetched_url": "https://farm7.staticflickr.com/16/22686494_7b1f964b6a_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/matchity/22686494",
+      "reference_boxes_px": [
+        [
+          193.9,
+          150.2,
+          248.5,
+          224.4
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "4e7f4119d1e0c7ca",
+      "image_path": "data/distill/images/4e7f4119d1e0c7ca.jpg",
+      "width": 640,
+      "height": 400,
+      "phash": "8b1e659394694fc3",
+      "class_id": "/m/083wq",
+      "class_name": "Wheel",
+      "catalog_id": "IND-WHL",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Automobile Italia",
+      "original_url": "https://c3.staticflickr.com/8/7330/16363583091_96c1964ca2_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/8/7330/16363583091_96c1964ca2_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/automobileitalia/16363583091",
+      "reference_boxes_px": [
+        [
+          252.4,
+          245.1,
+          336.0,
+          357.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "63ce521169bbfbff",
+      "image_path": "data/distill/images/63ce521169bbfbff.jpg",
+      "width": 485,
+      "height": 323,
+      "phash": "b5849c195666c7da",
+      "class_id": "/m/083wq",
+      "class_name": "Wheel",
+      "catalog_id": "IND-WHL",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "SOCIALisBETTER",
+      "original_url": "https://c8.staticflickr.com/4/3003/2967520480_9a5dc071f8_o.jpg",
+      "fetched_url": "https://c8.staticflickr.com/4/3003/2967520480_9a5dc071f8_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/27620885@N02/2967520480",
+      "reference_boxes_px": [
+        [
+          88.3,
+          203.7,
+          151.9,
+          269.7
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "674e9f7974913cdd",
+      "image_path": "data/distill/images/674e9f7974913cdd.jpg",
+      "width": 640,
+      "height": 400,
+      "phash": "c6da6a87d5c59864",
+      "class_id": "/m/083wq",
+      "class_name": "Wheel",
+      "catalog_id": "IND-WHL",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Automobile Italia",
+      "original_url": "https://c6.staticflickr.com/4/3944/15359120768_924cb41fa2_o.jpg",
+      "fetched_url": "https://c6.staticflickr.com/4/3944/15359120768_924cb41fa2_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/automobileitalia/15359120768",
+      "reference_boxes_px": [
+        [
+          110.0,
+          215.0,
+          176.9,
+          375.9
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "72b7a8f287f4616c",
+      "image_path": "data/distill/images/72b7a8f287f4616c.jpg",
+      "width": 800,
+      "height": 600,
+      "phash": "9501aa7f95247acb",
+      "class_id": "/m/083wq",
+      "class_name": "Wheel",
+      "catalog_id": "IND-WHL",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Peter Stevens",
+      "original_url": "https://c5.staticflickr.com/1/27/43167226_aa3978cef7_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/1/27/43167226_aa3978cef7_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/nordique/43167226",
+      "reference_boxes_px": [
+        [
+          551.4,
+          311.3,
+          667.9,
+          423.6
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "77a054a7d143f763",
+      "image_path": "data/distill/images/77a054a7d143f763.jpg",
+      "width": 640,
+      "height": 400,
+      "phash": "b0b1cd8f5ab68549",
+      "class_id": "/m/083wq",
+      "class_name": "Wheel",
+      "catalog_id": "IND-WHL",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Automobile Italia",
+      "original_url": "https://farm4.staticflickr.com/7548/16051784880_bf232bd292_o.jpg",
+      "fetched_url": "https://farm4.staticflickr.com/7548/16051784880_bf232bd292_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/automobileitalia/16051784880",
+      "reference_boxes_px": [
+        [
+          513.8,
+          280.8,
+          599.9,
+          387.8
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "b7653358d9112031",
+      "image_path": "data/distill/images/b7653358d9112031.jpg",
+      "width": 500,
+      "height": 293,
+      "phash": "b6b1c14ccf03e674",
+      "class_id": "/m/083wq",
+      "class_name": "Wheel",
+      "catalog_id": "IND-WHL",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "TopRank Online Marketing",
+      "original_url": "https://farm2.staticflickr.com/3816/9600546327_059d9f366e_o.jpg",
+      "fetched_url": "https://farm2.staticflickr.com/3816/9600546327_059d9f366e_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/toprankblog/9600546327",
+      "reference_boxes_px": [
+        [
+          22.1,
+          103.3,
+          68.9,
+          182.8
+        ],
+        [
+          195.8,
+          118.4,
+          256.4,
+          212.5
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "c650ff8d3e8e75b3",
+      "image_path": "data/distill/images/c650ff8d3e8e75b3.jpg",
+      "width": 453,
+      "height": 281,
+      "phash": "eac9352ff009caac",
+      "class_id": "/m/083wq",
+      "class_name": "Wheel",
+      "catalog_id": "IND-WHL",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "TexasDarkHorse",
+      "original_url": "https://farm4.staticflickr.com/3637/3424174993_4be2605bc0_o.jpg",
+      "fetched_url": "https://farm4.staticflickr.com/3637/3424174993_4be2605bc0_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/utahdarkhorse/3424174993",
+      "reference_boxes_px": [
+        [
+          232.4,
+          169.9,
+          295.6,
+          266.8
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "c773ec0bbbcf23e4",
+      "image_path": "data/distill/images/c773ec0bbbcf23e4.jpg",
+      "width": 500,
+      "height": 375,
+      "phash": "abc2943dc352d52d",
+      "class_id": "/m/083wq",
+      "class_name": "Wheel",
+      "catalog_id": "IND-WHL",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "CarPictures dot com",
+      "original_url": "https://farm5.staticflickr.com/4029/4330390785_295c2aafdf_o.jpg",
+      "fetched_url": "https://farm5.staticflickr.com/4029/4330390785_295c2aafdf_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/carpictures-dot-com/4330390785",
+      "reference_boxes_px": [
+        [
+          219.0,
+          212.0,
+          282.7,
+          289.2
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "fc763fea6826d8d0",
+      "image_path": "data/distill/images/fc763fea6826d8d0.jpg",
+      "width": 625,
+      "height": 375,
+      "phash": "fc90830bdd2d9636",
+      "class_id": "/m/083wq",
+      "class_name": "Wheel",
+      "catalog_id": "IND-WHL",
+      "category": "mechanical_component",
+      "is_unknown": false,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "xisparrero",
+      "original_url": "https://farm1.staticflickr.com/7099/7160448933_13bca93151_o.jpg",
+      "fetched_url": "https://farm1.staticflickr.com/7099/7160448933_13bca93151_o.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/63611155@N03/7160448933/in/photostream",
+      "reference_boxes_px": [
+        [
+          187.8,
+          204.6,
+          281.3,
+          323.7
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "3323983aac1288dd",
+      "image_path": "data/distill/images/3323983aac1288dd.jpg",
+      "width": 640,
+      "height": 428,
+      "phash": "e2d6d1cb8a191f1c",
+      "class_id": "/m/0dv5r",
+      "class_name": "Camera",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Paul J Everett",
+      "original_url": "https://c6.staticflickr.com/3/2341/1847968489_f54e257441_o.jpg",
+      "fetched_url": "https://c8.staticflickr.com/3/2341/1847968489_1abec85b85_z.jpg?zz=1",
+      "original_landing_url": "https://www.flickr.com/photos/paul_everett82/1847968489",
+      "reference_boxes_px": [
+        [
+          85.9,
+          42.2,
+          614.7,
+          389.5
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "35e49214017c6b2e",
+      "image_path": "data/distill/images/35e49214017c6b2e.jpg",
+      "width": 531,
+      "height": 640,
+      "phash": "be92e499d75aa02a",
+      "class_id": "/m/0dv5r",
+      "class_name": "Camera",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Jessie Pearl",
+      "original_url": "https://c7.staticflickr.com/3/2616/3927676321_6fbd4b324d_o.jpg",
+      "fetched_url": "https://c2.staticflickr.com/3/2616/3927676321_84b4f8d42d_z.jpg?zz=1",
+      "original_landing_url": "https://www.flickr.com/photos/terwilliger911/3927676321",
+      "reference_boxes_px": [
+        [
+          56.9,
+          37.0,
+          485.7,
+          640.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "576dd429db946393",
+      "image_path": "data/distill/images/576dd429db946393.jpg",
+      "width": 640,
+      "height": 479,
+      "phash": "924a6d1dd4266f93",
+      "class_id": "/m/0dv5r",
+      "class_name": "Camera",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Gary Pearce",
+      "original_url": "https://farm4.staticflickr.com/6205/6034965717_1c513b8b87_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/7/6205/6034965717_f40f4e8673_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/pearciecouk/6034965717",
+      "reference_boxes_px": [
+        [
+          63.2,
+          54.1,
+          560.5,
+          434.1
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "63f17327065b052c",
+      "image_path": "data/distill/images/63f17327065b052c.jpg",
+      "width": 640,
+      "height": 348,
+      "phash": "afc9c170d03bb417",
+      "class_id": "/m/0dv5r",
+      "class_name": "Camera",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Bj\u00f6rn",
+      "original_url": "https://c5.staticflickr.com/4/3176/3079417103_f0f8452689_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/4/3176/3079417103_400d48a10d_z.jpg?zz=1",
+      "original_landing_url": "https://www.flickr.com/photos/bambule/3079417103",
+      "reference_boxes_px": [
+        [
+          26.7,
+          16.1,
+          631.7,
+          320.1
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "9151418a44240085",
+      "image_path": "data/distill/images/9151418a44240085.jpg",
+      "width": 640,
+      "height": 427,
+      "phash": "e4cd9a92cd3299c6",
+      "class_id": "/m/0dv5r",
+      "class_name": "Camera",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Intel Free Press",
+      "original_url": "https://farm6.staticflickr.com/6096/6310585396_b6541993b5_o.jpg",
+      "fetched_url": "https://c8.staticflickr.com/7/6096/6310585396_86f1335016_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/intelfreepress/6310585396",
+      "reference_boxes_px": [
+        [
+          160.7,
+          39.2,
+          472.1,
+          387.1
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "a3f411c71003a34a",
+      "image_path": "data/distill/images/a3f411c71003a34a.jpg",
+      "width": 480,
+      "height": 640,
+      "phash": "e9a58caa52e79495",
+      "class_id": "/m/0dv5r",
+      "class_name": "Camera",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Lisa Padilla",
+      "original_url": "https://c3.staticflickr.com/1/94/219155763_d6887f69d7_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/1/94/219155763_d6887f69d7_z.jpg?zz=1",
+      "original_landing_url": "https://www.flickr.com/photos/lisap/219155763",
+      "reference_boxes_px": [
+        [
+          131.6,
+          222.6,
+          479.8,
+          568.5
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "c96cd764e844b97a",
+      "image_path": "data/distill/images/c96cd764e844b97a.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "e9bf47410e4c316b",
+      "class_id": "/m/0dv5r",
+      "class_name": "Camera",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Joshua Rothhaas",
+      "original_url": "https://c3.staticflickr.com/9/8328/8405979425_1ec2fc2f06_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/9/8328/8405979425_cf227cdbe4_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/joshuarothhaas/8405979425",
+      "reference_boxes_px": [
+        [
+          152.4,
+          163.6,
+          529.1,
+          584.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "e094bd19a8cef8a8",
+      "image_path": "data/distill/images/e094bd19a8cef8a8.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "f23985d69c8c499d",
+      "class_id": "/m/0dv5r",
+      "class_name": "Camera",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Renato dPaula",
+      "original_url": "https://c1.staticflickr.com/8/7194/13623880024_c5c5961c4f_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/8/7194/13623880024_25eeb9865d_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/renatodpaula/13623880024",
+      "reference_boxes_px": [
+        [
+          286.8,
+          160.3,
+          576.0,
+          503.1
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "f286d9d21ea84aac",
+      "image_path": "data/distill/images/f286d9d21ea84aac.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "bcb3b9a214724e69",
+      "class_id": "/m/0dv5r",
+      "class_name": "Camera",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Ted Bigham",
+      "original_url": "https://c5.staticflickr.com/8/7444/9193062185_939c9998da_o.jpg",
+      "fetched_url": "https://c2.staticflickr.com/8/7444/9193062185_11985e864c_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/tedbigham/9193062185",
+      "reference_boxes_px": [
+        [
+          0.0,
+          208.6,
+          334.1,
+          612.0
+        ],
+        [
+          16.7,
+          85.2,
+          318.6,
+          268.7
+        ],
+        [
+          307.6,
+          108.5,
+          612.0,
+          405.1
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "fc446fa0a49e1ae1",
+      "image_path": "data/distill/images/fc446fa0a49e1ae1.jpg",
+      "width": 640,
+      "height": 444,
+      "phash": "afe4c169c019f89e",
+      "class_id": "/m/0dv5r",
+      "class_name": "Camera",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Bj\u00f6rn",
+      "original_url": "https://farm2.staticflickr.com/3211/3080253220_f549c5bdce_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/4/3211/3080253220_dfd8b75e81_z.jpg?zz=1",
+      "original_landing_url": "https://www.flickr.com/photos/bambule/3080253220",
+      "reference_boxes_px": [
+        [
+          19.4,
+          18.9,
+          621.1,
+          394.9
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "097d056ffa82fced",
+      "image_path": "data/distill/images/097d056ffa82fced.jpg",
+      "width": 640,
+      "height": 431,
+      "phash": "a33cd28bcf492c36",
+      "class_id": "/m/01x3z",
+      "class_name": "Clock",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Cinty Ionescu",
+      "original_url": "https://c6.staticflickr.com/4/3841/15205925462_f129a4434e_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/4/3841/15205925462_be701317b3_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/10752848@N07/15205925462",
+      "reference_boxes_px": [
+        [
+          227.2,
+          209.6,
+          387.3,
+          291.5
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "289082c48549ab9d",
+      "image_path": "data/distill/images/289082c48549ab9d.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "d5c87ac18aaeb0b5",
+      "class_id": "/m/01x3z",
+      "class_name": "Clock",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Luz Adriana Villa",
+      "original_url": "https://c6.staticflickr.com/9/8652/15330324384_1d38709e64_o.jpg",
+      "fetched_url": "https://c6.staticflickr.com/9/8652/15330324384_855e8d2b13_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/luchilu/15330324384",
+      "reference_boxes_px": [
+        [
+          43.0,
+          186.6,
+          407.6,
+          536.1
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "7f7d7a46972c4668",
+      "image_path": "data/distill/images/7f7d7a46972c4668.jpg",
+      "width": 640,
+      "height": 398,
+      "phash": "e59638c31e969e86",
+      "class_id": "/m/01x3z",
+      "class_name": "Clock",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "jean-daniel pauget",
+      "original_url": "https://c1.staticflickr.com/4/3124/2879500903_ba7cdb6325_o.jpg",
+      "fetched_url": "https://c7.staticflickr.com/4/3124/2879500903_2814c61bcf_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/yorgda/2879500903",
+      "reference_boxes_px": [
+        [
+          302.8,
+          33.9,
+          459.1,
+          235.1
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "9f5120f3993bba7a",
+      "image_path": "data/distill/images/9f5120f3993bba7a.jpg",
+      "width": 480,
+      "height": 640,
+      "phash": "9ad869f6f2626322",
+      "class_id": "/m/01x3z",
+      "class_name": "Clock",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Public.Resource.Org",
+      "original_url": "https://c3.staticflickr.com/1/192/493835293_7da2d342f3_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/1/192/493835293_80ba112152_z.jpg?zz=1",
+      "original_landing_url": "https://www.flickr.com/photos/publicresourceorg/493835293",
+      "reference_boxes_px": [
+        [
+          196.4,
+          84.0,
+          286.4,
+          178.7
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "b4c2dc20a767b75d",
+      "image_path": "data/distill/images/b4c2dc20a767b75d.jpg",
+      "width": 425,
+      "height": 640,
+      "phash": "e987949a3a65692d",
+      "class_id": "/m/01x3z",
+      "class_name": "Clock",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Mathias Kr\u00f6ning",
+      "original_url": "https://c6.staticflickr.com/3/2089/1917738098_fa97f0f9a8_o.jpg",
+      "fetched_url": "https://c1.staticflickr.com/3/2089/1917738098_f0e64c2680_z.jpg?zz=1",
+      "original_landing_url": "https://www.flickr.com/photos/11800511@N06/1917738098",
+      "reference_boxes_px": [
+        [
+          170.6,
+          343.4,
+          273.3,
+          425.1
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "b819103d6933da36",
+      "image_path": "data/distill/images/b819103d6933da36.jpg",
+      "width": 480,
+      "height": 640,
+      "phash": "e48b1ba61aa61ae7",
+      "class_id": "/m/01x3z",
+      "class_name": "Clock",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Ma1974",
+      "original_url": "https://farm7.staticflickr.com/199/442072730_6370c991f9_o.jpg",
+      "fetched_url": "https://c7.staticflickr.com/1/199/442072730_e63152701f_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/ma1974/442072730",
+      "reference_boxes_px": [
+        [
+          223.8,
+          66.4,
+          334.2,
+          189.4
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "c49f4937d73bee74",
+      "image_path": "data/distill/images/c49f4937d73bee74.jpg",
+      "width": 427,
+      "height": 640,
+      "phash": "a52fcb598ec3888e",
+      "class_id": "/m/01x3z",
+      "class_name": "Clock",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Fr\u00e9d\u00e9rique Voisin-Demery",
+      "original_url": "https://farm5.staticflickr.com/3864/15084513950_373bf5dbfd_o.jpg",
+      "fetched_url": "https://c2.staticflickr.com/4/3864/15084513950_b625c90b19_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/vialbost/15084513950",
+      "reference_boxes_px": [
+        [
+          104.0,
+          366.3,
+          349.6,
+          611.5
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "e0abb2f40723b9d6",
+      "image_path": "data/distill/images/e0abb2f40723b9d6.jpg",
+      "width": 640,
+      "height": 427,
+      "phash": "cd3332dc3dc848c7",
+      "class_id": "/m/01x3z",
+      "class_name": "Clock",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Hannah Donovan",
+      "original_url": "https://farm7.staticflickr.com/5004/5313614532_459989cd80_o.jpg",
+      "fetched_url": "https://c6.staticflickr.com/6/5004/5313614532_ae47f65920_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/hannahdonovan/5313614532",
+      "reference_boxes_px": [
+        [
+          0.1,
+          3.8,
+          362.2,
+          373.4
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "e181b78f7deee9e6",
+      "image_path": "data/distill/images/e181b78f7deee9e6.jpg",
+      "width": 480,
+      "height": 640,
+      "phash": "8ac5777736181c8e",
+      "class_id": "/m/01x3z",
+      "class_name": "Clock",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Russell Neches",
+      "original_url": "https://farm7.staticflickr.com/5322/8983346419_aa4322e61a_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/6/5322/8983346419_63c4744b1e_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/rneches/8983346419",
+      "reference_boxes_px": [
+        [
+          187.3,
+          0.0,
+          329.5,
+          132.6
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "fef54ede1354f96b",
+      "image_path": "data/distill/images/fef54ede1354f96b.jpg",
+      "width": 472,
+      "height": 640,
+      "phash": "c8cc375bc943363c",
+      "class_id": "/m/01x3z",
+      "class_name": "Clock",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Jean L.",
+      "original_url": "https://c4.staticflickr.com/6/5488/12186780835_ce8fb9d071_o.jpg",
+      "fetched_url": "https://c2.staticflickr.com/6/5488/12186780835_6efb312ec0_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/yourcastlesdecor/12186780835",
+      "reference_boxes_px": [
+        [
+          313.8,
+          110.8,
+          410.8,
+          220.0
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "116cb9c709ca88e7",
+      "image_path": "data/distill/images/116cb9c709ca88e7.jpg",
+      "width": 640,
+      "height": 426,
+      "phash": "87cb78a564d89366",
+      "class_id": "/m/02p5f1q",
+      "class_name": "Coffee cup",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Christy",
+      "original_url": "https://farm8.staticflickr.com/3458/4568750899_331181309c_o.jpg",
+      "fetched_url": "https://c2.staticflickr.com/4/3458/4568750899_fe7d4c687e_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/cbaugh/4568750899",
+      "reference_boxes_px": [
+        [
+          140.8,
+          72.9,
+          555.6,
+          406.6
+        ],
+        [
+          582.6,
+          71.7,
+          639.4,
+          367.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "286de7c921469cec",
+      "image_path": "data/distill/images/286de7c921469cec.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "854adae9b4b5cb44",
+      "class_id": "/m/02p5f1q",
+      "class_name": "Coffee cup",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "jeff~",
+      "original_url": "https://c5.staticflickr.com/1/352/20310714405_c521f53312_o.jpg",
+      "fetched_url": "https://c5.staticflickr.com/1/352/20310714405_aa93834ddb_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/jphotos/20310714405",
+      "reference_boxes_px": [
+        [
+          0.2,
+          310.2,
+          625.1,
+          640.0
+        ],
+        [
+          332.2,
+          201.6,
+          606.7,
+          384.3
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "536d4d20aa48fb9b",
+      "image_path": "data/distill/images/536d4d20aa48fb9b.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "dc8b27f4d9044cab",
+      "class_id": "/m/02p5f1q",
+      "class_name": "Coffee cup",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Shazwan",
+      "original_url": "https://c4.staticflickr.com/6/5474/14126608078_c323774333_o.jpg",
+      "fetched_url": "https://c7.staticflickr.com/6/5474/14126608078_e9a357db99_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/shazwan/14126608078",
+      "reference_boxes_px": [
+        [
+          79.4,
+          181.3,
+          349.5,
+          402.5
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "7049936bc7534a2c",
+      "image_path": "data/distill/images/7049936bc7534a2c.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "cee665c207cb30cd",
+      "class_id": "/m/02p5f1q",
+      "class_name": "Coffee cup",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Glory Cycles",
+      "original_url": "https://c5.staticflickr.com/8/7599/16249622144_02ab831f2a_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/8/7599/16249622144_caa269618d_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/glorycycles/16249622144",
+      "reference_boxes_px": [
+        [
+          19.7,
+          152.8,
+          495.9,
+          640.0
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "9c14f9bf3d3f68de",
+      "image_path": "data/distill/images/9c14f9bf3d3f68de.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "8818278f3e3e783d",
+      "class_id": "/m/02p5f1q",
+      "class_name": "Coffee cup",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Marshall Kirkpatrick",
+      "original_url": "https://c7.staticflickr.com/6/5110/5625787211_79c166facd_o.jpg",
+      "fetched_url": "https://c8.staticflickr.com/6/5110/5625787211_1b0c551049_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/16765047@N00/5625787211/",
+      "reference_boxes_px": [
+        [
+          42.1,
+          23.2,
+          572.7,
+          549.0
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "a358a9eb26b043d3",
+      "image_path": "data/distill/images/a358a9eb26b043d3.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "be4ac88b8d25a576",
+      "class_id": "/m/02p5f1q",
+      "class_name": "Coffee cup",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Masahiko Satoh",
+      "original_url": "https://farm4.staticflickr.com/1418/5101167255_d4c446ba82_o.jpg",
+      "fetched_url": "https://c6.staticflickr.com/2/1418/5101167255_db37195aa5_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/masahiko/5101167255",
+      "reference_boxes_px": [
+        [
+          22.6,
+          35.7,
+          466.3,
+          439.9
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "dcdbabe52cb921f4",
+      "image_path": "data/distill/images/dcdbabe52cb921f4.jpg",
+      "width": 445,
+      "height": 640,
+      "phash": "b5403ebfb4c0425f",
+      "class_id": "/m/02p5f1q",
+      "class_name": "Coffee cup",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Jeremy Jenum",
+      "original_url": "https://farm5.staticflickr.com/5259/5423247351_47f8da85d8_o.jpg",
+      "fetched_url": "https://c4.staticflickr.com/6/5259/5423247351_e958db0fbb_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/jenumfamily/5423247351",
+      "reference_boxes_px": [
+        [
+          28.8,
+          182.2,
+          441.1,
+          555.1
+        ]
+      ],
+      "split": "train"
+    },
+    {
+      "image_id": "eaf012d10410e430",
+      "image_path": "data/distill/images/eaf012d10410e430.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "d50a323f0b655a3d",
+      "class_id": "/m/02p5f1q",
+      "class_name": "Coffee cup",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "alan jones",
+      "original_url": "https://farm1.staticflickr.com/289/20091318402_42c3010e1d_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/1/289/20091318402_fd6620dc66_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/bigyahu/20091318402",
+      "reference_boxes_px": [
+        [
+          0.6,
+          38.5,
+          590.9,
+          624.2
+        ]
+      ],
+      "split": "val"
+    },
+    {
+      "image_id": "f65bae4da0211211",
+      "image_path": "data/distill/images/f65bae4da0211211.jpg",
+      "width": 640,
+      "height": 640,
+      "phash": "b3a6cc3967988d8c",
+      "class_id": "/m/02p5f1q",
+      "class_name": "Coffee cup",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "Lauren Manning",
+      "original_url": "https://farm2.staticflickr.com/5496/11857999366_02805948e4_o.jpg",
+      "fetched_url": "https://c3.staticflickr.com/6/5496/11857999366_6230e3a968_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/laurenmanning/11857999366",
+      "reference_boxes_px": [
+        [
+          245.0,
+          312.8,
+          449.7,
+          476.2
+        ]
+      ],
+      "split": "test"
+    },
+    {
+      "image_id": "f9cdfed65387417e",
+      "image_path": "data/distill/images/f9cdfed65387417e.jpg",
+      "width": 612,
+      "height": 612,
+      "phash": "91858f5f3ac8a572",
+      "class_id": "/m/02p5f1q",
+      "class_name": "Coffee cup",
+      "catalog_id": "unknown",
+      "category": "unregistered_holdout",
+      "is_unknown": true,
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "author": "gina pina",
+      "original_url": "https://c7.staticflickr.com/9/8455/8012119159_a5b7761dd3_o.jpg",
+      "fetched_url": "https://c8.staticflickr.com/9/8455/8012119159_aee8975bd6_z.jpg",
+      "original_landing_url": "https://www.flickr.com/photos/ginapina/8012119159",
+      "reference_boxes_px": [
+        [
+          70.5,
+          59.5,
+          611.2,
+          568.3
+        ]
+      ],
+      "split": "train"
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "image_id": "eb816b440550f451",
+  "image_path": "data/distill/images/eb816b440550f451.jpg",
+  "split": "train",
+  "width": 722,
+  "height": 480,
+  "expected_catalog_id": "CONT-BOX",
+  "expected_class": "Box",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      125.3,
+      12.6,
+      627.8,
+      446.3
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"eb816b440550f451\", \"objects\": [{\"part_name\": \"wooden box\", \"bbox\": [175, 29, 874, 931], \"short_description\": \"wooden box with wooden lid and handle\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"wooden box\", \"bbox\": [175, 29, 874, 931], \"short_description\": \"wooden box with wooden lid and handle\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"wooden box\", \"bbox\": [175, 29, 874, 931], \"short_description\": \"wooden box with wooden lid and handle\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9874,
+  "raw_best_ref_iou": 0.9874,
+  "top_predicted_catalog_id": "CONT-BOX",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 13756.01,
+  "generation_meta": {
+    "prompt_tokens": 769,
+    "generation_tokens": 218,
+    "total_tokens": 987,
+    "prompt_tps": 190.93,
+    "generation_tps": 22.57,
+    "mlx_result_peak_memory_gb": 2.4089,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "wooden box",
+      "bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "short_description": "wooden box with wooden lid and handle",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "bbox_px": [
+        126.3,
+        13.9,
+        631.0,
+        446.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9874
+    },
+    {
+      "part_name": "wooden box",
+      "bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "short_description": "wooden box with wooden lid and handle",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "bbox_px": [
+        126.3,
+        13.9,
+        631.0,
+        446.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9874
+    },
+    {
+      "part_name": "wooden box",
+      "bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "short_description": "wooden box with wooden lid and handle",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "bbox_px": [
+        126.3,
+        13.9,
+        631.0,
+        446.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9874
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "wooden box",
+      "bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "short_description": "wooden box with wooden lid and handle",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "bbox_px": [
+        126.3,
+        13.9,
+        631.0,
+        446.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9874
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "wooden box",
+      "bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "short_description": "wooden box with wooden lid and handle",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "bbox_px": [
+        126.3,
+        13.9,
+        631.0,
+        446.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9874,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "wooden box",
+        "parent_bbox_px": [
+          126.3,
+          13.9,
+          631.0,
+          446.9
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    },
+    {
+      "part_name": "wooden box",
+      "bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "short_description": "wooden box with wooden lid and handle",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        175,
+        29,
+        874,
+        931
+      ],
+      "bbox_px": [
+        126.3,
+        13.9,
+        631.0,
+        446.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9874,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "wooden box",
+        "parent_bbox_px": [
+          126.3,
+          13.9,
+          631.0,
+          446.9
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

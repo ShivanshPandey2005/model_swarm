@@ -1,0 +1,236 @@
+{
+  "image_id": "8fa208a996978dc6",
+  "image_path": "data/distill/images/8fa208a996978dc6.jpg",
+  "split": "train",
+  "width": 612,
+  "height": 612,
+  "expected_catalog_id": "STAT-PEN",
+  "expected_class": "Pen",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      20.2,
+      57.5,
+      316.6,
+      353.9
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"8fa208a996978dc6\", \"objects\": [{\"part_name\": \"pen\", \"bbox\": [46, 51, 941, 666], \"short_description\": \"yellow pencil and blue pen\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}, {\"part_name\": \"pencil\", \"bbox\": [46, 51, 941, 666], \"short_description\": \"yellow pencil\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}, {\"part_name\": \"pen\", \"bbox\": [46, 51, 941, 666], \"short_description\": \"blue pen\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.4099,
+  "raw_best_ref_iou": 0.4099,
+  "top_predicted_catalog_id": "STAT-PEN",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11135.55,
+  "generation_meta": {
+    "prompt_tokens": 785,
+    "generation_tokens": 194,
+    "total_tokens": 979,
+    "prompt_tps": 192.17,
+    "generation_tps": 27.77,
+    "mlx_result_peak_memory_gb": 2.414,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "pen",
+      "bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "short_description": "yellow pencil and blue pen",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "bbox_px": [
+        28.2,
+        31.2,
+        575.9,
+        407.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4099
+    },
+    {
+      "part_name": "pencil",
+      "bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "short_description": "yellow pencil",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "bbox_px": [
+        28.2,
+        31.2,
+        575.9,
+        407.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4099
+    },
+    {
+      "part_name": "pen",
+      "bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "short_description": "blue pen",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "bbox_px": [
+        28.2,
+        31.2,
+        575.9,
+        407.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4099
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "pen",
+      "bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "short_description": "yellow pencil and blue pen",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "bbox_px": [
+        28.2,
+        31.2,
+        575.9,
+        407.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4099
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "pencil",
+      "bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "short_description": "yellow pencil",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "bbox_px": [
+        28.2,
+        31.2,
+        575.9,
+        407.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4099,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "pen",
+        "parent_bbox_px": [
+          28.2,
+          31.2,
+          575.9,
+          407.6
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    },
+    {
+      "part_name": "pen",
+      "bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "short_description": "blue pen",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        46,
+        51,
+        941,
+        666
+      ],
+      "bbox_px": [
+        28.2,
+        31.2,
+        575.9,
+        407.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4099,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "pen",
+        "parent_bbox_px": [
+          28.2,
+          31.2,
+          575.9,
+          407.6
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

@@ -1,0 +1,90 @@
+{
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5",
+  "device": "Device(gpu, 0)",
+  "image_id": "0022e32008e479cb",
+  "expected_catalog_id": "IND-AUT",
+  "expected_class": "Auto part",
+  "image_dimensions": [
+    960,
+    642
+  ],
+  "reference_boxes_px": [
+    [
+      0.0,
+      18.3,
+      955.6,
+      461.0
+    ],
+    [
+      34.1,
+      276.5,
+      567.7,
+      307.8
+    ],
+    [
+      316.0,
+      294.5,
+      888.4,
+      520.6
+    ]
+  ],
+  "model_load_ms": 2644.91,
+  "schema_build_ms": 1181.61,
+  "inference_ms": 15687.14,
+  "total_wall_ms": 19513.66,
+  "generation_meta": {
+    "prompt_tokens": 865,
+    "generation_tokens": 210,
+    "total_tokens": 1075,
+    "prompt_tps": 160.24,
+    "generation_tps": 21.52,
+    "mlx_result_peak_memory_gb": 2.4747,
+    "finish_reason": "stop"
+  },
+  "os_peak_rss_mb": 467.42,
+  "mlx_peak_memory_gb": 2.3048,
+  "mem_before": {
+    "python_rss_mb": 100.31,
+    "ollama_rss_mb": 8.42,
+    "combined_rss_mb": 108.73,
+    "pages_free": 4328,
+    "pages_wired_down": 136646,
+    "pageouts": 815660
+  },
+  "mem_after_load": {
+    "python_rss_mb": 449.89,
+    "ollama_rss_mb": 2.91,
+    "combined_rss_mb": 452.8,
+    "pages_free": 4203,
+    "pages_wired_down": 136040,
+    "pageouts": 815960
+  },
+  "mem_end": {
+    "python_rss_mb": 72.42,
+    "ollama_rss_mb": 1.5,
+    "combined_rss_mb": 73.92,
+    "pages_free": 13494,
+    "pages_wired_down": 256913,
+    "pageouts": 816183
+  },
+  "pageouts_delta": 523,
+  "memory_pressure_before": {
+    "raw": "The system has 8589934592 (524288 pages with a page size of 16384).\nSystem-wide memory free percentage: 46%",
+    "free_pct": 46
+  },
+  "memory_pressure_after": {
+    "raw": "The system has 8589934592 (524288 pages with a page size of 16384).\nSystem-wide memory free percentage: 30%",
+    "free_pct": 30
+  },
+  "json_valid": true,
+  "bbox_sane": true,
+  "num_objects": 3,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "template_copying_suspected": false,
+  "best_ref_iou": 0.9547,
+  "error": null,
+  "raw_response_file": "data/distill/raw_parent_labels_mlx_qwen3vl/0022e32008e479cb.parent.json"
+}

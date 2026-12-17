@@ -1,0 +1,78 @@
+{
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5",
+  "device": "Device(gpu, 0)",
+  "image_id": "00a36f96e31731c4",
+  "expected_catalog_id": "CONT-BTL",
+  "expected_class": "Bottle",
+  "image_dimensions": [
+    960,
+    720
+  ],
+  "reference_boxes_px": [
+    [
+      827.6,
+      306.1,
+      904.0,
+      592.3
+    ]
+  ],
+  "model_load_ms": 2193.85,
+  "schema_build_ms": 1034.32,
+  "inference_ms": 29036.25,
+  "total_wall_ms": 32264.42,
+  "generation_meta": {
+    "prompt_tokens": 926,
+    "generation_tokens": 512,
+    "total_tokens": 1438,
+    "prompt_tps": 144.09,
+    "generation_tps": 23.12,
+    "mlx_result_peak_memory_gb": 2.5136,
+    "finish_reason": "length"
+  },
+  "os_peak_rss_mb": 508.06,
+  "mlx_peak_memory_gb": 2.341,
+  "mem_before": {
+    "python_rss_mb": 105.66,
+    "ollama_rss_mb": 11.3,
+    "combined_rss_mb": 116.95,
+    "pages_free": 13656,
+    "pages_wired_down": 133148,
+    "pageouts": 816183
+  },
+  "mem_after_load": {
+    "python_rss_mb": 487.06,
+    "ollama_rss_mb": 1.52,
+    "combined_rss_mb": 488.58,
+    "pages_free": 3986,
+    "pages_wired_down": 136780,
+    "pageouts": 816441
+  },
+  "mem_end": {
+    "python_rss_mb": 80.92,
+    "ollama_rss_mb": 1.5,
+    "combined_rss_mb": 82.42,
+    "pages_free": 13664,
+    "pages_wired_down": 253207,
+    "pageouts": 816562
+  },
+  "pageouts_delta": 379,
+  "memory_pressure_before": {
+    "raw": "The system has 8589934592 (524288 pages with a page size of 16384).\nSystem-wide memory free percentage: 62%",
+    "free_pct": 62
+  },
+  "memory_pressure_after": {
+    "raw": "The system has 8589934592 (524288 pages with a page size of 16384).\nSystem-wide memory free percentage: 33%",
+    "free_pct": 33
+  },
+  "json_valid": false,
+  "bbox_sane": false,
+  "num_objects": 0,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "template_copying_suspected": false,
+  "best_ref_iou": 0.0,
+  "error": "JSONDecodeError: Expecting value: line 1 column 1416 (char 1415)",
+  "raw_response_file": "data/distill/raw_parent_labels_mlx_qwen3vl/00a36f96e31731c4.parent.json"
+}

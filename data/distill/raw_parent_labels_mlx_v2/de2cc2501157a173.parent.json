@@ -1,0 +1,236 @@
+{
+  "image_id": "de2cc2501157a173",
+  "image_path": "data/distill/images/de2cc2501157a173.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 480,
+  "expected_catalog_id": "ELEC-PHN",
+  "expected_class": "Mobile phone",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      178.7,
+      28.5,
+      432.3,
+      479.3
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"de2cc2501157a173\", \"objects\": [{\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [296, 70, 674, 996], \"short_description\": \"black mobile phone with navigation screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Workshop equipment\", \"bbox\": [203, 70, 674, 996], \"short_description\": \"black handheld device with navigation screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Workshop equipment\", \"bbox\": [203, 70, 674, 996], \"short_description\": \"black handheld device with navigation screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.8258,
+  "raw_best_ref_iou": 0.9409,
+  "top_predicted_catalog_id": "ELEC-PHN",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11681.17,
+  "generation_meta": {
+    "prompt_tokens": 723,
+    "generation_tokens": 217,
+    "total_tokens": 940,
+    "prompt_tps": 195.46,
+    "generation_tps": 27.36,
+    "mlx_result_peak_memory_gb": 2.3455,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox": [
+        296,
+        70,
+        674,
+        996
+      ],
+      "short_description": "black mobile phone with navigation screen",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        296,
+        70,
+        674,
+        996
+      ],
+      "bbox_px": [
+        189.4,
+        33.6,
+        431.4,
+        478.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9409
+    },
+    {
+      "part_name": "Workshop equipment",
+      "bbox": [
+        203,
+        70,
+        674,
+        996
+      ],
+      "short_description": "black handheld device with navigation screen",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        203,
+        70,
+        674,
+        996
+      ],
+      "bbox_px": [
+        129.9,
+        33.6,
+        431.4,
+        478.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8258
+    },
+    {
+      "part_name": "Workshop equipment",
+      "bbox": [
+        203,
+        70,
+        674,
+        996
+      ],
+      "short_description": "black handheld device with navigation screen",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        203,
+        70,
+        674,
+        996
+      ],
+      "bbox_px": [
+        129.9,
+        33.6,
+        431.4,
+        478.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8258
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Workshop equipment",
+      "bbox": [
+        203,
+        70,
+        674,
+        996
+      ],
+      "short_description": "black handheld device with navigation screen",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        203,
+        70,
+        674,
+        996
+      ],
+      "bbox_px": [
+        129.9,
+        33.6,
+        431.4,
+        478.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8258
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "Workshop equipment",
+      "bbox": [
+        203,
+        70,
+        674,
+        996
+      ],
+      "short_description": "black handheld device with navigation screen",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        203,
+        70,
+        674,
+        996
+      ],
+      "bbox_px": [
+        129.9,
+        33.6,
+        431.4,
+        478.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8258,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "Workshop equipment",
+        "parent_bbox_px": [
+          129.9,
+          33.6,
+          431.4,
+          478.1
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    },
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox": [
+        296,
+        70,
+        674,
+        996
+      ],
+      "short_description": "black mobile phone with navigation screen",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        296,
+        70,
+        674,
+        996
+      ],
+      "bbox_px": [
+        189.4,
+        33.6,
+        431.4,
+        478.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9409,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "Workshop equipment",
+        "parent_bbox_px": [
+          129.9,
+          33.6,
+          431.4,
+          478.1
+        ],
+        "iou": 0.8027,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

@@ -1,0 +1,113 @@
+{
+  "parent_model": "granite3.2-vision:2b",
+  "images_processed": 5,
+  "json_valid_count": 4,
+  "json_valid_rate": 0.8,
+  "bbox_sane_count": 4,
+  "bbox_sane_rate": 0.8,
+  "mean_best_ref_iou": 0.0141,
+  "known_evaluated": 5,
+  "known_match_rate_vs_open_images": 0.8,
+  "unknown_evaluated": 0,
+  "unknown_predicted_as_unknown": 0,
+  "latency_p50_ms": 112920.09,
+  "latency_p95_ms": 148142.71,
+  "mem_start": {
+    "python_rss_mb": 35.56,
+    "ollama_rss_mb": 11.64,
+    "combined_rss_mb": 47.2,
+    "pages_free": 38572,
+    "pages_wired_down": 164907,
+    "pageouts": 776121
+  },
+  "mem_end": {
+    "python_rss_mb": 19.72,
+    "ollama_rss_mb": 2977.03,
+    "combined_rss_mb": 2996.75,
+    "pages_free": 3762,
+    "pages_wired_down": 325669,
+    "pageouts": 784897
+  },
+  "peak_ollama_rss_mb": 2977.12,
+  "peak_combined_rss_mb": 2996.03,
+  "pageouts_delta": 8776,
+  "failed_count": 1,
+  "failed_items": [
+    {
+      "image_id": "1b6dc7e27f160fc5",
+      "error": "timed out"
+    }
+  ],
+  "samples": [
+    {
+      "idx": 1,
+      "image_id": "0022e32008e479cb",
+      "expected_catalog_id": "IND-AUT",
+      "expected_class": "Auto part",
+      "top_predicted_catalog_id": "CONT-BOX",
+      "num_objects": 6,
+      "json_valid": true,
+      "bbox_sane": true,
+      "best_ref_iou": 0.0146,
+      "latency_ms": 112920.09,
+      "ollama_rss_mb": 2974.0,
+      "error": null
+    },
+    {
+      "idx": 2,
+      "image_id": "00a36f96e31731c4",
+      "expected_catalog_id": "CONT-BTL",
+      "expected_class": "Bottle",
+      "top_predicted_catalog_id": "CONT-BOX",
+      "num_objects": 6,
+      "json_valid": true,
+      "bbox_sane": true,
+      "best_ref_iou": 0.0,
+      "latency_ms": 148142.71,
+      "ollama_rss_mb": 2963.58,
+      "error": null
+    },
+    {
+      "idx": 3,
+      "image_id": "0c9c9ebe5c9aff0b",
+      "expected_catalog_id": "CONT-BOX",
+      "expected_class": "Box",
+      "top_predicted_catalog_id": "CONT-BOX",
+      "num_objects": 6,
+      "json_valid": true,
+      "bbox_sane": true,
+      "best_ref_iou": 0.0118,
+      "latency_ms": 100654.16,
+      "ollama_rss_mb": 2975.69,
+      "error": null
+    },
+    {
+      "idx": 4,
+      "image_id": "1b6dc7e27f160fc5",
+      "expected_catalog_id": "PPE-HLM",
+      "expected_class": "Helmet",
+      "top_predicted_catalog_id": "unknown",
+      "num_objects": 0,
+      "json_valid": false,
+      "bbox_sane": false,
+      "best_ref_iou": 0.0,
+      "latency_ms": 180130.35,
+      "ollama_rss_mb": 2974.0,
+      "error": "timed out"
+    },
+    {
+      "idx": 5,
+      "image_id": "043f3655deab6e7c",
+      "expected_catalog_id": "ELEC-PHN",
+      "expected_class": "Mobile phone",
+      "top_predicted_catalog_id": "CONT-BOX",
+      "num_objects": 6,
+      "json_valid": true,
+      "bbox_sane": true,
+      "best_ref_iou": 0.03,
+      "latency_ms": 99130.28,
+      "ollama_rss_mb": 2977.12,
+      "error": null
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "image_id": "1eeda2f2e8f31933",
+  "image_path": "data/distill/images/1eeda2f2e8f31933.jpg",
+  "split": "test",
+  "width": 640,
+  "height": 474,
+  "expected_catalog_id": "ELEC-HDP",
+  "expected_class": "Headphones",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      0.2,
+      31.8,
+      602.0,
+      474.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"1eeda2f2e8f31933\", \"objects\": [{\"part_name\": \"headphones\", \"bbox\": [100, 102, 649, 996], \"short_description\": \"a collection of earphones with different colors and designs\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"earphone\", \"bbox\": [679, 288, 942, 999], \"short_description\": \"a black earphone with a metallic stem\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.97}, {\"part_name\": \"earphone\", \"bbox\": [241, 279, 461, 999], \"short_description\": \"a silver and black earphone with a metallic stem\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.5596,
+  "raw_best_ref_iou": 0.5596,
+  "top_predicted_catalog_id": "ELEC-HDP",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 12626.06,
+  "generation_meta": {
+    "prompt_tokens": 724,
+    "generation_tokens": 224,
+    "total_tokens": 948,
+    "prompt_tps": 198.14,
+    "generation_tps": 25.19,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "headphones",
+      "bbox": [
+        100,
+        102,
+        649,
+        996
+      ],
+      "short_description": "a collection of earphones with different colors and designs",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        100,
+        102,
+        649,
+        996
+      ],
+      "bbox_px": [
+        64.0,
+        48.3,
+        415.4,
+        472.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5596
+    },
+    {
+      "part_name": "earphone",
+      "bbox": [
+        679,
+        288,
+        942,
+        999
+      ],
+      "short_description": "a black earphone with a metallic stem",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.97,
+      "raw_bbox": [
+        679,
+        288,
+        942,
+        999
+      ],
+      "bbox_px": [
+        434.6,
+        136.5,
+        602.9,
+        473.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2117
+    },
+    {
+      "part_name": "earphone",
+      "bbox": [
+        241,
+        279,
+        461,
+        999
+      ],
+      "short_description": "a silver and black earphone with a metallic stem",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.96,
+      "raw_bbox": [
+        241,
+        279,
+        461,
+        999
+      ],
+      "bbox_px": [
+        154.2,
+        132.2,
+        295.0,
+        473.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1806
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "headphones",
+      "bbox": [
+        100,
+        102,
+        649,
+        996
+      ],
+      "short_description": "a collection of earphones with different colors and designs",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        100,
+        102,
+        649,
+        996
+      ],
+      "bbox_px": [
+        64.0,
+        48.3,
+        415.4,
+        472.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5596
+    },
+    {
+      "part_name": "earphone",
+      "bbox": [
+        679,
+        288,
+        942,
+        999
+      ],
+      "short_description": "a black earphone with a metallic stem",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.97,
+      "raw_bbox": [
+        679,
+        288,
+        942,
+        999
+      ],
+      "bbox_px": [
+        434.6,
+        136.5,
+        602.9,
+        473.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2117
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "earphone",
+      "bbox": [
+        241,
+        279,
+        461,
+        999
+      ],
+      "short_description": "a silver and black earphone with a metallic stem",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.96,
+      "raw_bbox": [
+        241,
+        279,
+        461,
+        999
+      ],
+      "bbox_px": [
+        154.2,
+        132.2,
+        295.0,
+        473.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1806,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "headphones",
+        "parent_bbox_px": [
+          64.0,
+          48.3,
+          415.4,
+          472.1
+        ],
+        "iou": 0.3209,
+        "containment": 0.9959
+      }
+    }
+  ],
+  "containment_warnings": []
+}

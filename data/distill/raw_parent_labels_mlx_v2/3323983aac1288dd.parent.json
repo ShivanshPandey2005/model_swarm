@@ -1,0 +1,224 @@
+{
+  "image_id": "3323983aac1288dd",
+  "image_path": "data/distill/images/3323983aac1288dd.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 428,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Camera",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      85.9,
+      42.2,
+      614.7,
+      389.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"3323983aac1288dd\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [135, 102, 959, 921], \"short_description\": \"black Sony camera with lens\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.98}, {\"part_name\": \"strap\", \"bbox\": [0, 245, 196, 997], \"short_description\": \"black camera strap\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"lens\", \"bbox\": [414, 298, 959, 921], \"short_description\": \"black camera lens\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9798,
+  "raw_best_ref_iou": 0.9798,
+  "top_predicted_catalog_id": "EQP-LMP",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11412.75,
+  "generation_meta": {
+    "prompt_tokens": 683,
+    "generation_tokens": 199,
+    "total_tokens": 882,
+    "prompt_tps": 186.7,
+    "generation_tps": 25.83,
+    "mlx_result_peak_memory_gb": 2.3177,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "camera",
+      "bbox": [
+        135,
+        102,
+        959,
+        921
+      ],
+      "short_description": "black Sony camera with lens",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        135,
+        102,
+        959,
+        921
+      ],
+      "bbox_px": [
+        86.4,
+        43.7,
+        613.8,
+        394.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9798
+    },
+    {
+      "part_name": "strap",
+      "bbox": [
+        0,
+        245,
+        196,
+        997
+      ],
+      "short_description": "black camera strap",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        245,
+        196,
+        997
+      ],
+      "bbox_px": [
+        0.0,
+        104.9,
+        125.4,
+        426.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0528
+    },
+    {
+      "part_name": "lens",
+      "bbox": [
+        414,
+        298,
+        959,
+        921
+      ],
+      "short_description": "black camera lens",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.96,
+      "raw_bbox": [
+        414,
+        298,
+        959,
+        921
+      ],
+      "bbox_px": [
+        265.0,
+        127.5,
+        613.8,
+        394.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4932
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "camera",
+      "bbox": [
+        135,
+        102,
+        959,
+        921
+      ],
+      "short_description": "black Sony camera with lens",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        135,
+        102,
+        959,
+        921
+      ],
+      "bbox_px": [
+        86.4,
+        43.7,
+        613.8,
+        394.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9798
+    },
+    {
+      "part_name": "strap",
+      "bbox": [
+        0,
+        245,
+        196,
+        997
+      ],
+      "short_description": "black camera strap",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        245,
+        196,
+        997
+      ],
+      "bbox_px": [
+        0.0,
+        104.9,
+        125.4,
+        426.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0528
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "lens",
+      "bbox": [
+        414,
+        298,
+        959,
+        921
+      ],
+      "short_description": "black camera lens",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.96,
+      "raw_bbox": [
+        414,
+        298,
+        959,
+        921
+      ],
+      "bbox_px": [
+        265.0,
+        127.5,
+        613.8,
+        394.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4932,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "camera",
+        "parent_bbox_px": [
+          86.4,
+          43.7,
+          613.8,
+          394.2
+        ],
+        "iou": 0.5032,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

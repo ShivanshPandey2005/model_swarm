@@ -1,0 +1,279 @@
+{
+  "image_id": "14be91e9e9170798",
+  "image_path": "data/distill/images/14be91e9e9170798.jpg",
+  "width": 640,
+  "height": 480,
+  "split": "test",
+  "category_key": "ELEC-KEY:Computer keyboard",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_test",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.98,
+  "ai_reason": "Palmtop keyboard macro; parent boxed full device [0.0, 0.0, 640.0, 478.1] as laptop (ELEC-KEY, IoU 0.8353) and suppressed tighter computer keyboard prediction. Restrict ELEC-KEY to OI keyboard ref [0.0, 77.3, 640.0, 479.8].",
+  "image_evidence": {
+    "decoded": true,
+    "width": 640,
+    "height": 480,
+    "dimension_match": true,
+    "mean_luma": 0.2945,
+    "contrast_std": 0.2204,
+    "laplacian_var": 753.71,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-KEY"
+    ],
+    "best_ref_iou": 0.8353,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": true,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-KEY"
+    ],
+    "best_ref_iou": 1.0,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox_px": [
+        0.0,
+        77.3,
+        640.0,
+        479.8
+      ],
+      "short_description": "palmtop QWERTY keyboard",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/14be91e9e9170798.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"14be91e9e9170798\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [0, 164, 1000, 996], \"short_description\": \"black keyboard with white and blue lettering\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 1000, 996], \"short_description\": \"laptop with visible keyboard and screen\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.97}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 1000, 996], \"short_description\": \"laptop with visible keyboard and screen\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          0,
+          164,
+          1000,
+          996
+        ],
+        "short_description": "black keyboard with white and blue lettering",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          164,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          78.7,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9923
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          1000,
+          996
+        ],
+        "short_description": "laptop with visible keyboard and screen",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8353
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          1000,
+          996
+        ],
+        "short_description": "laptop with visible keyboard and screen",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8353
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          1000,
+          996
+        ],
+        "short_description": "laptop with visible keyboard and screen",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8353
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          1000,
+          996
+        ],
+        "short_description": "laptop with visible keyboard and screen",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8353,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "laptop",
+          "parent_bbox_px": [
+            0.0,
+            0.0,
+            640.0,
+            478.1
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          0,
+          164,
+          1000,
+          996
+        ],
+        "short_description": "black keyboard with white and blue lettering",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          164,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          78.7,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9923,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "laptop",
+          "parent_bbox_px": [
+            0.0,
+            0.0,
+            640.0,
+            478.1
+          ],
+          "iou": 0.8354,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.8353
+  },
+  "source_target": {
+    "catalog_id": "ELEC-KEY",
+    "class_name": "Computer keyboard",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        0.0,
+        77.3,
+        640.0,
+        479.8
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.458956+00:00"
+}

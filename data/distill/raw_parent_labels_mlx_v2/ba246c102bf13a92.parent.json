@@ -1,0 +1,230 @@
+{
+  "image_id": "ba246c102bf13a92",
+  "image_path": "data/distill/images/ba246c102bf13a92.jpg",
+  "split": "train",
+  "width": 482,
+  "height": 640,
+  "expected_catalog_id": "ELEC-KEY",
+  "expected_class": "Computer keyboard",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      0.1,
+      14.8,
+      482.0,
+      261.8
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"ba246c102bf13a92\", \"objects\": [{\"part_name\": \"knitted beanie\", \"bbox\": [21, 97, 977, 814], \"short_description\": \"blue knitted beanie\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"laptop keyboard\", \"bbox\": [0, 71, 1000, 414], \"short_description\": \"black laptop keyboard\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.97}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 1000, 414], \"short_description\": \"laptop with blue beanie on it\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9319,
+  "raw_best_ref_iou": 0.9319,
+  "top_predicted_catalog_id": "PPE-HLM",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 13493.79,
+  "generation_meta": {
+    "prompt_tokens": 723,
+    "generation_tokens": 205,
+    "total_tokens": 928,
+    "prompt_tps": 178.0,
+    "generation_tps": 21.94,
+    "mlx_result_peak_memory_gb": 2.3455,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "knitted beanie",
+      "bbox": [
+        21,
+        97,
+        977,
+        814
+      ],
+      "short_description": "blue knitted beanie",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        21,
+        97,
+        977,
+        814
+      ],
+      "bbox_px": [
+        10.1,
+        62.1,
+        470.9,
+        521.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3859
+    },
+    {
+      "part_name": "laptop keyboard",
+      "bbox": [
+        0,
+        71,
+        1000,
+        414
+      ],
+      "short_description": "black laptop keyboard",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        71,
+        1000,
+        414
+      ],
+      "bbox_px": [
+        0.0,
+        45.4,
+        482.0,
+        265.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8648
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        1000,
+        414
+      ],
+      "short_description": "laptop with blue beanie on it",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        414
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        482.0,
+        265.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9319
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "knitted beanie",
+      "bbox": [
+        21,
+        97,
+        977,
+        814
+      ],
+      "short_description": "blue knitted beanie",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        21,
+        97,
+        977,
+        814
+      ],
+      "bbox_px": [
+        10.1,
+        62.1,
+        470.9,
+        521.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3859
+    },
+    {
+      "part_name": "laptop keyboard",
+      "bbox": [
+        0,
+        71,
+        1000,
+        414
+      ],
+      "short_description": "black laptop keyboard",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        71,
+        1000,
+        414
+      ],
+      "bbox_px": [
+        0.0,
+        45.4,
+        482.0,
+        265.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8648
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        1000,
+        414
+      ],
+      "short_description": "laptop with blue beanie on it",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        414
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        482.0,
+        265.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9319
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "knitted beanie",
+      "kept_catalog_id": "PPE-HLM",
+      "other_part_name": "laptop keyboard",
+      "other_catalog_id": "ELEC-HDP",
+      "iou": 0.4177,
+      "containment_in_kept": 0.8833
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "laptop",
+      "kept_catalog_id": "unknown",
+      "other_part_name": "laptop keyboard",
+      "other_catalog_id": "ELEC-HDP",
+      "iou": 0.8287,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

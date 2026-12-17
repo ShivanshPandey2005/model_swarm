@@ -1,0 +1,277 @@
+{
+  "image_id": "cb7aec859a4c0c52",
+  "image_path": "data/distill/images/cb7aec859a4c0c52.jpg",
+  "width": 640,
+  "height": 640,
+  "split": "train",
+  "category_key": "IND-TIR:Tire",
+  "risk_tier": "high_risk",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.98,
+  "ai_reason": "Silver Chevy Tahoe SUV; front tire [205.4,361.0,303.4,497.3] (IoU 0.6351) tagged IND-WHL + wrong rear wheel IND-WHL + SUV IND-AUT. Set IND-TIR at [212.5,345.5,329.4,504.1].",
+  "image_evidence": {
+    "decoded": true,
+    "width": 640,
+    "height": 640,
+    "dimension_match": true,
+    "mean_luma": 0.691,
+    "contrast_std": 0.35,
+    "laplacian_var": 2148.77,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-AUT",
+      "IND-WHL",
+      "IND-WHL"
+    ],
+    "best_ref_iou": 0.6351,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "missing_expected_catalog_id:IND-TIR"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-TIR"
+    ],
+    "best_ref_iou": 1.0,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Tire",
+      "bbox_px": [
+        212.5,
+        345.5,
+        329.4,
+        504.1
+      ],
+      "short_description": "SUV front-right tire",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/cb7aec859a4c0c52.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"cb7aec859a4c0c52\", \"objects\": [{\"part_name\": \"SUV\", \"bbox\": [135, 244, 952, 777], \"short_description\": \"silver SUV with chrome accents and a Chevrolet logo\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [144, 488, 214, 614], \"short_description\": \"silver tire with a silver rim\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"tire\", \"bbox\": [321, 564, 474, 777], \"short_description\": \"black tire with a silver rim\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "SUV",
+        "bbox": [
+          135,
+          244,
+          952,
+          777
+        ],
+        "short_description": "silver SUV with chrome accents and a Chevrolet logo",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          135,
+          244,
+          952,
+          777
+        ],
+        "bbox_px": [
+          86.4,
+          156.2,
+          609.3,
+          497.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0991
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          144,
+          488,
+          214,
+          614
+        ],
+        "short_description": "silver tire with a silver rim",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          144,
+          488,
+          214,
+          614
+        ],
+        "bbox_px": [
+          92.2,
+          312.3,
+          137.0,
+          393.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "tire",
+        "bbox": [
+          321,
+          564,
+          474,
+          777
+        ],
+        "short_description": "black tire with a silver rim",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.96,
+        "raw_bbox": [
+          321,
+          564,
+          474,
+          777
+        ],
+        "bbox_px": [
+          205.4,
+          361.0,
+          303.4,
+          497.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6351
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "SUV",
+        "bbox": [
+          135,
+          244,
+          952,
+          777
+        ],
+        "short_description": "silver SUV with chrome accents and a Chevrolet logo",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          135,
+          244,
+          952,
+          777
+        ],
+        "bbox_px": [
+          86.4,
+          156.2,
+          609.3,
+          497.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0991
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          144,
+          488,
+          214,
+          614
+        ],
+        "short_description": "silver tire with a silver rim",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          144,
+          488,
+          214,
+          614
+        ],
+        "bbox_px": [
+          92.2,
+          312.3,
+          137.0,
+          393.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "tire",
+        "bbox": [
+          321,
+          564,
+          474,
+          777
+        ],
+        "short_description": "black tire with a silver rim",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.96,
+        "raw_bbox": [
+          321,
+          564,
+          474,
+          777
+        ],
+        "bbox_px": [
+          205.4,
+          361.0,
+          303.4,
+          497.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6351
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "SUV",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "tire",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0749,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "SUV",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0203,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.6351
+  },
+  "source_target": {
+    "catalog_id": "IND-TIR",
+    "class_name": "Tire",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        212.5,
+        345.5,
+        329.4,
+        504.1
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.276461+00:00"
+}

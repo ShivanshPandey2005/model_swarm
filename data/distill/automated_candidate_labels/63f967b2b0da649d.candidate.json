@@ -1,0 +1,292 @@
+{
+  "image_id": "63f967b2b0da649d",
+  "image_path": "data/distill/images/63f967b2b0da649d.jpg",
+  "width": 640,
+  "height": 480,
+  "split": "train",
+  "category_key": "ELEC-HDP:Headphones",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.9761,
+  "ai_reason": "Philips black/silver neckband Bluetooth headphones (ELEC-HDP, IoU 0.986) + remote control/table (unknown).",
+  "image_evidence": {
+    "decoded": true,
+    "width": 640,
+    "height": 480,
+    "dimension_match": true,
+    "mean_luma": 0.5463,
+    "contrast_std": 0.2483,
+    "laplacian_var": 522.58,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-HDP",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.986,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": true,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-HDP",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.986,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": true,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "headphones",
+      "bbox_px": [
+        0.0,
+        42.2,
+        632.3,
+        398.9
+      ],
+      "short_description": "black over-ear headphones with control buttons",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "remote control",
+      "bbox_px": [
+        222.7,
+        0.0,
+        373.8,
+        57.6
+      ],
+      "short_description": "gray remote control on table",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96
+    },
+    {
+      "part_name": "wooden table",
+      "bbox_px": [
+        0.0,
+        0.0,
+        640.0,
+        480.0
+      ],
+      "short_description": "wooden surface with visible grain pattern",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/63f967b2b0da649d.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"63f967b2b0da649d\", \"objects\": [{\"part_name\": \"headphones\", \"bbox\": [0, 88, 988, 831], \"short_description\": \"black over-ear headphones with control buttons\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"remote control\", \"bbox\": [348, 0, 584, 120], \"short_description\": \"gray remote control on table\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}, {\"part_name\": \"wooden table\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"wooden surface with visible grain pattern\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "headphones",
+        "bbox": [
+          0,
+          88,
+          988,
+          831
+        ],
+        "short_description": "black over-ear headphones with control buttons",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          88,
+          988,
+          831
+        ],
+        "bbox_px": [
+          0.0,
+          42.2,
+          632.3,
+          398.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.986
+      },
+      {
+        "part_name": "remote control",
+        "bbox": [
+          348,
+          0,
+          584,
+          120
+        ],
+        "short_description": "gray remote control on table",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          348,
+          0,
+          584,
+          120
+        ],
+        "bbox_px": [
+          222.7,
+          0.0,
+          373.8,
+          57.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.01
+      },
+      {
+        "part_name": "wooden table",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "wooden surface with visible grain pattern",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          640.0,
+          480.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7357
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "headphones",
+        "bbox": [
+          0,
+          88,
+          988,
+          831
+        ],
+        "short_description": "black over-ear headphones with control buttons",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          88,
+          988,
+          831
+        ],
+        "bbox_px": [
+          0.0,
+          42.2,
+          632.3,
+          398.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.986
+      },
+      {
+        "part_name": "remote control",
+        "bbox": [
+          348,
+          0,
+          584,
+          120
+        ],
+        "short_description": "gray remote control on table",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          348,
+          0,
+          584,
+          120
+        ],
+        "bbox_px": [
+          222.7,
+          0.0,
+          373.8,
+          57.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.01
+      },
+      {
+        "part_name": "wooden table",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "wooden surface with visible grain pattern",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          640.0,
+          480.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7357
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "wooden table",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "headphones",
+        "other_catalog_id": "ELEC-HDP",
+        "iou": 0.7342,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.986
+  },
+  "source_target": {
+    "catalog_id": "ELEC-HDP",
+    "class_name": "Headphones",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        0.3,
+        42.2,
+        628.8,
+        401.8
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.416851+00:00"
+}

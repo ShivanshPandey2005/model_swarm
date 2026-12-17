@@ -1,0 +1,288 @@
+{
+  "image_id": "63f17327065b052c",
+  "image_path": "data/distill/images/63f17327065b052c.jpg",
+  "split": "train",
+  "category_key": "unknown:Camera",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://c5.staticflickr.com/4/3176/3079417103_f0f8452689_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T12:39:20.712204+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "subpart_contained_same_class_suppressed",
+    "cross_class_containment_warning",
+    "false_known_on_unknown_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "camera",
+      "bbox": [
+        46,
+        48,
+        991,
+        927
+      ],
+      "short_description": "black DSLR camera with lens and lens hood",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        46,
+        48,
+        991,
+        927
+      ],
+      "bbox_px": [
+        29.4,
+        16.7,
+        634.2,
+        322.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9815
+    },
+    {
+      "part_name": "camera lens hood",
+      "bbox": [
+        46,
+        144,
+        248,
+        927
+      ],
+      "short_description": "black camera lens hood with red and white text",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        46,
+        144,
+        248,
+        927
+      ],
+      "bbox_px": [
+        29.4,
+        50.1,
+        158.7,
+        322.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1895
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/63f17327065b052c.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"63f17327065b052c\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [46, 48, 991, 927], \"short_description\": \"black DSLR camera with lens and lens hood\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"lens\", \"bbox\": [214, 220, 611, 875], \"short_description\": \"black Canon zoom lens with red ring and control switches\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"camera lens hood\", \"bbox\": [46, 144, 248, 927], \"short_description\": \"black camera lens hood with red and white text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "camera",
+        "bbox": [
+          46,
+          48,
+          991,
+          927
+        ],
+        "short_description": "black DSLR camera with lens and lens hood",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          46,
+          48,
+          991,
+          927
+        ],
+        "bbox_px": [
+          29.4,
+          16.7,
+          634.2,
+          322.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9815
+      },
+      {
+        "part_name": "lens",
+        "bbox": [
+          214,
+          220,
+          611,
+          875
+        ],
+        "short_description": "black Canon zoom lens with red ring and control switches",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          214,
+          220,
+          611,
+          875
+        ],
+        "bbox_px": [
+          137.0,
+          76.6,
+          391.0,
+          304.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3147
+      },
+      {
+        "part_name": "camera lens hood",
+        "bbox": [
+          46,
+          144,
+          248,
+          927
+        ],
+        "short_description": "black camera lens hood with red and white text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          46,
+          144,
+          248,
+          927
+        ],
+        "bbox_px": [
+          29.4,
+          50.1,
+          158.7,
+          322.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1895
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "camera",
+        "bbox": [
+          46,
+          48,
+          991,
+          927
+        ],
+        "short_description": "black DSLR camera with lens and lens hood",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          46,
+          48,
+          991,
+          927
+        ],
+        "bbox_px": [
+          29.4,
+          16.7,
+          634.2,
+          322.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9815
+      },
+      {
+        "part_name": "camera lens hood",
+        "bbox": [
+          46,
+          144,
+          248,
+          927
+        ],
+        "short_description": "black camera lens hood with red and white text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          46,
+          144,
+          248,
+          927
+        ],
+        "bbox_px": [
+          29.4,
+          50.1,
+          158.7,
+          322.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1895
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "lens",
+        "bbox": [
+          214,
+          220,
+          611,
+          875
+        ],
+        "short_description": "black Canon zoom lens with red ring and control switches",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          214,
+          220,
+          611,
+          875
+        ],
+        "bbox_px": [
+          137.0,
+          76.6,
+          391.0,
+          304.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3147,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "camera",
+          "parent_bbox_px": [
+            29.4,
+            16.7,
+            634.2,
+            322.6
+          ],
+          "iou": 0.3129,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "camera",
+        "kept_catalog_id": "ELEC-PHN",
+        "other_part_name": "camera lens hood",
+        "other_catalog_id": "unknown",
+        "iou": 0.1904,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T12:39:20.712204+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "subpart_contained_same_class_suppressed",
+        "cross_class_containment_warning",
+        "false_known_on_unknown_source"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-PHN",
+        "unknown"
+      ]
+    }
+  ]
+}

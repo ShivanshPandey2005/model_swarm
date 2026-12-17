@@ -1,0 +1,230 @@
+{
+  "image_id": "56ec4d5373b21e92",
+  "image_path": "data/distill/images/56ec4d5373b21e92.jpg",
+  "split": "train",
+  "width": 638,
+  "height": 960,
+  "expected_catalog_id": "PPE-HLM",
+  "expected_class": "Helmet",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      0.0,
+      83.9,
+      227.8,
+      346.3
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"56ec4d5373b21e92\", \"objects\": [{\"part_name\": \"helmet\", \"bbox\": [0, 87, 359, 374], \"short_description\": \"black helmet with checkered pattern\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.95}, {\"part_name\": \"Vespa scooter\", \"bbox\": [0, 11, 1000, 1000], \"short_description\": \"white Vespa scooter with logo and emblem\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"Vespa logo\", \"bbox\": [307, 347, 624, 504], \"short_description\": \"black cursive Vespa logo on white scooter body\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.99}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9475,
+  "raw_best_ref_iou": 0.9475,
+  "top_predicted_catalog_id": "PPE-HLM",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 13840.97,
+  "generation_meta": {
+    "prompt_tokens": 1025,
+    "generation_tokens": 217,
+    "total_tokens": 1242,
+    "prompt_tps": 171.76,
+    "generation_tps": 27.8,
+    "mlx_result_peak_memory_gb": 2.6228,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "helmet",
+      "bbox": [
+        0,
+        87,
+        359,
+        374
+      ],
+      "short_description": "black helmet with checkered pattern",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        87,
+        359,
+        374
+      ],
+      "bbox_px": [
+        0.0,
+        83.5,
+        229.0,
+        359.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9475
+    },
+    {
+      "part_name": "Vespa scooter",
+      "bbox": [
+        0,
+        11,
+        1000,
+        1000
+      ],
+      "short_description": "white Vespa scooter with logo and emblem",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        11,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        10.6,
+        638.0,
+        960.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0987
+    },
+    {
+      "part_name": "Vespa logo",
+      "bbox": [
+        307,
+        347,
+        624,
+        504
+      ],
+      "short_description": "black cursive Vespa logo on white scooter body",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.99,
+      "raw_bbox": [
+        307,
+        347,
+        624,
+        504
+      ],
+      "bbox_px": [
+        195.9,
+        333.1,
+        398.1,
+        483.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0047
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "helmet",
+      "bbox": [
+        0,
+        87,
+        359,
+        374
+      ],
+      "short_description": "black helmet with checkered pattern",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        87,
+        359,
+        374
+      ],
+      "bbox_px": [
+        0.0,
+        83.5,
+        229.0,
+        359.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9475
+    },
+    {
+      "part_name": "Vespa scooter",
+      "bbox": [
+        0,
+        11,
+        1000,
+        1000
+      ],
+      "short_description": "white Vespa scooter with logo and emblem",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        11,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        10.6,
+        638.0,
+        960.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0987
+    },
+    {
+      "part_name": "Vespa logo",
+      "bbox": [
+        307,
+        347,
+        624,
+        504
+      ],
+      "short_description": "black cursive Vespa logo on white scooter body",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.99,
+      "raw_bbox": [
+        307,
+        347,
+        624,
+        504
+      ],
+      "bbox_px": [
+        195.9,
+        333.1,
+        398.1,
+        483.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0047
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Vespa scooter",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "helmet",
+      "other_catalog_id": "PPE-HLM",
+      "iou": 0.1042,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Vespa scooter",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "Vespa logo",
+      "other_catalog_id": "unknown",
+      "iou": 0.0503,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

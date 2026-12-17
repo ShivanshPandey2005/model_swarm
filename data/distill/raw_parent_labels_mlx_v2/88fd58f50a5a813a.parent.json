@@ -1,0 +1,230 @@
+{
+  "image_id": "88fd58f50a5a813a",
+  "image_path": "data/distill/images/88fd58f50a5a813a.jpg",
+  "split": "val",
+  "width": 643,
+  "height": 960,
+  "expected_catalog_id": "PPE-HLM",
+  "expected_class": "Helmet",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      49.1,
+      30.5,
+      630.5,
+      903.6
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"88fd58f50a5a813a\", \"objects\": [{\"part_name\": \"Helmet\", \"bbox\": [79, 34, 988, 941], \"short_description\": \"ancient metallic helmet with green patina and decorative patterns\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"Headband\", \"bbox\": [477, 561, 611, 641], \"short_description\": \"metallic band on the helmet's chin strap\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"Display stand\", \"bbox\": [461, 641, 611, 999], \"short_description\": \"white stand holding the helmet\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9863,
+  "raw_best_ref_iou": 0.9863,
+  "top_predicted_catalog_id": "PPE-HLM",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14030.42,
+  "generation_meta": {
+    "prompt_tokens": 1025,
+    "generation_tokens": 213,
+    "total_tokens": 1238,
+    "prompt_tps": 171.95,
+    "generation_tps": 26.59,
+    "mlx_result_peak_memory_gb": 2.6228,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Helmet",
+      "bbox": [
+        79,
+        34,
+        988,
+        941
+      ],
+      "short_description": "ancient metallic helmet with green patina and decorative patterns",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        79,
+        34,
+        988,
+        941
+      ],
+      "bbox_px": [
+        50.8,
+        32.6,
+        635.3,
+        903.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9863
+    },
+    {
+      "part_name": "Headband",
+      "bbox": [
+        477,
+        561,
+        611,
+        641
+      ],
+      "short_description": "metallic band on the helmet's chin strap",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        477,
+        561,
+        611,
+        641
+      ],
+      "bbox_px": [
+        306.7,
+        538.6,
+        392.9,
+        615.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.013
+    },
+    {
+      "part_name": "Display stand",
+      "bbox": [
+        461,
+        641,
+        611,
+        999
+      ],
+      "short_description": "white stand holding the helmet",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        461,
+        641,
+        611,
+        999
+      ],
+      "bbox_px": [
+        296.4,
+        615.4,
+        392.9,
+        959.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0542
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Helmet",
+      "bbox": [
+        79,
+        34,
+        988,
+        941
+      ],
+      "short_description": "ancient metallic helmet with green patina and decorative patterns",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        79,
+        34,
+        988,
+        941
+      ],
+      "bbox_px": [
+        50.8,
+        32.6,
+        635.3,
+        903.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9863
+    },
+    {
+      "part_name": "Headband",
+      "bbox": [
+        477,
+        561,
+        611,
+        641
+      ],
+      "short_description": "metallic band on the helmet's chin strap",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        477,
+        561,
+        611,
+        641
+      ],
+      "bbox_px": [
+        306.7,
+        538.6,
+        392.9,
+        615.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.013
+    },
+    {
+      "part_name": "Display stand",
+      "bbox": [
+        461,
+        641,
+        611,
+        999
+      ],
+      "short_description": "white stand holding the helmet",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        461,
+        641,
+        611,
+        999
+      ],
+      "bbox_px": [
+        296.4,
+        615.4,
+        392.9,
+        959.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0542
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Helmet",
+      "kept_catalog_id": "PPE-HLM",
+      "other_part_name": "Display stand",
+      "other_catalog_id": "unknown",
+      "iou": 0.054,
+      "containment_in_kept": 0.8382
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Helmet",
+      "kept_catalog_id": "PPE-HLM",
+      "other_part_name": "Headband",
+      "other_catalog_id": "unknown",
+      "iou": 0.013,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "image_id": "9f4c0e5471672b86",
+  "image_path": "data/distill/images/9f4c0e5471672b86.jpg",
+  "split": "train",
+  "width": 960,
+  "height": 720,
+  "expected_catalog_id": "PPE-HLM",
+  "expected_class": "Helmet",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      192.7,
+      170.3,
+      691.3,
+      527.3
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"9f4c0e5471672b86\", \"objects\": [{\"part_name\": \"red mouse\", \"bbox\": [199, 234, 724, 731], \"short_description\": \"red, dome-shaped computer mouse with black buttons\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.95}, {\"part_name\": \"white keyboard\", \"bbox\": [520, 41, 1000, 311], \"short_description\": \"white computer keyboard with 'TELETYPE' logo\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.92}, {\"part_name\": \"white cable\", \"bbox\": [467, 14, 764, 571], \"short_description\": \"white wire connecting to the mouse\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9816,
+  "raw_best_ref_iou": 0.9816,
+  "top_predicted_catalog_id": "ELEC-HDP",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14929.49,
+  "generation_meta": {
+    "prompt_tokens": 1086,
+    "generation_tokens": 219,
+    "total_tokens": 1305,
+    "prompt_tps": 161.92,
+    "generation_tps": 26.88,
+    "mlx_result_peak_memory_gb": 2.5673,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "red mouse",
+      "bbox": [
+        199,
+        234,
+        724,
+        731
+      ],
+      "short_description": "red, dome-shaped computer mouse with black buttons",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        199,
+        234,
+        724,
+        731
+      ],
+      "bbox_px": [
+        191.0,
+        168.5,
+        695.0,
+        526.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9816
+    },
+    {
+      "part_name": "white keyboard",
+      "bbox": [
+        520,
+        41,
+        1000,
+        311
+      ],
+      "short_description": "white computer keyboard with 'TELETYPE' logo",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.92,
+      "raw_bbox": [
+        520,
+        41,
+        1000,
+        311
+      ],
+      "bbox_px": [
+        499.2,
+        29.5,
+        960.0,
+        223.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.04
+    },
+    {
+      "part_name": "white cable",
+      "bbox": [
+        467,
+        14,
+        764,
+        571
+      ],
+      "short_description": "white wire connecting to the mouse",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        467,
+        14,
+        764,
+        571
+      ],
+      "bbox_px": [
+        448.3,
+        10.1,
+        733.4,
+        411.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2503
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "red mouse",
+      "bbox": [
+        199,
+        234,
+        724,
+        731
+      ],
+      "short_description": "red, dome-shaped computer mouse with black buttons",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        199,
+        234,
+        724,
+        731
+      ],
+      "bbox_px": [
+        191.0,
+        168.5,
+        695.0,
+        526.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9816
+    },
+    {
+      "part_name": "white keyboard",
+      "bbox": [
+        520,
+        41,
+        1000,
+        311
+      ],
+      "short_description": "white computer keyboard with 'TELETYPE' logo",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.92,
+      "raw_bbox": [
+        520,
+        41,
+        1000,
+        311
+      ],
+      "bbox_px": [
+        499.2,
+        29.5,
+        960.0,
+        223.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.04
+    },
+    {
+      "part_name": "white cable",
+      "bbox": [
+        467,
+        14,
+        764,
+        571
+      ],
+      "short_description": "white wire connecting to the mouse",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        467,
+        14,
+        764,
+        571
+      ],
+      "bbox_px": [
+        448.3,
+        10.1,
+        733.4,
+        411.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2503
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

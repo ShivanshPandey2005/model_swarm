@@ -1,0 +1,243 @@
+{
+  "image_id": "3cfc5e66bcda493f",
+  "image_path": "data/distill/images/3cfc5e66bcda493f.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 480,
+  "expected_catalog_id": "IND-TIR",
+  "expected_class": "Tire",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      308.6,
+      285.0,
+      413.2,
+      379.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"3cfc5e66bcda493f\", \"objects\": [{\"part_name\": \"stroller\", \"bbox\": [296, 364, 784, 781], \"short_description\": \"black stroller with orange cover\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.95}, {\"part_name\": \"tire\", \"bbox\": [474, 591, 674, 781], \"short_description\": \"black tire of a stroller\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.95}, {\"part_name\": \"wheel\", \"bbox\": [474, 591, 674, 781], \"short_description\": \"black wheel of a stroller\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.7737,
+  "raw_best_ref_iou": 0.7737,
+  "top_predicted_catalog_id": "CONT-BOX",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11892.05,
+  "generation_meta": {
+    "prompt_tokens": 723,
+    "generation_tokens": 209,
+    "total_tokens": 932,
+    "prompt_tps": 196.12,
+    "generation_tps": 25.62,
+    "mlx_result_peak_memory_gb": 2.3455,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "stroller",
+      "bbox": [
+        296,
+        364,
+        784,
+        781
+      ],
+      "short_description": "black stroller with orange cover",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.95,
+      "raw_bbox": [
+        296,
+        364,
+        784,
+        781
+      ],
+      "bbox_px": [
+        189.4,
+        174.7,
+        501.8,
+        374.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1492
+    },
+    {
+      "part_name": "tire",
+      "bbox": [
+        474,
+        591,
+        674,
+        781
+      ],
+      "short_description": "black tire of a stroller",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.95,
+      "raw_bbox": [
+        474,
+        591,
+        674,
+        781
+      ],
+      "bbox_px": [
+        303.4,
+        283.7,
+        431.4,
+        374.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7737
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        474,
+        591,
+        674,
+        781
+      ],
+      "short_description": "black wheel of a stroller",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.95,
+      "raw_bbox": [
+        474,
+        591,
+        674,
+        781
+      ],
+      "bbox_px": [
+        303.4,
+        283.7,
+        431.4,
+        374.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7737
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "stroller",
+      "bbox": [
+        296,
+        364,
+        784,
+        781
+      ],
+      "short_description": "black stroller with orange cover",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.95,
+      "raw_bbox": [
+        296,
+        364,
+        784,
+        781
+      ],
+      "bbox_px": [
+        189.4,
+        174.7,
+        501.8,
+        374.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1492
+    },
+    {
+      "part_name": "tire",
+      "bbox": [
+        474,
+        591,
+        674,
+        781
+      ],
+      "short_description": "black tire of a stroller",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.95,
+      "raw_bbox": [
+        474,
+        591,
+        674,
+        781
+      ],
+      "bbox_px": [
+        303.4,
+        283.7,
+        431.4,
+        374.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7737
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "wheel",
+      "bbox": [
+        474,
+        591,
+        674,
+        781
+      ],
+      "short_description": "black wheel of a stroller",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.95,
+      "raw_bbox": [
+        474,
+        591,
+        674,
+        781
+      ],
+      "bbox_px": [
+        303.4,
+        283.7,
+        431.4,
+        374.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7737,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "tire",
+        "parent_bbox_px": [
+          303.4,
+          283.7,
+          431.4,
+          374.9
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "stroller",
+      "kept_catalog_id": "CONT-BOX",
+      "other_part_name": "tire",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.1867,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "stroller",
+      "kept_catalog_id": "CONT-BOX",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.1867,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

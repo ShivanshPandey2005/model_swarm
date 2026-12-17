@@ -1,0 +1,224 @@
+{
+  "image_id": "dcdbabe52cb921f4",
+  "image_path": "data/distill/images/dcdbabe52cb921f4.jpg",
+  "split": "train",
+  "width": 445,
+  "height": 640,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Coffee cup",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      28.8,
+      182.2,
+      441.1,
+      555.1
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"dcdbabe52cb921f4\", \"objects\": [{\"part_name\": \"mug\", \"bbox\": [66, 284, 996, 984], \"short_description\": \"white ceramic mug with Starbucks logo\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"cup\", \"bbox\": [66, 284, 996, 984], \"short_description\": \"white ceramic mug with Starbucks logo\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"steam\", \"bbox\": [474, 146, 574, 264], \"short_description\": \"steam rising from the mug\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.8271,
+  "raw_best_ref_iou": 0.8271,
+  "top_predicted_catalog_id": "CONT-BTL",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 10805.78,
+  "generation_meta": {
+    "prompt_tokens": 700,
+    "generation_tokens": 201,
+    "total_tokens": 901,
+    "prompt_tps": 200.76,
+    "generation_tps": 27.72,
+    "mlx_result_peak_memory_gb": 2.3295,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "mug",
+      "bbox": [
+        66,
+        284,
+        996,
+        984
+      ],
+      "short_description": "white ceramic mug with Starbucks logo",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98,
+      "raw_bbox": [
+        66,
+        284,
+        996,
+        984
+      ],
+      "bbox_px": [
+        29.4,
+        181.8,
+        443.2,
+        629.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8271
+    },
+    {
+      "part_name": "cup",
+      "bbox": [
+        66,
+        284,
+        996,
+        984
+      ],
+      "short_description": "white ceramic mug with Starbucks logo",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98,
+      "raw_bbox": [
+        66,
+        284,
+        996,
+        984
+      ],
+      "bbox_px": [
+        29.4,
+        181.8,
+        443.2,
+        629.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8271
+    },
+    {
+      "part_name": "steam",
+      "bbox": [
+        474,
+        146,
+        574,
+        264
+      ],
+      "short_description": "steam rising from the mug",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        474,
+        146,
+        574,
+        264
+      ],
+      "bbox_px": [
+        210.9,
+        93.4,
+        255.4,
+        169.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "mug",
+      "bbox": [
+        66,
+        284,
+        996,
+        984
+      ],
+      "short_description": "white ceramic mug with Starbucks logo",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98,
+      "raw_bbox": [
+        66,
+        284,
+        996,
+        984
+      ],
+      "bbox_px": [
+        29.4,
+        181.8,
+        443.2,
+        629.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8271
+    },
+    {
+      "part_name": "steam",
+      "bbox": [
+        474,
+        146,
+        574,
+        264
+      ],
+      "short_description": "steam rising from the mug",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        474,
+        146,
+        574,
+        264
+      ],
+      "bbox_px": [
+        210.9,
+        93.4,
+        255.4,
+        169.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "cup",
+      "bbox": [
+        66,
+        284,
+        996,
+        984
+      ],
+      "short_description": "white ceramic mug with Starbucks logo",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98,
+      "raw_bbox": [
+        66,
+        284,
+        996,
+        984
+      ],
+      "bbox_px": [
+        29.4,
+        181.8,
+        443.2,
+        629.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8271,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "mug",
+        "parent_bbox_px": [
+          29.4,
+          181.8,
+          443.2,
+          629.8
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

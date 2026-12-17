@@ -1,0 +1,221 @@
+{
+  "image_id": "95ec6e282332c1dc",
+  "image_path": "data/distill/images/95ec6e282332c1dc.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 960,
+  "expected_catalog_id": "PPE-HLM",
+  "expected_class": "Helmet",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      16.7,
+      101.3,
+      616.3,
+      890.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"95ec6e282332c1dc\", \"objects\": [{\"part_name\": \"diving helmet\", \"bbox\": [0, 111, 972, 931], \"short_description\": \"metallic diving helmet with multiple lenses and straps\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"rope\", \"bbox\": [491, 0, 741, 161], \"short_description\": \"white rope or cord\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"lanyard\", \"bbox\": [491, 111, 741, 161], \"short_description\": \"white lanyard or cord\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.953,
+  "raw_best_ref_iou": 0.953,
+  "top_predicted_catalog_id": "PPE-HLM",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 13589.91,
+  "generation_meta": {
+    "prompt_tokens": 1024,
+    "generation_tokens": 207,
+    "total_tokens": 1231,
+    "prompt_tps": 171.92,
+    "generation_tps": 27.38,
+    "mlx_result_peak_memory_gb": 2.5324,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "diving helmet",
+      "bbox": [
+        0,
+        111,
+        972,
+        931
+      ],
+      "short_description": "metallic diving helmet with multiple lenses and straps",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        111,
+        972,
+        931
+      ],
+      "bbox_px": [
+        0.0,
+        106.6,
+        622.1,
+        893.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.953
+    },
+    {
+      "part_name": "rope",
+      "bbox": [
+        491,
+        0,
+        741,
+        161
+      ],
+      "short_description": "white rope or cord",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        491,
+        0,
+        741,
+        161
+      ],
+      "bbox_px": [
+        314.2,
+        0.0,
+        474.2,
+        154.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0174
+    },
+    {
+      "part_name": "lanyard",
+      "bbox": [
+        491,
+        111,
+        741,
+        161
+      ],
+      "short_description": "white lanyard or cord",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        491,
+        111,
+        741,
+        161
+      ],
+      "bbox_px": [
+        314.2,
+        106.6,
+        474.2,
+        154.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0162
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "diving helmet",
+      "bbox": [
+        0,
+        111,
+        972,
+        931
+      ],
+      "short_description": "metallic diving helmet with multiple lenses and straps",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        111,
+        972,
+        931
+      ],
+      "bbox_px": [
+        0.0,
+        106.6,
+        622.1,
+        893.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.953
+    },
+    {
+      "part_name": "rope",
+      "bbox": [
+        491,
+        0,
+        741,
+        161
+      ],
+      "short_description": "white rope or cord",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        491,
+        0,
+        741,
+        161
+      ],
+      "bbox_px": [
+        314.2,
+        0.0,
+        474.2,
+        154.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0174
+    },
+    {
+      "part_name": "lanyard",
+      "bbox": [
+        491,
+        111,
+        741,
+        161
+      ],
+      "short_description": "white lanyard or cord",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        491,
+        111,
+        741,
+        161
+      ],
+      "bbox_px": [
+        314.2,
+        106.6,
+        474.2,
+        154.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0162
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "diving helmet",
+      "kept_catalog_id": "PPE-HLM",
+      "other_part_name": "lanyard",
+      "other_catalog_id": "unknown",
+      "iou": 0.0157,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

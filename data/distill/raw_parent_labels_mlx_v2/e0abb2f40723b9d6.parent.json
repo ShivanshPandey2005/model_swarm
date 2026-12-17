@@ -1,0 +1,211 @@
+{
+  "image_id": "e0abb2f40723b9d6",
+  "image_path": "data/distill/images/e0abb2f40723b9d6.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 427,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Clock",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      0.1,
+      3.8,
+      362.2,
+      373.4
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"clock\", \"bbox\": [0, 191, 543, 841], \"short_description\": \"retro-style analog clock with colorful starburst design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"control panel\", \"bbox\": [543, 191, 1000, 841], \"short_description\": \"metallic control panel with a dial and perforated cover\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"frigidaire appliance\", \"bbox\": [0, 0, 1000, 841], \"short_description\": \"frigidaire brand appliance with clock and control panel\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.7202,
+  "raw_best_ref_iou": 0.7202,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": true,
+  "template_copying_suspected": false,
+  "inference_ms": 10967.85,
+  "generation_meta": {
+    "prompt_tokens": 683,
+    "generation_tokens": 206,
+    "total_tokens": 889,
+    "prompt_tps": 201.9,
+    "generation_tps": 27.39,
+    "mlx_result_peak_memory_gb": 2.3177,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "clock",
+      "bbox": [
+        0,
+        191,
+        543,
+        841
+      ],
+      "short_description": "retro-style analog clock with colorful starburst design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        191,
+        543,
+        841
+      ],
+      "bbox_px": [
+        0.0,
+        81.6,
+        347.5,
+        359.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7202
+    },
+    {
+      "part_name": "control panel",
+      "bbox": [
+        543,
+        191,
+        1000,
+        841
+      ],
+      "short_description": "metallic control panel with a dial and perforated cover",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        543,
+        191,
+        1000,
+        841
+      ],
+      "bbox_px": [
+        347.5,
+        81.6,
+        640.0,
+        359.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0193
+    },
+    {
+      "part_name": "frigidaire appliance",
+      "bbox": [
+        0,
+        0,
+        1000,
+        841
+      ],
+      "short_description": "frigidaire brand appliance with clock and control panel",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        841
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        640.0,
+        359.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5475
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "clock",
+      "bbox": [
+        0,
+        191,
+        543,
+        841
+      ],
+      "short_description": "retro-style analog clock with colorful starburst design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        191,
+        543,
+        841
+      ],
+      "bbox_px": [
+        0.0,
+        81.6,
+        347.5,
+        359.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7202
+    },
+    {
+      "part_name": "control panel",
+      "bbox": [
+        543,
+        191,
+        1000,
+        841
+      ],
+      "short_description": "metallic control panel with a dial and perforated cover",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        543,
+        191,
+        1000,
+        841
+      ],
+      "bbox_px": [
+        347.5,
+        81.6,
+        640.0,
+        359.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0193
+    },
+    {
+      "part_name": "frigidaire appliance",
+      "bbox": [
+        0,
+        0,
+        1000,
+        841
+      ],
+      "short_description": "frigidaire brand appliance with clock and control panel",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        841
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        640.0,
+        359.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5475
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

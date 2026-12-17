@@ -1,0 +1,224 @@
+{
+  "image_id": "2a3ab4239291c1f8",
+  "image_path": "data/distill/images/2a3ab4239291c1f8.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 640,
+  "expected_catalog_id": "CONT-BOX",
+  "expected_class": "Box",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      419.6,
+      303.6,
+      625.2,
+      628.9
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"2a3ab4239291c1f8\", \"objects\": [{\"part_name\": \"PANDORA gift bag\", \"bbox\": [11, 0, 819, 888], \"short_description\": \"white paper shopping bag with PANDORA logo and ribbon\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"PANDORA jewelry box\", \"bbox\": [656, 478, 984, 981], \"short_description\": \"white box with black interior holding a silver pendant\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.97}, {\"part_name\": \"PANDORA gift bag\", \"bbox\": [11, 0, 819, 888], \"short_description\": \"white paper shopping bag with PANDORA logo and ribbon\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9672,
+  "raw_best_ref_iou": 0.9672,
+  "top_predicted_catalog_id": "CONT-BOX",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14973.56,
+  "generation_meta": {
+    "prompt_tokens": 825,
+    "generation_tokens": 228,
+    "total_tokens": 1053,
+    "prompt_tps": 173.53,
+    "generation_tps": 22.52,
+    "mlx_result_peak_memory_gb": 2.4414,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "PANDORA gift bag",
+      "bbox": [
+        11,
+        0,
+        819,
+        888
+      ],
+      "short_description": "white paper shopping bag with PANDORA logo and ribbon",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        11,
+        0,
+        819,
+        888
+      ],
+      "bbox_px": [
+        7.0,
+        0.0,
+        524.2,
+        568.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0831
+    },
+    {
+      "part_name": "PANDORA jewelry box",
+      "bbox": [
+        656,
+        478,
+        984,
+        981
+      ],
+      "short_description": "white box with black interior holding a silver pendant",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.97,
+      "raw_bbox": [
+        656,
+        478,
+        984,
+        981
+      ],
+      "bbox_px": [
+        419.8,
+        305.9,
+        629.8,
+        627.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9672
+    },
+    {
+      "part_name": "PANDORA gift bag",
+      "bbox": [
+        11,
+        0,
+        819,
+        888
+      ],
+      "short_description": "white paper shopping bag with PANDORA logo and ribbon",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        11,
+        0,
+        819,
+        888
+      ],
+      "bbox_px": [
+        7.0,
+        0.0,
+        524.2,
+        568.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0831
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "PANDORA gift bag",
+      "bbox": [
+        11,
+        0,
+        819,
+        888
+      ],
+      "short_description": "white paper shopping bag with PANDORA logo and ribbon",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        11,
+        0,
+        819,
+        888
+      ],
+      "bbox_px": [
+        7.0,
+        0.0,
+        524.2,
+        568.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0831
+    },
+    {
+      "part_name": "PANDORA jewelry box",
+      "bbox": [
+        656,
+        478,
+        984,
+        981
+      ],
+      "short_description": "white box with black interior holding a silver pendant",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.97,
+      "raw_bbox": [
+        656,
+        478,
+        984,
+        981
+      ],
+      "bbox_px": [
+        419.8,
+        305.9,
+        629.8,
+        627.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9672
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "PANDORA gift bag",
+      "bbox": [
+        11,
+        0,
+        819,
+        888
+      ],
+      "short_description": "white paper shopping bag with PANDORA logo and ribbon",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        11,
+        0,
+        819,
+        888
+      ],
+      "bbox_px": [
+        7.0,
+        0.0,
+        524.2,
+        568.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0831,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "PANDORA gift bag",
+        "parent_bbox_px": [
+          7.0,
+          0.0,
+          524.2,
+          568.3
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

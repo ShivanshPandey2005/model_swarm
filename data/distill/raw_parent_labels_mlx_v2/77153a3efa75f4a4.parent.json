@@ -1,0 +1,230 @@
+{
+  "image_id": "77153a3efa75f4a4",
+  "image_path": "data/distill/images/77153a3efa75f4a4.jpg",
+  "split": "val",
+  "width": 500,
+  "height": 381,
+  "expected_catalog_id": "CONT-BTL",
+  "expected_class": "Bottle",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      12.2,
+      51.1,
+      360.3,
+      331.7
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"77153a3efa75f4a4\", \"objects\": [{\"part_name\": \"paint bottle\", \"bbox\": [29, 139, 731, 879], \"short_description\": \"metallic silver bottle with red paint cap\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"paint\", \"bbox\": [474, 306, 731, 677], \"short_description\": \"red paint in a bottle cap\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"white surface\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"white textured surface, possibly a table or wall\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9613,
+  "raw_best_ref_iou": 0.9613,
+  "top_predicted_catalog_id": "CONT-BTL",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11695.92,
+  "generation_meta": {
+    "prompt_tokens": 616,
+    "generation_tokens": 208,
+    "total_tokens": 824,
+    "prompt_tps": 199.14,
+    "generation_tps": 24.32,
+    "mlx_result_peak_memory_gb": 2.271,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "paint bottle",
+      "bbox": [
+        29,
+        139,
+        731,
+        879
+      ],
+      "short_description": "metallic silver bottle with red paint cap",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98,
+      "raw_bbox": [
+        29,
+        139,
+        731,
+        879
+      ],
+      "bbox_px": [
+        14.5,
+        53.0,
+        365.5,
+        334.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9613
+    },
+    {
+      "part_name": "paint",
+      "bbox": [
+        474,
+        306,
+        731,
+        677
+      ],
+      "short_description": "red paint in a bottle cap",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        474,
+        306,
+        731,
+        677
+      ],
+      "bbox_px": [
+        237.0,
+        116.6,
+        365.5,
+        257.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.177
+    },
+    {
+      "part_name": "white surface",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "white textured surface, possibly a table or wall",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        500.0,
+        381.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5127
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "paint bottle",
+      "bbox": [
+        29,
+        139,
+        731,
+        879
+      ],
+      "short_description": "metallic silver bottle with red paint cap",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98,
+      "raw_bbox": [
+        29,
+        139,
+        731,
+        879
+      ],
+      "bbox_px": [
+        14.5,
+        53.0,
+        365.5,
+        334.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9613
+    },
+    {
+      "part_name": "paint",
+      "bbox": [
+        474,
+        306,
+        731,
+        677
+      ],
+      "short_description": "red paint in a bottle cap",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        474,
+        306,
+        731,
+        677
+      ],
+      "bbox_px": [
+        237.0,
+        116.6,
+        365.5,
+        257.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.177
+    },
+    {
+      "part_name": "white surface",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "white textured surface, possibly a table or wall",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        500.0,
+        381.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5127
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "white surface",
+      "kept_catalog_id": "unknown",
+      "other_part_name": "paint bottle",
+      "other_catalog_id": "CONT-BTL",
+      "iou": 0.5194,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "paint bottle",
+      "kept_catalog_id": "CONT-BTL",
+      "other_part_name": "paint",
+      "other_catalog_id": "unknown",
+      "iou": 0.1835,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

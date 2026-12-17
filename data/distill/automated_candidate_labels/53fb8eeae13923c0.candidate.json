@@ -1,0 +1,279 @@
+{
+  "image_id": "53fb8eeae13923c0",
+  "image_path": "data/distill/images/53fb8eeae13923c0.jpg",
+  "width": 533,
+  "height": 800,
+  "split": "train",
+  "category_key": "CONT-BTL:Bottle",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.95,
+  "ai_reason": "Close-up '\u0428\u0443\u043c\u0435\u043d\u0441\u043a\u043e' brown beer bottle; parent box [36.8,0.0,413.1,768.8] (CONT-BTL) hugs the full bottle cleanly (better than partial OI ref IoU 0.5745).",
+  "image_evidence": {
+    "decoded": true,
+    "width": 533,
+    "height": 800,
+    "dimension_match": true,
+    "mean_luma": 0.3069,
+    "contrast_std": 0.2527,
+    "laplacian_var": 626.48,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BTL"
+    ],
+    "best_ref_iou": 0.5745,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BTL"
+    ],
+    "best_ref_iou": 0.5745,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Bottle (container)",
+      "bbox_px": [
+        36.8,
+        0.0,
+        413.1,
+        768.8
+      ],
+      "short_description": "dark brown glass bottle with red and white label",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/53fb8eeae13923c0.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"53fb8eeae13923c0\", \"objects\": [{\"part_name\": \"Bottle (container)\", \"bbox\": [69, 0, 775, 961], \"short_description\": \"dark brown glass bottle with red and white label\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"Label\", \"bbox\": [100, 187, 755, 797], \"short_description\": \"red and white label with logo and text\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"Bottle (container)\", \"bbox\": [69, 0, 775, 961], \"short_description\": \"dark brown glass bottle with red and white label\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          69,
+          0,
+          775,
+          961
+        ],
+        "short_description": "dark brown glass bottle with red and white label",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          69,
+          0,
+          775,
+          961
+        ],
+        "bbox_px": [
+          36.8,
+          0.0,
+          413.1,
+          768.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5745
+      },
+      {
+        "part_name": "Label",
+        "bbox": [
+          100,
+          187,
+          755,
+          797
+        ],
+        "short_description": "red and white label with logo and text",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          100,
+          187,
+          755,
+          797
+        ],
+        "bbox_px": [
+          53.3,
+          149.6,
+          402.4,
+          637.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5239
+      },
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          69,
+          0,
+          775,
+          961
+        ],
+        "short_description": "dark brown glass bottle with red and white label",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          69,
+          0,
+          775,
+          961
+        ],
+        "bbox_px": [
+          36.8,
+          0.0,
+          413.1,
+          768.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5745
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          69,
+          0,
+          775,
+          961
+        ],
+        "short_description": "dark brown glass bottle with red and white label",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          69,
+          0,
+          775,
+          961
+        ],
+        "bbox_px": [
+          36.8,
+          0.0,
+          413.1,
+          768.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5745
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          69,
+          0,
+          775,
+          961
+        ],
+        "short_description": "dark brown glass bottle with red and white label",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          69,
+          0,
+          775,
+          961
+        ],
+        "bbox_px": [
+          36.8,
+          0.0,
+          413.1,
+          768.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5745,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "Bottle (container)",
+          "parent_bbox_px": [
+            36.8,
+            0.0,
+            413.1,
+            768.8
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "Label",
+        "bbox": [
+          100,
+          187,
+          755,
+          797
+        ],
+        "short_description": "red and white label with logo and text",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          100,
+          187,
+          755,
+          797
+        ],
+        "bbox_px": [
+          53.3,
+          149.6,
+          402.4,
+          637.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5239,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "Bottle (container)",
+          "parent_bbox_px": [
+            36.8,
+            0.0,
+            413.1,
+            768.8
+          ],
+          "iou": 0.5889,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.5745
+  },
+  "source_target": {
+    "catalog_id": "CONT-BTL",
+    "class_name": "Bottle",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        0.0,
+        193.6,
+        507.7,
+        746.1
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.384201+00:00"
+}

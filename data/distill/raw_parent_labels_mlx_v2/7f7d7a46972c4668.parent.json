@@ -1,0 +1,211 @@
+{
+  "image_id": "7f7d7a46972c4668",
+  "image_path": "data/distill/images/7f7d7a46972c4668.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 398,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Clock",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      302.8,
+      33.9,
+      459.1,
+      235.1
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"7f7d7a46972c4668\", \"objects\": [{\"part_name\": \"clock tower\", \"bbox\": [251, 26, 801, 875], \"short_description\": \"concrete clock tower with black hands and orange accents\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"clock face\", \"bbox\": [339, 291, 641, 574], \"short_description\": \"black hands and dots on a clock face\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"metal railing\", \"bbox\": [189, 641, 854, 997], \"short_description\": \"metallic railing on the platform of the clock tower\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.2944,
+  "raw_best_ref_iou": 0.2944,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": true,
+  "template_copying_suspected": false,
+  "inference_ms": 11229.1,
+  "generation_meta": {
+    "prompt_tokens": 666,
+    "generation_tokens": 216,
+    "total_tokens": 882,
+    "prompt_tps": 204.42,
+    "generation_tps": 27.41,
+    "mlx_result_peak_memory_gb": 2.3063,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "clock tower",
+      "bbox": [
+        251,
+        26,
+        801,
+        875
+      ],
+      "short_description": "concrete clock tower with black hands and orange accents",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        251,
+        26,
+        801,
+        875
+      ],
+      "bbox_px": [
+        160.6,
+        10.3,
+        512.6,
+        348.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2644
+    },
+    {
+      "part_name": "clock face",
+      "bbox": [
+        339,
+        291,
+        641,
+        574
+      ],
+      "short_description": "black hands and dots on a clock face",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        339,
+        291,
+        641,
+        574
+      ],
+      "bbox_px": [
+        217.0,
+        115.8,
+        410.2,
+        228.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2944
+    },
+    {
+      "part_name": "metal railing",
+      "bbox": [
+        189,
+        641,
+        854,
+        997
+      ],
+      "short_description": "metallic railing on the platform of the clock tower",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        189,
+        641,
+        854,
+        997
+      ],
+      "bbox_px": [
+        121.0,
+        255.1,
+        546.6,
+        396.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "clock tower",
+      "bbox": [
+        251,
+        26,
+        801,
+        875
+      ],
+      "short_description": "concrete clock tower with black hands and orange accents",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        251,
+        26,
+        801,
+        875
+      ],
+      "bbox_px": [
+        160.6,
+        10.3,
+        512.6,
+        348.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2644
+    },
+    {
+      "part_name": "clock face",
+      "bbox": [
+        339,
+        291,
+        641,
+        574
+      ],
+      "short_description": "black hands and dots on a clock face",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        339,
+        291,
+        641,
+        574
+      ],
+      "bbox_px": [
+        217.0,
+        115.8,
+        410.2,
+        228.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2944
+    },
+    {
+      "part_name": "metal railing",
+      "bbox": [
+        189,
+        641,
+        854,
+        997
+      ],
+      "short_description": "metallic railing on the platform of the clock tower",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        189,
+        641,
+        854,
+        997
+      ],
+      "bbox_px": [
+        121.0,
+        255.1,
+        546.6,
+        396.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

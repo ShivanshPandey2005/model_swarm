@@ -1,0 +1,230 @@
+{
+  "image_id": "a19ea8b9aa84053f",
+  "image_path": "data/distill/images/a19ea8b9aa84053f.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 466,
+  "expected_catalog_id": "ELEC-PHN",
+  "expected_class": "Mobile phone",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      279.2,
+      37.3,
+      545.7,
+      451.8
+    ],
+    [
+      308.0,
+      72.3,
+      507.8,
+      416.3
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"a19ea8b9aa84053f\", \"objects\": [{\"part_name\": \"tablet\", \"bbox\": [434, 116, 800, 891], \"short_description\": \"electronic device with screen displaying apps\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"case\", \"bbox\": [87, 74, 477, 971], \"short_description\": \"black leather-like protective cover with vertical stripes\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"tablet\", \"bbox\": [434, 116, 800, 891], \"short_description\": \"electronic device with screen displaying apps\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.808,
+  "raw_best_ref_iou": 0.808,
+  "top_predicted_catalog_id": "ELEC-PHN",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11422.66,
+  "generation_meta": {
+    "prompt_tokens": 723,
+    "generation_tokens": 210,
+    "total_tokens": 933,
+    "prompt_tps": 189.29,
+    "generation_tps": 28.0,
+    "mlx_result_peak_memory_gb": 2.3455,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "tablet",
+      "bbox": [
+        434,
+        116,
+        800,
+        891
+      ],
+      "short_description": "electronic device with screen displaying apps",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        434,
+        116,
+        800,
+        891
+      ],
+      "bbox_px": [
+        277.8,
+        54.1,
+        512.0,
+        415.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.808
+    },
+    {
+      "part_name": "case",
+      "bbox": [
+        87,
+        74,
+        477,
+        971
+      ],
+      "short_description": "black leather-like protective cover with vertical stripes",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        87,
+        74,
+        477,
+        971
+      ],
+      "bbox_px": [
+        55.7,
+        34.5,
+        305.3,
+        452.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.053
+    },
+    {
+      "part_name": "tablet",
+      "bbox": [
+        434,
+        116,
+        800,
+        891
+      ],
+      "short_description": "electronic device with screen displaying apps",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        434,
+        116,
+        800,
+        891
+      ],
+      "bbox_px": [
+        277.8,
+        54.1,
+        512.0,
+        415.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.808
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "tablet",
+      "bbox": [
+        434,
+        116,
+        800,
+        891
+      ],
+      "short_description": "electronic device with screen displaying apps",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        434,
+        116,
+        800,
+        891
+      ],
+      "bbox_px": [
+        277.8,
+        54.1,
+        512.0,
+        415.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.808
+    },
+    {
+      "part_name": "case",
+      "bbox": [
+        87,
+        74,
+        477,
+        971
+      ],
+      "short_description": "black leather-like protective cover with vertical stripes",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        87,
+        74,
+        477,
+        971
+      ],
+      "bbox_px": [
+        55.7,
+        34.5,
+        305.3,
+        452.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.053
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "tablet",
+      "bbox": [
+        434,
+        116,
+        800,
+        891
+      ],
+      "short_description": "electronic device with screen displaying apps",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        434,
+        116,
+        800,
+        891
+      ],
+      "bbox_px": [
+        277.8,
+        54.1,
+        512.0,
+        415.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.808,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "tablet",
+        "parent_bbox_px": [
+          277.8,
+          54.1,
+          512.0,
+          415.2
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

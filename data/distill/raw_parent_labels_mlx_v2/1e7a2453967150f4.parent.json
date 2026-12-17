@@ -1,0 +1,236 @@
+{
+  "image_id": "1e7a2453967150f4",
+  "image_path": "data/distill/images/1e7a2453967150f4.jpg",
+  "split": "train",
+  "width": 720,
+  "height": 960,
+  "expected_catalog_id": "PPE-HLM",
+  "expected_class": "Helmet",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      25.4,
+      29.1,
+      692.2,
+      960.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"1e7a2453967150f4\", \"objects\": [{\"part_name\": \"Helmet\", \"bbox\": [44, 31, 966, 991], \"short_description\": \"white and black motorcycle helmet with tribal design\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"Helmet\", \"bbox\": [44, 31, 966, 991], \"short_description\": \"white and black motorcycle helmet with tribal design\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"Helmet\", \"bbox\": [44, 31, 966, 991], \"short_description\": \"white and black motorcycle helmet with tribal design\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9759,
+  "raw_best_ref_iou": 0.9759,
+  "top_predicted_catalog_id": "PPE-HLM",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14537.45,
+  "generation_meta": {
+    "prompt_tokens": 1086,
+    "generation_tokens": 213,
+    "total_tokens": 1299,
+    "prompt_tps": 162.77,
+    "generation_tps": 27.35,
+    "mlx_result_peak_memory_gb": 2.5673,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Helmet",
+      "bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "short_description": "white and black motorcycle helmet with tribal design",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "bbox_px": [
+        31.7,
+        29.8,
+        695.5,
+        951.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9759
+    },
+    {
+      "part_name": "Helmet",
+      "bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "short_description": "white and black motorcycle helmet with tribal design",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "bbox_px": [
+        31.7,
+        29.8,
+        695.5,
+        951.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9759
+    },
+    {
+      "part_name": "Helmet",
+      "bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "short_description": "white and black motorcycle helmet with tribal design",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "bbox_px": [
+        31.7,
+        29.8,
+        695.5,
+        951.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9759
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Helmet",
+      "bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "short_description": "white and black motorcycle helmet with tribal design",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "bbox_px": [
+        31.7,
+        29.8,
+        695.5,
+        951.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9759
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "Helmet",
+      "bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "short_description": "white and black motorcycle helmet with tribal design",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "bbox_px": [
+        31.7,
+        29.8,
+        695.5,
+        951.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9759,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "Helmet",
+        "parent_bbox_px": [
+          31.7,
+          29.8,
+          695.5,
+          951.4
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    },
+    {
+      "part_name": "Helmet",
+      "bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "short_description": "white and black motorcycle helmet with tribal design",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        44,
+        31,
+        966,
+        991
+      ],
+      "bbox_px": [
+        31.7,
+        29.8,
+        695.5,
+        951.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9759,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "Helmet",
+        "parent_bbox_px": [
+          31.7,
+          29.8,
+          695.5,
+          951.4
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

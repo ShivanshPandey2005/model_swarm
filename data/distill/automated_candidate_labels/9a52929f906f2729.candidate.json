@@ -1,0 +1,291 @@
+{
+  "image_id": "9a52929f906f2729",
+  "image_path": "data/distill/images/9a52929f906f2729.jpg",
+  "width": 612,
+  "height": 612,
+  "split": "test",
+  "category_key": "CONT-BOX:Box",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_test",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.978,
+  "ai_reason": "Brown cardboard shipping box on green table (CONT-BOX, IoU 0.9928) + outer unknown.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 612,
+    "height": 612,
+    "dimension_match": true,
+    "mean_luma": 0.5062,
+    "contrast_std": 0.2706,
+    "laplacian_var": 497.62,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BOX",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9928,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BOX",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9928,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "CONT-BOX",
+      "bbox_px": [
+        31.2,
+        26.9,
+        563.7,
+        508.6
+      ],
+      "short_description": "brown cardboard box",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "unknown",
+      "bbox_px": [
+        37.3,
+        6.7,
+        612.0,
+        596.7
+      ],
+      "short_description": "green table surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/9a52929f906f2729.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"9a52929f906f2729\", \"objects\": [{\"part_name\": \"CONT-BOX\", \"bbox\": [51, 44, 921, 831], \"short_description\": \"brown cardboard box\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"unknown\", \"bbox\": [61, 11, 1000, 975], \"short_description\": \"green table surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"unknown\", \"bbox\": [61, 11, 1000, 975], \"short_description\": \"green table surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "CONT-BOX",
+        "bbox": [
+          51,
+          44,
+          921,
+          831
+        ],
+        "short_description": "brown cardboard box",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          51,
+          44,
+          921,
+          831
+        ],
+        "bbox_px": [
+          31.2,
+          26.9,
+          563.7,
+          508.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9928
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          61,
+          11,
+          1000,
+          975
+        ],
+        "short_description": "green table surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          61,
+          11,
+          1000,
+          975
+        ],
+        "bbox_px": [
+          37.3,
+          6.7,
+          612.0,
+          596.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7409
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          61,
+          11,
+          1000,
+          975
+        ],
+        "short_description": "green table surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          61,
+          11,
+          1000,
+          975
+        ],
+        "bbox_px": [
+          37.3,
+          6.7,
+          612.0,
+          596.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7409
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "CONT-BOX",
+        "bbox": [
+          51,
+          44,
+          921,
+          831
+        ],
+        "short_description": "brown cardboard box",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          51,
+          44,
+          921,
+          831
+        ],
+        "bbox_px": [
+          31.2,
+          26.9,
+          563.7,
+          508.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9928
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          61,
+          11,
+          1000,
+          975
+        ],
+        "short_description": "green table surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          61,
+          11,
+          1000,
+          975
+        ],
+        "bbox_px": [
+          37.3,
+          6.7,
+          612.0,
+          596.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7409
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "unknown",
+        "bbox": [
+          61,
+          11,
+          1000,
+          975
+        ],
+        "short_description": "green table surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          61,
+          11,
+          1000,
+          975
+        ],
+        "bbox_px": [
+          37.3,
+          6.7,
+          612.0,
+          596.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7409,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "unknown",
+          "parent_bbox_px": [
+            37.3,
+            6.7,
+            612.0,
+            596.7
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "unknown",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "CONT-BOX",
+        "other_catalog_id": "CONT-BOX",
+        "iou": 0.7414,
+        "containment_in_kept": 0.9885
+      }
+    ],
+    "best_ref_iou": 0.9928
+  },
+  "source_target": {
+    "catalog_id": "CONT-BOX",
+    "class_name": "Box",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        31.0,
+        26.0,
+        561.8,
+        509.3
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.369999+00:00"
+}

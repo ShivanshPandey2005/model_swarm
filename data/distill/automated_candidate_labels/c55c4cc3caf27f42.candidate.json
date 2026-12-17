@@ -1,0 +1,287 @@
+{
+  "image_id": "c55c4cc3caf27f42",
+  "image_path": "data/distill/images/c55c4cc3caf27f42.jpg",
+  "width": 601,
+  "height": 616,
+  "split": "train",
+  "category_key": "ELEC-PHN:Mobile phone",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.9703,
+  "ai_reason": "Two studio iPhones both accurately boxed (ELEC-PHN, IoU 0.9654/0.951), but parent emitted a 0.0-conf duplicate unknown box [74.5, 72.7, 299.3, 548.9] on the left phone (low_confidence flag). Drop the 0.0-conf unknown duplicate.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 601,
+    "height": 616,
+    "dimension_match": true,
+    "mean_luma": 0.7242,
+    "contrast_std": 0.3941,
+    "laplacian_var": 4187.88,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 1,
+    "catalog_ids": [
+      "ELEC-PHN",
+      "ELEC-PHN",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9654,
+    "matched_refs": 2,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": [
+      "zero_or_tiny_conf_ghost:1"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-PHN",
+      "ELEC-PHN"
+    ],
+    "best_ref_iou": 0.9654,
+    "matched_refs": 2,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox_px": [
+        307.1,
+        72.7,
+        533.7,
+        548.9
+      ],
+      "short_description": "black mobile phone displaying text and font selection",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox_px": [
+        74.5,
+        72.7,
+        299.3,
+        548.9
+      ],
+      "short_description": "black mobile phone displaying text and font selection",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/c55c4cc3caf27f42.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"c55c4cc3caf27f42\", \"objects\": [{\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [511, 118, 888, 891], \"short_description\": \"black mobile phone displaying text and font selection\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [124, 118, 498, 891], \"short_description\": \"black mobile phone displaying text and font selection\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"unknown\", \"bbox\": [124, 118, 498, 891], \"short_description\": \"black mobile phone displaying text and font selection\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}]}",
+    "raw_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          511,
+          118,
+          888,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          511,
+          118,
+          888,
+          891
+        ],
+        "bbox_px": [
+          307.1,
+          72.7,
+          533.7,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9654
+      },
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "bbox_px": [
+          74.5,
+          72.7,
+          299.3,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9511
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "bbox_px": [
+          74.5,
+          72.7,
+          299.3,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9511
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          511,
+          118,
+          888,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          511,
+          118,
+          888,
+          891
+        ],
+        "bbox_px": [
+          307.1,
+          72.7,
+          533.7,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9654
+      },
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "bbox_px": [
+          74.5,
+          72.7,
+          299.3,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9511
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "short_description": "black mobile phone displaying text and font selection",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          124,
+          118,
+          498,
+          891
+        ],
+        "bbox_px": [
+          74.5,
+          72.7,
+          299.3,
+          548.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9511
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Mobile phone (handheld_device)",
+        "kept_catalog_id": "ELEC-PHN",
+        "other_part_name": "unknown",
+        "other_catalog_id": "unknown",
+        "iou": 1.0,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.9654
+  },
+  "source_target": {
+    "catalog_id": "ELEC-PHN",
+    "class_name": "Mobile phone",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        69.7,
+        72.8,
+        293.5,
+        547.6
+      ],
+      [
+        305.9,
+        69.7,
+        530.4,
+        544.6
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.477369+00:00"
+}

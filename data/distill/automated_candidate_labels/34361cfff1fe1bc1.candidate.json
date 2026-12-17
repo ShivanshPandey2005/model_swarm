@@ -1,0 +1,259 @@
+{
+  "image_id": "34361cfff1fe1bc1",
+  "image_path": "data/distill/images/34361cfff1fe1bc1.jpg",
+  "width": 763,
+  "height": 509,
+  "split": "train",
+  "category_key": "IND-AUT:Auto part",
+  "risk_tier": "high_risk",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "manual_review_required",
+  "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+  "candidate_confidence": 0.0,
+  "ai_reason": "Two red fire extinguishers (CONT-BTL + 1 dup suppressed, actually unknown) + black cast-iron flanged valve (pipe fitting mislabeled IND-WHL, IoU 0.9813 vs OI Auto part [368.3,0,763,476.8]); industrial valve not clearly auto part nor wheel -> human decision needed (IND-AUT on [368.3,0,763,476.8] vs reject).",
+  "image_evidence": {
+    "decoded": true,
+    "width": 763,
+    "height": 509,
+    "dimension_match": true,
+    "mean_luma": 0.3109,
+    "contrast_std": 0.2175,
+    "laplacian_var": 104.28,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BTL",
+      "IND-WHL"
+    ],
+    "best_ref_iou": 0.9813,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "missing_expected_catalog_id:IND-AUT"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 0,
+    "zero_conf_count": 0,
+    "catalog_ids": [],
+    "best_ref_iou": 0.0,
+    "matched_refs": 0,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "no_valid_objects",
+      "missing_expected_catalog_id:IND-AUT",
+      "low_ref_alignment:0.000"
+    ]
+  },
+  "candidate_objects": [],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/34361cfff1fe1bc1.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"34361cfff1fe1bc1\", \"objects\": [{\"part_name\": \"fire extinguisher\", \"bbox\": [35, 2, 457, 996], \"short_description\": \"red fire extinguisher\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"fire extinguisher\", \"bbox\": [250, 2, 465, 956], \"short_description\": \"red fire extinguisher\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"pipe fitting\", \"bbox\": [478, 0, 1000, 946], \"short_description\": \"black metal pipe fitting\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "fire extinguisher",
+        "bbox": [
+          35,
+          2,
+          457,
+          996
+        ],
+        "short_description": "red fire extinguisher",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          35,
+          2,
+          457,
+          996
+        ],
+        "bbox_px": [
+          26.7,
+          1.0,
+          348.7,
+          507.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "fire extinguisher",
+        "bbox": [
+          250,
+          2,
+          465,
+          956
+        ],
+        "short_description": "red fire extinguisher",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          250,
+          2,
+          465,
+          956
+        ],
+        "bbox_px": [
+          190.8,
+          1.0,
+          354.8,
+          486.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "pipe fitting",
+        "bbox": [
+          478,
+          0,
+          1000,
+          946
+        ],
+        "short_description": "black metal pipe fitting",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          478,
+          0,
+          1000,
+          946
+        ],
+        "bbox_px": [
+          364.7,
+          0.0,
+          763.0,
+          481.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9813
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "fire extinguisher",
+        "bbox": [
+          35,
+          2,
+          457,
+          996
+        ],
+        "short_description": "red fire extinguisher",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          35,
+          2,
+          457,
+          996
+        ],
+        "bbox_px": [
+          26.7,
+          1.0,
+          348.7,
+          507.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "pipe fitting",
+        "bbox": [
+          478,
+          0,
+          1000,
+          946
+        ],
+        "short_description": "black metal pipe fitting",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          478,
+          0,
+          1000,
+          946
+        ],
+        "bbox_px": [
+          364.7,
+          0.0,
+          763.0,
+          481.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9813
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "fire extinguisher",
+        "bbox": [
+          250,
+          2,
+          465,
+          956
+        ],
+        "short_description": "red fire extinguisher",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          250,
+          2,
+          465,
+          956
+        ],
+        "bbox_px": [
+          190.8,
+          1.0,
+          354.8,
+          486.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "fire extinguisher",
+          "parent_bbox_px": [
+            26.7,
+            1.0,
+            348.7,
+            507.0
+          ],
+          "iou": 0.4622,
+          "containment": 0.9628
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9813
+  },
+  "source_target": {
+    "catalog_id": "IND-AUT",
+    "class_name": "Auto part",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        368.3,
+        0.0,
+        763.0,
+        476.8
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.224605+00:00"
+}

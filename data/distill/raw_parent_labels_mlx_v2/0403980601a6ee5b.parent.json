@@ -1,0 +1,211 @@
+{
+  "image_id": "0403980601a6ee5b",
+  "image_path": "data/distill/images/0403980601a6ee5b.jpg",
+  "split": "train",
+  "width": 720,
+  "height": 540,
+  "expected_catalog_id": "IND-TIR",
+  "expected_class": "Tire",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      177.5,
+      287.5,
+      302.5,
+      417.4
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"0403980601a6ee5b\", \"objects\": [{\"part_name\": \"Hummer SUV\", \"bbox\": [62, 207, 888, 767], \"short_description\": \"black SUV with 'Ellie Mills' branding\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"sign\", \"bbox\": [398, 148, 578, 229], \"short_description\": \"sign with 'Ellie Mills' and phone number\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.96}, {\"part_name\": \"drain\", \"bbox\": [632, 846, 807, 901], \"short_description\": \"metallic drainage grate\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.0879,
+  "raw_best_ref_iou": 0.0879,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11877.48,
+  "generation_meta": {
+    "prompt_tokens": 799,
+    "generation_tokens": 214,
+    "total_tokens": 1013,
+    "prompt_tps": 189.49,
+    "generation_tps": 28.18,
+    "mlx_result_peak_memory_gb": 2.4245,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Hummer SUV",
+      "bbox": [
+        62,
+        207,
+        888,
+        767
+      ],
+      "short_description": "black SUV with 'Ellie Mills' branding",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        62,
+        207,
+        888,
+        767
+      ],
+      "bbox_px": [
+        44.6,
+        111.8,
+        639.4,
+        414.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0879
+    },
+    {
+      "part_name": "sign",
+      "bbox": [
+        398,
+        148,
+        578,
+        229
+      ],
+      "short_description": "sign with 'Ellie Mills' and phone number",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.96,
+      "raw_bbox": [
+        398,
+        148,
+        578,
+        229
+      ],
+      "bbox_px": [
+        286.6,
+        79.9,
+        416.2,
+        123.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "drain",
+      "bbox": [
+        632,
+        846,
+        807,
+        901
+      ],
+      "short_description": "metallic drainage grate",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        632,
+        846,
+        807,
+        901
+      ],
+      "bbox_px": [
+        455.0,
+        456.8,
+        581.0,
+        486.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Hummer SUV",
+      "bbox": [
+        62,
+        207,
+        888,
+        767
+      ],
+      "short_description": "black SUV with 'Ellie Mills' branding",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        62,
+        207,
+        888,
+        767
+      ],
+      "bbox_px": [
+        44.6,
+        111.8,
+        639.4,
+        414.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0879
+    },
+    {
+      "part_name": "sign",
+      "bbox": [
+        398,
+        148,
+        578,
+        229
+      ],
+      "short_description": "sign with 'Ellie Mills' and phone number",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.96,
+      "raw_bbox": [
+        398,
+        148,
+        578,
+        229
+      ],
+      "bbox_px": [
+        286.6,
+        79.9,
+        416.2,
+        123.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "drain",
+      "bbox": [
+        632,
+        846,
+        807,
+        901
+      ],
+      "short_description": "metallic drainage grate",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        632,
+        846,
+        807,
+        901
+      ],
+      "bbox_px": [
+        455.0,
+        456.8,
+        581.0,
+        486.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

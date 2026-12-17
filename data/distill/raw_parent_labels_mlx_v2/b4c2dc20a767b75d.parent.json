@@ -1,0 +1,211 @@
+{
+  "image_id": "b4c2dc20a767b75d",
+  "image_path": "data/distill/images/b4c2dc20a767b75d.jpg",
+  "split": "val",
+  "width": 425,
+  "height": 640,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Clock",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      170.6,
+      343.4,
+      273.3,
+      425.1
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"clock tower\", \"bbox\": [198, 113, 859, 1000], \"short_description\": \"stone clock tower with a green roof and a large clock face\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"moon\", \"bbox\": [241, 188, 279, 214], \"short_description\": \"a crescent moon in the sky\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"clock face\", \"bbox\": [391, 528, 644, 661], \"short_description\": \"a white clock face with black Roman numerals and hands\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.873,
+  "raw_best_ref_iou": 0.873,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": true,
+  "template_copying_suspected": false,
+  "inference_ms": 10796.34,
+  "generation_meta": {
+    "prompt_tokens": 684,
+    "generation_tokens": 206,
+    "total_tokens": 890,
+    "prompt_tps": 203.65,
+    "generation_tps": 27.88,
+    "mlx_result_peak_memory_gb": 2.3183,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "clock tower",
+      "bbox": [
+        198,
+        113,
+        859,
+        1000
+      ],
+      "short_description": "stone clock tower with a green roof and a large clock face",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        198,
+        113,
+        859,
+        1000
+      ],
+      "bbox_px": [
+        84.2,
+        72.3,
+        365.1,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0526
+    },
+    {
+      "part_name": "moon",
+      "bbox": [
+        241,
+        188,
+        279,
+        214
+      ],
+      "short_description": "a crescent moon in the sky",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        241,
+        188,
+        279,
+        214
+      ],
+      "bbox_px": [
+        102.4,
+        120.3,
+        118.6,
+        137.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "clock face",
+      "bbox": [
+        391,
+        528,
+        644,
+        661
+      ],
+      "short_description": "a white clock face with black Roman numerals and hands",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        391,
+        528,
+        644,
+        661
+      ],
+      "bbox_px": [
+        166.2,
+        337.9,
+        273.7,
+        423.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.873
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "clock tower",
+      "bbox": [
+        198,
+        113,
+        859,
+        1000
+      ],
+      "short_description": "stone clock tower with a green roof and a large clock face",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        198,
+        113,
+        859,
+        1000
+      ],
+      "bbox_px": [
+        84.2,
+        72.3,
+        365.1,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0526
+    },
+    {
+      "part_name": "moon",
+      "bbox": [
+        241,
+        188,
+        279,
+        214
+      ],
+      "short_description": "a crescent moon in the sky",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        241,
+        188,
+        279,
+        214
+      ],
+      "bbox_px": [
+        102.4,
+        120.3,
+        118.6,
+        137.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "clock face",
+      "bbox": [
+        391,
+        528,
+        644,
+        661
+      ],
+      "short_description": "a white clock face with black Roman numerals and hands",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        391,
+        528,
+        644,
+        661
+      ],
+      "bbox_px": [
+        166.2,
+        337.9,
+        273.7,
+        423.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.873
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

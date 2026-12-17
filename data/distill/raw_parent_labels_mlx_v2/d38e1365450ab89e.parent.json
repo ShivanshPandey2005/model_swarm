@@ -1,0 +1,234 @@
+{
+  "image_id": "d38e1365450ab89e",
+  "image_path": "data/distill/images/d38e1365450ab89e.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 480,
+  "expected_catalog_id": "ELEC-KEY",
+  "expected_class": "Computer keyboard",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      0.0,
+      33.0,
+      640.0,
+      197.3
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"d38e1365450ab89e\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [334, 64, 1000, 375], \"short_description\": \"white computer keyboard on laptop\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.95}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"white laptop with visible keyboard and touchpad\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.95}, {\"part_name\": \"USB cable\", \"bbox\": [0, 0, 306, 174], \"short_description\": \"white USB cable plugged into laptop\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.3423,
+  "raw_best_ref_iou": 0.5903,
+  "top_predicted_catalog_id": "ELEC-KEY",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 13749.87,
+  "generation_meta": {
+    "prompt_tokens": 724,
+    "generation_tokens": 207,
+    "total_tokens": 931,
+    "prompt_tps": 183.73,
+    "generation_tps": 21.24,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox": [
+        334,
+        64,
+        1000,
+        375
+      ],
+      "short_description": "white computer keyboard on laptop",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.95,
+      "raw_bbox": [
+        334,
+        64,
+        1000,
+        375
+      ],
+      "bbox_px": [
+        213.8,
+        30.7,
+        640.0,
+        180.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5903
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "white laptop with visible keyboard and touchpad",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        640.0,
+        480.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3423
+    },
+    {
+      "part_name": "USB cable",
+      "bbox": [
+        0,
+        0,
+        306,
+        174
+      ],
+      "short_description": "white USB cable plugged into laptop",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        306,
+        174
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        195.8,
+        83.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0886
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "white laptop with visible keyboard and touchpad",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        640.0,
+        480.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3423
+    },
+    {
+      "part_name": "USB cable",
+      "bbox": [
+        0,
+        0,
+        306,
+        174
+      ],
+      "short_description": "white USB cable plugged into laptop",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        306,
+        174
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        195.8,
+        83.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0886
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox": [
+        334,
+        64,
+        1000,
+        375
+      ],
+      "short_description": "white computer keyboard on laptop",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.95,
+      "raw_bbox": [
+        334,
+        64,
+        1000,
+        375
+      ],
+      "bbox_px": [
+        213.8,
+        30.7,
+        640.0,
+        180.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5903,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "laptop",
+        "parent_bbox_px": [
+          0.0,
+          0.0,
+          640.0,
+          480.0
+        ],
+        "iou": 0.2071,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "laptop",
+      "kept_catalog_id": "ELEC-KEY",
+      "other_part_name": "USB cable",
+      "other_catalog_id": "unknown",
+      "iou": 0.0532,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

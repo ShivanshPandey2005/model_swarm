@@ -1,0 +1,300 @@
+{
+  "image_id": "f0461d834f38999c",
+  "image_path": "data/distill/images/f0461d834f38999c.jpg",
+  "width": 640,
+  "height": 640,
+  "split": "train",
+  "category_key": "PPE-BOT:Boot",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.98,
+  "ai_reason": "Pair of overlapping maroon rubber boots; parent cleanly boxed front boot (IoU 0.9751) but containment filter suppressed the rear boot (containment 0.8323). Restore rear boot [0.3, 66.5, 268.8, 514.7] as PPE-BOT.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 640,
+    "height": 640,
+    "dimension_match": true,
+    "mean_luma": 0.7352,
+    "contrast_std": 0.2578,
+    "laplacian_var": 691.4,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "PPE-BOT",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9751,
+    "matched_refs": 1,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "PPE-BOT",
+      "PPE-BOT",
+      "unknown"
+    ],
+    "best_ref_iou": 1.0,
+    "matched_refs": 2,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "boot",
+      "bbox_px": [
+        40.4,
+        64.9,
+        511.8,
+        611.9
+      ],
+      "short_description": "maroon rubber rain boot (front)",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "boot",
+      "bbox_px": [
+        0.3,
+        66.5,
+        268.8,
+        514.7
+      ],
+      "short_description": "maroon rubber rain boot (rear)",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "wooden surface",
+      "bbox_px": [
+        0.0,
+        233.0,
+        640.0,
+        639.4
+      ],
+      "short_description": "wooden plank floor",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/f0461d834f38999c.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"f0461d834f38999c\", \"objects\": [{\"part_name\": \"boot\", \"bbox\": [68, 103, 807, 962], \"short_description\": \"red rubber boot\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"boot\", \"bbox\": [0, 100, 414, 801], \"short_description\": \"red rubber boot\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.95}, {\"part_name\": \"wooden surface\", \"bbox\": [0, 364, 1000, 999], \"short_description\": \"weathered wooden table\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          68,
+          103,
+          807,
+          962
+        ],
+        "short_description": "red rubber boot",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          68,
+          103,
+          807,
+          962
+        ],
+        "bbox_px": [
+          43.5,
+          65.9,
+          516.5,
+          615.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9751
+      },
+      {
+        "part_name": "boot",
+        "bbox": [
+          0,
+          100,
+          414,
+          801
+        ],
+        "short_description": "red rubber boot",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          100,
+          414,
+          801
+        ],
+        "bbox_px": [
+          0.0,
+          64.0,
+          265.0,
+          512.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9748
+      },
+      {
+        "part_name": "wooden surface",
+        "bbox": [
+          0,
+          364,
+          1000,
+          999
+        ],
+        "short_description": "weathered wooden table",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          364,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          233.0,
+          640.0,
+          639.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5264
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          68,
+          103,
+          807,
+          962
+        ],
+        "short_description": "red rubber boot",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          68,
+          103,
+          807,
+          962
+        ],
+        "bbox_px": [
+          43.5,
+          65.9,
+          516.5,
+          615.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9751
+      },
+      {
+        "part_name": "wooden surface",
+        "bbox": [
+          0,
+          364,
+          1000,
+          999
+        ],
+        "short_description": "weathered wooden table",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          364,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          233.0,
+          640.0,
+          639.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5264
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          0,
+          100,
+          414,
+          801
+        ],
+        "short_description": "red rubber boot",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          100,
+          414,
+          801
+        ],
+        "bbox_px": [
+          0.0,
+          64.0,
+          265.0,
+          512.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9748,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "boot",
+          "parent_bbox_px": [
+            43.5,
+            65.9,
+            516.5,
+            615.7
+          ],
+          "iou": 0.3534,
+          "containment": 0.8323
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9751
+  },
+  "source_target": {
+    "catalog_id": "PPE-BOT",
+    "class_name": "Boot",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        0.3,
+        66.5,
+        268.8,
+        514.7
+      ],
+      [
+        40.4,
+        64.9,
+        511.8,
+        611.9
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.548050+00:00"
+}

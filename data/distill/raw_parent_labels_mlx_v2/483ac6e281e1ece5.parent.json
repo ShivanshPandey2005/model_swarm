@@ -1,0 +1,234 @@
+{
+  "image_id": "483ac6e281e1ece5",
+  "image_path": "data/distill/images/483ac6e281e1ece5.jpg",
+  "split": "test",
+  "width": 800,
+  "height": 533,
+  "expected_catalog_id": "IND-AUT",
+  "expected_class": "Auto part",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      274.7,
+      105.4,
+      437.8,
+      402.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"483ac6e281e1ece5\", \"objects\": [{\"part_name\": \"jet engine\", \"bbox\": [334, 146, 600, 775], \"short_description\": \"large circular engine with fan blades\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.95}, {\"part_name\": \"aircraft\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"gray military aircraft with engine visible\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"airplane\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"gray aircraft with engine and markings\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.6791,
+  "raw_best_ref_iou": 0.6791,
+  "top_predicted_catalog_id": "EQP-LMP",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14830.82,
+  "generation_meta": {
+    "prompt_tokens": 848,
+    "generation_tokens": 203,
+    "total_tokens": 1051,
+    "prompt_tps": 165.34,
+    "generation_tps": 21.09,
+    "mlx_result_peak_memory_gb": 2.4979,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "jet engine",
+      "bbox": [
+        334,
+        146,
+        600,
+        775
+      ],
+      "short_description": "large circular engine with fan blades",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        334,
+        146,
+        600,
+        775
+      ],
+      "bbox_px": [
+        267.2,
+        77.8,
+        480.0,
+        413.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6791
+    },
+    {
+      "part_name": "aircraft",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "gray military aircraft with engine visible",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        800.0,
+        533.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1136
+    },
+    {
+      "part_name": "airplane",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "gray aircraft with engine and markings",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        800.0,
+        533.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1136
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "jet engine",
+      "bbox": [
+        334,
+        146,
+        600,
+        775
+      ],
+      "short_description": "large circular engine with fan blades",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        334,
+        146,
+        600,
+        775
+      ],
+      "bbox_px": [
+        267.2,
+        77.8,
+        480.0,
+        413.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6791
+    },
+    {
+      "part_name": "aircraft",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "gray military aircraft with engine visible",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        800.0,
+        533.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1136
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "airplane",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "gray aircraft with engine and markings",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        800.0,
+        533.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1136,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "aircraft",
+        "parent_bbox_px": [
+          0.0,
+          0.0,
+          800.0,
+          533.0
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "aircraft",
+      "kept_catalog_id": "unknown",
+      "other_part_name": "jet engine",
+      "other_catalog_id": "EQP-LMP",
+      "iou": 0.1673,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

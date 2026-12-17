@@ -1,0 +1,224 @@
+{
+  "image_id": "25d9787f2ccde077",
+  "image_path": "data/distill/images/25d9787f2ccde077.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 480,
+  "expected_catalog_id": "ELEC-HDP",
+  "expected_class": "Headphones",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      52.8,
+      21.8,
+      585.1,
+      466.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"25d9787f2ccde077\", \"objects\": [{\"part_name\": \"headphones\", \"bbox\": [110, 64, 921, 989], \"short_description\": \"black and white earphones with a charging module\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 306, 1000], \"short_description\": \"black laptop with a closed lid\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 306, 1000], \"short_description\": \"black laptop with a closed lid\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9237,
+  "raw_best_ref_iou": 0.9237,
+  "top_predicted_catalog_id": "ELEC-HDP",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11101.39,
+  "generation_meta": {
+    "prompt_tokens": 724,
+    "generation_tokens": 202,
+    "total_tokens": 926,
+    "prompt_tps": 189.92,
+    "generation_tps": 28.09,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "headphones",
+      "bbox": [
+        110,
+        64,
+        921,
+        989
+      ],
+      "short_description": "black and white earphones with a charging module",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        110,
+        64,
+        921,
+        989
+      ],
+      "bbox_px": [
+        70.4,
+        30.7,
+        589.4,
+        474.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9237
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        306,
+        1000
+      ],
+      "short_description": "black laptop with a closed lid",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.0,
+      "raw_bbox": [
+        0,
+        0,
+        306,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        195.8,
+        480.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2381
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        306,
+        1000
+      ],
+      "short_description": "black laptop with a closed lid",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.0,
+      "raw_bbox": [
+        0,
+        0,
+        306,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        195.8,
+        480.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2381
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "headphones",
+      "bbox": [
+        110,
+        64,
+        921,
+        989
+      ],
+      "short_description": "black and white earphones with a charging module",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        110,
+        64,
+        921,
+        989
+      ],
+      "bbox_px": [
+        70.4,
+        30.7,
+        589.4,
+        474.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9237
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        306,
+        1000
+      ],
+      "short_description": "black laptop with a closed lid",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.0,
+      "raw_bbox": [
+        0,
+        0,
+        306,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        195.8,
+        480.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2381
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        306,
+        1000
+      ],
+      "short_description": "black laptop with a closed lid",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.0,
+      "raw_bbox": [
+        0,
+        0,
+        306,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        195.8,
+        480.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2381,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "laptop",
+        "parent_bbox_px": [
+          0.0,
+          0.0,
+          195.8,
+          480.0
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

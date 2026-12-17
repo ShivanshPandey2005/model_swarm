@@ -1,0 +1,239 @@
+{
+  "image_id": "fc763fea6826d8d0",
+  "image_path": "data/distill/images/fc763fea6826d8d0.jpg",
+  "split": "train",
+  "width": 625,
+  "height": 375,
+  "expected_catalog_id": "IND-WHL",
+  "expected_class": "Wheel",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      187.8,
+      204.6,
+      281.3,
+      323.7
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"fc763fea6826d8d0\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [143, 161, 874, 874], \"short_description\": \"red compact car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [277, 521, 437, 874], \"short_description\": \"black multi-spoke wheel\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"tire\", \"bbox\": [277, 521, 437, 874], \"short_description\": \"black tire with silver rim\", \"candidate_catalog_id\": \"IND-TIR\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.7146,
+  "raw_best_ref_iou": 0.7146,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": false,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 10497.28,
+  "generation_meta": {
+    "prompt_tokens": 662,
+    "generation_tokens": 203,
+    "total_tokens": 865,
+    "prompt_tps": 212.17,
+    "generation_tps": 27.68,
+    "mlx_result_peak_memory_gb": 2.3033,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        143,
+        161,
+        874,
+        874
+      ],
+      "short_description": "red compact car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        143,
+        161,
+        874,
+        874
+      ],
+      "bbox_px": [
+        89.4,
+        60.4,
+        546.2,
+        327.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0912
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        277,
+        521,
+        437,
+        874
+      ],
+      "short_description": "black multi-spoke wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        277,
+        521,
+        437,
+        874
+      ],
+      "bbox_px": [
+        173.1,
+        195.4,
+        273.1,
+        327.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7146
+    },
+    {
+      "part_name": "tire",
+      "bbox": [
+        277,
+        521,
+        437,
+        874
+      ],
+      "short_description": "black tire with silver rim",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 0.96,
+      "raw_bbox": [
+        277,
+        521,
+        437,
+        874
+      ],
+      "bbox_px": [
+        173.1,
+        195.4,
+        273.1,
+        327.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7146
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        143,
+        161,
+        874,
+        874
+      ],
+      "short_description": "red compact car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        143,
+        161,
+        874,
+        874
+      ],
+      "bbox_px": [
+        89.4,
+        60.4,
+        546.2,
+        327.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0912
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        277,
+        521,
+        437,
+        874
+      ],
+      "short_description": "black multi-spoke wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        277,
+        521,
+        437,
+        874
+      ],
+      "bbox_px": [
+        173.1,
+        195.4,
+        273.1,
+        327.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7146
+    },
+    {
+      "part_name": "tire",
+      "bbox": [
+        277,
+        521,
+        437,
+        874
+      ],
+      "short_description": "black tire with silver rim",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 0.96,
+      "raw_bbox": [
+        277,
+        521,
+        437,
+        874
+      ],
+      "bbox_px": [
+        173.1,
+        195.4,
+        273.1,
+        327.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7146
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.1084,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "tire",
+      "other_catalog_id": "IND-TIR",
+      "iou": 0.1084,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "wheel",
+      "kept_catalog_id": "IND-WHL",
+      "other_part_name": "tire",
+      "other_catalog_id": "IND-TIR",
+      "iou": 1.0,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

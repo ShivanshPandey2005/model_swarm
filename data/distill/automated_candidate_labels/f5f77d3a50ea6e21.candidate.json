@@ -1,0 +1,292 @@
+{
+  "image_id": "f5f77d3a50ea6e21",
+  "image_path": "data/distill/images/f5f77d3a50ea6e21.jpg",
+  "width": 640,
+  "height": 480,
+  "split": "train",
+  "category_key": "ELEC-KEY:Computer keyboard",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.9638,
+  "ai_reason": "Music studio desk with white Apple keyboard accurately localized ([32.6, 317.8, 373.8, 398.9], ELEC-KEY, IoU 0.9423), but Samsung monitor [178.6, 58.6, 449.3, 261.1] is falsely labeled ELEC-KEY (monitor should be unknown).",
+  "image_evidence": {
+    "decoded": true,
+    "width": 640,
+    "height": 480,
+    "dimension_match": true,
+    "mean_luma": 0.4354,
+    "contrast_std": 0.3403,
+    "laplacian_var": 1323.09,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-KEY",
+      "ELEC-KEY",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9423,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-KEY",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9423,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox_px": [
+        32.6,
+        317.8,
+        373.8,
+        398.9
+      ],
+      "short_description": "white Apple computer keyboard",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "monitor",
+      "bbox_px": [
+        178.6,
+        58.6,
+        449.3,
+        261.1
+      ],
+      "short_description": "Samsung LCD monitor",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "desk",
+      "bbox_px": [
+        18.6,
+        261.1,
+        549.8,
+        478.1
+      ],
+      "short_description": "wooden studio desk",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/f5f77d3a50ea6e21.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [51, 662, 584, 831], \"short_description\": \"white computer keyboard on desk\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.95}, {\"part_name\": \"monitor\", \"bbox\": [279, 122, 702, 544], \"short_description\": \"black monitor displaying audio software\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.95}, {\"part_name\": \"desk\", \"bbox\": [29, 544, 859, 996], \"short_description\": \"wooden desk with various equipment\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          51,
+          662,
+          584,
+          831
+        ],
+        "short_description": "white computer keyboard on desk",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.95,
+        "raw_bbox": [
+          51,
+          662,
+          584,
+          831
+        ],
+        "bbox_px": [
+          32.6,
+          317.8,
+          373.8,
+          398.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9423
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          279,
+          122,
+          702,
+          544
+        ],
+        "short_description": "black monitor displaying audio software",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.95,
+        "raw_bbox": [
+          279,
+          122,
+          702,
+          544
+        ],
+        "bbox_px": [
+          178.6,
+          58.6,
+          449.3,
+          261.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "desk",
+        "bbox": [
+          29,
+          544,
+          859,
+          996
+        ],
+        "short_description": "wooden desk with various equipment",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          29,
+          544,
+          859,
+          996
+        ],
+        "bbox_px": [
+          18.6,
+          261.1,
+          549.8,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2296
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          51,
+          662,
+          584,
+          831
+        ],
+        "short_description": "white computer keyboard on desk",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.95,
+        "raw_bbox": [
+          51,
+          662,
+          584,
+          831
+        ],
+        "bbox_px": [
+          32.6,
+          317.8,
+          373.8,
+          398.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9423
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          279,
+          122,
+          702,
+          544
+        ],
+        "short_description": "black monitor displaying audio software",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.95,
+        "raw_bbox": [
+          279,
+          122,
+          702,
+          544
+        ],
+        "bbox_px": [
+          178.6,
+          58.6,
+          449.3,
+          261.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "desk",
+        "bbox": [
+          29,
+          544,
+          859,
+          996
+        ],
+        "short_description": "wooden desk with various equipment",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          29,
+          544,
+          859,
+          996
+        ],
+        "bbox_px": [
+          18.6,
+          261.1,
+          549.8,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2296
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "desk",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "computer keyboard",
+        "other_catalog_id": "ELEC-KEY",
+        "iou": 0.2401,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.9423
+  },
+  "source_target": {
+    "catalog_id": "ELEC-KEY",
+    "class_name": "Computer keyboard",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        33.7,
+        321.1,
+        371.3,
+        399.5
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.453658+00:00"
+}

@@ -1,0 +1,119 @@
+{
+  "image_id": "1b6dc7e27f160fc5",
+  "image_path": "data/distill/images/1b6dc7e27f160fc5.jpg",
+  "width": 960,
+  "height": 643,
+  "expected_catalog_id": "PPE-HLM",
+  "expected_class": "Helmet",
+  "reference_boxes_px": [
+    [
+      123.5,
+      39.1,
+      854.2,
+      639.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "raw_response_text": "{\"image_id\": \"1b6dc7e27f160fc5\", \"objects\": [{\"part_name\": \"helmet\", \"bbox\": [134, 64, 901, 975], \"short_description\": \"white and black motorcycle helmet with clear visor\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet visor\", \"bbox\": [498, 64, 741, 464], \"short_description\": \"transparent visor of the helmet\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet chin strap\", \"bbox\": [274, 691, 441, 961], \"short_description\": \"black chin strap of the helmet\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9557,
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "template_copying_suspected": false,
+  "inference_ms": 13390.81,
+  "generation_meta": {
+    "prompt_tokens": 864,
+    "generation_tokens": 219,
+    "total_tokens": 1083,
+    "prompt_tps": 168.26,
+    "generation_tps": 28.16,
+    "mlx_result_peak_memory_gb": 2.4747,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "helmet",
+      "bbox": [
+        134,
+        64,
+        901,
+        975
+      ],
+      "short_description": "white and black motorcycle helmet with clear visor",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        134,
+        64,
+        901,
+        975
+      ],
+      "bbox_px": [
+        128.6,
+        41.2,
+        865.0,
+        626.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9557
+    },
+    {
+      "part_name": "helmet visor",
+      "bbox": [
+        498,
+        64,
+        741,
+        464
+      ],
+      "short_description": "transparent visor of the helmet",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        498,
+        64,
+        741,
+        464
+      ],
+      "bbox_px": [
+        478.1,
+        41.2,
+        711.4,
+        298.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1369
+    },
+    {
+      "part_name": "helmet chin strap",
+      "bbox": [
+        274,
+        691,
+        441,
+        961
+      ],
+      "short_description": "black chin strap of the helmet",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        274,
+        691,
+        441,
+        961
+      ],
+      "bbox_px": [
+        263.0,
+        444.3,
+        423.4,
+        617.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0635
+    }
+  ]
+}

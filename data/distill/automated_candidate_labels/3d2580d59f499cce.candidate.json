@@ -1,0 +1,287 @@
+{
+  "image_id": "3d2580d59f499cce",
+  "image_path": "data/distill/images/3d2580d59f499cce.jpg",
+  "width": 612,
+  "height": 612,
+  "split": "test",
+  "category_key": "ELEC-PHN:Mobile phone",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_test",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.9741,
+  "ai_reason": "Gold iPhone 5s back and front studio views both accurately localized (ELEC-PHN, conf 0.98, IoUs 0.979/0.955 vs OI refs); duplicate iPhone detection on right phone already suppressed.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 612,
+    "height": 612,
+    "dimension_match": true,
+    "mean_luma": 0.7582,
+    "contrast_std": 0.2428,
+    "laplacian_var": 75.29,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-PHN",
+      "ELEC-PHN"
+    ],
+    "best_ref_iou": 0.9788,
+    "matched_refs": 2,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-PHN",
+      "ELEC-PHN"
+    ],
+    "best_ref_iou": 0.9788,
+    "matched_refs": 2,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox_px": [
+        312.7,
+        14.7,
+        596.1,
+        604.7
+      ],
+      "short_description": "white smartphone with home screen",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "iPhone",
+      "bbox_px": [
+        14.7,
+        14.7,
+        294.4,
+        604.7
+      ],
+      "short_description": "gold-colored back of iPhone with Apple logo",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/3d2580d59f499cce.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"3d2580d59f499cce\", \"objects\": [{\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [511, 24, 974, 988], \"short_description\": \"white smartphone with home screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"iPhone\", \"bbox\": [24, 24, 481, 988], \"short_description\": \"gold-colored back of iPhone with Apple logo\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"iPhone\", \"bbox\": [511, 24, 974, 988], \"short_description\": \"white smartphone with home screen\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          511,
+          24,
+          974,
+          988
+        ],
+        "short_description": "white smartphone with home screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          511,
+          24,
+          974,
+          988
+        ],
+        "bbox_px": [
+          312.7,
+          14.7,
+          596.1,
+          604.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9788
+      },
+      {
+        "part_name": "iPhone",
+        "bbox": [
+          24,
+          24,
+          481,
+          988
+        ],
+        "short_description": "gold-colored back of iPhone with Apple logo",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          24,
+          24,
+          481,
+          988
+        ],
+        "bbox_px": [
+          14.7,
+          14.7,
+          294.4,
+          604.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9547
+      },
+      {
+        "part_name": "iPhone",
+        "bbox": [
+          511,
+          24,
+          974,
+          988
+        ],
+        "short_description": "white smartphone with home screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          511,
+          24,
+          974,
+          988
+        ],
+        "bbox_px": [
+          312.7,
+          14.7,
+          596.1,
+          604.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9788
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          511,
+          24,
+          974,
+          988
+        ],
+        "short_description": "white smartphone with home screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          511,
+          24,
+          974,
+          988
+        ],
+        "bbox_px": [
+          312.7,
+          14.7,
+          596.1,
+          604.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9788
+      },
+      {
+        "part_name": "iPhone",
+        "bbox": [
+          24,
+          24,
+          481,
+          988
+        ],
+        "short_description": "gold-colored back of iPhone with Apple logo",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          24,
+          24,
+          481,
+          988
+        ],
+        "bbox_px": [
+          14.7,
+          14.7,
+          294.4,
+          604.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9547
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "iPhone",
+        "bbox": [
+          511,
+          24,
+          974,
+          988
+        ],
+        "short_description": "white smartphone with home screen",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          511,
+          24,
+          974,
+          988
+        ],
+        "bbox_px": [
+          312.7,
+          14.7,
+          596.1,
+          604.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9788,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "Mobile phone (handheld_device)",
+          "parent_bbox_px": [
+            312.7,
+            14.7,
+            596.1,
+            604.7
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9788
+  },
+  "source_target": {
+    "catalog_id": "ELEC-PHN",
+    "class_name": "Mobile phone",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        11.6,
+        18.8,
+        289.4,
+        598.6
+      ],
+      [
+        313.7,
+        16.2,
+        594.9,
+        598.2
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.486601+00:00"
+}

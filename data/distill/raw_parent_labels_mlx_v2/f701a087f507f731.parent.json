@@ -1,0 +1,217 @@
+{
+  "image_id": "f701a087f507f731",
+  "image_path": "data/distill/images/f701a087f507f731.jpg",
+  "split": "test",
+  "width": 640,
+  "height": 480,
+  "expected_catalog_id": "PPE-BOT",
+  "expected_class": "Boot",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      60.8,
+      99.6,
+      457.5,
+      448.5
+    ],
+    [
+      289.6,
+      50.0,
+      588.5,
+      354.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"f701a087f507f731\", \"objects\": [{\"part_name\": \"boot\", \"bbox\": [102, 119, 777, 941], \"short_description\": \"teal knitted boot with buttons\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"box\", \"bbox\": [0, 0, 484, 500], \"short_description\": \"brown UGG box with logo\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.97}, {\"part_name\": \"boot\", \"bbox\": [571, 111, 927, 701], \"short_description\": \"teal knitted boot with buttons\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.7954,
+  "raw_best_ref_iou": 0.7954,
+  "top_predicted_catalog_id": "PPE-BOT",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 13167.14,
+  "generation_meta": {
+    "prompt_tokens": 725,
+    "generation_tokens": 210,
+    "total_tokens": 935,
+    "prompt_tps": 181.66,
+    "generation_tps": 23.02,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "boot",
+      "bbox": [
+        102,
+        119,
+        777,
+        941
+      ],
+      "short_description": "teal knitted boot with buttons",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        102,
+        119,
+        777,
+        941
+      ],
+      "bbox_px": [
+        65.3,
+        57.1,
+        497.3,
+        451.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7954
+    },
+    {
+      "part_name": "box",
+      "bbox": [
+        0,
+        0,
+        484,
+        500
+      ],
+      "short_description": "brown UGG box with logo",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        0,
+        484,
+        500
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        309.8,
+        240.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1966
+    },
+    {
+      "part_name": "boot",
+      "bbox": [
+        571,
+        111,
+        927,
+        701
+      ],
+      "short_description": "teal knitted boot with buttons",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.97,
+      "raw_bbox": [
+        571,
+        111,
+        927,
+        701
+      ],
+      "bbox_px": [
+        365.4,
+        53.3,
+        593.3,
+        336.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.684
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "boot",
+      "bbox": [
+        102,
+        119,
+        777,
+        941
+      ],
+      "short_description": "teal knitted boot with buttons",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        102,
+        119,
+        777,
+        941
+      ],
+      "bbox_px": [
+        65.3,
+        57.1,
+        497.3,
+        451.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7954
+    },
+    {
+      "part_name": "box",
+      "bbox": [
+        0,
+        0,
+        484,
+        500
+      ],
+      "short_description": "brown UGG box with logo",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        0,
+        484,
+        500
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        309.8,
+        240.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1966
+    },
+    {
+      "part_name": "boot",
+      "bbox": [
+        571,
+        111,
+        927,
+        701
+      ],
+      "short_description": "teal knitted boot with buttons",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.97,
+      "raw_bbox": [
+        571,
+        111,
+        927,
+        701
+      ],
+      "bbox_px": [
+        365.4,
+        53.3,
+        593.3,
+        336.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.684
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

@@ -1,0 +1,296 @@
+{
+  "image_id": "614b2fa406f95777",
+  "image_path": "data/distill/images/614b2fa406f95777.jpg",
+  "width": 436,
+  "height": 436,
+  "split": "val",
+  "category_key": "IND-TIR:Tire",
+  "risk_tier": "high_risk",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_val",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.98,
+  "ai_reason": "Red BMW E30 side profile; both front/rear tires (IoU 0.8636, 0.6829) tagged IND-WHL. Relabel [[20.9,244.3,95.0,351.1],[238.6,245.9,325.8,382.5]] to IND-TIR.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 436,
+    "height": 436,
+    "dimension_match": true,
+    "mean_luma": 0.3843,
+    "contrast_std": 0.3048,
+    "laplacian_var": 814.95,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-AUT",
+      "IND-WHL",
+      "IND-WHL"
+    ],
+    "best_ref_iou": 0.8636,
+    "matched_refs": 2,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": [
+      "missing_expected_catalog_id:IND-TIR"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-TIR",
+      "IND-TIR"
+    ],
+    "best_ref_iou": 1.0,
+    "matched_refs": 2,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Tire",
+      "bbox_px": [
+        20.9,
+        244.3,
+        95.0,
+        351.1
+      ],
+      "short_description": "car rubber tire",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Tire",
+      "bbox_px": [
+        238.6,
+        245.9,
+        325.8,
+        382.5
+      ],
+      "short_description": "car rubber tire",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/614b2fa406f95777.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"614b2fa406f95777\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [0, 161, 1000, 875], \"short_description\": \"red two-door sedan\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [521, 544, 711, 875], \"short_description\": \"silver multi-spoke tire with black rubber\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"wheel\", \"bbox\": [41, 571, 211, 811], \"short_description\": \"silver multi-spoke tire with black rubber\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          0,
+          161,
+          1000,
+          875
+        ],
+        "short_description": "red two-door sedan",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          161,
+          1000,
+          875
+        ],
+        "bbox_px": [
+          0.0,
+          70.2,
+          436.0,
+          381.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0871
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          521,
+          544,
+          711,
+          875
+        ],
+        "short_description": "silver multi-spoke tire with black rubber",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          521,
+          544,
+          711,
+          875
+        ],
+        "bbox_px": [
+          227.2,
+          237.2,
+          310.0,
+          381.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6829
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          41,
+          571,
+          211,
+          811
+        ],
+        "short_description": "silver multi-spoke tire with black rubber",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.96,
+        "raw_bbox": [
+          41,
+          571,
+          211,
+          811
+        ],
+        "bbox_px": [
+          17.9,
+          249.0,
+          92.0,
+          353.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8636
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          0,
+          161,
+          1000,
+          875
+        ],
+        "short_description": "red two-door sedan",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          161,
+          1000,
+          875
+        ],
+        "bbox_px": [
+          0.0,
+          70.2,
+          436.0,
+          381.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0871
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          521,
+          544,
+          711,
+          875
+        ],
+        "short_description": "silver multi-spoke tire with black rubber",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          521,
+          544,
+          711,
+          875
+        ],
+        "bbox_px": [
+          227.2,
+          237.2,
+          310.0,
+          381.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6829
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          41,
+          571,
+          211,
+          811
+        ],
+        "short_description": "silver multi-spoke tire with black rubber",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.96,
+        "raw_bbox": [
+          41,
+          571,
+          211,
+          811
+        ],
+        "bbox_px": [
+          17.9,
+          249.0,
+          92.0,
+          353.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8636
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.088,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0571,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.8636
+  },
+  "source_target": {
+    "catalog_id": "IND-TIR",
+    "class_name": "Tire",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        20.9,
+        244.3,
+        95.0,
+        351.1
+      ],
+      [
+        238.6,
+        245.9,
+        325.8,
+        382.5
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.282811+00:00"
+}

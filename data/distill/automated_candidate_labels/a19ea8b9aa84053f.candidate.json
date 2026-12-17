@@ -1,0 +1,263 @@
+{
+  "image_id": "a19ea8b9aa84053f",
+  "image_path": "data/distill/images/a19ea8b9aa84053f.jpg",
+  "width": 640,
+  "height": 466,
+  "split": "train",
+  "category_key": "ELEC-PHN:Mobile phone",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "manual_review_required",
+  "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+  "candidate_confidence": 0.0,
+  "ai_reason": "Photo shows an Amazon Kindle Fire tablet in a folio case (parent explicitly predicted part_name='tablet' mapped to ELEC-PHN, IoU 0.808 vs noisy OI Mobile phone ref). Clarify policy: map tablet to unknown (out-of-catalog) or accept OI Mobile phone label.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 640,
+    "height": 466,
+    "dimension_match": true,
+    "mean_luma": 0.5194,
+    "contrast_std": 0.355,
+    "laplacian_var": 2422.76,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-PHN",
+      "unknown"
+    ],
+    "best_ref_iou": 0.808,
+    "matched_refs": 2,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 0,
+    "zero_conf_count": 0,
+    "catalog_ids": [],
+    "best_ref_iou": 0.0,
+    "matched_refs": 0,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": [
+      "no_valid_objects",
+      "missing_expected_catalog_id:ELEC-PHN",
+      "low_ref_alignment:0.000"
+    ]
+  },
+  "candidate_objects": [],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/a19ea8b9aa84053f.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"a19ea8b9aa84053f\", \"objects\": [{\"part_name\": \"tablet\", \"bbox\": [434, 116, 800, 891], \"short_description\": \"electronic device with screen displaying apps\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"case\", \"bbox\": [87, 74, 477, 971], \"short_description\": \"black leather-like protective cover with vertical stripes\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"tablet\", \"bbox\": [434, 116, 800, 891], \"short_description\": \"electronic device with screen displaying apps\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "tablet",
+        "bbox": [
+          434,
+          116,
+          800,
+          891
+        ],
+        "short_description": "electronic device with screen displaying apps",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          434,
+          116,
+          800,
+          891
+        ],
+        "bbox_px": [
+          277.8,
+          54.1,
+          512.0,
+          415.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.808
+      },
+      {
+        "part_name": "case",
+        "bbox": [
+          87,
+          74,
+          477,
+          971
+        ],
+        "short_description": "black leather-like protective cover with vertical stripes",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          87,
+          74,
+          477,
+          971
+        ],
+        "bbox_px": [
+          55.7,
+          34.5,
+          305.3,
+          452.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.053
+      },
+      {
+        "part_name": "tablet",
+        "bbox": [
+          434,
+          116,
+          800,
+          891
+        ],
+        "short_description": "electronic device with screen displaying apps",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          434,
+          116,
+          800,
+          891
+        ],
+        "bbox_px": [
+          277.8,
+          54.1,
+          512.0,
+          415.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.808
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "tablet",
+        "bbox": [
+          434,
+          116,
+          800,
+          891
+        ],
+        "short_description": "electronic device with screen displaying apps",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          434,
+          116,
+          800,
+          891
+        ],
+        "bbox_px": [
+          277.8,
+          54.1,
+          512.0,
+          415.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.808
+      },
+      {
+        "part_name": "case",
+        "bbox": [
+          87,
+          74,
+          477,
+          971
+        ],
+        "short_description": "black leather-like protective cover with vertical stripes",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          87,
+          74,
+          477,
+          971
+        ],
+        "bbox_px": [
+          55.7,
+          34.5,
+          305.3,
+          452.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.053
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "tablet",
+        "bbox": [
+          434,
+          116,
+          800,
+          891
+        ],
+        "short_description": "electronic device with screen displaying apps",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          434,
+          116,
+          800,
+          891
+        ],
+        "bbox_px": [
+          277.8,
+          54.1,
+          512.0,
+          415.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.808,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "tablet",
+          "parent_bbox_px": [
+            277.8,
+            54.1,
+            512.0,
+            415.2
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.808
+  },
+  "source_target": {
+    "catalog_id": "ELEC-PHN",
+    "class_name": "Mobile phone",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        279.2,
+        37.3,
+        545.7,
+        451.8
+      ],
+      [
+        308.0,
+        72.3,
+        507.8,
+        416.3
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.474423+00:00"
+}

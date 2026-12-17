@@ -1,0 +1,187 @@
+{
+  "image_id": "0022e32008e479cb",
+  "image_path": "data/distill/images/0022e32008e479cb.jpg",
+  "width": 960,
+  "height": 642,
+  "parent_model": "granite3.2-vision:2b",
+  "raw_response_text": "{\n  \"image_id\": \"0022e32008e479cb\",\n  \"objects\": [\n    {\n      \"bbox\": [100, 100, 200, 200],\n      \"candidate_catalog_id\": \"CONT-BOX\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Box (packaging)\",\n      \"short_description\": \"A box, typically used for packaging goods.\"\n    },\n    {\n      \"bbox\": [200, 100, 300, 200],\n      \"candidate_catalog_id\": \"CONT-BTL\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Bottle (container)\",\n      \"short_description\": \"A bottle, often used for storing liquids.\"\n    },\n    {\n      \"bbox\": [300, 100, 400, 200],\n      \"candidate_catalog_id\": \"ELEC-PHN\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Mobile phone (handheld_device)\",\n      \"short_description\": \"A mobile phone, a portable device for communication.\"\n    },\n    {\n      \"bbox\": [400, 100, 500, 200],\n      \"candidate_catalog_id\": \"IND-AUT\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Auto part (mechanical_component)\",\n      \"short_description\": \"An auto part, a component of a vehicle.\"\n    },\n    {\n      \"bbox\": [500, 100, 600, 200],\n      \"candidate_catalog_id\": \"PPE-HLM\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Helmet (safety_gear)\",\n      \"short_description\": \"A helmet, a protective headgear.\"\n    },\n    {\n      \"bbox\": [600, 100, 700, 200],\n      \"candidate_catalog_id\": \"unknown\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Object does not match any listed catalog item\",\n      \"short_description\": \"The object does not match any of the listed categories.\"\n    }\n  ]\n}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.0146,
+  "top_candidate_matches_manifest": true,
+  "predicted_unknown": false,
+  "latency_ms": 112920.09,
+  "objects": [
+    {
+      "bbox": [
+        100,
+        100,
+        200,
+        200
+      ],
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 1.0,
+      "part_name": "Box (packaging)",
+      "short_description": "A box, typically used for packaging goods.",
+      "raw_bbox": [
+        100,
+        100,
+        200,
+        200
+      ],
+      "bbox_px": [
+        96.0,
+        64.2,
+        192.0,
+        128.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        200,
+        100,
+        300,
+        200
+      ],
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 1.0,
+      "part_name": "Bottle (container)",
+      "short_description": "A bottle, often used for storing liquids.",
+      "raw_bbox": [
+        200,
+        100,
+        300,
+        200
+      ],
+      "bbox_px": [
+        192.0,
+        64.2,
+        288.0,
+        128.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        300,
+        100,
+        400,
+        200
+      ],
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 1.0,
+      "part_name": "Mobile phone (handheld_device)",
+      "short_description": "A mobile phone, a portable device for communication.",
+      "raw_bbox": [
+        300,
+        100,
+        400,
+        200
+      ],
+      "bbox_px": [
+        288.0,
+        64.2,
+        384.0,
+        128.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        400,
+        100,
+        500,
+        200
+      ],
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 1.0,
+      "part_name": "Auto part (mechanical_component)",
+      "short_description": "An auto part, a component of a vehicle.",
+      "raw_bbox": [
+        400,
+        100,
+        500,
+        200
+      ],
+      "bbox_px": [
+        384.0,
+        64.2,
+        480.0,
+        128.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        500,
+        100,
+        600,
+        200
+      ],
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 1.0,
+      "part_name": "Helmet (safety_gear)",
+      "short_description": "A helmet, a protective headgear.",
+      "raw_bbox": [
+        500,
+        100,
+        600,
+        200
+      ],
+      "bbox_px": [
+        480.0,
+        64.2,
+        576.0,
+        128.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        600,
+        100,
+        700,
+        200
+      ],
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0,
+      "part_name": "Object does not match any listed catalog item",
+      "short_description": "The object does not match any of the listed categories.",
+      "raw_bbox": [
+        600,
+        100,
+        700,
+        200
+      ],
+      "bbox_px": [
+        576.0,
+        64.2,
+        672.0,
+        128.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    }
+  ],
+  "compact": {
+    "idx": 1,
+    "image_id": "0022e32008e479cb",
+    "expected_catalog_id": "IND-AUT",
+    "expected_class": "Auto part",
+    "top_predicted_catalog_id": "CONT-BOX",
+    "num_objects": 6,
+    "json_valid": true,
+    "bbox_sane": true,
+    "best_ref_iou": 0.0146,
+    "latency_ms": 112920.09,
+    "ollama_rss_mb": 2974.0,
+    "error": null
+  }
+}

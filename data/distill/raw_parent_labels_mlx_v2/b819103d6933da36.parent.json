@@ -1,0 +1,211 @@
+{
+  "image_id": "b819103d6933da36",
+  "image_path": "data/distill/images/b819103d6933da36.jpg",
+  "split": "train",
+  "width": 480,
+  "height": 640,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Clock",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      223.8,
+      66.4,
+      334.2,
+      189.4
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"b819103d6933da36\", \"objects\": [{\"part_name\": \"grandfather clock\", \"bbox\": [416, 40, 741, 989], \"short_description\": \"red wooden clock with gold trim and floral design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"wooden floor\", \"bbox\": [0, 932, 1000, 1000], \"short_description\": \"dark wooden floor with visible grain\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"wall\", \"bbox\": [0, 26, 998, 946], \"short_description\": \"white textured wall with subtle pattern\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.1433,
+  "raw_best_ref_iou": 0.1433,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": true,
+  "template_copying_suspected": false,
+  "inference_ms": 11151.51,
+  "generation_meta": {
+    "prompt_tokens": 724,
+    "generation_tokens": 206,
+    "total_tokens": 930,
+    "prompt_tps": 204.19,
+    "generation_tps": 27.31,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "grandfather clock",
+      "bbox": [
+        416,
+        40,
+        741,
+        989
+      ],
+      "short_description": "red wooden clock with gold trim and floral design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        416,
+        40,
+        741,
+        989
+      ],
+      "bbox_px": [
+        199.7,
+        25.6,
+        355.7,
+        633.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1433
+    },
+    {
+      "part_name": "wooden floor",
+      "bbox": [
+        0,
+        932,
+        1000,
+        1000
+      ],
+      "short_description": "dark wooden floor with visible grain",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        932,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        596.5,
+        480.0,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "wall",
+      "bbox": [
+        0,
+        26,
+        998,
+        946
+      ],
+      "short_description": "white textured wall with subtle pattern",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        0,
+        26,
+        998,
+        946
+      ],
+      "bbox_px": [
+        0.0,
+        16.6,
+        479.0,
+        605.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0481
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "grandfather clock",
+      "bbox": [
+        416,
+        40,
+        741,
+        989
+      ],
+      "short_description": "red wooden clock with gold trim and floral design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        416,
+        40,
+        741,
+        989
+      ],
+      "bbox_px": [
+        199.7,
+        25.6,
+        355.7,
+        633.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1433
+    },
+    {
+      "part_name": "wooden floor",
+      "bbox": [
+        0,
+        932,
+        1000,
+        1000
+      ],
+      "short_description": "dark wooden floor with visible grain",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        932,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        596.5,
+        480.0,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "wall",
+      "bbox": [
+        0,
+        26,
+        998,
+        946
+      ],
+      "short_description": "white textured wall with subtle pattern",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        0,
+        26,
+        998,
+        946
+      ],
+      "bbox_px": [
+        0.0,
+        16.6,
+        479.0,
+        605.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0481
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

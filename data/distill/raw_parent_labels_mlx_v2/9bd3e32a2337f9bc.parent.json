@@ -1,0 +1,243 @@
+{
+  "image_id": "9bd3e32a2337f9bc",
+  "image_path": "data/distill/images/9bd3e32a2337f9bc.jpg",
+  "split": "train",
+  "width": 612,
+  "height": 612,
+  "expected_catalog_id": "CONT-BTL",
+  "expected_class": "Bottle",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      157.3,
+      20.2,
+      453.7,
+      588.7
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"9bd3e32a2337f9bc\", \"objects\": [{\"part_name\": \"Bottle (container)\", \"bbox\": [261, 41, 756, 966], \"short_description\": \"clear glass bottle with embossed text\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"unknown\", \"bbox\": [261, 41, 756, 966], \"short_description\": \"transparent glass bottle on wooden surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"unknown\", \"bbox\": [261, 41, 756, 966], \"short_description\": \"transparent glass bottle on wooden surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9505,
+  "raw_best_ref_iou": 0.9505,
+  "top_predicted_catalog_id": "CONT-BTL",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 13989.78,
+  "generation_meta": {
+    "prompt_tokens": 785,
+    "generation_tokens": 205,
+    "total_tokens": 990,
+    "prompt_tps": 164.01,
+    "generation_tps": 22.47,
+    "mlx_result_peak_memory_gb": 2.414,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Bottle (container)",
+      "bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "short_description": "clear glass bottle with embossed text",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98,
+      "raw_bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "bbox_px": [
+        159.7,
+        25.1,
+        462.7,
+        591.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9505
+    },
+    {
+      "part_name": "unknown",
+      "bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "short_description": "transparent glass bottle on wooden surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "bbox_px": [
+        159.7,
+        25.1,
+        462.7,
+        591.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9505
+    },
+    {
+      "part_name": "unknown",
+      "bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "short_description": "transparent glass bottle on wooden surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "bbox_px": [
+        159.7,
+        25.1,
+        462.7,
+        591.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9505
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Bottle (container)",
+      "bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "short_description": "clear glass bottle with embossed text",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98,
+      "raw_bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "bbox_px": [
+        159.7,
+        25.1,
+        462.7,
+        591.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9505
+    },
+    {
+      "part_name": "unknown",
+      "bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "short_description": "transparent glass bottle on wooden surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "bbox_px": [
+        159.7,
+        25.1,
+        462.7,
+        591.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9505
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "unknown",
+      "bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "short_description": "transparent glass bottle on wooden surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        261,
+        41,
+        756,
+        966
+      ],
+      "bbox_px": [
+        159.7,
+        25.1,
+        462.7,
+        591.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9505,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "unknown",
+        "parent_bbox_px": [
+          159.7,
+          25.1,
+          462.7,
+          591.2
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Bottle (container)",
+      "kept_catalog_id": "CONT-BTL",
+      "other_part_name": "unknown",
+      "other_catalog_id": "unknown",
+      "iou": 1.0,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Bottle (container)",
+      "kept_catalog_id": "CONT-BTL",
+      "other_part_name": "unknown",
+      "other_catalog_id": "unknown",
+      "iou": 1.0,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

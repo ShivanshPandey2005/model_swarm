@@ -1,0 +1,221 @@
+{
+  "image_id": "423cba4a904f4ccc",
+  "image_path": "data/distill/images/423cba4a904f4ccc.jpg",
+  "split": "test",
+  "width": 800,
+  "height": 533,
+  "expected_catalog_id": "IND-TIR",
+  "expected_class": "Tire",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      207.8,
+      389.8,
+      400.9,
+      531.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"423cba4a904f4ccc\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [0, 71, 888, 1000], \"short_description\": \"silver sports car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"motorcycle\", \"bbox\": [712, 46, 972, 367], \"short_description\": \"red motorcycle\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.97}, {\"part_name\": \"wheel\", \"bbox\": [274, 731, 506, 1000], \"short_description\": \"silver car wheel\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.909,
+  "raw_best_ref_iou": 0.909,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 12163.4,
+  "generation_meta": {
+    "prompt_tokens": 847,
+    "generation_tokens": 195,
+    "total_tokens": 1042,
+    "prompt_tps": 176.63,
+    "generation_tps": 26.73,
+    "mlx_result_peak_memory_gb": 2.4735,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        0,
+        71,
+        888,
+        1000
+      ],
+      "short_description": "silver sports car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        71,
+        888,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        37.8,
+        710.4,
+        533.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0775
+    },
+    {
+      "part_name": "motorcycle",
+      "bbox": [
+        712,
+        46,
+        972,
+        367
+      ],
+      "short_description": "red motorcycle",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.97,
+      "raw_bbox": [
+        712,
+        46,
+        972,
+        367
+      ],
+      "bbox_px": [
+        569.6,
+        24.5,
+        777.6,
+        195.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        274,
+        731,
+        506,
+        1000
+      ],
+      "short_description": "silver car wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        274,
+        731,
+        506,
+        1000
+      ],
+      "bbox_px": [
+        219.2,
+        389.6,
+        404.8,
+        533.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.909
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        0,
+        71,
+        888,
+        1000
+      ],
+      "short_description": "silver sports car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        71,
+        888,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        37.8,
+        710.4,
+        533.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0775
+    },
+    {
+      "part_name": "motorcycle",
+      "bbox": [
+        712,
+        46,
+        972,
+        367
+      ],
+      "short_description": "red motorcycle",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.97,
+      "raw_bbox": [
+        712,
+        46,
+        972,
+        367
+      ],
+      "bbox_px": [
+        569.6,
+        24.5,
+        777.6,
+        195.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        274,
+        731,
+        506,
+        1000
+      ],
+      "short_description": "silver car wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        274,
+        731,
+        506,
+        1000
+      ],
+      "bbox_px": [
+        219.2,
+        389.6,
+        404.8,
+        533.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.909
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.0757,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

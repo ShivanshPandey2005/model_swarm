@@ -1,0 +1,211 @@
+{
+  "image_id": "e918ca45aa73171c",
+  "image_path": "data/distill/images/e918ca45aa73171c.jpg",
+  "split": "val",
+  "width": 640,
+  "height": 482,
+  "expected_catalog_id": "ELEC-KEY",
+  "expected_class": "Computer keyboard",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      0.0,
+      44.5,
+      640.0,
+      386.7
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [0, 110, 1000, 789], \"short_description\": \"white computer keyboard with visible keys and layout\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"desk\", \"bbox\": [0, 789, 1000, 1000], \"short_description\": \"dark wooden desk with decorative gold trim\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"paper\", \"bbox\": [675, 0, 1000, 100], \"short_description\": \"white paper with text and logo\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9565,
+  "raw_best_ref_iou": 0.9565,
+  "top_predicted_catalog_id": "ELEC-KEY",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 16973.62,
+  "generation_meta": {
+    "prompt_tokens": 723,
+    "generation_tokens": 196,
+    "total_tokens": 919,
+    "prompt_tps": 159.02,
+    "generation_tps": 15.91,
+    "mlx_result_peak_memory_gb": 2.3455,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox": [
+        0,
+        110,
+        1000,
+        789
+      ],
+      "short_description": "white computer keyboard with visible keys and layout",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        110,
+        1000,
+        789
+      ],
+      "bbox_px": [
+        0.0,
+        53.0,
+        640.0,
+        380.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9565
+    },
+    {
+      "part_name": "desk",
+      "bbox": [
+        0,
+        789,
+        1000,
+        1000
+      ],
+      "short_description": "dark wooden desk with decorative gold trim",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        789,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        380.3,
+        640.0,
+        482.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0146
+    },
+    {
+      "part_name": "paper",
+      "bbox": [
+        675,
+        0,
+        1000,
+        100
+      ],
+      "short_description": "white paper with text and logo",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        675,
+        0,
+        1000,
+        100
+      ],
+      "bbox_px": [
+        432.0,
+        0.0,
+        640.0,
+        48.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0034
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox": [
+        0,
+        110,
+        1000,
+        789
+      ],
+      "short_description": "white computer keyboard with visible keys and layout",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        110,
+        1000,
+        789
+      ],
+      "bbox_px": [
+        0.0,
+        53.0,
+        640.0,
+        380.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9565
+    },
+    {
+      "part_name": "desk",
+      "bbox": [
+        0,
+        789,
+        1000,
+        1000
+      ],
+      "short_description": "dark wooden desk with decorative gold trim",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        789,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        380.3,
+        640.0,
+        482.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0146
+    },
+    {
+      "part_name": "paper",
+      "bbox": [
+        675,
+        0,
+        1000,
+        100
+      ],
+      "short_description": "white paper with text and logo",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        675,
+        0,
+        1000,
+        100
+      ],
+      "bbox_px": [
+        432.0,
+        0.0,
+        640.0,
+        48.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0034
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

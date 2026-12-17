@@ -1,0 +1,211 @@
+{
+  "image_id": "e181b78f7deee9e6",
+  "image_path": "data/distill/images/e181b78f7deee9e6.jpg",
+  "split": "train",
+  "width": 480,
+  "height": 640,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Clock",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      187.3,
+      0.0,
+      329.5,
+      132.6
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"e181b78f7deee9e6\", \"objects\": [{\"part_name\": \"audio terminal unit\", \"bbox\": [234, 484, 641, 961], \"short_description\": \"black electronic device with speaker and keypad\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"blue box\", \"bbox\": [666, 174, 781, 364], \"short_description\": \"blue rectangular electronic device\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"circular gauge\", \"bbox\": [374, 0, 681, 214], \"short_description\": \"metallic circular gauge with scale\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9013,
+  "raw_best_ref_iou": 0.9013,
+  "top_predicted_catalog_id": "ELEC-PHN",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11325.14,
+  "generation_meta": {
+    "prompt_tokens": 723,
+    "generation_tokens": 213,
+    "total_tokens": 936,
+    "prompt_tps": 201.35,
+    "generation_tps": 27.87,
+    "mlx_result_peak_memory_gb": 2.3455,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "audio terminal unit",
+      "bbox": [
+        234,
+        484,
+        641,
+        961
+      ],
+      "short_description": "black electronic device with speaker and keypad",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        234,
+        484,
+        641,
+        961
+      ],
+      "bbox_px": [
+        112.3,
+        309.8,
+        307.7,
+        615.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "blue box",
+      "bbox": [
+        666,
+        174,
+        781,
+        364
+      ],
+      "short_description": "blue rectangular electronic device",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        666,
+        174,
+        781,
+        364
+      ],
+      "bbox_px": [
+        319.7,
+        111.4,
+        374.9,
+        233.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0082
+    },
+    {
+      "part_name": "circular gauge",
+      "bbox": [
+        374,
+        0,
+        681,
+        214
+      ],
+      "short_description": "metallic circular gauge with scale",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        374,
+        0,
+        681,
+        214
+      ],
+      "bbox_px": [
+        179.5,
+        0.0,
+        326.9,
+        137.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9013
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "audio terminal unit",
+      "bbox": [
+        234,
+        484,
+        641,
+        961
+      ],
+      "short_description": "black electronic device with speaker and keypad",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        234,
+        484,
+        641,
+        961
+      ],
+      "bbox_px": [
+        112.3,
+        309.8,
+        307.7,
+        615.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "blue box",
+      "bbox": [
+        666,
+        174,
+        781,
+        364
+      ],
+      "short_description": "blue rectangular electronic device",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        666,
+        174,
+        781,
+        364
+      ],
+      "bbox_px": [
+        319.7,
+        111.4,
+        374.9,
+        233.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0082
+    },
+    {
+      "part_name": "circular gauge",
+      "bbox": [
+        374,
+        0,
+        681,
+        214
+      ],
+      "short_description": "metallic circular gauge with scale",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        374,
+        0,
+        681,
+        214
+      ],
+      "bbox_px": [
+        179.5,
+        0.0,
+        326.9,
+        137.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9013
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

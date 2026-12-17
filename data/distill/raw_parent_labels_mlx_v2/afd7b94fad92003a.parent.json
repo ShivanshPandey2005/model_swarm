@@ -1,0 +1,236 @@
+{
+  "image_id": "afd7b94fad92003a",
+  "image_path": "data/distill/images/afd7b94fad92003a.jpg",
+  "split": "test",
+  "width": 960,
+  "height": 636,
+  "expected_catalog_id": "PPE-HLM",
+  "expected_class": "Helmet",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      314.3,
+      29.7,
+      698.5,
+      483.9
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"afd7b94fad92003a\", \"objects\": [{\"part_name\": \"helmet (safety_gear)\", \"bbox\": [299, 291, 666, 771], \"short_description\": \"white astronaut helmet with reflective visor\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.95}, {\"part_name\": \"astronaut suit\", \"bbox\": [0, 31, 1000, 999], \"short_description\": \"white spacesuit with American flag and patch\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.95}, {\"part_name\": \"astronaut glove\", \"bbox\": [799, 559, 1000, 999], \"short_description\": \"white astronaut glove with blue patch\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.2952,
+  "raw_best_ref_iou": 0.5252,
+  "top_predicted_catalog_id": "PPE-HLM",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 15133.74,
+  "generation_meta": {
+    "prompt_tokens": 1022,
+    "generation_tokens": 221,
+    "total_tokens": 1243,
+    "prompt_tps": 168.12,
+    "generation_tps": 24.63,
+    "mlx_result_peak_memory_gb": 2.5319,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "helmet (safety_gear)",
+      "bbox": [
+        299,
+        291,
+        666,
+        771
+      ],
+      "short_description": "white astronaut helmet with reflective visor",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        299,
+        291,
+        666,
+        771
+      ],
+      "bbox_px": [
+        287.0,
+        185.1,
+        639.4,
+        490.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5252
+    },
+    {
+      "part_name": "astronaut suit",
+      "bbox": [
+        0,
+        31,
+        1000,
+        999
+      ],
+      "short_description": "white spacesuit with American flag and patch",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        31,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        0.0,
+        19.7,
+        960.0,
+        635.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2952
+    },
+    {
+      "part_name": "astronaut glove",
+      "bbox": [
+        799,
+        559,
+        1000,
+        999
+      ],
+      "short_description": "white astronaut glove with blue patch",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        799,
+        559,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        767.0,
+        355.5,
+        960.0,
+        635.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "astronaut suit",
+      "bbox": [
+        0,
+        31,
+        1000,
+        999
+      ],
+      "short_description": "white spacesuit with American flag and patch",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        31,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        0.0,
+        19.7,
+        960.0,
+        635.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2952
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "helmet (safety_gear)",
+      "bbox": [
+        299,
+        291,
+        666,
+        771
+      ],
+      "short_description": "white astronaut helmet with reflective visor",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        299,
+        291,
+        666,
+        771
+      ],
+      "bbox_px": [
+        287.0,
+        185.1,
+        639.4,
+        490.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5252,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "astronaut suit",
+        "parent_bbox_px": [
+          0.0,
+          19.7,
+          960.0,
+          635.4
+        ],
+        "iou": 0.182,
+        "containment": 1.0
+      }
+    },
+    {
+      "part_name": "astronaut glove",
+      "bbox": [
+        799,
+        559,
+        1000,
+        999
+      ],
+      "short_description": "white astronaut glove with blue patch",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        799,
+        559,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        767.0,
+        355.5,
+        960.0,
+        635.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "astronaut suit",
+        "parent_bbox_px": [
+          0.0,
+          19.7,
+          960.0,
+          635.4
+        ],
+        "iou": 0.0914,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

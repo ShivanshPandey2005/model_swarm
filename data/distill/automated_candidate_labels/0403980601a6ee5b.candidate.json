@@ -1,0 +1,272 @@
+{
+  "image_id": "0403980601a6ee5b",
+  "image_path": "data/distill/images/0403980601a6ee5b.jpg",
+  "width": 720,
+  "height": 540,
+  "split": "train",
+  "category_key": "IND-TIR:Tire",
+  "risk_tier": "high_risk",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.98,
+  "ai_reason": "Black Hummer SUV; parent boxed SUV+sign (IND-AUT), missed rear tire. Set IND-TIR at ref [177.5,287.5,302.5,417.4].",
+  "image_evidence": {
+    "decoded": true,
+    "width": 720,
+    "height": 540,
+    "dimension_match": true,
+    "mean_luma": 0.6064,
+    "contrast_std": 0.3025,
+    "laplacian_var": 1031.33,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-AUT",
+      "IND-AUT",
+      "unknown"
+    ],
+    "best_ref_iou": 0.0879,
+    "matched_refs": 0,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "missing_expected_catalog_id:IND-TIR",
+      "low_ref_alignment:0.088"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-TIR",
+      "unknown"
+    ],
+    "best_ref_iou": 1.0,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Tire",
+      "bbox_px": [
+        177.5,
+        287.5,
+        302.5,
+        417.4
+      ],
+      "short_description": "SUV rear black rubber tire",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "drain",
+      "bbox_px": [
+        455.0,
+        456.8,
+        581.0,
+        486.5
+      ],
+      "short_description": "street drain",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/0403980601a6ee5b.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"0403980601a6ee5b\", \"objects\": [{\"part_name\": \"Hummer SUV\", \"bbox\": [62, 207, 888, 767], \"short_description\": \"black SUV with 'Ellie Mills' branding\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"sign\", \"bbox\": [398, 148, 578, 229], \"short_description\": \"sign with 'Ellie Mills' and phone number\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.96}, {\"part_name\": \"drain\", \"bbox\": [632, 846, 807, 901], \"short_description\": \"metallic drainage grate\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "Hummer SUV",
+        "bbox": [
+          62,
+          207,
+          888,
+          767
+        ],
+        "short_description": "black SUV with 'Ellie Mills' branding",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          62,
+          207,
+          888,
+          767
+        ],
+        "bbox_px": [
+          44.6,
+          111.8,
+          639.4,
+          414.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0879
+      },
+      {
+        "part_name": "sign",
+        "bbox": [
+          398,
+          148,
+          578,
+          229
+        ],
+        "short_description": "sign with 'Ellie Mills' and phone number",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.96,
+        "raw_bbox": [
+          398,
+          148,
+          578,
+          229
+        ],
+        "bbox_px": [
+          286.6,
+          79.9,
+          416.2,
+          123.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "drain",
+        "bbox": [
+          632,
+          846,
+          807,
+          901
+        ],
+        "short_description": "metallic drainage grate",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          632,
+          846,
+          807,
+          901
+        ],
+        "bbox_px": [
+          455.0,
+          456.8,
+          581.0,
+          486.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Hummer SUV",
+        "bbox": [
+          62,
+          207,
+          888,
+          767
+        ],
+        "short_description": "black SUV with 'Ellie Mills' branding",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          62,
+          207,
+          888,
+          767
+        ],
+        "bbox_px": [
+          44.6,
+          111.8,
+          639.4,
+          414.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0879
+      },
+      {
+        "part_name": "sign",
+        "bbox": [
+          398,
+          148,
+          578,
+          229
+        ],
+        "short_description": "sign with 'Ellie Mills' and phone number",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.96,
+        "raw_bbox": [
+          398,
+          148,
+          578,
+          229
+        ],
+        "bbox_px": [
+          286.6,
+          79.9,
+          416.2,
+          123.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "drain",
+        "bbox": [
+          632,
+          846,
+          807,
+          901
+        ],
+        "short_description": "metallic drainage grate",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          632,
+          846,
+          807,
+          901
+        ],
+        "bbox_px": [
+          455.0,
+          456.8,
+          581.0,
+          486.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [],
+    "best_ref_iou": 0.0879
+  },
+  "source_target": {
+    "catalog_id": "IND-TIR",
+    "class_name": "Tire",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        177.5,
+        287.5,
+        302.5,
+        417.4
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.260398+00:00"
+}

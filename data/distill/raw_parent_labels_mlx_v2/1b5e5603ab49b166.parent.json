@@ -1,0 +1,221 @@
+{
+  "image_id": "1b5e5603ab49b166",
+  "image_path": "data/distill/images/1b5e5603ab49b166.jpg",
+  "split": "train",
+  "width": 400,
+  "height": 300,
+  "expected_catalog_id": "IND-WHL",
+  "expected_class": "Wheel",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      193.9,
+      150.2,
+      248.5,
+      224.4
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"1b5e5603ab49b166\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [127, 277, 911, 719], \"short_description\": \"silver coupe car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [477, 491, 641, 719], \"short_description\": \"silver alloy wheel\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"platform\", \"bbox\": [0, 571, 1000, 999], \"short_description\": \"metallic display platform\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.7207,
+  "raw_best_ref_iou": 0.7207,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": false,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 9240.07,
+  "generation_meta": {
+    "prompt_tokens": 533,
+    "generation_tokens": 198,
+    "total_tokens": 731,
+    "prompt_tps": 237.22,
+    "generation_tps": 28.48,
+    "mlx_result_peak_memory_gb": 2.2137,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        127,
+        277,
+        911,
+        719
+      ],
+      "short_description": "silver coupe car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        127,
+        277,
+        911,
+        719
+      ],
+      "bbox_px": [
+        50.8,
+        83.1,
+        364.4,
+        215.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.085
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        477,
+        491,
+        641,
+        719
+      ],
+      "short_description": "silver alloy wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        477,
+        491,
+        641,
+        719
+      ],
+      "bbox_px": [
+        190.8,
+        147.3,
+        256.4,
+        215.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7207
+    },
+    {
+      "part_name": "platform",
+      "bbox": [
+        0,
+        571,
+        1000,
+        999
+      ],
+      "short_description": "metallic display platform",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        0,
+        571,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        0.0,
+        171.3,
+        400.0,
+        299.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0552
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        127,
+        277,
+        911,
+        719
+      ],
+      "short_description": "silver coupe car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        127,
+        277,
+        911,
+        719
+      ],
+      "bbox_px": [
+        50.8,
+        83.1,
+        364.4,
+        215.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.085
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        477,
+        491,
+        641,
+        719
+      ],
+      "short_description": "silver alloy wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        477,
+        491,
+        641,
+        719
+      ],
+      "bbox_px": [
+        190.8,
+        147.3,
+        256.4,
+        215.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7207
+    },
+    {
+      "part_name": "platform",
+      "bbox": [
+        0,
+        571,
+        1000,
+        999
+      ],
+      "short_description": "metallic display platform",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        0,
+        571,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        0.0,
+        171.3,
+        400.0,
+        299.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0552
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.1079,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

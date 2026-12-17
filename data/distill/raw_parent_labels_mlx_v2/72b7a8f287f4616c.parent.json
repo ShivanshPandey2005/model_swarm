@@ -1,0 +1,230 @@
+{
+  "image_id": "72b7a8f287f4616c",
+  "image_path": "data/distill/images/72b7a8f287f4616c.jpg",
+  "split": "train",
+  "width": 800,
+  "height": 600,
+  "expected_catalog_id": "IND-WHL",
+  "expected_class": "Wheel",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      551.4,
+      311.3,
+      667.9,
+      423.6
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"72b7a8f287f4616c\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [64, 298, 932, 691], \"short_description\": \"silver coupe car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [144, 525, 300, 691], \"short_description\": \"silver multi-spoke wheel\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"wheel\", \"bbox\": [688, 525, 842, 691], \"short_description\": \"silver multi-spoke wheel\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.8439,
+  "raw_best_ref_iou": 0.8439,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": false,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 12549.06,
+  "generation_meta": {
+    "prompt_tokens": 901,
+    "generation_tokens": 204,
+    "total_tokens": 1105,
+    "prompt_tps": 178.09,
+    "generation_tps": 27.5,
+    "mlx_result_peak_memory_gb": 2.4938,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        64,
+        298,
+        932,
+        691
+      ],
+      "short_description": "silver coupe car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        64,
+        298,
+        932,
+        691
+      ],
+      "bbox_px": [
+        51.2,
+        178.8,
+        745.6,
+        414.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.073
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        144,
+        525,
+        300,
+        691
+      ],
+      "short_description": "silver multi-spoke wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        144,
+        525,
+        300,
+        691
+      ],
+      "bbox_px": [
+        115.2,
+        315.0,
+        240.0,
+        414.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        688,
+        525,
+        842,
+        691
+      ],
+      "short_description": "silver multi-spoke wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        688,
+        525,
+        842,
+        691
+      ],
+      "bbox_px": [
+        550.4,
+        315.0,
+        673.6,
+        414.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8439
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        64,
+        298,
+        932,
+        691
+      ],
+      "short_description": "silver coupe car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        64,
+        298,
+        932,
+        691
+      ],
+      "bbox_px": [
+        51.2,
+        178.8,
+        745.6,
+        414.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.073
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        144,
+        525,
+        300,
+        691
+      ],
+      "short_description": "silver multi-spoke wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        144,
+        525,
+        300,
+        691
+      ],
+      "bbox_px": [
+        115.2,
+        315.0,
+        240.0,
+        414.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        688,
+        525,
+        842,
+        691
+      ],
+      "short_description": "silver multi-spoke wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        688,
+        525,
+        842,
+        691
+      ],
+      "bbox_px": [
+        550.4,
+        315.0,
+        673.6,
+        414.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8439
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.0759,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.0749,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

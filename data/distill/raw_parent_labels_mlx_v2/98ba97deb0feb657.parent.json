@@ -1,0 +1,221 @@
+{
+  "image_id": "98ba97deb0feb657",
+  "image_path": "data/distill/images/98ba97deb0feb657.jpg",
+  "split": "train",
+  "width": 960,
+  "height": 720,
+  "expected_catalog_id": "CONT-BOX",
+  "expected_class": "Box",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      16.5,
+      177.0,
+      935.3,
+      719.6
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"98ba97deb0feb657\", \"objects\": [{\"part_name\": \"mattress\", \"bbox\": [20, 247, 977, 841], \"short_description\": \"white mattress on wooden base\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"radiator\", \"bbox\": [0, 87, 688, 377], \"short_description\": \"metallic radiator with vertical fins\", \"candidate_catalog_id\": \"IND-TIR\", \"confidence\": 0.97}, {\"part_name\": \"faucet\", \"bbox\": [407, 164, 511, 277], \"short_description\": \"metallic faucet with curved spout\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.7842,
+  "raw_best_ref_iou": 0.7842,
+  "top_predicted_catalog_id": "CONT-BOX",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 16380.99,
+  "generation_meta": {
+    "prompt_tokens": 1081,
+    "generation_tokens": 207,
+    "total_tokens": 1288,
+    "prompt_tps": 153.88,
+    "generation_tps": 22.43,
+    "mlx_result_peak_memory_gb": 2.5502,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "mattress",
+      "bbox": [
+        20,
+        247,
+        977,
+        841
+      ],
+      "short_description": "white mattress on wooden base",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        20,
+        247,
+        977,
+        841
+      ],
+      "bbox_px": [
+        19.2,
+        177.8,
+        937.9,
+        605.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7842
+    },
+    {
+      "part_name": "radiator",
+      "bbox": [
+        0,
+        87,
+        688,
+        377
+      ],
+      "short_description": "metallic radiator with vertical fins",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        87,
+        688,
+        377
+      ],
+      "bbox_px": [
+        0.0,
+        62.6,
+        660.5,
+        271.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1056
+    },
+    {
+      "part_name": "faucet",
+      "bbox": [
+        407,
+        164,
+        511,
+        277
+      ],
+      "short_description": "metallic faucet with curved spout",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.96,
+      "raw_bbox": [
+        407,
+        164,
+        511,
+        277
+      ],
+      "bbox_px": [
+        390.7,
+        118.1,
+        490.6,
+        199.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0044
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "mattress",
+      "bbox": [
+        20,
+        247,
+        977,
+        841
+      ],
+      "short_description": "white mattress on wooden base",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        20,
+        247,
+        977,
+        841
+      ],
+      "bbox_px": [
+        19.2,
+        177.8,
+        937.9,
+        605.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7842
+    },
+    {
+      "part_name": "radiator",
+      "bbox": [
+        0,
+        87,
+        688,
+        377
+      ],
+      "short_description": "metallic radiator with vertical fins",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        87,
+        688,
+        377
+      ],
+      "bbox_px": [
+        0.0,
+        62.6,
+        660.5,
+        271.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1056
+    },
+    {
+      "part_name": "faucet",
+      "bbox": [
+        407,
+        164,
+        511,
+        277
+      ],
+      "short_description": "metallic faucet with curved spout",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.96,
+      "raw_bbox": [
+        407,
+        164,
+        511,
+        277
+      ],
+      "bbox_px": [
+        390.7,
+        118.1,
+        490.6,
+        199.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0044
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "radiator",
+      "kept_catalog_id": "IND-TIR",
+      "other_part_name": "faucet",
+      "other_catalog_id": "EQP-LMP",
+      "iou": 0.0589,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

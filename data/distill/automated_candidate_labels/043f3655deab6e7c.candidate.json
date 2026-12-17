@@ -1,0 +1,302 @@
+{
+  "image_id": "043f3655deab6e7c",
+  "image_path": "data/distill/images/043f3655deab6e7c.jpg",
+  "width": 960,
+  "height": 638,
+  "split": "train",
+  "category_key": "ELEC-PHN:Mobile phone",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.8914,
+  "ai_reason": "Hand holding iPhone accurately boxed (ELEC-PHN, conf 0.98, IoU 0.9693 vs OI [296.4, 41.1, 661.0, 600.4]) + Hand (unknown); inner Screen subpart suppressed cleanly.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 960,
+    "height": 638,
+    "dimension_match": true,
+    "mean_luma": 0.2216,
+    "contrast_std": 0.2693,
+    "laplacian_var": 20.02,
+    "image_quality_flags": [
+      "blurry_or_low_detail"
+    ]
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-PHN",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9693,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-PHN",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9693,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox_px": [
+        294.7,
+        45.9,
+        663.4,
+        594.0
+      ],
+      "short_description": "black and gold mobile phone with screen displaying game",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "Hand",
+      "bbox_px": [
+        18.2,
+        130.2,
+        695.0,
+        637.4
+      ],
+      "short_description": "human hand holding mobile phone",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/043f3655deab6e7c.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"043f3655deab6e7c\", \"objects\": [{\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [307, 72, 691, 931], \"short_description\": \"black and gold mobile phone with screen displaying game\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Hand\", \"bbox\": [19, 204, 724, 999], \"short_description\": \"human hand holding mobile phone\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"Screen\", \"bbox\": [324, 189, 631, 781], \"short_description\": \"white screen with game characters and text\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          307,
+          72,
+          691,
+          931
+        ],
+        "short_description": "black and gold mobile phone with screen displaying game",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          307,
+          72,
+          691,
+          931
+        ],
+        "bbox_px": [
+          294.7,
+          45.9,
+          663.4,
+          594.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9693
+      },
+      {
+        "part_name": "Hand",
+        "bbox": [
+          19,
+          204,
+          724,
+          999
+        ],
+        "short_description": "human hand holding mobile phone",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          19,
+          204,
+          724,
+          999
+        ],
+        "bbox_px": [
+          18.2,
+          130.2,
+          695.0,
+          637.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.4562
+      },
+      {
+        "part_name": "Screen",
+        "bbox": [
+          324,
+          189,
+          631,
+          781
+        ],
+        "short_description": "white screen with game characters and text",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.97,
+        "raw_bbox": [
+          324,
+          189,
+          631,
+          781
+        ],
+        "bbox_px": [
+          311.0,
+          120.6,
+          605.8,
+          498.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.546
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Mobile phone (handheld_device)",
+        "bbox": [
+          307,
+          72,
+          691,
+          931
+        ],
+        "short_description": "black and gold mobile phone with screen displaying game",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.98,
+        "raw_bbox": [
+          307,
+          72,
+          691,
+          931
+        ],
+        "bbox_px": [
+          294.7,
+          45.9,
+          663.4,
+          594.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9693
+      },
+      {
+        "part_name": "Hand",
+        "bbox": [
+          19,
+          204,
+          724,
+          999
+        ],
+        "short_description": "human hand holding mobile phone",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          19,
+          204,
+          724,
+          999
+        ],
+        "bbox_px": [
+          18.2,
+          130.2,
+          695.0,
+          637.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.4562
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "Screen",
+        "bbox": [
+          324,
+          189,
+          631,
+          781
+        ],
+        "short_description": "white screen with game characters and text",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.97,
+        "raw_bbox": [
+          324,
+          189,
+          631,
+          781
+        ],
+        "bbox_px": [
+          311.0,
+          120.6,
+          605.8,
+          498.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.546,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "Mobile phone (handheld_device)",
+          "parent_bbox_px": [
+            294.7,
+            45.9,
+            663.4,
+            594.0
+          ],
+          "iou": 0.551,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Hand",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "Mobile phone (handheld_device)",
+        "other_catalog_id": "ELEC-PHN",
+        "iou": 0.4568,
+        "containment_in_kept": 0.8462
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Hand",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "Screen",
+        "other_catalog_id": "ELEC-PHN",
+        "iou": 0.3135,
+        "containment_in_kept": 0.9746
+      }
+    ],
+    "best_ref_iou": 0.9693
+  },
+  "source_target": {
+    "catalog_id": "ELEC-PHN",
+    "class_name": "Mobile phone",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        296.4,
+        41.1,
+        661.0,
+        600.4
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.467488+00:00"
+}

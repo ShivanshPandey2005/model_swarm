@@ -1,0 +1,294 @@
+{
+  "image_id": "0022e32008e479cb",
+  "image_path": "data/distill/images/0022e32008e479cb.jpg",
+  "width": 960,
+  "height": 642,
+  "split": "train",
+  "category_key": "IND-AUT:Auto part",
+  "risk_tier": "high_risk",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.9673,
+  "ai_reason": "Photo shows car windshield/wiper/cowl slats; parent boxed wiper (IND-AUT, 0.98, IoU 0.6186), windshield (IND-AUT, 0.97, IoU 0.9547), hood/cowl (IND-AUT, 0.96); flags=[].",
+  "image_evidence": {
+    "decoded": true,
+    "width": 960,
+    "height": 642,
+    "dimension_match": true,
+    "mean_luma": 0.488,
+    "contrast_std": 0.2205,
+    "laplacian_var": 902.08,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-AUT",
+      "IND-AUT",
+      "IND-AUT"
+    ],
+    "best_ref_iou": 0.9547,
+    "matched_refs": 2,
+    "total_refs": 3,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-AUT",
+      "IND-AUT",
+      "IND-AUT"
+    ],
+    "best_ref_iou": 0.9547,
+    "matched_refs": 2,
+    "total_refs": 3,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "windshield wiper",
+      "bbox_px": [
+        39.4,
+        281.2,
+        894.7,
+        525.8
+      ],
+      "short_description": "black rubber and metal wiper on car windshield",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "windshield",
+      "bbox_px": [
+        0.0,
+        0.0,
+        960.0,
+        461.6
+      ],
+      "short_description": "reflective glass of car windshield",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.97
+    },
+    {
+      "part_name": "car hood",
+      "bbox_px": [
+        0.0,
+        461.6,
+        960.0,
+        642.0
+      ],
+      "short_description": "white plastic car hood with vent grilles",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.96
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/0022e32008e479cb.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"0022e32008e479cb\", \"objects\": [{\"part_name\": \"windshield wiper\", \"bbox\": [41, 438, 932, 819], \"short_description\": \"black rubber and metal wiper on car windshield\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"windshield\", \"bbox\": [0, 0, 1000, 719], \"short_description\": \"reflective glass of car windshield\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.97}, {\"part_name\": \"car hood\", \"bbox\": [0, 719, 1000, 1000], \"short_description\": \"white plastic car hood with vent grilles\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "windshield wiper",
+        "bbox": [
+          41,
+          438,
+          932,
+          819
+        ],
+        "short_description": "black rubber and metal wiper on car windshield",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          438,
+          932,
+          819
+        ],
+        "bbox_px": [
+          39.4,
+          281.2,
+          894.7,
+          525.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6186
+      },
+      {
+        "part_name": "windshield",
+        "bbox": [
+          0,
+          0,
+          1000,
+          719
+        ],
+        "short_description": "reflective glass of car windshield",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          719
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          960.0,
+          461.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9547
+      },
+      {
+        "part_name": "car hood",
+        "bbox": [
+          0,
+          719,
+          1000,
+          1000
+        ],
+        "short_description": "white plastic car hood with vent grilles",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          719,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          461.6,
+          960.0,
+          642.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1256
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "windshield wiper",
+        "bbox": [
+          41,
+          438,
+          932,
+          819
+        ],
+        "short_description": "black rubber and metal wiper on car windshield",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          438,
+          932,
+          819
+        ],
+        "bbox_px": [
+          39.4,
+          281.2,
+          894.7,
+          525.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6186
+      },
+      {
+        "part_name": "windshield",
+        "bbox": [
+          0,
+          0,
+          1000,
+          719
+        ],
+        "short_description": "reflective glass of car windshield",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          719
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          960.0,
+          461.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9547
+      },
+      {
+        "part_name": "car hood",
+        "bbox": [
+          0,
+          719,
+          1000,
+          1000
+        ],
+        "short_description": "white plastic car hood with vent grilles",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          719,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          461.6,
+          960.0,
+          642.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1256
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9547
+  },
+  "source_target": {
+    "catalog_id": "IND-AUT",
+    "class_name": "Auto part",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        0.0,
+        18.3,
+        955.6,
+        461.0
+      ],
+      [
+        34.1,
+        276.5,
+        567.7,
+        307.8
+      ],
+      [
+        316.0,
+        294.5,
+        888.4,
+        520.6
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.221705+00:00"
+}

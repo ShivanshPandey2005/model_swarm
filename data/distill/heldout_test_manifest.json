@@ -1,0 +1,309 @@
+{
+  "generated_at": "2026-12-17T13:15:21.981081+00:00",
+  "isolation_policy": "Strictly isolated held-out test split; never imported into student training.",
+  "total_test_manifest_images": 30,
+  "verified_test_count": 1,
+  "images": [
+    {
+      "image_id": "e094bd19a8cef8a8",
+      "image_path": "data/distill/images/e094bd19a8cef8a8.jpg",
+      "split": "test",
+      "category_key": "unknown:Camera",
+      "risk_tier": "high_risk",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_url": "https://c1.staticflickr.com/8/7194/13623880024_c5c5961c4f_o.jpg",
+      "review_status": "accepted",
+      "reviewer": "human_reviewer",
+      "reviewed_at": "2026-12-17T12:39:27.669005+00:00",
+      "notes": "",
+      "audit_flags_at_review": [
+        "cross_class_containment_warning",
+        "false_known_on_unknown_source"
+      ],
+      "verified_objects": [
+        {
+          "part_name": "camera",
+          "bbox": [
+            451,
+            256,
+            914,
+            761
+          ],
+          "short_description": "silver and blue camera with a leather strap",
+          "candidate_catalog_id": "ELEC-PHN",
+          "confidence": 0.95,
+          "raw_bbox": [
+            451,
+            256,
+            914,
+            761
+          ],
+          "bbox_px": [
+            288.6,
+            163.8,
+            585.0,
+            487.0
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.9102
+        },
+        {
+          "part_name": "strap",
+          "bbox": [
+            217,
+            71,
+            500,
+            666
+          ],
+          "short_description": "blue and tan fabric strap",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.95,
+          "raw_bbox": [
+            217,
+            71,
+            500,
+            666
+          ],
+          "bbox_px": [
+            138.9,
+            45.4,
+            320.0,
+            426.2
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.0554
+        },
+        {
+          "part_name": "wooden table",
+          "bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "short_description": "wooden surface with visible grain",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.98,
+          "raw_bbox": [
+            0,
+            0,
+            1000,
+            1000
+          ],
+          "bbox_px": [
+            0.0,
+            0.0,
+            640.0,
+            640.0
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.242
+        }
+      ],
+      "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/e094bd19a8cef8a8.parent.json",
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "raw_response_text": "{\"image_id\": \"e094bd19a8cef8a8\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [451, 256, 914, 761], \"short_description\": \"silver and blue camera with a leather strap\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"strap\", \"bbox\": [217, 71, 500, 666], \"short_description\": \"blue and tan fabric strap\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"wooden table\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"wooden surface with visible grain\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+        "raw_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              451,
+              256,
+              914,
+              761
+            ],
+            "short_description": "silver and blue camera with a leather strap",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.95,
+            "raw_bbox": [
+              451,
+              256,
+              914,
+              761
+            ],
+            "bbox_px": [
+              288.6,
+              163.8,
+              585.0,
+              487.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9102
+          },
+          {
+            "part_name": "strap",
+            "bbox": [
+              217,
+              71,
+              500,
+              666
+            ],
+            "short_description": "blue and tan fabric strap",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              217,
+              71,
+              500,
+              666
+            ],
+            "bbox_px": [
+              138.9,
+              45.4,
+              320.0,
+              426.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0554
+          },
+          {
+            "part_name": "wooden table",
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "short_description": "wooden surface with visible grain",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              640.0,
+              640.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.242
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              451,
+              256,
+              914,
+              761
+            ],
+            "short_description": "silver and blue camera with a leather strap",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.95,
+            "raw_bbox": [
+              451,
+              256,
+              914,
+              761
+            ],
+            "bbox_px": [
+              288.6,
+              163.8,
+              585.0,
+              487.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9102
+          },
+          {
+            "part_name": "strap",
+            "bbox": [
+              217,
+              71,
+              500,
+              666
+            ],
+            "short_description": "blue and tan fabric strap",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              217,
+              71,
+              500,
+              666
+            ],
+            "bbox_px": [
+              138.9,
+              45.4,
+              320.0,
+              426.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0554
+          },
+          {
+            "part_name": "wooden table",
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "short_description": "wooden surface with visible grain",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              640.0,
+              640.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.242
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "wooden table",
+            "kept_catalog_id": "unknown",
+            "other_part_name": "camera",
+            "other_catalog_id": "ELEC-PHN",
+            "iou": 0.2339,
+            "containment_in_kept": 1.0
+          }
+        ]
+      },
+      "audit_trail": [
+        {
+          "timestamp": "2026-12-17T12:39:27.669005+00:00",
+          "reviewer": "human_reviewer",
+          "decision": "accepted",
+          "notes": "",
+          "flags_seen": [
+            "cross_class_containment_warning",
+            "false_known_on_unknown_source"
+          ],
+          "verified_catalog_ids": [
+            "ELEC-PHN",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "image_id": "a3f411c71003a34a",
+  "image_path": "data/distill/images/a3f411c71003a34a.jpg",
+  "split": "test",
+  "width": 480,
+  "height": 640,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Camera",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      131.6,
+      222.6,
+      479.8,
+      568.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"a3f411c71003a34a\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [276, 368, 1000, 884], \"short_description\": \"black camera with lens and strap\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"camera strap\", \"bbox\": [124, 0, 474, 384], \"short_description\": \"black fabric strap with pattern\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"shirt\", \"bbox\": [0, 0, 611, 1000], \"short_description\": \"patterned shirt with geometric design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9519,
+  "raw_best_ref_iou": 0.9519,
+  "top_predicted_catalog_id": "ELEC-PHN",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11043.36,
+  "generation_meta": {
+    "prompt_tokens": 725,
+    "generation_tokens": 203,
+    "total_tokens": 928,
+    "prompt_tps": 202.67,
+    "generation_tps": 27.38,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "camera",
+      "bbox": [
+        276,
+        368,
+        1000,
+        884
+      ],
+      "short_description": "black camera with lens and strap",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        276,
+        368,
+        1000,
+        884
+      ],
+      "bbox_px": [
+        132.5,
+        235.5,
+        480.0,
+        565.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9519
+    },
+    {
+      "part_name": "camera strap",
+      "bbox": [
+        124,
+        0,
+        474,
+        384
+      ],
+      "short_description": "black fabric strap with pattern",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        124,
+        0,
+        474,
+        384
+      ],
+      "bbox_px": [
+        59.5,
+        0.0,
+        227.5,
+        245.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0139
+    },
+    {
+      "part_name": "shirt",
+      "bbox": [
+        0,
+        0,
+        611,
+        1000
+      ],
+      "short_description": "patterned shirt with geometric design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        611,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        293.3,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2218
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "camera",
+      "bbox": [
+        276,
+        368,
+        1000,
+        884
+      ],
+      "short_description": "black camera with lens and strap",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        276,
+        368,
+        1000,
+        884
+      ],
+      "bbox_px": [
+        132.5,
+        235.5,
+        480.0,
+        565.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9519
+    },
+    {
+      "part_name": "camera strap",
+      "bbox": [
+        124,
+        0,
+        474,
+        384
+      ],
+      "short_description": "black fabric strap with pattern",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        124,
+        0,
+        474,
+        384
+      ],
+      "bbox_px": [
+        59.5,
+        0.0,
+        227.5,
+        245.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0139
+    },
+    {
+      "part_name": "shirt",
+      "bbox": [
+        0,
+        0,
+        611,
+        1000
+      ],
+      "short_description": "patterned shirt with geometric design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        611,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        293.3,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2218
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

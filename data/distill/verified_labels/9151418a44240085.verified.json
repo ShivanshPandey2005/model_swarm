@@ -1,0 +1,301 @@
+{
+  "image_id": "9151418a44240085",
+  "image_path": "data/distill/images/9151418a44240085.jpg",
+  "split": "train",
+  "category_key": "unknown:Camera",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm6.staticflickr.com/6096/6310585396_b6541993b5_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T12:39:52.977273+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "false_known_on_unknown_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "GoPro action camera",
+      "bbox": [
+        303,
+        107,
+        744,
+        641
+      ],
+      "short_description": "white and black action camera with a clear protective case",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        303,
+        107,
+        744,
+        641
+      ],
+      "bbox_px": [
+        193.9,
+        45.7,
+        476.2,
+        273.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5805
+    },
+    {
+      "part_name": "GoPro mounting arm",
+      "bbox": [
+        256,
+        641,
+        644,
+        901
+      ],
+      "short_description": "black mounting arm for the action camera",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        256,
+        641,
+        644,
+        901
+      ],
+      "bbox_px": [
+        163.8,
+        273.7,
+        412.2,
+        384.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2545
+    },
+    {
+      "part_name": "GoPro camera lens",
+      "bbox": [
+        494,
+        207,
+        744,
+        641
+      ],
+      "short_description": "large circular lens on the camera body",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        494,
+        207,
+        744,
+        641
+      ],
+      "bbox_px": [
+        316.2,
+        88.4,
+        476.2,
+        273.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2648
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/9151418a44240085.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"9151418a44240085\", \"objects\": [{\"part_name\": \"GoPro action camera\", \"bbox\": [303, 107, 744, 641], \"short_description\": \"white and black action camera with a clear protective case\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"GoPro mounting arm\", \"bbox\": [256, 641, 644, 901], \"short_description\": \"black mounting arm for the action camera\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"GoPro camera lens\", \"bbox\": [494, 207, 744, 641], \"short_description\": \"large circular lens on the camera body\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "GoPro action camera",
+        "bbox": [
+          303,
+          107,
+          744,
+          641
+        ],
+        "short_description": "white and black action camera with a clear protective case",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          303,
+          107,
+          744,
+          641
+        ],
+        "bbox_px": [
+          193.9,
+          45.7,
+          476.2,
+          273.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5805
+      },
+      {
+        "part_name": "GoPro mounting arm",
+        "bbox": [
+          256,
+          641,
+          644,
+          901
+        ],
+        "short_description": "black mounting arm for the action camera",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          256,
+          641,
+          644,
+          901
+        ],
+        "bbox_px": [
+          163.8,
+          273.7,
+          412.2,
+          384.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2545
+      },
+      {
+        "part_name": "GoPro camera lens",
+        "bbox": [
+          494,
+          207,
+          744,
+          641
+        ],
+        "short_description": "large circular lens on the camera body",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          494,
+          207,
+          744,
+          641
+        ],
+        "bbox_px": [
+          316.2,
+          88.4,
+          476.2,
+          273.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2648
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "GoPro action camera",
+        "bbox": [
+          303,
+          107,
+          744,
+          641
+        ],
+        "short_description": "white and black action camera with a clear protective case",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          303,
+          107,
+          744,
+          641
+        ],
+        "bbox_px": [
+          193.9,
+          45.7,
+          476.2,
+          273.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5805
+      },
+      {
+        "part_name": "GoPro mounting arm",
+        "bbox": [
+          256,
+          641,
+          644,
+          901
+        ],
+        "short_description": "black mounting arm for the action camera",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          256,
+          641,
+          644,
+          901
+        ],
+        "bbox_px": [
+          163.8,
+          273.7,
+          412.2,
+          384.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2545
+      },
+      {
+        "part_name": "GoPro camera lens",
+        "bbox": [
+          494,
+          207,
+          744,
+          641
+        ],
+        "short_description": "large circular lens on the camera body",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          494,
+          207,
+          744,
+          641
+        ],
+        "bbox_px": [
+          316.2,
+          88.4,
+          476.2,
+          273.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2648
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "GoPro action camera",
+        "kept_catalog_id": "CONT-BOX",
+        "other_part_name": "GoPro camera lens",
+        "other_catalog_id": "unknown",
+        "iou": 0.4606,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T12:39:52.977273+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "false_known_on_unknown_source"
+      ],
+      "verified_catalog_ids": [
+        "CONT-BOX",
+        "unknown",
+        "unknown"
+      ]
+    }
+  ]
+}

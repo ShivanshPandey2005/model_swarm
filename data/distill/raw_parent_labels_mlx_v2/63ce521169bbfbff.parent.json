@@ -1,0 +1,243 @@
+{
+  "image_id": "63ce521169bbfbff",
+  "image_path": "data/distill/images/63ce521169bbfbff.jpg",
+  "split": "train",
+  "width": 485,
+  "height": 323,
+  "expected_catalog_id": "IND-WHL",
+  "expected_class": "Wheel",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      88.3,
+      203.7,
+      151.9,
+      269.7
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"63ce521169bbfbff\", \"objects\": [{\"part_name\": \"Audi concept car\", \"bbox\": [183, 335, 777, 851], \"short_description\": \"modern silver car with distinctive grille and LED headlights\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"Wheel\", \"bbox\": [601, 575, 777, 851], \"short_description\": \"silver alloy wheel with red brake calipers\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"Front wheel\", \"bbox\": [601, 575, 777, 851], \"short_description\": \"close-up of the front wheel of the car\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.0867,
+  "raw_best_ref_iou": 0.0867,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": false,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 10609.86,
+  "generation_meta": {
+    "prompt_tokens": 572,
+    "generation_tokens": 218,
+    "total_tokens": 790,
+    "prompt_tps": 216.11,
+    "generation_tps": 27.55,
+    "mlx_result_peak_memory_gb": 2.2412,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Audi concept car",
+      "bbox": [
+        183,
+        335,
+        777,
+        851
+      ],
+      "short_description": "modern silver car with distinctive grille and LED headlights",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        183,
+        335,
+        777,
+        851
+      ],
+      "bbox_px": [
+        88.8,
+        108.2,
+        376.8,
+        274.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0867
+    },
+    {
+      "part_name": "Wheel",
+      "bbox": [
+        601,
+        575,
+        777,
+        851
+      ],
+      "short_description": "silver alloy wheel with red brake calipers",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        601,
+        575,
+        777,
+        851
+      ],
+      "bbox_px": [
+        291.5,
+        185.7,
+        376.8,
+        274.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "Front wheel",
+      "bbox": [
+        601,
+        575,
+        777,
+        851
+      ],
+      "short_description": "close-up of the front wheel of the car",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        601,
+        575,
+        777,
+        851
+      ],
+      "bbox_px": [
+        291.5,
+        185.7,
+        376.8,
+        274.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Audi concept car",
+      "bbox": [
+        183,
+        335,
+        777,
+        851
+      ],
+      "short_description": "modern silver car with distinctive grille and LED headlights",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        183,
+        335,
+        777,
+        851
+      ],
+      "bbox_px": [
+        88.8,
+        108.2,
+        376.8,
+        274.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0867
+    },
+    {
+      "part_name": "Wheel",
+      "bbox": [
+        601,
+        575,
+        777,
+        851
+      ],
+      "short_description": "silver alloy wheel with red brake calipers",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        601,
+        575,
+        777,
+        851
+      ],
+      "bbox_px": [
+        291.5,
+        185.7,
+        376.8,
+        274.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "Front wheel",
+      "bbox": [
+        601,
+        575,
+        777,
+        851
+      ],
+      "short_description": "close-up of the front wheel of the car",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        601,
+        575,
+        777,
+        851
+      ],
+      "bbox_px": [
+        291.5,
+        185.7,
+        376.8,
+        274.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "Wheel",
+        "parent_bbox_px": [
+          291.5,
+          185.7,
+          376.8,
+          274.9
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Audi concept car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "Wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.1585,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Audi concept car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "Front wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.1585,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "image_id": "c773ec0bbbcf23e4",
+  "image_path": "data/distill/images/c773ec0bbbcf23e4.jpg",
+  "width": 500,
+  "height": 375,
+  "split": "train",
+  "category_key": "IND-WHL:Wheel",
+  "risk_tier": "high_risk",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.98,
+  "ai_reason": "Dark Audi A8 rear-three-quarter; rear wheel (IND-WHL, IoU 0.9168) + front wheel (IND-TIR) + car IND-AUT. Keep IND-WHL [222.0,211.5,282.0,287.6]; drop IND-AUT.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 500,
+    "height": 375,
+    "dimension_match": true,
+    "mean_luma": 0.5509,
+    "contrast_std": 0.2377,
+    "laplacian_var": 3557.61,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-AUT",
+      "IND-WHL",
+      "IND-TIR"
+    ],
+    "best_ref_iou": 0.9168,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-WHL",
+      "IND-WHL"
+    ],
+    "best_ref_iou": 1.0,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Wheel",
+      "bbox_px": [
+        219.0,
+        212.0,
+        282.7,
+        289.2
+      ],
+      "short_description": "car rear alloy wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Wheel",
+      "bbox_px": [
+        410.5,
+        137.6,
+        455.5,
+        195.4
+      ],
+      "short_description": "car front alloy wheel",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/c773ec0bbbcf23e4.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"c773ec0bbbcf23e4\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [74, 166, 944, 767], \"short_description\": \"black sedan\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [444, 564, 564, 767], \"short_description\": \"silver alloy wheel\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"tire\", \"bbox\": [821, 367, 911, 521], \"short_description\": \"black tire\", \"candidate_catalog_id\": \"IND-TIR\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          74,
+          166,
+          944,
+          767
+        ],
+        "short_description": "black sedan",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          74,
+          166,
+          944,
+          767
+        ],
+        "bbox_px": [
+          37.0,
+          62.2,
+          472.0,
+          287.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0491
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          444,
+          564,
+          564,
+          767
+        ],
+        "short_description": "silver alloy wheel",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          444,
+          564,
+          564,
+          767
+        ],
+        "bbox_px": [
+          222.0,
+          211.5,
+          282.0,
+          287.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9168
+      },
+      {
+        "part_name": "tire",
+        "bbox": [
+          821,
+          367,
+          911,
+          521
+        ],
+        "short_description": "black tire",
+        "candidate_catalog_id": "IND-TIR",
+        "confidence": 0.96,
+        "raw_bbox": [
+          821,
+          367,
+          911,
+          521
+        ],
+        "bbox_px": [
+          410.5,
+          137.6,
+          455.5,
+          195.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          74,
+          166,
+          944,
+          767
+        ],
+        "short_description": "black sedan",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          74,
+          166,
+          944,
+          767
+        ],
+        "bbox_px": [
+          37.0,
+          62.2,
+          472.0,
+          287.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0491
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          444,
+          564,
+          564,
+          767
+        ],
+        "short_description": "silver alloy wheel",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          444,
+          564,
+          564,
+          767
+        ],
+        "bbox_px": [
+          222.0,
+          211.5,
+          282.0,
+          287.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9168
+      },
+      {
+        "part_name": "tire",
+        "bbox": [
+          821,
+          367,
+          911,
+          521
+        ],
+        "short_description": "black tire",
+        "candidate_catalog_id": "IND-TIR",
+        "confidence": 0.96,
+        "raw_bbox": [
+          821,
+          367,
+          911,
+          521
+        ],
+        "bbox_px": [
+          410.5,
+          137.6,
+          455.5,
+          195.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0466,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "tire",
+        "other_catalog_id": "IND-TIR",
+        "iou": 0.0265,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.9168
+  },
+  "source_target": {
+    "catalog_id": "IND-WHL",
+    "class_name": "Wheel",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        219.0,
+        212.0,
+        282.7,
+        289.2
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.300496+00:00"
+}

@@ -1,0 +1,1416 @@
+{
+  "generated_at": "2026-12-17T13:15:21.982138+00:00",
+  "source_manifest": "data/distill/dataset_manifest.json",
+  "heldout_test_manifest": "data/distill/heldout_test_manifest.json",
+  "verified_policy": "ONLY review_status in {'accepted', 'corrected'} AND split in {'train', 'val'} may enter student training; 'pending_review', 'rejected', and held-out 'test' are strictly excluded.",
+  "total_manifest_images": 150,
+  "verified_count": 5,
+  "verified_train_count": 4,
+  "verified_val_count": 1,
+  "heldout_test_verified_isolated_count": 1,
+  "status_counts": {
+    "accepted": 5,
+    "corrected": 1,
+    "rejected": 1,
+    "pending_review": 143
+  },
+  "split_counts": {
+    "train": 4,
+    "val": 1,
+    "test_isolated": 1
+  },
+  "images": [
+    {
+      "image_id": "3323983aac1288dd",
+      "image_path": "data/distill/images/3323983aac1288dd.jpg",
+      "split": "train",
+      "category_key": "unknown:Camera",
+      "risk_tier": "high_risk",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_url": "https://c6.staticflickr.com/3/2341/1847968489_f54e257441_o.jpg",
+      "review_status": "corrected",
+      "reviewer": "human_reviewer",
+      "reviewed_at": "2026-12-17T12:39:42.532441+00:00",
+      "notes": "",
+      "audit_flags_at_review": [
+        "subpart_contained_same_class_suppressed",
+        "false_known_on_unknown_source"
+      ],
+      "verified_objects": [
+        {
+          "part_name": "Camera",
+          "bbox_px": [
+            85.9,
+            42.2,
+            614.7,
+            389.5
+          ],
+          "short_description": "Camera",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        }
+      ],
+      "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/3323983aac1288dd.parent.json",
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "raw_response_text": "{\"image_id\": \"3323983aac1288dd\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [135, 102, 959, 921], \"short_description\": \"black Sony camera with lens\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.98}, {\"part_name\": \"strap\", \"bbox\": [0, 245, 196, 997], \"short_description\": \"black camera strap\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"lens\", \"bbox\": [414, 298, 959, 921], \"short_description\": \"black camera lens\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.96}]}",
+        "raw_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              135,
+              102,
+              959,
+              921
+            ],
+            "short_description": "black Sony camera with lens",
+            "candidate_catalog_id": "EQP-LMP",
+            "confidence": 0.98,
+            "raw_bbox": [
+              135,
+              102,
+              959,
+              921
+            ],
+            "bbox_px": [
+              86.4,
+              43.7,
+              613.8,
+              394.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9798
+          },
+          {
+            "part_name": "strap",
+            "bbox": [
+              0,
+              245,
+              196,
+              997
+            ],
+            "short_description": "black camera strap",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              0,
+              245,
+              196,
+              997
+            ],
+            "bbox_px": [
+              0.0,
+              104.9,
+              125.4,
+              426.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0528
+          },
+          {
+            "part_name": "lens",
+            "bbox": [
+              414,
+              298,
+              959,
+              921
+            ],
+            "short_description": "black camera lens",
+            "candidate_catalog_id": "EQP-LMP",
+            "confidence": 0.96,
+            "raw_bbox": [
+              414,
+              298,
+              959,
+              921
+            ],
+            "bbox_px": [
+              265.0,
+              127.5,
+              613.8,
+              394.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.4932
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              135,
+              102,
+              959,
+              921
+            ],
+            "short_description": "black Sony camera with lens",
+            "candidate_catalog_id": "EQP-LMP",
+            "confidence": 0.98,
+            "raw_bbox": [
+              135,
+              102,
+              959,
+              921
+            ],
+            "bbox_px": [
+              86.4,
+              43.7,
+              613.8,
+              394.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9798
+          },
+          {
+            "part_name": "strap",
+            "bbox": [
+              0,
+              245,
+              196,
+              997
+            ],
+            "short_description": "black camera strap",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              0,
+              245,
+              196,
+              997
+            ],
+            "bbox_px": [
+              0.0,
+              104.9,
+              125.4,
+              426.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0528
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "lens",
+            "bbox": [
+              414,
+              298,
+              959,
+              921
+            ],
+            "short_description": "black camera lens",
+            "candidate_catalog_id": "EQP-LMP",
+            "confidence": 0.96,
+            "raw_bbox": [
+              414,
+              298,
+              959,
+              921
+            ],
+            "bbox_px": [
+              265.0,
+              127.5,
+              613.8,
+              394.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.4932,
+            "suppression": {
+              "reason": "subpart_contained_same_class",
+              "parent_part_name": "camera",
+              "parent_bbox_px": [
+                86.4,
+                43.7,
+                613.8,
+                394.2
+              ],
+              "iou": 0.5032,
+              "containment": 1.0
+            }
+          }
+        ],
+        "containment_warnings": []
+      },
+      "audit_trail": [
+        {
+          "timestamp": "2026-12-17T12:39:42.532441+00:00",
+          "reviewer": "human_reviewer",
+          "decision": "corrected",
+          "notes": "",
+          "flags_seen": [
+            "subpart_contained_same_class_suppressed",
+            "false_known_on_unknown_source"
+          ],
+          "verified_catalog_ids": [
+            "unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "35e49214017c6b2e",
+      "image_path": "data/distill/images/35e49214017c6b2e.jpg",
+      "split": "train",
+      "category_key": "unknown:Camera",
+      "risk_tier": "high_risk",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_url": "https://c7.staticflickr.com/3/2616/3927676321_6fbd4b324d_o.jpg",
+      "review_status": "accepted",
+      "reviewer": "human_reviewer",
+      "reviewed_at": "2026-12-17T12:39:46.151398+00:00",
+      "notes": "",
+      "audit_flags_at_review": [
+        "cross_class_containment_warning",
+        "false_known_on_unknown_source"
+      ],
+      "verified_objects": [
+        {
+          "part_name": "Polaroid Electric Eye camera",
+          "bbox": [
+            114,
+            68,
+            921,
+            941
+          ],
+          "short_description": "large, vintage camera with a collapsible lens and silver front panel",
+          "candidate_catalog_id": "PPE-BOT",
+          "confidence": 0.98,
+          "raw_bbox": [
+            114,
+            68,
+            921,
+            941
+          ],
+          "bbox_px": [
+            60.5,
+            43.5,
+            489.1,
+            602.2
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.9121
+        },
+        {
+          "part_name": "camera lens",
+          "bbox": [
+            544,
+            524,
+            721,
+            681
+          ],
+          "short_description": "large, circular lens on the camera body",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.98,
+          "raw_bbox": [
+            544,
+            524,
+            721,
+            681
+          ],
+          "bbox_px": [
+            288.9,
+            335.4,
+            382.9,
+            435.8
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.0365
+        },
+        {
+          "part_name": "camera handle",
+          "bbox": [
+            271,
+            68,
+            748,
+            171
+          ],
+          "short_description": "black, adjustable handle on the camera's top",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.98,
+          "raw_bbox": [
+            271,
+            68,
+            748,
+            171
+          ],
+          "bbox_px": [
+            143.9,
+            43.5,
+            397.2,
+            109.4
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.0646
+        }
+      ],
+      "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/35e49214017c6b2e.parent.json",
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "raw_response_text": "{\"image_id\": \"35e49214017c6b2e\", \"objects\": [{\"part_name\": \"Polaroid Electric Eye camera\", \"bbox\": [114, 68, 921, 941], \"short_description\": \"large, vintage camera with a collapsible lens and silver front panel\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"camera lens\", \"bbox\": [544, 524, 721, 681], \"short_description\": \"large, circular lens on the camera body\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"camera handle\", \"bbox\": [271, 68, 748, 171], \"short_description\": \"black, adjustable handle on the camera's top\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+        "raw_objects": [
+          {
+            "part_name": "Polaroid Electric Eye camera",
+            "bbox": [
+              114,
+              68,
+              921,
+              941
+            ],
+            "short_description": "large, vintage camera with a collapsible lens and silver front panel",
+            "candidate_catalog_id": "PPE-BOT",
+            "confidence": 0.98,
+            "raw_bbox": [
+              114,
+              68,
+              921,
+              941
+            ],
+            "bbox_px": [
+              60.5,
+              43.5,
+              489.1,
+              602.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9121
+          },
+          {
+            "part_name": "camera lens",
+            "bbox": [
+              544,
+              524,
+              721,
+              681
+            ],
+            "short_description": "large, circular lens on the camera body",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              544,
+              524,
+              721,
+              681
+            ],
+            "bbox_px": [
+              288.9,
+              335.4,
+              382.9,
+              435.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0365
+          },
+          {
+            "part_name": "camera handle",
+            "bbox": [
+              271,
+              68,
+              748,
+              171
+            ],
+            "short_description": "black, adjustable handle on the camera's top",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              271,
+              68,
+              748,
+              171
+            ],
+            "bbox_px": [
+              143.9,
+              43.5,
+              397.2,
+              109.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0646
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "Polaroid Electric Eye camera",
+            "bbox": [
+              114,
+              68,
+              921,
+              941
+            ],
+            "short_description": "large, vintage camera with a collapsible lens and silver front panel",
+            "candidate_catalog_id": "PPE-BOT",
+            "confidence": 0.98,
+            "raw_bbox": [
+              114,
+              68,
+              921,
+              941
+            ],
+            "bbox_px": [
+              60.5,
+              43.5,
+              489.1,
+              602.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9121
+          },
+          {
+            "part_name": "camera lens",
+            "bbox": [
+              544,
+              524,
+              721,
+              681
+            ],
+            "short_description": "large, circular lens on the camera body",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              544,
+              524,
+              721,
+              681
+            ],
+            "bbox_px": [
+              288.9,
+              335.4,
+              382.9,
+              435.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0365
+          },
+          {
+            "part_name": "camera handle",
+            "bbox": [
+              271,
+              68,
+              748,
+              171
+            ],
+            "short_description": "black, adjustable handle on the camera's top",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              271,
+              68,
+              748,
+              171
+            ],
+            "bbox_px": [
+              143.9,
+              43.5,
+              397.2,
+              109.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0646
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "Polaroid Electric Eye camera",
+            "kept_catalog_id": "PPE-BOT",
+            "other_part_name": "camera handle",
+            "other_catalog_id": "unknown",
+            "iou": 0.0697,
+            "containment_in_kept": 1.0
+          },
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "Polaroid Electric Eye camera",
+            "kept_catalog_id": "PPE-BOT",
+            "other_part_name": "camera lens",
+            "other_catalog_id": "unknown",
+            "iou": 0.0394,
+            "containment_in_kept": 1.0
+          }
+        ]
+      },
+      "audit_trail": [
+        {
+          "timestamp": "2026-12-17T12:39:46.151398+00:00",
+          "reviewer": "human_reviewer",
+          "decision": "accepted",
+          "notes": "",
+          "flags_seen": [
+            "cross_class_containment_warning",
+            "false_known_on_unknown_source"
+          ],
+          "verified_catalog_ids": [
+            "PPE-BOT",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "63f17327065b052c",
+      "image_path": "data/distill/images/63f17327065b052c.jpg",
+      "split": "train",
+      "category_key": "unknown:Camera",
+      "risk_tier": "high_risk",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_url": "https://c5.staticflickr.com/4/3176/3079417103_f0f8452689_o.jpg",
+      "review_status": "accepted",
+      "reviewer": "human_reviewer",
+      "reviewed_at": "2026-12-17T12:39:20.712204+00:00",
+      "notes": "",
+      "audit_flags_at_review": [
+        "subpart_contained_same_class_suppressed",
+        "cross_class_containment_warning",
+        "false_known_on_unknown_source"
+      ],
+      "verified_objects": [
+        {
+          "part_name": "camera",
+          "bbox": [
+            46,
+            48,
+            991,
+            927
+          ],
+          "short_description": "black DSLR camera with lens and lens hood",
+          "candidate_catalog_id": "ELEC-PHN",
+          "confidence": 0.98,
+          "raw_bbox": [
+            46,
+            48,
+            991,
+            927
+          ],
+          "bbox_px": [
+            29.4,
+            16.7,
+            634.2,
+            322.6
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.9815
+        },
+        {
+          "part_name": "camera lens hood",
+          "bbox": [
+            46,
+            144,
+            248,
+            927
+          ],
+          "short_description": "black camera lens hood with red and white text",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.97,
+          "raw_bbox": [
+            46,
+            144,
+            248,
+            927
+          ],
+          "bbox_px": [
+            29.4,
+            50.1,
+            158.7,
+            322.6
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.1895
+        }
+      ],
+      "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/63f17327065b052c.parent.json",
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "raw_response_text": "{\"image_id\": \"63f17327065b052c\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [46, 48, 991, 927], \"short_description\": \"black DSLR camera with lens and lens hood\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"lens\", \"bbox\": [214, 220, 611, 875], \"short_description\": \"black Canon zoom lens with red ring and control switches\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"camera lens hood\", \"bbox\": [46, 144, 248, 927], \"short_description\": \"black camera lens hood with red and white text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+        "raw_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              46,
+              48,
+              991,
+              927
+            ],
+            "short_description": "black DSLR camera with lens and lens hood",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.98,
+            "raw_bbox": [
+              46,
+              48,
+              991,
+              927
+            ],
+            "bbox_px": [
+              29.4,
+              16.7,
+              634.2,
+              322.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9815
+          },
+          {
+            "part_name": "lens",
+            "bbox": [
+              214,
+              220,
+              611,
+              875
+            ],
+            "short_description": "black Canon zoom lens with red ring and control switches",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.95,
+            "raw_bbox": [
+              214,
+              220,
+              611,
+              875
+            ],
+            "bbox_px": [
+              137.0,
+              76.6,
+              391.0,
+              304.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.3147
+          },
+          {
+            "part_name": "camera lens hood",
+            "bbox": [
+              46,
+              144,
+              248,
+              927
+            ],
+            "short_description": "black camera lens hood with red and white text",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              46,
+              144,
+              248,
+              927
+            ],
+            "bbox_px": [
+              29.4,
+              50.1,
+              158.7,
+              322.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1895
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              46,
+              48,
+              991,
+              927
+            ],
+            "short_description": "black DSLR camera with lens and lens hood",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.98,
+            "raw_bbox": [
+              46,
+              48,
+              991,
+              927
+            ],
+            "bbox_px": [
+              29.4,
+              16.7,
+              634.2,
+              322.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9815
+          },
+          {
+            "part_name": "camera lens hood",
+            "bbox": [
+              46,
+              144,
+              248,
+              927
+            ],
+            "short_description": "black camera lens hood with red and white text",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              46,
+              144,
+              248,
+              927
+            ],
+            "bbox_px": [
+              29.4,
+              50.1,
+              158.7,
+              322.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1895
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "lens",
+            "bbox": [
+              214,
+              220,
+              611,
+              875
+            ],
+            "short_description": "black Canon zoom lens with red ring and control switches",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.95,
+            "raw_bbox": [
+              214,
+              220,
+              611,
+              875
+            ],
+            "bbox_px": [
+              137.0,
+              76.6,
+              391.0,
+              304.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.3147,
+            "suppression": {
+              "reason": "subpart_contained_same_class",
+              "parent_part_name": "camera",
+              "parent_bbox_px": [
+                29.4,
+                16.7,
+                634.2,
+                322.6
+              ],
+              "iou": 0.3129,
+              "containment": 1.0
+            }
+          }
+        ],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "camera",
+            "kept_catalog_id": "ELEC-PHN",
+            "other_part_name": "camera lens hood",
+            "other_catalog_id": "unknown",
+            "iou": 0.1904,
+            "containment_in_kept": 1.0
+          }
+        ]
+      },
+      "audit_trail": [
+        {
+          "timestamp": "2026-12-17T12:39:20.712204+00:00",
+          "reviewer": "human_reviewer",
+          "decision": "accepted",
+          "notes": "",
+          "flags_seen": [
+            "subpart_contained_same_class_suppressed",
+            "cross_class_containment_warning",
+            "false_known_on_unknown_source"
+          ],
+          "verified_catalog_ids": [
+            "ELEC-PHN",
+            "unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "9151418a44240085",
+      "image_path": "data/distill/images/9151418a44240085.jpg",
+      "split": "train",
+      "category_key": "unknown:Camera",
+      "risk_tier": "high_risk",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_url": "https://farm6.staticflickr.com/6096/6310585396_b6541993b5_o.jpg",
+      "review_status": "accepted",
+      "reviewer": "human_reviewer",
+      "reviewed_at": "2026-12-17T12:39:52.977273+00:00",
+      "notes": "",
+      "audit_flags_at_review": [
+        "cross_class_containment_warning",
+        "false_known_on_unknown_source"
+      ],
+      "verified_objects": [
+        {
+          "part_name": "GoPro action camera",
+          "bbox": [
+            303,
+            107,
+            744,
+            641
+          ],
+          "short_description": "white and black action camera with a clear protective case",
+          "candidate_catalog_id": "CONT-BOX",
+          "confidence": 0.98,
+          "raw_bbox": [
+            303,
+            107,
+            744,
+            641
+          ],
+          "bbox_px": [
+            193.9,
+            45.7,
+            476.2,
+            273.7
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.5805
+        },
+        {
+          "part_name": "GoPro mounting arm",
+          "bbox": [
+            256,
+            641,
+            644,
+            901
+          ],
+          "short_description": "black mounting arm for the action camera",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.97,
+          "raw_bbox": [
+            256,
+            641,
+            644,
+            901
+          ],
+          "bbox_px": [
+            163.8,
+            273.7,
+            412.2,
+            384.7
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.2545
+        },
+        {
+          "part_name": "GoPro camera lens",
+          "bbox": [
+            494,
+            207,
+            744,
+            641
+          ],
+          "short_description": "large circular lens on the camera body",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.96,
+          "raw_bbox": [
+            494,
+            207,
+            744,
+            641
+          ],
+          "bbox_px": [
+            316.2,
+            88.4,
+            476.2,
+            273.7
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.2648
+        }
+      ],
+      "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/9151418a44240085.parent.json",
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "raw_response_text": "{\"image_id\": \"9151418a44240085\", \"objects\": [{\"part_name\": \"GoPro action camera\", \"bbox\": [303, 107, 744, 641], \"short_description\": \"white and black action camera with a clear protective case\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"GoPro mounting arm\", \"bbox\": [256, 641, 644, 901], \"short_description\": \"black mounting arm for the action camera\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"GoPro camera lens\", \"bbox\": [494, 207, 744, 641], \"short_description\": \"large circular lens on the camera body\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+        "raw_objects": [
+          {
+            "part_name": "GoPro action camera",
+            "bbox": [
+              303,
+              107,
+              744,
+              641
+            ],
+            "short_description": "white and black action camera with a clear protective case",
+            "candidate_catalog_id": "CONT-BOX",
+            "confidence": 0.98,
+            "raw_bbox": [
+              303,
+              107,
+              744,
+              641
+            ],
+            "bbox_px": [
+              193.9,
+              45.7,
+              476.2,
+              273.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5805
+          },
+          {
+            "part_name": "GoPro mounting arm",
+            "bbox": [
+              256,
+              641,
+              644,
+              901
+            ],
+            "short_description": "black mounting arm for the action camera",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              256,
+              641,
+              644,
+              901
+            ],
+            "bbox_px": [
+              163.8,
+              273.7,
+              412.2,
+              384.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2545
+          },
+          {
+            "part_name": "GoPro camera lens",
+            "bbox": [
+              494,
+              207,
+              744,
+              641
+            ],
+            "short_description": "large circular lens on the camera body",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.96,
+            "raw_bbox": [
+              494,
+              207,
+              744,
+              641
+            ],
+            "bbox_px": [
+              316.2,
+              88.4,
+              476.2,
+              273.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2648
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "GoPro action camera",
+            "bbox": [
+              303,
+              107,
+              744,
+              641
+            ],
+            "short_description": "white and black action camera with a clear protective case",
+            "candidate_catalog_id": "CONT-BOX",
+            "confidence": 0.98,
+            "raw_bbox": [
+              303,
+              107,
+              744,
+              641
+            ],
+            "bbox_px": [
+              193.9,
+              45.7,
+              476.2,
+              273.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5805
+          },
+          {
+            "part_name": "GoPro mounting arm",
+            "bbox": [
+              256,
+              641,
+              644,
+              901
+            ],
+            "short_description": "black mounting arm for the action camera",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              256,
+              641,
+              644,
+              901
+            ],
+            "bbox_px": [
+              163.8,
+              273.7,
+              412.2,
+              384.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2545
+          },
+          {
+            "part_name": "GoPro camera lens",
+            "bbox": [
+              494,
+              207,
+              744,
+              641
+            ],
+            "short_description": "large circular lens on the camera body",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.96,
+            "raw_bbox": [
+              494,
+              207,
+              744,
+              641
+            ],
+            "bbox_px": [
+              316.2,
+              88.4,
+              476.2,
+              273.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2648
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "GoPro action camera",
+            "kept_catalog_id": "CONT-BOX",
+            "other_part_name": "GoPro camera lens",
+            "other_catalog_id": "unknown",
+            "iou": 0.4606,
+            "containment_in_kept": 1.0
+          }
+        ]
+      },
+      "audit_trail": [
+        {
+          "timestamp": "2026-12-17T12:39:52.977273+00:00",
+          "reviewer": "human_reviewer",
+          "decision": "accepted",
+          "notes": "",
+          "flags_seen": [
+            "cross_class_containment_warning",
+            "false_known_on_unknown_source"
+          ],
+          "verified_catalog_ids": [
+            "CONT-BOX",
+            "unknown",
+            "unknown"
+          ]
+        }
+      ]
+    },
+    {
+      "image_id": "fc446fa0a49e1ae1",
+      "image_path": "data/distill/images/fc446fa0a49e1ae1.jpg",
+      "split": "val",
+      "category_key": "unknown:Camera",
+      "risk_tier": "high_risk",
+      "license_url": "https://creativecommons.org/licenses/by/2.0/",
+      "original_url": "https://farm2.staticflickr.com/3211/3080253220_f549c5bdce_o.jpg",
+      "review_status": "accepted",
+      "reviewer": "human_reviewer",
+      "reviewed_at": "2026-12-17T12:39:53.903434+00:00",
+      "notes": "",
+      "audit_flags_at_review": [
+        "subpart_contained_same_class_suppressed",
+        "false_known_on_unknown_source"
+      ],
+      "verified_objects": [
+        {
+          "part_name": "camera",
+          "bbox": [
+            43,
+            43,
+            974,
+            888
+          ],
+          "short_description": "black digital camera with lens and hood",
+          "candidate_catalog_id": "ELEC-HDP",
+          "confidence": 0.98,
+          "raw_bbox": [
+            43,
+            43,
+            974,
+            888
+          ],
+          "bbox_px": [
+            27.5,
+            19.1,
+            623.4,
+            394.3
+          ],
+          "bbox_scale_inferred": "relative_0_1000",
+          "bbox_sane": true,
+          "ref_iou": 0.9807
+        }
+      ],
+      "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/fc446fa0a49e1ae1.parent.json",
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "raw_response_text": "{\"image_id\": \"fc446fa0a49e1ae1\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [43, 43, 974, 888], \"short_description\": \"black digital camera with lens and hood\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"lens\", \"bbox\": [114, 214, 611, 781], \"short_description\": \"black camera lens with red ring and petal-shaped hood\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.97}, {\"part_name\": \"camera body\", \"bbox\": [371, 43, 974, 814], \"short_description\": \"black DSLR camera body with Canon logo and Mark II label\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.96}]}",
+        "raw_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              43,
+              43,
+              974,
+              888
+            ],
+            "short_description": "black digital camera with lens and hood",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.98,
+            "raw_bbox": [
+              43,
+              43,
+              974,
+              888
+            ],
+            "bbox_px": [
+              27.5,
+              19.1,
+              623.4,
+              394.3
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9807
+          },
+          {
+            "part_name": "lens",
+            "bbox": [
+              114,
+              214,
+              611,
+              781
+            ],
+            "short_description": "black camera lens with red ring and petal-shaped hood",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.97,
+            "raw_bbox": [
+              114,
+              214,
+              611,
+              781
+            ],
+            "bbox_px": [
+              73.0,
+              95.0,
+              391.0,
+              346.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.3539
+          },
+          {
+            "part_name": "camera body",
+            "bbox": [
+              371,
+              43,
+              974,
+              814
+            ],
+            "short_description": "black DSLR camera body with Canon logo and Mark II label",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.96,
+            "raw_bbox": [
+              371,
+              43,
+              974,
+              814
+            ],
+            "bbox_px": [
+              237.4,
+              19.1,
+              623.4,
+              361.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5785
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              43,
+              43,
+              974,
+              888
+            ],
+            "short_description": "black digital camera with lens and hood",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.98,
+            "raw_bbox": [
+              43,
+              43,
+              974,
+              888
+            ],
+            "bbox_px": [
+              27.5,
+              19.1,
+              623.4,
+              394.3
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9807
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "camera body",
+            "bbox": [
+              371,
+              43,
+              974,
+              814
+            ],
+            "short_description": "black DSLR camera body with Canon logo and Mark II label",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.96,
+            "raw_bbox": [
+              371,
+              43,
+              974,
+              814
+            ],
+            "bbox_px": [
+              237.4,
+              19.1,
+              623.4,
+              361.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5785,
+            "suppression": {
+              "reason": "subpart_contained_same_class",
+              "parent_part_name": "camera",
+              "parent_bbox_px": [
+                27.5,
+                19.1,
+                623.4,
+                394.3
+              ],
+              "iou": 0.591,
+              "containment": 1.0
+            }
+          },
+          {
+            "part_name": "lens",
+            "bbox": [
+              114,
+              214,
+              611,
+              781
+            ],
+            "short_description": "black camera lens with red ring and petal-shaped hood",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.97,
+            "raw_bbox": [
+              114,
+              214,
+              611,
+              781
+            ],
+            "bbox_px": [
+              73.0,
+              95.0,
+              391.0,
+              346.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.3539,
+            "suppression": {
+              "reason": "subpart_contained_same_class",
+              "parent_part_name": "camera",
+              "parent_bbox_px": [
+                27.5,
+                19.1,
+                623.4,
+                394.3
+              ],
+              "iou": 0.3581,
+              "containment": 1.0
+            }
+          }
+        ],
+        "containment_warnings": []
+      },
+      "audit_trail": [
+        {
+          "timestamp": "2026-12-17T12:39:53.903434+00:00",
+          "reviewer": "human_reviewer",
+          "decision": "accepted",
+          "notes": "",
+          "flags_seen": [
+            "subpart_contained_same_class_suppressed",
+            "false_known_on_unknown_source"
+          ],
+          "verified_catalog_ids": [
+            "ELEC-HDP"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "image_id": "891eb3db70a678e8",
+  "image_path": "data/distill/images/891eb3db70a678e8.jpg",
+  "split": "train",
+  "width": 672,
+  "height": 960,
+  "expected_catalog_id": "EQP-LMP",
+  "expected_class": "Lamp",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      56.9,
+      42.7,
+      569.1,
+      827.8
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"891eb3db70a678e8\", \"objects\": [{\"part_name\": \"Lamp\", \"bbox\": [88, 47, 856, 871], \"short_description\": \"decorative lamp with floral lampshade and brass base\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.95}, {\"part_name\": \"Book\", \"bbox\": [500, 498, 1000, 791], \"short_description\": \"book with text and cover featuring a person's face\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"Eyeglasses\", \"bbox\": [144, 825, 434, 999], \"short_description\": \"glasses with brown frames and clear lenses\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9707,
+  "raw_best_ref_iou": 0.9707,
+  "top_predicted_catalog_id": "EQP-LMP",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14858.69,
+  "generation_meta": {
+    "prompt_tokens": 1054,
+    "generation_tokens": 217,
+    "total_tokens": 1271,
+    "prompt_tps": 163.69,
+    "generation_tps": 26.01,
+    "mlx_result_peak_memory_gb": 2.5627,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Lamp",
+      "bbox": [
+        88,
+        47,
+        856,
+        871
+      ],
+      "short_description": "decorative lamp with floral lampshade and brass base",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        88,
+        47,
+        856,
+        871
+      ],
+      "bbox_px": [
+        59.1,
+        45.1,
+        575.2,
+        836.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9707
+    },
+    {
+      "part_name": "Book",
+      "bbox": [
+        500,
+        498,
+        1000,
+        791
+      ],
+      "short_description": "book with text and cover featuring a person's face",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        500,
+        498,
+        1000,
+        791
+      ],
+      "bbox_px": [
+        336.0,
+        478.1,
+        672.0,
+        759.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1521
+    },
+    {
+      "part_name": "Eyeglasses",
+      "bbox": [
+        144,
+        825,
+        434,
+        999
+      ],
+      "short_description": "glasses with brown frames and clear lenses",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        144,
+        825,
+        434,
+        999
+      ],
+      "bbox_px": [
+        96.8,
+        792.0,
+        291.6,
+        959.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0163
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Lamp",
+      "bbox": [
+        88,
+        47,
+        856,
+        871
+      ],
+      "short_description": "decorative lamp with floral lampshade and brass base",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        88,
+        47,
+        856,
+        871
+      ],
+      "bbox_px": [
+        59.1,
+        45.1,
+        575.2,
+        836.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9707
+    },
+    {
+      "part_name": "Book",
+      "bbox": [
+        500,
+        498,
+        1000,
+        791
+      ],
+      "short_description": "book with text and cover featuring a person's face",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        500,
+        498,
+        1000,
+        791
+      ],
+      "bbox_px": [
+        336.0,
+        478.1,
+        672.0,
+        759.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1521
+    },
+    {
+      "part_name": "Eyeglasses",
+      "bbox": [
+        144,
+        825,
+        434,
+        999
+      ],
+      "short_description": "glasses with brown frames and clear lenses",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        144,
+        825,
+        434,
+        999
+      ],
+      "bbox_px": [
+        96.8,
+        792.0,
+        291.6,
+        959.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0163
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

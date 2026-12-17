@@ -1,0 +1,236 @@
+{
+  "image_id": "e145ce78ff504edb",
+  "image_path": "data/distill/images/e145ce78ff504edb.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 640,
+  "expected_catalog_id": "IND-TIR",
+  "expected_class": "Tire",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      225.1,
+      378.3,
+      412.8,
+      569.6
+    ],
+    [
+      518.9,
+      280.5,
+      633.2,
+      417.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"e145ce78ff504edb\", \"objects\": [{\"part_name\": \"truck\", \"bbox\": [0, 111, 992, 898], \"short_description\": \"orange off-road truck with large tires and roof lights\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"tire\", \"bbox\": [348, 592, 646, 891], \"short_description\": \"large off-road tire with mud on the side\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"wheel\", \"bbox\": [812, 438, 988, 646], \"short_description\": \"large off-road tire with mud on the side\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9782,
+  "raw_best_ref_iou": 0.9782,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 12324.09,
+  "generation_meta": {
+    "prompt_tokens": 821,
+    "generation_tokens": 215,
+    "total_tokens": 1036,
+    "prompt_tps": 183.68,
+    "generation_tps": 27.62,
+    "mlx_result_peak_memory_gb": 2.4391,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "truck",
+      "bbox": [
+        0,
+        111,
+        992,
+        898
+      ],
+      "short_description": "orange off-road truck with large tires and roof lights",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        111,
+        992,
+        898
+      ],
+      "bbox_px": [
+        0.0,
+        71.0,
+        634.9,
+        574.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1123
+    },
+    {
+      "part_name": "tire",
+      "bbox": [
+        348,
+        592,
+        646,
+        891
+      ],
+      "short_description": "large off-road tire with mud on the side",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        348,
+        592,
+        646,
+        891
+      ],
+      "bbox_px": [
+        222.7,
+        378.9,
+        413.4,
+        570.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9782
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        812,
+        438,
+        988,
+        646
+      ],
+      "short_description": "large off-road tire with mud on the side",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        812,
+        438,
+        988,
+        646
+      ],
+      "bbox_px": [
+        519.7,
+        280.3,
+        632.3,
+        413.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9543
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "truck",
+      "bbox": [
+        0,
+        111,
+        992,
+        898
+      ],
+      "short_description": "orange off-road truck with large tires and roof lights",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        111,
+        992,
+        898
+      ],
+      "bbox_px": [
+        0.0,
+        71.0,
+        634.9,
+        574.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1123
+    },
+    {
+      "part_name": "tire",
+      "bbox": [
+        348,
+        592,
+        646,
+        891
+      ],
+      "short_description": "large off-road tire with mud on the side",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        348,
+        592,
+        646,
+        891
+      ],
+      "bbox_px": [
+        222.7,
+        378.9,
+        413.4,
+        570.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9782
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        812,
+        438,
+        988,
+        646
+      ],
+      "short_description": "large off-road tire with mud on the side",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        812,
+        438,
+        988,
+        646
+      ],
+      "bbox_px": [
+        519.7,
+        280.3,
+        632.3,
+        413.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9543
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "truck",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "tire",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.1141,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "truck",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.0469,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

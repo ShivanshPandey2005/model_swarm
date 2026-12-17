@@ -1,0 +1,211 @@
+{
+  "image_id": "968de9af03d2b759",
+  "image_path": "data/distill/images/968de9af03d2b759.jpg",
+  "split": "train",
+  "width": 612,
+  "height": 612,
+  "expected_catalog_id": "IND-AUT",
+  "expected_class": "Auto part",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      27.9,
+      389.2,
+      159.9,
+      461.4
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"968de9af03d2b759\", \"objects\": [{\"part_name\": \"sign\", \"bbox\": [191, 46, 391, 256], \"short_description\": \"dark sign with white text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"banner\", \"bbox\": [87, 306, 798, 634], \"short_description\": \"red banner with roses and text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"car\", \"bbox\": [31, 484, 264, 744], \"short_description\": \"black car partially visible\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.3714,
+  "raw_best_ref_iou": 0.3714,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 13009.57,
+  "generation_meta": {
+    "prompt_tokens": 785,
+    "generation_tokens": 196,
+    "total_tokens": 981,
+    "prompt_tps": 173.0,
+    "generation_tps": 23.32,
+    "mlx_result_peak_memory_gb": 2.414,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "sign",
+      "bbox": [
+        191,
+        46,
+        391,
+        256
+      ],
+      "short_description": "dark sign with white text",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        191,
+        46,
+        391,
+        256
+      ],
+      "bbox_px": [
+        116.9,
+        28.2,
+        239.3,
+        156.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "banner",
+      "bbox": [
+        87,
+        306,
+        798,
+        634
+      ],
+      "short_description": "red banner with roses and text",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        87,
+        306,
+        798,
+        634
+      ],
+      "bbox_px": [
+        53.2,
+        187.3,
+        488.4,
+        388.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "car",
+      "bbox": [
+        31,
+        484,
+        264,
+        744
+      ],
+      "short_description": "black car partially visible",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        31,
+        484,
+        264,
+        744
+      ],
+      "bbox_px": [
+        19.0,
+        296.2,
+        161.6,
+        455.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3714
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "sign",
+      "bbox": [
+        191,
+        46,
+        391,
+        256
+      ],
+      "short_description": "dark sign with white text",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        191,
+        46,
+        391,
+        256
+      ],
+      "bbox_px": [
+        116.9,
+        28.2,
+        239.3,
+        156.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "banner",
+      "bbox": [
+        87,
+        306,
+        798,
+        634
+      ],
+      "short_description": "red banner with roses and text",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        87,
+        306,
+        798,
+        634
+      ],
+      "bbox_px": [
+        53.2,
+        187.3,
+        488.4,
+        388.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "car",
+      "bbox": [
+        31,
+        484,
+        264,
+        744
+      ],
+      "short_description": "black car partially visible",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        31,
+        484,
+        264,
+        744
+      ],
+      "bbox_px": [
+        19.0,
+        296.2,
+        161.6,
+        455.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3714
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

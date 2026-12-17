@@ -1,0 +1,224 @@
+{
+  "image_id": "487815c82c579830",
+  "image_path": "data/distill/images/487815c82c579830.jpg",
+  "split": "train",
+  "width": 800,
+  "height": 533,
+  "expected_catalog_id": "CONT-BTL",
+  "expected_class": "Bottle",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      418.4,
+      23.2,
+      557.7,
+      528.4
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"487815c82c579830\", \"objects\": [{\"part_name\": \"Bottle (container)\", \"bbox\": [522, 48, 703, 992], \"short_description\": \"bottle with label and gold cap\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.95}, {\"part_name\": \"Glass\", \"bbox\": [742, 216, 888, 792], \"short_description\": \"clear wine glass\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"Bottle (container)\", \"bbox\": [522, 48, 703, 992], \"short_description\": \"bottle with label and gold cap\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9571,
+  "raw_best_ref_iou": 0.9571,
+  "top_predicted_catalog_id": "CONT-BTL",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14021.11,
+  "generation_meta": {
+    "prompt_tokens": 851,
+    "generation_tokens": 211,
+    "total_tokens": 1062,
+    "prompt_tps": 166.53,
+    "generation_tps": 23.84,
+    "mlx_result_peak_memory_gb": 2.4605,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Bottle (container)",
+      "bbox": [
+        522,
+        48,
+        703,
+        992
+      ],
+      "short_description": "bottle with label and gold cap",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.95,
+      "raw_bbox": [
+        522,
+        48,
+        703,
+        992
+      ],
+      "bbox_px": [
+        417.6,
+        25.6,
+        562.4,
+        528.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9571
+    },
+    {
+      "part_name": "Glass",
+      "bbox": [
+        742,
+        216,
+        888,
+        792
+      ],
+      "short_description": "clear wine glass",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        742,
+        216,
+        888,
+        792
+      ],
+      "bbox_px": [
+        593.6,
+        115.1,
+        710.4,
+        422.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "Bottle (container)",
+      "bbox": [
+        522,
+        48,
+        703,
+        992
+      ],
+      "short_description": "bottle with label and gold cap",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.95,
+      "raw_bbox": [
+        522,
+        48,
+        703,
+        992
+      ],
+      "bbox_px": [
+        417.6,
+        25.6,
+        562.4,
+        528.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9571
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Bottle (container)",
+      "bbox": [
+        522,
+        48,
+        703,
+        992
+      ],
+      "short_description": "bottle with label and gold cap",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.95,
+      "raw_bbox": [
+        522,
+        48,
+        703,
+        992
+      ],
+      "bbox_px": [
+        417.6,
+        25.6,
+        562.4,
+        528.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9571
+    },
+    {
+      "part_name": "Glass",
+      "bbox": [
+        742,
+        216,
+        888,
+        792
+      ],
+      "short_description": "clear wine glass",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        742,
+        216,
+        888,
+        792
+      ],
+      "bbox_px": [
+        593.6,
+        115.1,
+        710.4,
+        422.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "Bottle (container)",
+      "bbox": [
+        522,
+        48,
+        703,
+        992
+      ],
+      "short_description": "bottle with label and gold cap",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.95,
+      "raw_bbox": [
+        522,
+        48,
+        703,
+        992
+      ],
+      "bbox_px": [
+        417.6,
+        25.6,
+        562.4,
+        528.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9571,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "Bottle (container)",
+        "parent_bbox_px": [
+          417.6,
+          25.6,
+          562.4,
+          528.7
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

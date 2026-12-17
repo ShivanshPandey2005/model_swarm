@@ -1,0 +1,236 @@
+{
+  "image_id": "a7e5d2727af4299d",
+  "image_path": "data/distill/images/a7e5d2727af4299d.jpg",
+  "split": "test",
+  "width": 640,
+  "height": 478,
+  "expected_catalog_id": "ELEC-KEY",
+  "expected_class": "Computer keyboard",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      340.7,
+      252.2,
+      624.6,
+      317.7
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"a7e5d2727af4299d\", \"objects\": [{\"part_name\": \"laptop\", \"bbox\": [0, 0, 825, 1000], \"short_description\": \"white laptop with blue accents and a screen displaying text\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 825, 1000], \"short_description\": \"white laptop with blue accents and a screen displaying text\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 825, 1000], \"short_description\": \"white laptop with blue accents and a screen displaying text\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.0474,
+  "raw_best_ref_iou": 0.0474,
+  "top_predicted_catalog_id": "ELEC-KEY",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 15801.79,
+  "generation_meta": {
+    "prompt_tokens": 724,
+    "generation_tokens": 218,
+    "total_tokens": 942,
+    "prompt_tps": 170.91,
+    "generation_tps": 18.97,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "short_description": "white laptop with blue accents and a screen displaying text",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        528.0,
+        478.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0474
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "short_description": "white laptop with blue accents and a screen displaying text",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        528.0,
+        478.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0474
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "short_description": "white laptop with blue accents and a screen displaying text",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        528.0,
+        478.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0474
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "short_description": "white laptop with blue accents and a screen displaying text",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        528.0,
+        478.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0474
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "short_description": "white laptop with blue accents and a screen displaying text",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        528.0,
+        478.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0474,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "laptop",
+        "parent_bbox_px": [
+          0.0,
+          0.0,
+          528.0,
+          478.0
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "short_description": "white laptop with blue accents and a screen displaying text",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        0,
+        825,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        528.0,
+        478.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0474,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "laptop",
+        "parent_bbox_px": [
+          0.0,
+          0.0,
+          528.0,
+          478.0
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

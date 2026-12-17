@@ -1,0 +1,221 @@
+{
+  "image_id": "0c9c9ebe5c9aff0b",
+  "image_path": "data/distill/images/0c9c9ebe5c9aff0b.jpg",
+  "split": "train",
+  "width": 960,
+  "height": 540,
+  "expected_catalog_id": "CONT-BOX",
+  "expected_class": "Box",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      58.0,
+      30.7,
+      918.9,
+      539.6
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"0c9c9ebe5c9aff0b\", \"objects\": [{\"part_name\": \"MacBook box\", \"bbox\": [64, 64, 962, 996], \"short_description\": \"white box with 'MacBook' text\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"knife\", \"bbox\": [792, 761, 1000, 916], \"short_description\": \"metallic knife blade\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"plastic bag\", \"bbox\": [191, 0, 481, 171], \"short_description\": \"transparent plastic bag\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9797,
+  "raw_best_ref_iou": 0.9797,
+  "top_predicted_catalog_id": "CONT-BOX",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14523.31,
+  "generation_meta": {
+    "prompt_tokens": 933,
+    "generation_tokens": 201,
+    "total_tokens": 1134,
+    "prompt_tps": 158.51,
+    "generation_tps": 23.5,
+    "mlx_result_peak_memory_gb": 2.4987,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "MacBook box",
+      "bbox": [
+        64,
+        64,
+        962,
+        996
+      ],
+      "short_description": "white box with 'MacBook' text",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        64,
+        64,
+        962,
+        996
+      ],
+      "bbox_px": [
+        61.4,
+        34.6,
+        923.5,
+        537.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9797
+    },
+    {
+      "part_name": "knife",
+      "bbox": [
+        792,
+        761,
+        1000,
+        916
+      ],
+      "short_description": "metallic knife blade",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        792,
+        761,
+        1000,
+        916
+      ],
+      "bbox_px": [
+        760.3,
+        410.9,
+        960.0,
+        494.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0301
+    },
+    {
+      "part_name": "plastic bag",
+      "bbox": [
+        191,
+        0,
+        481,
+        171
+      ],
+      "short_description": "transparent plastic bag",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        191,
+        0,
+        481,
+        171
+      ],
+      "bbox_px": [
+        183.4,
+        0.0,
+        461.8,
+        92.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0384
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "MacBook box",
+      "bbox": [
+        64,
+        64,
+        962,
+        996
+      ],
+      "short_description": "white box with 'MacBook' text",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        64,
+        64,
+        962,
+        996
+      ],
+      "bbox_px": [
+        61.4,
+        34.6,
+        923.5,
+        537.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9797
+    },
+    {
+      "part_name": "knife",
+      "bbox": [
+        792,
+        761,
+        1000,
+        916
+      ],
+      "short_description": "metallic knife blade",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        792,
+        761,
+        1000,
+        916
+      ],
+      "bbox_px": [
+        760.3,
+        410.9,
+        960.0,
+        494.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0301
+    },
+    {
+      "part_name": "plastic bag",
+      "bbox": [
+        191,
+        0,
+        481,
+        171
+      ],
+      "short_description": "transparent plastic bag",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        191,
+        0,
+        481,
+        171
+      ],
+      "bbox_px": [
+        183.4,
+        0.0,
+        461.8,
+        92.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0384
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "MacBook box",
+      "kept_catalog_id": "CONT-BOX",
+      "other_part_name": "knife",
+      "other_catalog_id": "unknown",
+      "iou": 0.0313,
+      "containment_in_kept": 0.8172
+    }
+  ]
+}

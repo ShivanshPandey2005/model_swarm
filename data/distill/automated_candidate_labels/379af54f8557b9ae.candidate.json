@@ -1,0 +1,294 @@
+{
+  "image_id": "379af54f8557b9ae",
+  "image_path": "data/distill/images/379af54f8557b9ae.jpg",
+  "width": 494,
+  "height": 494,
+  "split": "test",
+  "category_key": "IND-TIR:Tire",
+  "risk_tier": "high_risk",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_test",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.98,
+  "ai_reason": "Front of yellow VW Beetle; parent boxed car IND-AUT + left tire sliver IND-WHL; missed OI right tire [410.3,322.6,471.6,444.1]. Set IND-TIR at [410.3,322.6,471.6,444.1].",
+  "image_evidence": {
+    "decoded": true,
+    "width": 494,
+    "height": 494,
+    "dimension_match": true,
+    "mean_luma": 0.3637,
+    "contrast_std": 0.2423,
+    "laplacian_var": 240.07,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-AUT",
+      "IND-WHL"
+    ],
+    "best_ref_iou": 0.0536,
+    "matched_refs": 0,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "missing_expected_catalog_id:IND-TIR",
+      "low_ref_alignment:0.054"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-TIR",
+      "IND-TIR"
+    ],
+    "best_ref_iou": 1.0,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Tire",
+      "bbox_px": [
+        410.3,
+        322.6,
+        471.6,
+        444.1
+      ],
+      "short_description": "front-right car tire",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Tire",
+      "bbox_px": [
+        36.6,
+        394.2,
+        105.7,
+        445.6
+      ],
+      "short_description": "front-left car tire",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/379af54f8557b9ae.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"379af54f8557b9ae\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [74, 264, 966, 902], \"short_description\": \"yellow Volkswagen Beetle with custom paint and decals\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [74, 798, 214, 902], \"short_description\": \"close-up of the front left tire of the car\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"license plate\", \"bbox\": [391, 702, 604, 798], \"short_description\": \"blue and white license plate with the number AA488FU\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          74,
+          264,
+          966,
+          902
+        ],
+        "short_description": "yellow Volkswagen Beetle with custom paint and decals",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          74,
+          264,
+          966,
+          902
+        ],
+        "bbox_px": [
+          36.6,
+          130.4,
+          477.2,
+          445.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0536
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          74,
+          798,
+          214,
+          902
+        ],
+        "short_description": "close-up of the front left tire of the car",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          74,
+          798,
+          214,
+          902
+        ],
+        "bbox_px": [
+          36.6,
+          394.2,
+          105.7,
+          445.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "license plate",
+        "bbox": [
+          391,
+          702,
+          604,
+          798
+        ],
+        "short_description": "blue and white license plate with the number AA488FU",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.96,
+        "raw_bbox": [
+          391,
+          702,
+          604,
+          798
+        ],
+        "bbox_px": [
+          193.2,
+          346.8,
+          298.4,
+          394.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "car",
+        "bbox": [
+          74,
+          264,
+          966,
+          902
+        ],
+        "short_description": "yellow Volkswagen Beetle with custom paint and decals",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          74,
+          264,
+          966,
+          902
+        ],
+        "bbox_px": [
+          36.6,
+          130.4,
+          477.2,
+          445.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0536
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          74,
+          798,
+          214,
+          902
+        ],
+        "short_description": "close-up of the front left tire of the car",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          74,
+          798,
+          214,
+          902
+        ],
+        "bbox_px": [
+          36.6,
+          394.2,
+          105.7,
+          445.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "license plate",
+        "bbox": [
+          391,
+          702,
+          604,
+          798
+        ],
+        "short_description": "blue and white license plate with the number AA488FU",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.96,
+        "raw_bbox": [
+          391,
+          702,
+          604,
+          798
+        ],
+        "bbox_px": [
+          193.2,
+          346.8,
+          298.4,
+          394.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "car",
+          "parent_bbox_px": [
+            36.6,
+            130.4,
+            477.2,
+            445.6
+          ],
+          "iou": 0.0359,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "car",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0256,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.0536
+  },
+  "source_target": {
+    "catalog_id": "IND-TIR",
+    "class_name": "Tire",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        410.3,
+        322.6,
+        471.6,
+        444.1
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.284826+00:00"
+}

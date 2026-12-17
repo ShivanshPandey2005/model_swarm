@@ -1,0 +1,224 @@
+{
+  "image_id": "aaca2745929bc274",
+  "image_path": "data/distill/images/aaca2745929bc274.jpg",
+  "split": "train",
+  "width": 600,
+  "height": 800,
+  "expected_catalog_id": "EQP-LMP",
+  "expected_class": "Lamp",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      3.9,
+      20.2,
+      528.9,
+      780.9
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"aaca2745929bc274\", \"objects\": [{\"part_name\": \"Lamp\", \"bbox\": [15, 27, 888, 978], \"short_description\": \"stained glass lamp with a hexagonal base\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.98}, {\"part_name\": \"Table\", \"bbox\": [0, 741, 1000, 1000], \"short_description\": \"wooden table surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"Lamp base\", \"bbox\": [225, 629, 666, 978], \"short_description\": \"metallic hexagonal base of the lamp\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9793,
+  "raw_best_ref_iou": 0.9793,
+  "top_predicted_catalog_id": "EQP-LMP",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 12881.49,
+  "generation_meta": {
+    "prompt_tokens": 897,
+    "generation_tokens": 211,
+    "total_tokens": 1108,
+    "prompt_tps": 179.99,
+    "generation_tps": 26.93,
+    "mlx_result_peak_memory_gb": 2.4909,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Lamp",
+      "bbox": [
+        15,
+        27,
+        888,
+        978
+      ],
+      "short_description": "stained glass lamp with a hexagonal base",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        15,
+        27,
+        888,
+        978
+      ],
+      "bbox_px": [
+        9.0,
+        21.6,
+        532.8,
+        782.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9793
+    },
+    {
+      "part_name": "Table",
+      "bbox": [
+        0,
+        741,
+        1000,
+        1000
+      ],
+      "short_description": "wooden table surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        741,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        592.8,
+        600.0,
+        800.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2324
+    },
+    {
+      "part_name": "Lamp base",
+      "bbox": [
+        225,
+        629,
+        666,
+        978
+      ],
+      "short_description": "metallic hexagonal base of the lamp",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.97,
+      "raw_bbox": [
+        225,
+        629,
+        666,
+        978
+      ],
+      "bbox_px": [
+        135.0,
+        503.2,
+        399.6,
+        782.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1838
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Lamp",
+      "bbox": [
+        15,
+        27,
+        888,
+        978
+      ],
+      "short_description": "stained glass lamp with a hexagonal base",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        15,
+        27,
+        888,
+        978
+      ],
+      "bbox_px": [
+        9.0,
+        21.6,
+        532.8,
+        782.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9793
+    },
+    {
+      "part_name": "Table",
+      "bbox": [
+        0,
+        741,
+        1000,
+        1000
+      ],
+      "short_description": "wooden table surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        741,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        592.8,
+        600.0,
+        800.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2324
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "Lamp base",
+      "bbox": [
+        225,
+        629,
+        666,
+        978
+      ],
+      "short_description": "metallic hexagonal base of the lamp",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.97,
+      "raw_bbox": [
+        225,
+        629,
+        666,
+        978
+      ],
+      "bbox_px": [
+        135.0,
+        503.2,
+        399.6,
+        782.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1838,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "Lamp",
+        "parent_bbox_px": [
+          9.0,
+          21.6,
+          532.8,
+          782.4
+        ],
+        "iou": 0.1854,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

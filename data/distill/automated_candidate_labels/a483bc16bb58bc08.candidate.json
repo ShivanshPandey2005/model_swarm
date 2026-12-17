@@ -1,0 +1,268 @@
+{
+  "image_id": "a483bc16bb58bc08",
+  "image_path": "data/distill/images/a483bc16bb58bc08.jpg",
+  "width": 842,
+  "height": 960,
+  "split": "train",
+  "category_key": "PPE-HLM:Helmet",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "manual_review_required",
+  "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+  "candidate_confidence": 0.0,
+  "ai_reason": "Promotional giant fiberglass sculpture wearing an oversized red baseball cap (not a safety/protective helmet); OI labeled cap [50.9, 61.1, 822.4, 751.8] Helmet while parent boxed [34.5, 58.6, 823.5, 835.2] (IoU 0.8697) as PPE-HLM. Decide whether to reject baseball-cap prop or keep OI cap bounds.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 842,
+    "height": 960,
+    "dimension_match": true,
+    "mean_luma": 0.4559,
+    "contrast_std": 0.2367,
+    "laplacian_var": 90.86,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "PPE-HLM"
+    ],
+    "best_ref_iou": 0.8697,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 0,
+    "zero_conf_count": 0,
+    "catalog_ids": [],
+    "best_ref_iou": 0.0,
+    "matched_refs": 0,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "no_valid_objects",
+      "missing_expected_catalog_id:PPE-HLM",
+      "low_ref_alignment:0.000"
+    ]
+  },
+  "candidate_objects": [],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/a483bc16bb58bc08.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"a483bc16bb58bc08\", \"objects\": [{\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697
+      },
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697
+      },
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "helmet",
+          "parent_bbox_px": [
+            34.5,
+            58.6,
+            823.5,
+            835.2
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "helmet",
+        "bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "short_description": "red helmet with black trim and yellow hair",
+        "candidate_catalog_id": "PPE-HLM",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          61,
+          978,
+          870
+        ],
+        "bbox_px": [
+          34.5,
+          58.6,
+          823.5,
+          835.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8697,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "helmet",
+          "parent_bbox_px": [
+            34.5,
+            58.6,
+            823.5,
+            835.2
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.8697
+  },
+  "source_target": {
+    "catalog_id": "PPE-HLM",
+    "class_name": "Helmet",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        50.9,
+        61.1,
+        822.4,
+        751.8
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.592145+00:00"
+}

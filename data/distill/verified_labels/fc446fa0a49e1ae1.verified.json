@@ -1,0 +1,260 @@
+{
+  "image_id": "fc446fa0a49e1ae1",
+  "image_path": "data/distill/images/fc446fa0a49e1ae1.jpg",
+  "split": "val",
+  "category_key": "unknown:Camera",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm2.staticflickr.com/3211/3080253220_f549c5bdce_o.jpg",
+  "review_status": "accepted",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T12:39:53.903434+00:00",
+  "notes": "",
+  "audit_flags_at_review": [
+    "subpart_contained_same_class_suppressed",
+    "false_known_on_unknown_source"
+  ],
+  "verified_objects": [
+    {
+      "part_name": "camera",
+      "bbox": [
+        43,
+        43,
+        974,
+        888
+      ],
+      "short_description": "black digital camera with lens and hood",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        43,
+        43,
+        974,
+        888
+      ],
+      "bbox_px": [
+        27.5,
+        19.1,
+        623.4,
+        394.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9807
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/fc446fa0a49e1ae1.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"fc446fa0a49e1ae1\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [43, 43, 974, 888], \"short_description\": \"black digital camera with lens and hood\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"lens\", \"bbox\": [114, 214, 611, 781], \"short_description\": \"black camera lens with red ring and petal-shaped hood\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.97}, {\"part_name\": \"camera body\", \"bbox\": [371, 43, 974, 814], \"short_description\": \"black DSLR camera body with Canon logo and Mark II label\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "camera",
+        "bbox": [
+          43,
+          43,
+          974,
+          888
+        ],
+        "short_description": "black digital camera with lens and hood",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          43,
+          43,
+          974,
+          888
+        ],
+        "bbox_px": [
+          27.5,
+          19.1,
+          623.4,
+          394.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9807
+      },
+      {
+        "part_name": "lens",
+        "bbox": [
+          114,
+          214,
+          611,
+          781
+        ],
+        "short_description": "black camera lens with red ring and petal-shaped hood",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.97,
+        "raw_bbox": [
+          114,
+          214,
+          611,
+          781
+        ],
+        "bbox_px": [
+          73.0,
+          95.0,
+          391.0,
+          346.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3539
+      },
+      {
+        "part_name": "camera body",
+        "bbox": [
+          371,
+          43,
+          974,
+          814
+        ],
+        "short_description": "black DSLR camera body with Canon logo and Mark II label",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.96,
+        "raw_bbox": [
+          371,
+          43,
+          974,
+          814
+        ],
+        "bbox_px": [
+          237.4,
+          19.1,
+          623.4,
+          361.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5785
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "camera",
+        "bbox": [
+          43,
+          43,
+          974,
+          888
+        ],
+        "short_description": "black digital camera with lens and hood",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          43,
+          43,
+          974,
+          888
+        ],
+        "bbox_px": [
+          27.5,
+          19.1,
+          623.4,
+          394.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9807
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "camera body",
+        "bbox": [
+          371,
+          43,
+          974,
+          814
+        ],
+        "short_description": "black DSLR camera body with Canon logo and Mark II label",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.96,
+        "raw_bbox": [
+          371,
+          43,
+          974,
+          814
+        ],
+        "bbox_px": [
+          237.4,
+          19.1,
+          623.4,
+          361.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5785,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "camera",
+          "parent_bbox_px": [
+            27.5,
+            19.1,
+            623.4,
+            394.3
+          ],
+          "iou": 0.591,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "lens",
+        "bbox": [
+          114,
+          214,
+          611,
+          781
+        ],
+        "short_description": "black camera lens with red ring and petal-shaped hood",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.97,
+        "raw_bbox": [
+          114,
+          214,
+          611,
+          781
+        ],
+        "bbox_px": [
+          73.0,
+          95.0,
+          391.0,
+          346.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.3539,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "camera",
+          "parent_bbox_px": [
+            27.5,
+            19.1,
+            623.4,
+            394.3
+          ],
+          "iou": 0.3581,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": []
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T12:39:53.903434+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "accepted",
+      "notes": "",
+      "flags_seen": [
+        "subpart_contained_same_class_suppressed",
+        "false_known_on_unknown_source"
+      ],
+      "verified_catalog_ids": [
+        "ELEC-HDP"
+      ]
+    }
+  ]
+}

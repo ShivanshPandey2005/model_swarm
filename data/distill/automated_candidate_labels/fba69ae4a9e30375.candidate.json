@@ -1,0 +1,287 @@
+{
+  "image_id": "fba69ae4a9e30375",
+  "image_path": "data/distill/images/fba69ae4a9e30375.jpg",
+  "width": 595,
+  "height": 447,
+  "split": "train",
+  "category_key": "PPE-BOT:Boot",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.9733,
+  "ai_reason": "Pair of antique white infant boots accurately boxed (PPE-BOT, IoUs 0.9761/0.973), plus a 0.0-conf duplicate unknown box at [268.3, 43.4, 583.7, 277.6]. Drop the 0.0-conf unknown box.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 595,
+    "height": 447,
+    "dimension_match": true,
+    "mean_luma": 0.8458,
+    "contrast_std": 0.196,
+    "laplacian_var": 49.63,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 1,
+    "catalog_ids": [
+      "PPE-BOT",
+      "PPE-BOT",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9761,
+    "matched_refs": 2,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": [
+      "zero_or_tiny_conf_ghost:1"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "PPE-BOT",
+      "PPE-BOT"
+    ],
+    "best_ref_iou": 0.9761,
+    "matched_refs": 2,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "boot",
+      "bbox_px": [
+        268.3,
+        43.4,
+        583.7,
+        277.6
+      ],
+      "short_description": "leather boot with buttons",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "boot",
+      "bbox_px": [
+        14.3,
+        84.0,
+        381.4,
+        391.1
+      ],
+      "short_description": "leather boot with buttons",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/fba69ae4a9e30375.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"fba69ae4a9e30375\", \"objects\": [{\"part_name\": \"boot\", \"bbox\": [451, 97, 981, 621], \"short_description\": \"leather boot with buttons\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.95}, {\"part_name\": \"boot\", \"bbox\": [24, 188, 641, 875], \"short_description\": \"leather boot with buttons\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.95}, {\"part_name\": \"unknown\", \"bbox\": [451, 97, 981, 621], \"short_description\": \"leather boot with buttons\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}]}",
+    "raw_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          451,
+          97,
+          981,
+          621
+        ],
+        "short_description": "leather boot with buttons",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          451,
+          97,
+          981,
+          621
+        ],
+        "bbox_px": [
+          268.3,
+          43.4,
+          583.7,
+          277.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9761
+      },
+      {
+        "part_name": "boot",
+        "bbox": [
+          24,
+          188,
+          641,
+          875
+        ],
+        "short_description": "leather boot with buttons",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          24,
+          188,
+          641,
+          875
+        ],
+        "bbox_px": [
+          14.3,
+          84.0,
+          381.4,
+          391.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9734
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          451,
+          97,
+          981,
+          621
+        ],
+        "short_description": "leather boot with buttons",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          451,
+          97,
+          981,
+          621
+        ],
+        "bbox_px": [
+          268.3,
+          43.4,
+          583.7,
+          277.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9761
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          451,
+          97,
+          981,
+          621
+        ],
+        "short_description": "leather boot with buttons",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          451,
+          97,
+          981,
+          621
+        ],
+        "bbox_px": [
+          268.3,
+          43.4,
+          583.7,
+          277.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9761
+      },
+      {
+        "part_name": "boot",
+        "bbox": [
+          24,
+          188,
+          641,
+          875
+        ],
+        "short_description": "leather boot with buttons",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.95,
+        "raw_bbox": [
+          24,
+          188,
+          641,
+          875
+        ],
+        "bbox_px": [
+          14.3,
+          84.0,
+          381.4,
+          391.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9734
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          451,
+          97,
+          981,
+          621
+        ],
+        "short_description": "leather boot with buttons",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          451,
+          97,
+          981,
+          621
+        ],
+        "bbox_px": [
+          268.3,
+          43.4,
+          583.7,
+          277.6
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9761
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "boot",
+        "kept_catalog_id": "PPE-BOT",
+        "other_part_name": "unknown",
+        "other_catalog_id": "unknown",
+        "iou": 1.0,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.9761
+  },
+  "source_target": {
+    "catalog_id": "PPE-BOT",
+    "class_name": "Boot",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        10.2,
+        87.1,
+        381.4,
+        392.9
+      ],
+      [
+        273.2,
+        42.6,
+        582.6,
+        278.0
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.550656+00:00"
+}

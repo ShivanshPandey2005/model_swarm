@@ -1,0 +1,211 @@
+{
+  "image_id": "ad63304a8d6f9628",
+  "image_path": "data/distill/images/ad63304a8d6f9628.jpg",
+  "split": "test",
+  "width": 500,
+  "height": 331,
+  "expected_catalog_id": "IND-AUT",
+  "expected_class": "Auto part",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      79.2,
+      106.4,
+      193.6,
+      225.8
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"ad63304a8d6f9628\", \"objects\": [{\"part_name\": \"steering wheel\", \"bbox\": [143, 324, 400, 641], \"short_description\": \"black leather steering wheel with BMW logo\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.95}, {\"part_name\": \"dashboard\", \"bbox\": [291, 324, 875, 641], \"short_description\": \"dashboard with central screen and controls\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.94}, {\"part_name\": \"seat\", \"bbox\": [29, 824, 998, 1000], \"short_description\": \"white leather car seat\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.92}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.7934,
+  "raw_best_ref_iou": 0.7934,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 10993.1,
+  "generation_meta": {
+    "prompt_tokens": 584,
+    "generation_tokens": 210,
+    "total_tokens": 794,
+    "prompt_tps": 212.06,
+    "generation_tps": 25.64,
+    "mlx_result_peak_memory_gb": 2.2491,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "steering wheel",
+      "bbox": [
+        143,
+        324,
+        400,
+        641
+      ],
+      "short_description": "black leather steering wheel with BMW logo",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.95,
+      "raw_bbox": [
+        143,
+        324,
+        400,
+        641
+      ],
+      "bbox_px": [
+        71.5,
+        107.2,
+        200.0,
+        212.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7934
+    },
+    {
+      "part_name": "dashboard",
+      "bbox": [
+        291,
+        324,
+        875,
+        641
+      ],
+      "short_description": "dashboard with central screen and controls",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.94,
+      "raw_bbox": [
+        291,
+        324,
+        875,
+        641
+      ],
+      "bbox_px": [
+        145.5,
+        107.2,
+        437.5,
+        212.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1286
+    },
+    {
+      "part_name": "seat",
+      "bbox": [
+        29,
+        824,
+        998,
+        1000
+      ],
+      "short_description": "white leather car seat",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.92,
+      "raw_bbox": [
+        29,
+        824,
+        998,
+        1000
+      ],
+      "bbox_px": [
+        14.5,
+        272.7,
+        499.0,
+        331.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "steering wheel",
+      "bbox": [
+        143,
+        324,
+        400,
+        641
+      ],
+      "short_description": "black leather steering wheel with BMW logo",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.95,
+      "raw_bbox": [
+        143,
+        324,
+        400,
+        641
+      ],
+      "bbox_px": [
+        71.5,
+        107.2,
+        200.0,
+        212.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7934
+    },
+    {
+      "part_name": "dashboard",
+      "bbox": [
+        291,
+        324,
+        875,
+        641
+      ],
+      "short_description": "dashboard with central screen and controls",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.94,
+      "raw_bbox": [
+        291,
+        324,
+        875,
+        641
+      ],
+      "bbox_px": [
+        145.5,
+        107.2,
+        437.5,
+        212.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1286
+    },
+    {
+      "part_name": "seat",
+      "bbox": [
+        29,
+        824,
+        998,
+        1000
+      ],
+      "short_description": "white leather car seat",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.92,
+      "raw_bbox": [
+        29,
+        824,
+        998,
+        1000
+      ],
+      "bbox_px": [
+        14.5,
+        272.7,
+        499.0,
+        331.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

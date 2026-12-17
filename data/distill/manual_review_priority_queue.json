@@ -1,0 +1,6625 @@
+{
+  "generated_at": "2026-12-17T13:15:22.732272+00:00",
+  "total_manual_items": 22,
+  "priority_counts": {
+    "1": 5,
+    "2": 4,
+    "3": 13
+  },
+  "reason_counts": {
+    "existing_human_decision_discrepancy": 5,
+    "corrupted_or_offdomain_reject_candidate": 4,
+    "ambiguous_manual_inspection": 8,
+    "automated_quality_gate_failed": 5
+  },
+  "items": [
+    {
+      "priority": 1,
+      "queue_reason": "existing_human_decision_discrepancy",
+      "batch": 4,
+      "batch_item_idx": 32,
+      "image_id": "35e49214017c6b2e",
+      "image_path": "data/distill/images/35e49214017c6b2e.jpg",
+      "split": "train",
+      "category_key": "unknown:Camera",
+      "risk_tier": "high_risk",
+      "current_saved_status": "accepted",
+      "ai_recommendation": "SUGGEST_CORRECT",
+      "details": "Saved as accepted ['PPE-BOT', 'unknown', 'unknown'], whereas AI audit suggested CORRECT -> ['unknown', 'unknown', 'unknown'].",
+      "ruling_options": [],
+      "proposed_verified_objects": [
+        {
+          "part_name": "Camera",
+          "bbox_px": [
+            56.9,
+            37.0,
+            485.7,
+            640.0
+          ],
+          "short_description": "large, vintage camera with a collapsible lens and silver front panel",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "camera lens",
+          "bbox_px": [
+            288.9,
+            335.4,
+            382.9,
+            435.8
+          ],
+          "short_description": "large, circular lens on the camera body",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.98
+        },
+        {
+          "part_name": "camera handle",
+          "bbox_px": [
+            143.9,
+            43.5,
+            397.2,
+            109.4
+          ],
+          "short_description": "black, adjustable handle on the camera's top",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.98
+        }
+      ],
+      "source_target": {
+        "catalog_id": "unknown",
+        "class_name": "Camera",
+        "is_unknown": true,
+        "reference_boxes_px": [
+          [
+            56.9,
+            37.0,
+            485.7,
+            640.0
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"35e49214017c6b2e\", \"objects\": [{\"part_name\": \"Polaroid Electric Eye camera\", \"bbox\": [114, 68, 921, 941], \"short_description\": \"large, vintage camera with a collapsible lens and silver front panel\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"camera lens\", \"bbox\": [544, 524, 721, 681], \"short_description\": \"large, circular lens on the camera body\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"camera handle\", \"bbox\": [271, 68, 748, 171], \"short_description\": \"black, adjustable handle on the camera's top\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+        "raw_objects": [
+          {
+            "part_name": "Polaroid Electric Eye camera",
+            "bbox": [
+              114,
+              68,
+              921,
+              941
+            ],
+            "short_description": "large, vintage camera with a collapsible lens and silver front panel",
+            "candidate_catalog_id": "PPE-BOT",
+            "confidence": 0.98,
+            "raw_bbox": [
+              114,
+              68,
+              921,
+              941
+            ],
+            "bbox_px": [
+              60.5,
+              43.5,
+              489.1,
+              602.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9121
+          },
+          {
+            "part_name": "camera lens",
+            "bbox": [
+              544,
+              524,
+              721,
+              681
+            ],
+            "short_description": "large, circular lens on the camera body",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              544,
+              524,
+              721,
+              681
+            ],
+            "bbox_px": [
+              288.9,
+              335.4,
+              382.9,
+              435.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0365
+          },
+          {
+            "part_name": "camera handle",
+            "bbox": [
+              271,
+              68,
+              748,
+              171
+            ],
+            "short_description": "black, adjustable handle on the camera's top",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              271,
+              68,
+              748,
+              171
+            ],
+            "bbox_px": [
+              143.9,
+              43.5,
+              397.2,
+              109.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0646
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "Polaroid Electric Eye camera",
+            "bbox": [
+              114,
+              68,
+              921,
+              941
+            ],
+            "short_description": "large, vintage camera with a collapsible lens and silver front panel",
+            "candidate_catalog_id": "PPE-BOT",
+            "confidence": 0.98,
+            "raw_bbox": [
+              114,
+              68,
+              921,
+              941
+            ],
+            "bbox_px": [
+              60.5,
+              43.5,
+              489.1,
+              602.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9121
+          },
+          {
+            "part_name": "camera lens",
+            "bbox": [
+              544,
+              524,
+              721,
+              681
+            ],
+            "short_description": "large, circular lens on the camera body",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              544,
+              524,
+              721,
+              681
+            ],
+            "bbox_px": [
+              288.9,
+              335.4,
+              382.9,
+              435.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0365
+          },
+          {
+            "part_name": "camera handle",
+            "bbox": [
+              271,
+              68,
+              748,
+              171
+            ],
+            "short_description": "black, adjustable handle on the camera's top",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              271,
+              68,
+              748,
+              171
+            ],
+            "bbox_px": [
+              143.9,
+              43.5,
+              397.2,
+              109.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0646
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "Polaroid Electric Eye camera",
+            "kept_catalog_id": "PPE-BOT",
+            "other_part_name": "camera handle",
+            "other_catalog_id": "unknown",
+            "iou": 0.0697,
+            "containment_in_kept": 1.0
+          },
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "Polaroid Electric Eye camera",
+            "kept_catalog_id": "PPE-BOT",
+            "other_part_name": "camera lens",
+            "other_catalog_id": "unknown",
+            "iou": 0.0394,
+            "containment_in_kept": 1.0
+          }
+        ],
+        "best_ref_iou": 0.9121
+      }
+    },
+    {
+      "priority": 1,
+      "queue_reason": "existing_human_decision_discrepancy",
+      "batch": 4,
+      "batch_item_idx": 34,
+      "image_id": "63f17327065b052c",
+      "image_path": "data/distill/images/63f17327065b052c.jpg",
+      "split": "train",
+      "category_key": "unknown:Camera",
+      "risk_tier": "high_risk",
+      "current_saved_status": "accepted",
+      "ai_recommendation": "SUGGEST_CORRECT",
+      "details": "Saved as accepted ['ELEC-PHN', 'unknown'], whereas AI audit suggested CORRECT -> ['unknown', 'unknown'].",
+      "ruling_options": [],
+      "proposed_verified_objects": [
+        {
+          "part_name": "Camera",
+          "bbox_px": [
+            26.7,
+            16.1,
+            631.7,
+            320.1
+          ],
+          "short_description": "black DSLR camera with lens and lens hood",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "camera lens hood",
+          "bbox_px": [
+            29.4,
+            50.1,
+            158.7,
+            322.6
+          ],
+          "short_description": "black camera lens hood with red and white text",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.97
+        }
+      ],
+      "source_target": {
+        "catalog_id": "unknown",
+        "class_name": "Camera",
+        "is_unknown": true,
+        "reference_boxes_px": [
+          [
+            26.7,
+            16.1,
+            631.7,
+            320.1
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"63f17327065b052c\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [46, 48, 991, 927], \"short_description\": \"black DSLR camera with lens and lens hood\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"lens\", \"bbox\": [214, 220, 611, 875], \"short_description\": \"black Canon zoom lens with red ring and control switches\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"camera lens hood\", \"bbox\": [46, 144, 248, 927], \"short_description\": \"black camera lens hood with red and white text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+        "raw_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              46,
+              48,
+              991,
+              927
+            ],
+            "short_description": "black DSLR camera with lens and lens hood",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.98,
+            "raw_bbox": [
+              46,
+              48,
+              991,
+              927
+            ],
+            "bbox_px": [
+              29.4,
+              16.7,
+              634.2,
+              322.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9815
+          },
+          {
+            "part_name": "lens",
+            "bbox": [
+              214,
+              220,
+              611,
+              875
+            ],
+            "short_description": "black Canon zoom lens with red ring and control switches",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.95,
+            "raw_bbox": [
+              214,
+              220,
+              611,
+              875
+            ],
+            "bbox_px": [
+              137.0,
+              76.6,
+              391.0,
+              304.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.3147
+          },
+          {
+            "part_name": "camera lens hood",
+            "bbox": [
+              46,
+              144,
+              248,
+              927
+            ],
+            "short_description": "black camera lens hood with red and white text",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              46,
+              144,
+              248,
+              927
+            ],
+            "bbox_px": [
+              29.4,
+              50.1,
+              158.7,
+              322.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1895
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              46,
+              48,
+              991,
+              927
+            ],
+            "short_description": "black DSLR camera with lens and lens hood",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.98,
+            "raw_bbox": [
+              46,
+              48,
+              991,
+              927
+            ],
+            "bbox_px": [
+              29.4,
+              16.7,
+              634.2,
+              322.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9815
+          },
+          {
+            "part_name": "camera lens hood",
+            "bbox": [
+              46,
+              144,
+              248,
+              927
+            ],
+            "short_description": "black camera lens hood with red and white text",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              46,
+              144,
+              248,
+              927
+            ],
+            "bbox_px": [
+              29.4,
+              50.1,
+              158.7,
+              322.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1895
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "lens",
+            "bbox": [
+              214,
+              220,
+              611,
+              875
+            ],
+            "short_description": "black Canon zoom lens with red ring and control switches",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.95,
+            "raw_bbox": [
+              214,
+              220,
+              611,
+              875
+            ],
+            "bbox_px": [
+              137.0,
+              76.6,
+              391.0,
+              304.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.3147,
+            "suppression": {
+              "reason": "subpart_contained_same_class",
+              "parent_part_name": "camera",
+              "parent_bbox_px": [
+                29.4,
+                16.7,
+                634.2,
+                322.6
+              ],
+              "iou": 0.3129,
+              "containment": 1.0
+            }
+          }
+        ],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "camera",
+            "kept_catalog_id": "ELEC-PHN",
+            "other_part_name": "camera lens hood",
+            "other_catalog_id": "unknown",
+            "iou": 0.1904,
+            "containment_in_kept": 1.0
+          }
+        ],
+        "best_ref_iou": 0.9815
+      }
+    },
+    {
+      "priority": 1,
+      "queue_reason": "existing_human_decision_discrepancy",
+      "batch": 4,
+      "batch_item_idx": 35,
+      "image_id": "9151418a44240085",
+      "image_path": "data/distill/images/9151418a44240085.jpg",
+      "split": "train",
+      "category_key": "unknown:Camera",
+      "risk_tier": "high_risk",
+      "current_saved_status": "accepted",
+      "ai_recommendation": "SUGGEST_CORRECT",
+      "details": "Saved as accepted ['CONT-BOX', 'unknown', 'unknown'], whereas AI audit suggested CORRECT -> ['unknown', 'unknown', 'unknown'].",
+      "ruling_options": [],
+      "proposed_verified_objects": [
+        {
+          "part_name": "Camera",
+          "bbox_px": [
+            160.7,
+            39.2,
+            472.1,
+            387.1
+          ],
+          "short_description": "white and black action camera with a clear protective case",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "GoPro mounting arm",
+          "bbox_px": [
+            163.8,
+            273.7,
+            412.2,
+            384.7
+          ],
+          "short_description": "black mounting arm for the action camera",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.97
+        },
+        {
+          "part_name": "GoPro camera lens",
+          "bbox_px": [
+            316.2,
+            88.4,
+            476.2,
+            273.7
+          ],
+          "short_description": "large circular lens on the camera body",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.96
+        }
+      ],
+      "source_target": {
+        "catalog_id": "unknown",
+        "class_name": "Camera",
+        "is_unknown": true,
+        "reference_boxes_px": [
+          [
+            160.7,
+            39.2,
+            472.1,
+            387.1
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"9151418a44240085\", \"objects\": [{\"part_name\": \"GoPro action camera\", \"bbox\": [303, 107, 744, 641], \"short_description\": \"white and black action camera with a clear protective case\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"GoPro mounting arm\", \"bbox\": [256, 641, 644, 901], \"short_description\": \"black mounting arm for the action camera\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"GoPro camera lens\", \"bbox\": [494, 207, 744, 641], \"short_description\": \"large circular lens on the camera body\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+        "raw_objects": [
+          {
+            "part_name": "GoPro action camera",
+            "bbox": [
+              303,
+              107,
+              744,
+              641
+            ],
+            "short_description": "white and black action camera with a clear protective case",
+            "candidate_catalog_id": "CONT-BOX",
+            "confidence": 0.98,
+            "raw_bbox": [
+              303,
+              107,
+              744,
+              641
+            ],
+            "bbox_px": [
+              193.9,
+              45.7,
+              476.2,
+              273.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5805
+          },
+          {
+            "part_name": "GoPro mounting arm",
+            "bbox": [
+              256,
+              641,
+              644,
+              901
+            ],
+            "short_description": "black mounting arm for the action camera",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              256,
+              641,
+              644,
+              901
+            ],
+            "bbox_px": [
+              163.8,
+              273.7,
+              412.2,
+              384.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2545
+          },
+          {
+            "part_name": "GoPro camera lens",
+            "bbox": [
+              494,
+              207,
+              744,
+              641
+            ],
+            "short_description": "large circular lens on the camera body",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.96,
+            "raw_bbox": [
+              494,
+              207,
+              744,
+              641
+            ],
+            "bbox_px": [
+              316.2,
+              88.4,
+              476.2,
+              273.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2648
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "GoPro action camera",
+            "bbox": [
+              303,
+              107,
+              744,
+              641
+            ],
+            "short_description": "white and black action camera with a clear protective case",
+            "candidate_catalog_id": "CONT-BOX",
+            "confidence": 0.98,
+            "raw_bbox": [
+              303,
+              107,
+              744,
+              641
+            ],
+            "bbox_px": [
+              193.9,
+              45.7,
+              476.2,
+              273.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5805
+          },
+          {
+            "part_name": "GoPro mounting arm",
+            "bbox": [
+              256,
+              641,
+              644,
+              901
+            ],
+            "short_description": "black mounting arm for the action camera",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              256,
+              641,
+              644,
+              901
+            ],
+            "bbox_px": [
+              163.8,
+              273.7,
+              412.2,
+              384.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2545
+          },
+          {
+            "part_name": "GoPro camera lens",
+            "bbox": [
+              494,
+              207,
+              744,
+              641
+            ],
+            "short_description": "large circular lens on the camera body",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.96,
+            "raw_bbox": [
+              494,
+              207,
+              744,
+              641
+            ],
+            "bbox_px": [
+              316.2,
+              88.4,
+              476.2,
+              273.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2648
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "GoPro action camera",
+            "kept_catalog_id": "CONT-BOX",
+            "other_part_name": "GoPro camera lens",
+            "other_catalog_id": "unknown",
+            "iou": 0.4606,
+            "containment_in_kept": 1.0
+          }
+        ],
+        "best_ref_iou": 0.5805
+      }
+    },
+    {
+      "priority": 1,
+      "queue_reason": "existing_human_decision_discrepancy",
+      "batch": 4,
+      "batch_item_idx": 38,
+      "image_id": "fc446fa0a49e1ae1",
+      "image_path": "data/distill/images/fc446fa0a49e1ae1.jpg",
+      "split": "val",
+      "category_key": "unknown:Camera",
+      "risk_tier": "high_risk",
+      "current_saved_status": "accepted",
+      "ai_recommendation": "SUGGEST_CORRECT",
+      "details": "Saved as accepted ['ELEC-HDP'], whereas AI audit suggested CORRECT -> ['unknown'].",
+      "ruling_options": [],
+      "proposed_verified_objects": [
+        {
+          "part_name": "Camera",
+          "bbox_px": [
+            19.4,
+            18.9,
+            621.1,
+            394.9
+          ],
+          "short_description": "black digital camera with lens and hood",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        }
+      ],
+      "source_target": {
+        "catalog_id": "unknown",
+        "class_name": "Camera",
+        "is_unknown": true,
+        "reference_boxes_px": [
+          [
+            19.4,
+            18.9,
+            621.1,
+            394.9
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"fc446fa0a49e1ae1\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [43, 43, 974, 888], \"short_description\": \"black digital camera with lens and hood\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"lens\", \"bbox\": [114, 214, 611, 781], \"short_description\": \"black camera lens with red ring and petal-shaped hood\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.97}, {\"part_name\": \"camera body\", \"bbox\": [371, 43, 974, 814], \"short_description\": \"black DSLR camera body with Canon logo and Mark II label\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.96}]}",
+        "raw_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              43,
+              43,
+              974,
+              888
+            ],
+            "short_description": "black digital camera with lens and hood",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.98,
+            "raw_bbox": [
+              43,
+              43,
+              974,
+              888
+            ],
+            "bbox_px": [
+              27.5,
+              19.1,
+              623.4,
+              394.3
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9807
+          },
+          {
+            "part_name": "lens",
+            "bbox": [
+              114,
+              214,
+              611,
+              781
+            ],
+            "short_description": "black camera lens with red ring and petal-shaped hood",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.97,
+            "raw_bbox": [
+              114,
+              214,
+              611,
+              781
+            ],
+            "bbox_px": [
+              73.0,
+              95.0,
+              391.0,
+              346.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.3539
+          },
+          {
+            "part_name": "camera body",
+            "bbox": [
+              371,
+              43,
+              974,
+              814
+            ],
+            "short_description": "black DSLR camera body with Canon logo and Mark II label",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.96,
+            "raw_bbox": [
+              371,
+              43,
+              974,
+              814
+            ],
+            "bbox_px": [
+              237.4,
+              19.1,
+              623.4,
+              361.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5785
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              43,
+              43,
+              974,
+              888
+            ],
+            "short_description": "black digital camera with lens and hood",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.98,
+            "raw_bbox": [
+              43,
+              43,
+              974,
+              888
+            ],
+            "bbox_px": [
+              27.5,
+              19.1,
+              623.4,
+              394.3
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9807
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "camera body",
+            "bbox": [
+              371,
+              43,
+              974,
+              814
+            ],
+            "short_description": "black DSLR camera body with Canon logo and Mark II label",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.96,
+            "raw_bbox": [
+              371,
+              43,
+              974,
+              814
+            ],
+            "bbox_px": [
+              237.4,
+              19.1,
+              623.4,
+              361.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5785,
+            "suppression": {
+              "reason": "subpart_contained_same_class",
+              "parent_part_name": "camera",
+              "parent_bbox_px": [
+                27.5,
+                19.1,
+                623.4,
+                394.3
+              ],
+              "iou": 0.591,
+              "containment": 1.0
+            }
+          },
+          {
+            "part_name": "lens",
+            "bbox": [
+              114,
+              214,
+              611,
+              781
+            ],
+            "short_description": "black camera lens with red ring and petal-shaped hood",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.97,
+            "raw_bbox": [
+              114,
+              214,
+              611,
+              781
+            ],
+            "bbox_px": [
+              73.0,
+              95.0,
+              391.0,
+              346.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.3539,
+            "suppression": {
+              "reason": "subpart_contained_same_class",
+              "parent_part_name": "camera",
+              "parent_bbox_px": [
+                27.5,
+                19.1,
+                623.4,
+                394.3
+              ],
+              "iou": 0.3581,
+              "containment": 1.0
+            }
+          }
+        ],
+        "containment_warnings": [],
+        "best_ref_iou": 0.9807
+      }
+    },
+    {
+      "priority": 1,
+      "queue_reason": "existing_human_decision_discrepancy",
+      "batch": 4,
+      "batch_item_idx": 40,
+      "image_id": "e094bd19a8cef8a8",
+      "image_path": "data/distill/images/e094bd19a8cef8a8.jpg",
+      "split": "test",
+      "category_key": "unknown:Camera",
+      "risk_tier": "high_risk",
+      "current_saved_status": "accepted",
+      "ai_recommendation": "SUGGEST_CORRECT",
+      "details": "Saved as accepted ['ELEC-PHN', 'unknown', 'unknown'], whereas AI audit suggested CORRECT -> ['unknown', 'unknown', 'unknown'].",
+      "ruling_options": [],
+      "proposed_verified_objects": [
+        {
+          "part_name": "Camera",
+          "bbox_px": [
+            286.8,
+            160.3,
+            576.0,
+            503.1
+          ],
+          "short_description": "silver and blue camera with a leather strap",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "strap",
+          "bbox_px": [
+            138.9,
+            45.4,
+            320.0,
+            426.2
+          ],
+          "short_description": "blue and tan fabric strap",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.95
+        },
+        {
+          "part_name": "wooden table",
+          "bbox_px": [
+            0.0,
+            0.0,
+            640.0,
+            640.0
+          ],
+          "short_description": "wooden surface with visible grain",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.98
+        }
+      ],
+      "source_target": {
+        "catalog_id": "unknown",
+        "class_name": "Camera",
+        "is_unknown": true,
+        "reference_boxes_px": [
+          [
+            286.8,
+            160.3,
+            576.0,
+            503.1
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"e094bd19a8cef8a8\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [451, 256, 914, 761], \"short_description\": \"silver and blue camera with a leather strap\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"strap\", \"bbox\": [217, 71, 500, 666], \"short_description\": \"blue and tan fabric strap\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"wooden table\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"wooden surface with visible grain\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+        "raw_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              451,
+              256,
+              914,
+              761
+            ],
+            "short_description": "silver and blue camera with a leather strap",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.95,
+            "raw_bbox": [
+              451,
+              256,
+              914,
+              761
+            ],
+            "bbox_px": [
+              288.6,
+              163.8,
+              585.0,
+              487.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9102
+          },
+          {
+            "part_name": "strap",
+            "bbox": [
+              217,
+              71,
+              500,
+              666
+            ],
+            "short_description": "blue and tan fabric strap",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              217,
+              71,
+              500,
+              666
+            ],
+            "bbox_px": [
+              138.9,
+              45.4,
+              320.0,
+              426.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0554
+          },
+          {
+            "part_name": "wooden table",
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "short_description": "wooden surface with visible grain",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              640.0,
+              640.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.242
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "camera",
+            "bbox": [
+              451,
+              256,
+              914,
+              761
+            ],
+            "short_description": "silver and blue camera with a leather strap",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.95,
+            "raw_bbox": [
+              451,
+              256,
+              914,
+              761
+            ],
+            "bbox_px": [
+              288.6,
+              163.8,
+              585.0,
+              487.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9102
+          },
+          {
+            "part_name": "strap",
+            "bbox": [
+              217,
+              71,
+              500,
+              666
+            ],
+            "short_description": "blue and tan fabric strap",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              217,
+              71,
+              500,
+              666
+            ],
+            "bbox_px": [
+              138.9,
+              45.4,
+              320.0,
+              426.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0554
+          },
+          {
+            "part_name": "wooden table",
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "short_description": "wooden surface with visible grain",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              640.0,
+              640.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.242
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "wooden table",
+            "kept_catalog_id": "unknown",
+            "other_part_name": "camera",
+            "other_catalog_id": "ELEC-PHN",
+            "iou": 0.2339,
+            "containment_in_kept": 1.0
+          }
+        ],
+        "best_ref_iou": 0.9102
+      }
+    },
+    {
+      "priority": 2,
+      "queue_reason": "corrupted_or_offdomain_reject_candidate",
+      "batch": 1,
+      "batch_item_idx": 3,
+      "image_id": "48b248b79058099b",
+      "image_path": "data/distill/images/48b248b79058099b.jpg",
+      "split": "train",
+      "category_key": "IND-AUT:Auto part",
+      "risk_tier": "high_risk",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "SUGGEST_REJECT",
+      "candidate_confidence": 0.0,
+      "details": "Photo of vinyl LP record on turntable; OI [147.8,0.6,459.6,55.8] is tiny turntable arm hardware; parent tagged all unknown (false_unknown flag is OI off-domain noise).",
+      "image_evidence": {
+        "decoded": true,
+        "width": 612,
+        "height": 612,
+        "dimension_match": true,
+        "mean_luma": 0.4665,
+        "contrast_std": 0.2864,
+        "laplacian_var": 345.94,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.0751,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": true,
+        "issues": [
+          "missing_expected_catalog_id:IND-AUT",
+          "low_ref_alignment:0.075"
+        ]
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:IND-AUT",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "reject",
+          "label": "Reject off-domain vinyl LP sample (Recommended)",
+          "status": "rejected",
+          "verified_objects": [],
+          "notes": "Off-domain turntable photo with spurious OI Auto part ref."
+        },
+        {
+          "option_key": "keep_unknown",
+          "label": "Keep parent predictions as unknown",
+          "status": "accepted",
+          "verified_objects": [
+            {
+              "part_name": "vinyl record",
+              "bbox_px": [
+                0.0,
+                0.0,
+                612.0,
+                612.0
+              ],
+              "short_description": "black vinyl record with white text and design",
+              "candidate_catalog_id": "unknown",
+              "confidence": 0.95
+            },
+            {
+              "part_name": "vinyl record label",
+              "bbox_px": [
+                0.0,
+                211.1,
+                501.2,
+                612.0
+              ],
+              "short_description": "white circular label with metallic center and bird design",
+              "candidate_catalog_id": "unknown",
+              "confidence": 0.95
+            },
+            {
+              "part_name": "vinyl record surface",
+              "bbox_px": [
+                0.0,
+                0.0,
+                612.0,
+                374.5
+              ],
+              "short_description": "black surface of vinyl record with writing and design",
+              "candidate_catalog_id": "unknown",
+              "confidence": 0.95
+            }
+          ],
+          "notes": "Preserves all objects labeled unknown."
+        }
+      ],
+      "proposed_verified_objects": [],
+      "source_target": {
+        "catalog_id": "IND-AUT",
+        "class_name": "Auto part",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            147.8,
+            0.6,
+            459.6,
+            55.8
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"48b248b79058099b\", \"objects\": [{\"part_name\": \"vinyl record\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"black vinyl record with white text and design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"vinyl record label\", \"bbox\": [0, 345, 819, 1000], \"short_description\": \"white circular label with metallic center and bird design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"vinyl record surface\", \"bbox\": [0, 0, 1000, 612], \"short_description\": \"black surface of vinyl record with writing and design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+        "raw_objects": [
+          {
+            "part_name": "vinyl record",
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "short_description": "black vinyl record with white text and design",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              612.0,
+              612.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.046
+          },
+          {
+            "part_name": "vinyl record label",
+            "bbox": [
+              0,
+              345,
+              819,
+              1000
+            ],
+            "short_description": "white circular label with metallic center and bird design",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              0,
+              345,
+              819,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              211.1,
+              501.2,
+              612.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          },
+          {
+            "part_name": "vinyl record surface",
+            "bbox": [
+              0,
+              0,
+              1000,
+              612
+            ],
+            "short_description": "black surface of vinyl record with writing and design",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              612
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              612.0,
+              374.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0751
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "vinyl record",
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "short_description": "black vinyl record with white text and design",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              612.0,
+              612.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.046
+          },
+          {
+            "part_name": "vinyl record label",
+            "bbox": [
+              0,
+              345,
+              819,
+              1000
+            ],
+            "short_description": "white circular label with metallic center and bird design",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              0,
+              345,
+              819,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              211.1,
+              501.2,
+              612.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          },
+          {
+            "part_name": "vinyl record surface",
+            "bbox": [
+              0,
+              0,
+              1000,
+              612
+            ],
+            "short_description": "black surface of vinyl record with writing and design",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              612
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              612.0,
+              374.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0751
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [],
+        "best_ref_iou": 0.0751
+      }
+    },
+    {
+      "priority": 2,
+      "queue_reason": "corrupted_or_offdomain_reject_candidate",
+      "batch": 1,
+      "batch_item_idx": 5,
+      "image_id": "968de9af03d2b759",
+      "image_path": "data/distill/images/968de9af03d2b759.jpg",
+      "split": "train",
+      "category_key": "IND-AUT:Auto part",
+      "risk_tier": "high_risk",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "SUGGEST_REJECT",
+      "candidate_confidence": 0.0,
+      "details": "Dark street flower kiosk banner ('\u0420\u043e\u0437\u044b... 24 \u0447\u0430\u0441\u0430') with dim black rear car corner ([27.9,389.2,159.9,461.4]); parent tagged unknown; off-topic banner image.",
+      "image_evidence": {
+        "decoded": true,
+        "width": 612,
+        "height": 612,
+        "dimension_match": true,
+        "mean_luma": 0.2608,
+        "contrast_std": 0.3083,
+        "laplacian_var": 1995.5,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.3714,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "missing_expected_catalog_id:IND-AUT",
+          "low_ref_alignment:0.371"
+        ]
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:IND-AUT",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "reject",
+          "label": "Reject off-topic night flower kiosk banner (Recommended)",
+          "status": "rejected",
+          "verified_objects": [],
+          "notes": "Dark off-topic banner image."
+        },
+        {
+          "option_key": "keep_unknown",
+          "label": "Keep parent predictions as unknown",
+          "status": "accepted",
+          "verified_objects": [
+            {
+              "part_name": "sign",
+              "bbox_px": [
+                116.9,
+                28.2,
+                239.3,
+                156.7
+              ],
+              "short_description": "dark sign with white text",
+              "candidate_catalog_id": "unknown",
+              "confidence": 0.95
+            },
+            {
+              "part_name": "banner",
+              "bbox_px": [
+                53.2,
+                187.3,
+                488.4,
+                388.0
+              ],
+              "short_description": "red banner with roses and text",
+              "candidate_catalog_id": "unknown",
+              "confidence": 0.95
+            },
+            {
+              "part_name": "car",
+              "bbox_px": [
+                19.0,
+                296.2,
+                161.6,
+                455.3
+              ],
+              "short_description": "black car partially visible",
+              "candidate_catalog_id": "unknown",
+              "confidence": 0.95
+            }
+          ],
+          "notes": "Preserves all objects labeled unknown."
+        }
+      ],
+      "proposed_verified_objects": [],
+      "source_target": {
+        "catalog_id": "IND-AUT",
+        "class_name": "Auto part",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            27.9,
+            389.2,
+            159.9,
+            461.4
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"968de9af03d2b759\", \"objects\": [{\"part_name\": \"sign\", \"bbox\": [191, 46, 391, 256], \"short_description\": \"dark sign with white text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"banner\", \"bbox\": [87, 306, 798, 634], \"short_description\": \"red banner with roses and text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"car\", \"bbox\": [31, 484, 264, 744], \"short_description\": \"black car partially visible\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+        "raw_objects": [
+          {
+            "part_name": "sign",
+            "bbox": [
+              191,
+              46,
+              391,
+              256
+            ],
+            "short_description": "dark sign with white text",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              191,
+              46,
+              391,
+              256
+            ],
+            "bbox_px": [
+              116.9,
+              28.2,
+              239.3,
+              156.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          },
+          {
+            "part_name": "banner",
+            "bbox": [
+              87,
+              306,
+              798,
+              634
+            ],
+            "short_description": "red banner with roses and text",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              87,
+              306,
+              798,
+              634
+            ],
+            "bbox_px": [
+              53.2,
+              187.3,
+              488.4,
+              388.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          },
+          {
+            "part_name": "car",
+            "bbox": [
+              31,
+              484,
+              264,
+              744
+            ],
+            "short_description": "black car partially visible",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              31,
+              484,
+              264,
+              744
+            ],
+            "bbox_px": [
+              19.0,
+              296.2,
+              161.6,
+              455.3
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.3714
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "sign",
+            "bbox": [
+              191,
+              46,
+              391,
+              256
+            ],
+            "short_description": "dark sign with white text",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              191,
+              46,
+              391,
+              256
+            ],
+            "bbox_px": [
+              116.9,
+              28.2,
+              239.3,
+              156.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          },
+          {
+            "part_name": "banner",
+            "bbox": [
+              87,
+              306,
+              798,
+              634
+            ],
+            "short_description": "red banner with roses and text",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              87,
+              306,
+              798,
+              634
+            ],
+            "bbox_px": [
+              53.2,
+              187.3,
+              488.4,
+              388.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          },
+          {
+            "part_name": "car",
+            "bbox": [
+              31,
+              484,
+              264,
+              744
+            ],
+            "short_description": "black car partially visible",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              31,
+              484,
+              264,
+              744
+            ],
+            "bbox_px": [
+              19.0,
+              296.2,
+              161.6,
+              455.3
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.3714
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [],
+        "best_ref_iou": 0.3714
+      }
+    },
+    {
+      "priority": 2,
+      "queue_reason": "corrupted_or_offdomain_reject_candidate",
+      "batch": 1,
+      "batch_item_idx": 6,
+      "image_id": "c75dc9a0a71f5bf5",
+      "image_path": "data/distill/images/c75dc9a0a71f5bf5.jpg",
+      "split": "train",
+      "category_key": "IND-AUT:Auto part",
+      "risk_tier": "high_risk",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "SUGGEST_REJECT",
+      "candidate_confidence": 0.0,
+      "details": "Low-res (320x240) junkyard photo with multiple wrecked cars; parent boxed whole rear wreck (IND-AUT, IoU 0.2449 vs rear trim refs); noisy low-res multi-car scene.",
+      "image_evidence": {
+        "decoded": true,
+        "width": 320,
+        "height": 240,
+        "dimension_match": true,
+        "mean_luma": 0.4728,
+        "contrast_std": 0.2371,
+        "laplacian_var": 5470.07,
+        "image_quality_flags": [
+          "low_resolution"
+        ]
+      },
+      "parent_evidence": {
+        "num_objects": 2,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "IND-AUT",
+          "IND-AUT"
+        ],
+        "best_ref_iou": 0.2449,
+        "matched_refs": 0,
+        "total_refs": 3,
+        "near_full_frame_box": false,
+        "issues": [
+          "low_ref_alignment:0.245"
+        ]
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 3,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:IND-AUT",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "reject",
+          "label": "Reject low-res multi-wreck junkyard image (Recommended)",
+          "status": "rejected",
+          "verified_objects": [],
+          "notes": "Low-resolution 320x240 multi-wreck junkyard scene."
+        },
+        {
+          "option_key": "correct_refs",
+          "label": "Label OI trim refs as IND-AUT",
+          "status": "corrected",
+          "verified_objects": [
+            {
+              "part_name": "Auto part",
+              "bbox_px": [
+                93.0,
+                137.4,
+                194.3,
+                211.0
+              ],
+              "short_description": "Rear car trim",
+              "candidate_catalog_id": "IND-AUT",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "Auto part",
+              "bbox_px": [
+                235.0,
+                142.1,
+                270.0,
+                222.5
+              ],
+              "short_description": "Rear car trim",
+              "candidate_catalog_id": "IND-AUT",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "Auto part",
+              "bbox_px": [
+                263.2,
+                141.1,
+                296.6,
+                213.6
+              ],
+              "short_description": "Rear car trim",
+              "candidate_catalog_id": "IND-AUT",
+              "confidence": 1.0
+            }
+          ],
+          "notes": "Uses OI Auto part boxes."
+        }
+      ],
+      "proposed_verified_objects": [],
+      "source_target": {
+        "catalog_id": "IND-AUT",
+        "class_name": "Auto part",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            93.0,
+            137.4,
+            194.3,
+            211.0
+          ],
+          [
+            235.0,
+            142.1,
+            270.0,
+            222.5
+          ],
+          [
+            263.2,
+            141.1,
+            296.6,
+            213.6
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"c75dc9a0a71f5bf5\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [244, 474, 999, 999], \"short_description\": \"blue damaged car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.95}, {\"part_name\": \"car\", \"bbox\": [364, 500, 711, 711], \"short_description\": \"yellow car behind the blue car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.95}, {\"part_name\": \"car\", \"bbox\": [0, 567, 171, 711], \"short_description\": \"white car on the left\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.95}]}",
+        "raw_objects": [
+          {
+            "part_name": "car",
+            "bbox": [
+              244,
+              474,
+              999,
+              999
+            ],
+            "short_description": "blue damaged car",
+            "candidate_catalog_id": "IND-AUT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              244,
+              474,
+              999,
+              999
+            ],
+            "bbox_px": [
+              78.1,
+              113.8,
+              319.7,
+              239.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2449
+          },
+          {
+            "part_name": "car",
+            "bbox": [
+              364,
+              500,
+              711,
+              711
+            ],
+            "short_description": "yellow car behind the blue car",
+            "candidate_catalog_id": "IND-AUT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              364,
+              500,
+              711,
+              711
+            ],
+            "bbox_px": [
+              116.5,
+              120.0,
+              227.5,
+              170.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2462
+          },
+          {
+            "part_name": "car",
+            "bbox": [
+              0,
+              567,
+              171,
+              711
+            ],
+            "short_description": "white car on the left",
+            "candidate_catalog_id": "IND-AUT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              0,
+              567,
+              171,
+              711
+            ],
+            "bbox_px": [
+              0.0,
+              136.1,
+              54.7,
+              170.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "car",
+            "bbox": [
+              244,
+              474,
+              999,
+              999
+            ],
+            "short_description": "blue damaged car",
+            "candidate_catalog_id": "IND-AUT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              244,
+              474,
+              999,
+              999
+            ],
+            "bbox_px": [
+              78.1,
+              113.8,
+              319.7,
+              239.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2449
+          },
+          {
+            "part_name": "car",
+            "bbox": [
+              0,
+              567,
+              171,
+              711
+            ],
+            "short_description": "white car on the left",
+            "candidate_catalog_id": "IND-AUT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              0,
+              567,
+              171,
+              711
+            ],
+            "bbox_px": [
+              0.0,
+              136.1,
+              54.7,
+              170.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "car",
+            "bbox": [
+              364,
+              500,
+              711,
+              711
+            ],
+            "short_description": "yellow car behind the blue car",
+            "candidate_catalog_id": "IND-AUT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              364,
+              500,
+              711,
+              711
+            ],
+            "bbox_px": [
+              116.5,
+              120.0,
+              227.5,
+              170.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2462,
+            "suppression": {
+              "reason": "subpart_contained_same_class",
+              "parent_part_name": "car",
+              "parent_bbox_px": [
+                78.1,
+                113.8,
+                319.7,
+                239.8
+              ],
+              "iou": 0.1845,
+              "containment": 1.0
+            }
+          }
+        ],
+        "containment_warnings": [],
+        "best_ref_iou": 0.2449
+      }
+    },
+    {
+      "priority": 2,
+      "queue_reason": "corrupted_or_offdomain_reject_candidate",
+      "batch": 12,
+      "batch_item_idx": 116,
+      "image_id": "9f4c0e5471672b86",
+      "image_path": "data/distill/images/9f4c0e5471672b86.jpg",
+      "split": "train",
+      "category_key": "PPE-HLM:Helmet",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "SUGGEST_REJECT",
+      "candidate_confidence": 0.0,
+      "details": "Photo shows a vintage red 3-button dome computer mouse beside a white Teletype keyboard \u2014 NO helmet exists. OI source mistakenly labeled the red mouse Helmet (PPE-HLM), and parent rightly saw 'red mouse' yet falsely mapped it to ELEC-HDP (IoU 0.9816). Reject corrupted PPE-HLM source sample (or retag red mouse to unknown, keeping keyboard ELEC-KEY).",
+      "image_evidence": {
+        "decoded": true,
+        "width": 960,
+        "height": 720,
+        "dimension_match": true,
+        "mean_luma": 0.4809,
+        "contrast_std": 0.2333,
+        "laplacian_var": 21.18,
+        "image_quality_flags": [
+          "blurry_or_low_detail"
+        ]
+      },
+      "parent_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "ELEC-HDP",
+          "ELEC-KEY",
+          "unknown"
+        ],
+        "best_ref_iou": 0.9816,
+        "matched_refs": 1,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "missing_expected_catalog_id:PPE-HLM"
+        ]
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:PPE-HLM",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "reject",
+          "label": "Reject corrupted OI Helmet sample (no helmet present) (Recommended)",
+          "status": "rejected",
+          "verified_objects": [],
+          "notes": "Image contains red dome computer mouse + Teletype keyboard, zero helmets."
+        },
+        {
+          "option_key": "relabel_actual",
+          "label": "Relabel red mouse to unknown & keep keyboard ELEC-KEY",
+          "status": "corrected",
+          "verified_objects": [
+            {
+              "part_name": "red mouse",
+              "bbox_px": [
+                191.0,
+                168.5,
+                695.0,
+                526.3
+              ],
+              "short_description": "vintage red three-button dome mouse",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "white keyboard",
+              "bbox_px": [
+                499.2,
+                29.5,
+                960.0,
+                223.9
+              ],
+              "short_description": "vintage Teletype keyboard",
+              "candidate_catalog_id": "ELEC-KEY",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "white cable",
+              "bbox_px": [
+                448.3,
+                10.1,
+                733.4,
+                411.1
+              ],
+              "short_description": "white mouse cable",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            }
+          ],
+          "notes": "Re-labels actual scene objects cleanly outside PPE-HLM."
+        }
+      ],
+      "proposed_verified_objects": [],
+      "source_target": {
+        "catalog_id": "PPE-HLM",
+        "class_name": "Helmet",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            192.7,
+            170.3,
+            691.3,
+            527.3
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"9f4c0e5471672b86\", \"objects\": [{\"part_name\": \"red mouse\", \"bbox\": [199, 234, 724, 731], \"short_description\": \"red, dome-shaped computer mouse with black buttons\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.95}, {\"part_name\": \"white keyboard\", \"bbox\": [520, 41, 1000, 311], \"short_description\": \"white computer keyboard with 'TELETYPE' logo\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.92}, {\"part_name\": \"white cable\", \"bbox\": [467, 14, 764, 571], \"short_description\": \"white wire connecting to the mouse\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+        "raw_objects": [
+          {
+            "part_name": "red mouse",
+            "bbox": [
+              199,
+              234,
+              724,
+              731
+            ],
+            "short_description": "red, dome-shaped computer mouse with black buttons",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.95,
+            "raw_bbox": [
+              199,
+              234,
+              724,
+              731
+            ],
+            "bbox_px": [
+              191.0,
+              168.5,
+              695.0,
+              526.3
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9816
+          },
+          {
+            "part_name": "white keyboard",
+            "bbox": [
+              520,
+              41,
+              1000,
+              311
+            ],
+            "short_description": "white computer keyboard with 'TELETYPE' logo",
+            "candidate_catalog_id": "ELEC-KEY",
+            "confidence": 0.92,
+            "raw_bbox": [
+              520,
+              41,
+              1000,
+              311
+            ],
+            "bbox_px": [
+              499.2,
+              29.5,
+              960.0,
+              223.9
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.04
+          },
+          {
+            "part_name": "white cable",
+            "bbox": [
+              467,
+              14,
+              764,
+              571
+            ],
+            "short_description": "white wire connecting to the mouse",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              467,
+              14,
+              764,
+              571
+            ],
+            "bbox_px": [
+              448.3,
+              10.1,
+              733.4,
+              411.1
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2503
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "red mouse",
+            "bbox": [
+              199,
+              234,
+              724,
+              731
+            ],
+            "short_description": "red, dome-shaped computer mouse with black buttons",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.95,
+            "raw_bbox": [
+              199,
+              234,
+              724,
+              731
+            ],
+            "bbox_px": [
+              191.0,
+              168.5,
+              695.0,
+              526.3
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9816
+          },
+          {
+            "part_name": "white keyboard",
+            "bbox": [
+              520,
+              41,
+              1000,
+              311
+            ],
+            "short_description": "white computer keyboard with 'TELETYPE' logo",
+            "candidate_catalog_id": "ELEC-KEY",
+            "confidence": 0.92,
+            "raw_bbox": [
+              520,
+              41,
+              1000,
+              311
+            ],
+            "bbox_px": [
+              499.2,
+              29.5,
+              960.0,
+              223.9
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.04
+          },
+          {
+            "part_name": "white cable",
+            "bbox": [
+              467,
+              14,
+              764,
+              571
+            ],
+            "short_description": "white wire connecting to the mouse",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              467,
+              14,
+              764,
+              571
+            ],
+            "bbox_px": [
+              448.3,
+              10.1,
+              733.4,
+              411.1
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2503
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [],
+        "best_ref_iou": 0.9816
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "ambiguous_manual_inspection",
+      "batch": 1,
+      "batch_item_idx": 2,
+      "image_id": "34361cfff1fe1bc1",
+      "image_path": "data/distill/images/34361cfff1fe1bc1.jpg",
+      "split": "train",
+      "category_key": "IND-AUT:Auto part",
+      "risk_tier": "high_risk",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+      "candidate_confidence": 0.0,
+      "details": "Two red fire extinguishers (CONT-BTL + 1 dup suppressed, actually unknown) + black cast-iron flanged valve (pipe fitting mislabeled IND-WHL, IoU 0.9813 vs OI Auto part [368.3,0,763,476.8]); industrial valve not clearly auto part nor wheel -> human decision needed (IND-AUT on [368.3,0,763,476.8] vs reject).",
+      "image_evidence": {
+        "decoded": true,
+        "width": 763,
+        "height": 509,
+        "dimension_match": true,
+        "mean_luma": 0.3109,
+        "contrast_std": 0.2175,
+        "laplacian_var": 104.28,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 2,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "CONT-BTL",
+          "IND-WHL"
+        ],
+        "best_ref_iou": 0.9813,
+        "matched_refs": 1,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "missing_expected_catalog_id:IND-AUT"
+        ]
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:IND-AUT",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "correct_ind_aut",
+          "label": "Option A: Label flanged valve IND-AUT + extinguishers unknown",
+          "status": "corrected",
+          "verified_objects": [
+            {
+              "part_name": "flanged valve (Auto part)",
+              "bbox_px": [
+                368.3,
+                0.0,
+                763.0,
+                476.8
+              ],
+              "short_description": "black cast-iron flanged valve",
+              "candidate_catalog_id": "IND-AUT",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "fire extinguisher",
+              "bbox_px": [
+                26.7,
+                1.0,
+                348.7,
+                507.0
+              ],
+              "short_description": "red fire extinguishers",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            }
+          ],
+          "notes": "Follows OI Auto part box while fixing CONT-BTL false positive."
+        },
+        {
+          "option_key": "reject",
+          "label": "Option B: Reject industrial valve image as off-domain",
+          "status": "rejected",
+          "verified_objects": [],
+          "notes": "Industrial pipe valve not clearly automotive."
+        }
+      ],
+      "proposed_verified_objects": [
+        {
+          "part_name": "flanged valve (Auto part)",
+          "bbox_px": [
+            368.3,
+            0.0,
+            763.0,
+            476.8
+          ],
+          "short_description": "black cast-iron flanged valve",
+          "candidate_catalog_id": "IND-AUT",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "fire extinguisher",
+          "bbox_px": [
+            26.7,
+            1.0,
+            348.7,
+            507.0
+          ],
+          "short_description": "red fire extinguishers",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        }
+      ],
+      "source_target": {
+        "catalog_id": "IND-AUT",
+        "class_name": "Auto part",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            368.3,
+            0.0,
+            763.0,
+            476.8
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"34361cfff1fe1bc1\", \"objects\": [{\"part_name\": \"fire extinguisher\", \"bbox\": [35, 2, 457, 996], \"short_description\": \"red fire extinguisher\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"fire extinguisher\", \"bbox\": [250, 2, 465, 956], \"short_description\": \"red fire extinguisher\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"pipe fitting\", \"bbox\": [478, 0, 1000, 946], \"short_description\": \"black metal pipe fitting\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.98}]}",
+        "raw_objects": [
+          {
+            "part_name": "fire extinguisher",
+            "bbox": [
+              35,
+              2,
+              457,
+              996
+            ],
+            "short_description": "red fire extinguisher",
+            "candidate_catalog_id": "CONT-BTL",
+            "confidence": 0.98,
+            "raw_bbox": [
+              35,
+              2,
+              457,
+              996
+            ],
+            "bbox_px": [
+              26.7,
+              1.0,
+              348.7,
+              507.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          },
+          {
+            "part_name": "fire extinguisher",
+            "bbox": [
+              250,
+              2,
+              465,
+              956
+            ],
+            "short_description": "red fire extinguisher",
+            "candidate_catalog_id": "CONT-BTL",
+            "confidence": 0.98,
+            "raw_bbox": [
+              250,
+              2,
+              465,
+              956
+            ],
+            "bbox_px": [
+              190.8,
+              1.0,
+              354.8,
+              486.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          },
+          {
+            "part_name": "pipe fitting",
+            "bbox": [
+              478,
+              0,
+              1000,
+              946
+            ],
+            "short_description": "black metal pipe fitting",
+            "candidate_catalog_id": "IND-WHL",
+            "confidence": 0.98,
+            "raw_bbox": [
+              478,
+              0,
+              1000,
+              946
+            ],
+            "bbox_px": [
+              364.7,
+              0.0,
+              763.0,
+              481.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9813
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "fire extinguisher",
+            "bbox": [
+              35,
+              2,
+              457,
+              996
+            ],
+            "short_description": "red fire extinguisher",
+            "candidate_catalog_id": "CONT-BTL",
+            "confidence": 0.98,
+            "raw_bbox": [
+              35,
+              2,
+              457,
+              996
+            ],
+            "bbox_px": [
+              26.7,
+              1.0,
+              348.7,
+              507.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          },
+          {
+            "part_name": "pipe fitting",
+            "bbox": [
+              478,
+              0,
+              1000,
+              946
+            ],
+            "short_description": "black metal pipe fitting",
+            "candidate_catalog_id": "IND-WHL",
+            "confidence": 0.98,
+            "raw_bbox": [
+              478,
+              0,
+              1000,
+              946
+            ],
+            "bbox_px": [
+              364.7,
+              0.0,
+              763.0,
+              481.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9813
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "fire extinguisher",
+            "bbox": [
+              250,
+              2,
+              465,
+              956
+            ],
+            "short_description": "red fire extinguisher",
+            "candidate_catalog_id": "CONT-BTL",
+            "confidence": 0.98,
+            "raw_bbox": [
+              250,
+              2,
+              465,
+              956
+            ],
+            "bbox_px": [
+              190.8,
+              1.0,
+              354.8,
+              486.6
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0,
+            "suppression": {
+              "reason": "subpart_contained_same_class",
+              "parent_part_name": "fire extinguisher",
+              "parent_bbox_px": [
+                26.7,
+                1.0,
+                348.7,
+                507.0
+              ],
+              "iou": 0.4622,
+              "containment": 0.9628
+            }
+          }
+        ],
+        "containment_warnings": [],
+        "best_ref_iou": 0.9813
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "ambiguous_manual_inspection",
+      "batch": 3,
+      "batch_item_idx": 28,
+      "image_id": "b7653358d9112031",
+      "image_path": "data/distill/images/b7653358d9112031.jpg",
+      "split": "val",
+      "category_key": "IND-WHL:Wheel",
+      "risk_tier": "high_risk",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+      "candidate_confidence": 0.0,
+      "details": "Google+ social webpage screenshot of Ferrari 458 Speciale with UI header/buttons; rear wheel (IND-WHL, IoU 0.6238) + bogus sill IND-TIR. Either reject UI screenshot or correct to OI wheel refs [[22.1,103.3,68.9,182.8],[195.8,118.4,256.4,212.5]].",
+      "image_evidence": {
+        "decoded": true,
+        "width": 500,
+        "height": 293,
+        "dimension_match": true,
+        "mean_luma": 0.4516,
+        "contrast_std": 0.3472,
+        "laplacian_var": 1933.37,
+        "image_quality_flags": [
+          "low_resolution"
+        ]
+      },
+      "parent_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "IND-AUT",
+          "IND-WHL",
+          "IND-TIR"
+        ],
+        "best_ref_iou": 0.6238,
+        "matched_refs": 1,
+        "total_refs": 2,
+        "near_full_frame_box": false,
+        "issues": []
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 2,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:IND-WHL",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "correct_wheels",
+          "label": "Option A: Keep OI wheel boxes as IND-WHL",
+          "status": "corrected",
+          "verified_objects": [
+            {
+              "part_name": "wheel",
+              "bbox_px": [
+                22.1,
+                103.3,
+                68.9,
+                182.8
+              ],
+              "short_description": "car wheel",
+              "candidate_catalog_id": "IND-WHL",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "wheel",
+              "bbox_px": [
+                195.8,
+                118.4,
+                256.4,
+                212.5
+              ],
+              "short_description": "car wheel",
+              "candidate_catalog_id": "IND-WHL",
+              "confidence": 1.0
+            }
+          ],
+          "notes": "Uses clean OI wheel boxes and drops UI/car/false tire."
+        },
+        {
+          "option_key": "reject",
+          "label": "Option B: Reject Google+ web UI screenshot",
+          "status": "rejected",
+          "verified_objects": [],
+          "notes": "Contains webpage header UI chrome."
+        }
+      ],
+      "proposed_verified_objects": [
+        {
+          "part_name": "wheel",
+          "bbox_px": [
+            22.1,
+            103.3,
+            68.9,
+            182.8
+          ],
+          "short_description": "car wheel",
+          "candidate_catalog_id": "IND-WHL",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "wheel",
+          "bbox_px": [
+            195.8,
+            118.4,
+            256.4,
+            212.5
+          ],
+          "short_description": "car wheel",
+          "candidate_catalog_id": "IND-WHL",
+          "confidence": 1.0
+        }
+      ],
+      "source_target": {
+        "catalog_id": "IND-WHL",
+        "class_name": "Wheel",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            22.1,
+            103.3,
+            68.9,
+            182.8
+          ],
+          [
+            195.8,
+            118.4,
+            256.4,
+            212.5
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"b7653358d9112031\", \"objects\": [{\"part_name\": \"Ferrari 458 Speciale\", \"bbox\": [31, 111, 966, 741], \"short_description\": \"red sports car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [29, 361, 171, 611], \"short_description\": \"silver and red wheel with yellow center\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"tire\", \"bbox\": [171, 411, 311, 611], \"short_description\": \"red tire with black rubber\", \"candidate_catalog_id\": \"IND-TIR\", \"confidence\": 0.96}]}",
+        "raw_objects": [
+          {
+            "part_name": "Ferrari 458 Speciale",
+            "bbox": [
+              31,
+              111,
+              966,
+              741
+            ],
+            "short_description": "red sports car",
+            "candidate_catalog_id": "IND-AUT",
+            "confidence": 0.98,
+            "raw_bbox": [
+              31,
+              111,
+              966,
+              741
+            ],
+            "bbox_px": [
+              15.5,
+              32.5,
+              483.0,
+              217.1
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0661
+          },
+          {
+            "part_name": "wheel",
+            "bbox": [
+              29,
+              361,
+              171,
+              611
+            ],
+            "short_description": "silver and red wheel with yellow center",
+            "candidate_catalog_id": "IND-WHL",
+            "confidence": 0.97,
+            "raw_bbox": [
+              29,
+              361,
+              171,
+              611
+            ],
+            "bbox_px": [
+              14.5,
+              105.8,
+              85.5,
+              179.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.6238
+          },
+          {
+            "part_name": "tire",
+            "bbox": [
+              171,
+              411,
+              311,
+              611
+            ],
+            "short_description": "red tire with black rubber",
+            "candidate_catalog_id": "IND-TIR",
+            "confidence": 0.96,
+            "raw_bbox": [
+              171,
+              411,
+              311,
+              611
+            ],
+            "bbox_px": [
+              85.5,
+              120.4,
+              155.5,
+              179.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "Ferrari 458 Speciale",
+            "bbox": [
+              31,
+              111,
+              966,
+              741
+            ],
+            "short_description": "red sports car",
+            "candidate_catalog_id": "IND-AUT",
+            "confidence": 0.98,
+            "raw_bbox": [
+              31,
+              111,
+              966,
+              741
+            ],
+            "bbox_px": [
+              15.5,
+              32.5,
+              483.0,
+              217.1
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0661
+          },
+          {
+            "part_name": "wheel",
+            "bbox": [
+              29,
+              361,
+              171,
+              611
+            ],
+            "short_description": "silver and red wheel with yellow center",
+            "candidate_catalog_id": "IND-WHL",
+            "confidence": 0.97,
+            "raw_bbox": [
+              29,
+              361,
+              171,
+              611
+            ],
+            "bbox_px": [
+              14.5,
+              105.8,
+              85.5,
+              179.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.6238
+          },
+          {
+            "part_name": "tire",
+            "bbox": [
+              171,
+              411,
+              311,
+              611
+            ],
+            "short_description": "red tire with black rubber",
+            "candidate_catalog_id": "IND-TIR",
+            "confidence": 0.96,
+            "raw_bbox": [
+              171,
+              411,
+              311,
+              611
+            ],
+            "bbox_px": [
+              85.5,
+              120.4,
+              155.5,
+              179.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "Ferrari 458 Speciale",
+            "kept_catalog_id": "IND-AUT",
+            "other_part_name": "wheel",
+            "other_catalog_id": "IND-WHL",
+            "iou": 0.0593,
+            "containment_in_kept": 0.9859
+          },
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "Ferrari 458 Speciale",
+            "kept_catalog_id": "IND-AUT",
+            "other_part_name": "tire",
+            "other_catalog_id": "IND-TIR",
+            "iou": 0.0475,
+            "containment_in_kept": 1.0
+          }
+        ],
+        "best_ref_iou": 0.6238
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "ambiguous_manual_inspection",
+      "batch": 5,
+      "batch_item_idx": 45,
+      "image_id": "98ba97deb0feb657",
+      "image_path": "data/distill/images/98ba97deb0feb657.jpg",
+      "split": "train",
+      "category_key": "CONT-BOX:Box",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+      "candidate_confidence": 0.0,
+      "details": "Museum white-covered rectangular plinth (OI Box, VLM 'mattress' CONT-BOX IoU 0.7842) + false IND-TIR radiator & false EQP-LMP faucet (definitely change radiator/faucet to unknown; plinth itself is borderline vs container box).",
+      "image_evidence": {
+        "decoded": true,
+        "width": 960,
+        "height": 720,
+        "dimension_match": true,
+        "mean_luma": 0.4918,
+        "contrast_std": 0.2666,
+        "laplacian_var": 55.26,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "CONT-BOX",
+          "IND-TIR",
+          "EQP-LMP"
+        ],
+        "best_ref_iou": 0.7842,
+        "matched_refs": 1,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": []
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:CONT-BOX",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "correct_box",
+          "label": "Option A: Keep plinth as CONT-BOX + retag radiator/faucet to unknown",
+          "status": "corrected",
+          "verified_objects": [
+            {
+              "part_name": "plinth (Box)",
+              "bbox_px": [
+                16.5,
+                177.0,
+                935.3,
+                719.6
+              ],
+              "short_description": "white museum rectangular box/plinth",
+              "candidate_catalog_id": "CONT-BOX",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "radiator",
+              "bbox_px": [
+                0.0,
+                62.6,
+                660.5,
+                271.4
+              ],
+              "short_description": "wall radiator",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "faucet",
+              "bbox_px": [
+                390.7,
+                118.1,
+                490.6,
+                199.4
+              ],
+              "short_description": "gallery fixture",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            }
+          ],
+          "notes": "Follows OI Box annotation and removes false IND-TIR/EQP-LMP."
+        },
+        {
+          "option_key": "reject",
+          "label": "Option B: Reject non-container museum plinth",
+          "status": "rejected",
+          "verified_objects": [],
+          "notes": "Plinth is museum furniture rather than storage/shipping box."
+        }
+      ],
+      "proposed_verified_objects": [
+        {
+          "part_name": "plinth (Box)",
+          "bbox_px": [
+            16.5,
+            177.0,
+            935.3,
+            719.6
+          ],
+          "short_description": "white museum rectangular box/plinth",
+          "candidate_catalog_id": "CONT-BOX",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "radiator",
+          "bbox_px": [
+            0.0,
+            62.6,
+            660.5,
+            271.4
+          ],
+          "short_description": "wall radiator",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "faucet",
+          "bbox_px": [
+            390.7,
+            118.1,
+            490.6,
+            199.4
+          ],
+          "short_description": "gallery fixture",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        }
+      ],
+      "source_target": {
+        "catalog_id": "CONT-BOX",
+        "class_name": "Box",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            16.5,
+            177.0,
+            935.3,
+            719.6
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"98ba97deb0feb657\", \"objects\": [{\"part_name\": \"mattress\", \"bbox\": [20, 247, 977, 841], \"short_description\": \"white mattress on wooden base\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"radiator\", \"bbox\": [0, 87, 688, 377], \"short_description\": \"metallic radiator with vertical fins\", \"candidate_catalog_id\": \"IND-TIR\", \"confidence\": 0.97}, {\"part_name\": \"faucet\", \"bbox\": [407, 164, 511, 277], \"short_description\": \"metallic faucet with curved spout\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.96}]}",
+        "raw_objects": [
+          {
+            "part_name": "mattress",
+            "bbox": [
+              20,
+              247,
+              977,
+              841
+            ],
+            "short_description": "white mattress on wooden base",
+            "candidate_catalog_id": "CONT-BOX",
+            "confidence": 0.98,
+            "raw_bbox": [
+              20,
+              247,
+              977,
+              841
+            ],
+            "bbox_px": [
+              19.2,
+              177.8,
+              937.9,
+              605.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.7842
+          },
+          {
+            "part_name": "radiator",
+            "bbox": [
+              0,
+              87,
+              688,
+              377
+            ],
+            "short_description": "metallic radiator with vertical fins",
+            "candidate_catalog_id": "IND-TIR",
+            "confidence": 0.97,
+            "raw_bbox": [
+              0,
+              87,
+              688,
+              377
+            ],
+            "bbox_px": [
+              0.0,
+              62.6,
+              660.5,
+              271.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1056
+          },
+          {
+            "part_name": "faucet",
+            "bbox": [
+              407,
+              164,
+              511,
+              277
+            ],
+            "short_description": "metallic faucet with curved spout",
+            "candidate_catalog_id": "EQP-LMP",
+            "confidence": 0.96,
+            "raw_bbox": [
+              407,
+              164,
+              511,
+              277
+            ],
+            "bbox_px": [
+              390.7,
+              118.1,
+              490.6,
+              199.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0044
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "mattress",
+            "bbox": [
+              20,
+              247,
+              977,
+              841
+            ],
+            "short_description": "white mattress on wooden base",
+            "candidate_catalog_id": "CONT-BOX",
+            "confidence": 0.98,
+            "raw_bbox": [
+              20,
+              247,
+              977,
+              841
+            ],
+            "bbox_px": [
+              19.2,
+              177.8,
+              937.9,
+              605.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.7842
+          },
+          {
+            "part_name": "radiator",
+            "bbox": [
+              0,
+              87,
+              688,
+              377
+            ],
+            "short_description": "metallic radiator with vertical fins",
+            "candidate_catalog_id": "IND-TIR",
+            "confidence": 0.97,
+            "raw_bbox": [
+              0,
+              87,
+              688,
+              377
+            ],
+            "bbox_px": [
+              0.0,
+              62.6,
+              660.5,
+              271.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1056
+          },
+          {
+            "part_name": "faucet",
+            "bbox": [
+              407,
+              164,
+              511,
+              277
+            ],
+            "short_description": "metallic faucet with curved spout",
+            "candidate_catalog_id": "EQP-LMP",
+            "confidence": 0.96,
+            "raw_bbox": [
+              407,
+              164,
+              511,
+              277
+            ],
+            "bbox_px": [
+              390.7,
+              118.1,
+              490.6,
+              199.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0044
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "radiator",
+            "kept_catalog_id": "IND-TIR",
+            "other_part_name": "faucet",
+            "other_catalog_id": "EQP-LMP",
+            "iou": 0.0589,
+            "containment_in_kept": 1.0
+          }
+        ],
+        "best_ref_iou": 0.7842
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "ambiguous_manual_inspection",
+      "batch": 6,
+      "batch_item_idx": 58,
+      "image_id": "77153a3efa75f4a4",
+      "image_path": "data/distill/images/77153a3efa75f4a4.jpg",
+      "split": "val",
+      "category_key": "CONT-BTL:Bottle",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+      "candidate_confidence": 0.0,
+      "details": "Macro metal screw-top oil paint tube (OI labeled Bottle, VLM 'paint bottle' CONT-BTL IoU 0.9613); tube vs bottle semantics ambiguous.",
+      "image_evidence": {
+        "decoded": true,
+        "width": 500,
+        "height": 381,
+        "dimension_match": true,
+        "mean_luma": 0.5966,
+        "contrast_std": 0.3132,
+        "laplacian_var": 635.4,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "CONT-BTL",
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.9613,
+        "matched_refs": 1,
+        "total_refs": 1,
+        "near_full_frame_box": true,
+        "issues": []
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:CONT-BTL",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "accept_parent",
+          "label": "Option A: Accept as CONT-BTL (OI Bottle label)",
+          "status": "accepted",
+          "verified_objects": [
+            {
+              "part_name": "paint bottle",
+              "bbox_px": [
+                14.5,
+                53.0,
+                365.5,
+                334.9
+              ],
+              "short_description": "metallic silver bottle with red paint cap",
+              "candidate_catalog_id": "CONT-BTL",
+              "confidence": 0.98
+            },
+            {
+              "part_name": "paint",
+              "bbox_px": [
+                237.0,
+                116.6,
+                365.5,
+                257.9
+              ],
+              "short_description": "red paint in a bottle cap",
+              "candidate_catalog_id": "unknown",
+              "confidence": 0.97
+            },
+            {
+              "part_name": "white surface",
+              "bbox_px": [
+                0.0,
+                0.0,
+                500.0,
+                381.0
+              ],
+              "short_description": "white textured surface, possibly a table or wall",
+              "candidate_catalog_id": "unknown",
+              "confidence": 0.96
+            }
+          ],
+          "notes": "Matches OI Bottle label with IoU 0.9613."
+        },
+        {
+          "option_key": "relabel_unknown",
+          "label": "Option B: Relabel oil paint tube to unknown",
+          "status": "corrected",
+          "verified_objects": [
+            {
+              "part_name": "oil paint tube",
+              "bbox_px": [
+                14.5,
+                53.0,
+                365.5,
+                334.9
+              ],
+              "short_description": "metal screw-cap paint tube",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            }
+          ],
+          "notes": "Treats squeeze tube as non-bottle out-of-catalog."
+        }
+      ],
+      "proposed_verified_objects": [
+        {
+          "part_name": "paint bottle",
+          "bbox_px": [
+            14.5,
+            53.0,
+            365.5,
+            334.9
+          ],
+          "short_description": "metallic silver bottle with red paint cap",
+          "candidate_catalog_id": "CONT-BTL",
+          "confidence": 0.98
+        },
+        {
+          "part_name": "paint",
+          "bbox_px": [
+            237.0,
+            116.6,
+            365.5,
+            257.9
+          ],
+          "short_description": "red paint in a bottle cap",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.97
+        },
+        {
+          "part_name": "white surface",
+          "bbox_px": [
+            0.0,
+            0.0,
+            500.0,
+            381.0
+          ],
+          "short_description": "white textured surface, possibly a table or wall",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.96
+        }
+      ],
+      "source_target": {
+        "catalog_id": "CONT-BTL",
+        "class_name": "Bottle",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            12.2,
+            51.1,
+            360.3,
+            331.7
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"77153a3efa75f4a4\", \"objects\": [{\"part_name\": \"paint bottle\", \"bbox\": [29, 139, 731, 879], \"short_description\": \"metallic silver bottle with red paint cap\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"paint\", \"bbox\": [474, 306, 731, 677], \"short_description\": \"red paint in a bottle cap\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"white surface\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"white textured surface, possibly a table or wall\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+        "raw_objects": [
+          {
+            "part_name": "paint bottle",
+            "bbox": [
+              29,
+              139,
+              731,
+              879
+            ],
+            "short_description": "metallic silver bottle with red paint cap",
+            "candidate_catalog_id": "CONT-BTL",
+            "confidence": 0.98,
+            "raw_bbox": [
+              29,
+              139,
+              731,
+              879
+            ],
+            "bbox_px": [
+              14.5,
+              53.0,
+              365.5,
+              334.9
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9613
+          },
+          {
+            "part_name": "paint",
+            "bbox": [
+              474,
+              306,
+              731,
+              677
+            ],
+            "short_description": "red paint in a bottle cap",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              474,
+              306,
+              731,
+              677
+            ],
+            "bbox_px": [
+              237.0,
+              116.6,
+              365.5,
+              257.9
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.177
+          },
+          {
+            "part_name": "white surface",
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "short_description": "white textured surface, possibly a table or wall",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.96,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              500.0,
+              381.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5127
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "paint bottle",
+            "bbox": [
+              29,
+              139,
+              731,
+              879
+            ],
+            "short_description": "metallic silver bottle with red paint cap",
+            "candidate_catalog_id": "CONT-BTL",
+            "confidence": 0.98,
+            "raw_bbox": [
+              29,
+              139,
+              731,
+              879
+            ],
+            "bbox_px": [
+              14.5,
+              53.0,
+              365.5,
+              334.9
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.9613
+          },
+          {
+            "part_name": "paint",
+            "bbox": [
+              474,
+              306,
+              731,
+              677
+            ],
+            "short_description": "red paint in a bottle cap",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              474,
+              306,
+              731,
+              677
+            ],
+            "bbox_px": [
+              237.0,
+              116.6,
+              365.5,
+              257.9
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.177
+          },
+          {
+            "part_name": "white surface",
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "short_description": "white textured surface, possibly a table or wall",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.96,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              500.0,
+              381.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5127
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "white surface",
+            "kept_catalog_id": "unknown",
+            "other_part_name": "paint bottle",
+            "other_catalog_id": "CONT-BTL",
+            "iou": 0.5194,
+            "containment_in_kept": 1.0
+          },
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "paint bottle",
+            "kept_catalog_id": "CONT-BTL",
+            "other_part_name": "paint",
+            "other_catalog_id": "unknown",
+            "iou": 0.1835,
+            "containment_in_kept": 1.0
+          }
+        ],
+        "best_ref_iou": 0.9613
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "ambiguous_manual_inspection",
+      "batch": 7,
+      "batch_item_idx": 70,
+      "image_id": "ea1f6d8b3ad4a5dd",
+      "image_path": "data/distill/images/ea1f6d8b3ad4a5dd.jpg",
+      "split": "test",
+      "category_key": "ELEC-HDP:Headphones",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+      "candidate_confidence": 0.0,
+      "details": "Birthday cake ('Happy Birthday Mano!') with fondant headphones, fondant Hennessy bottle, fondant eyeglasses; parent tagged fondant Hennessy CONT-BTL, fondant headphones ELEC-HDP (IoU 0.8472), and fondant glasses ELEC-HDP. Must drop false ELEC-HDP on glasses and decide whether fondant cake props count as ELEC-HDP/CONT-BTL or unknown.",
+      "image_evidence": {
+        "decoded": true,
+        "width": 640,
+        "height": 480,
+        "dimension_match": true,
+        "mean_luma": 0.3817,
+        "contrast_std": 0.2963,
+        "laplacian_var": 473.2,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "CONT-BTL",
+          "ELEC-HDP",
+          "ELEC-HDP"
+        ],
+        "best_ref_iou": 0.8472,
+        "matched_refs": 1,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": []
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:ELEC-HDP",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "correct_cake_drop_glasses",
+          "label": "Option A: Keep fondant headphones ELEC-HDP + Hennessy CONT-BTL, drop false glasses",
+          "status": "corrected",
+          "verified_objects": [
+            {
+              "part_name": "headphones (cake prop)",
+              "bbox_px": [
+                36.6,
+                29.5,
+                299.3,
+                203.7
+              ],
+              "short_description": "fondant headphones on birthday cake",
+              "candidate_catalog_id": "ELEC-HDP",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "Hennessy bottle cake",
+              "bbox_px": [
+                7.0,
+                91.7,
+                365.4,
+                479.5
+              ],
+              "short_description": "fondant bottle decoration",
+              "candidate_catalog_id": "CONT-BTL",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "eyeglasses (cake prop)",
+              "bbox_px": [
+                391.0,
+                170.9,
+                597.8,
+                307.7
+              ],
+              "short_description": "fondant glasses",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            }
+          ],
+          "notes": "Drops bogus ELEC-HDP on glasses while keeping OI target."
+        },
+        {
+          "option_key": "reject_fondant",
+          "label": "Option B: Reject edible fondant birthday cake props",
+          "status": "rejected",
+          "verified_objects": [],
+          "notes": "Cake decorations rather than real industrial/electronic hardware."
+        }
+      ],
+      "proposed_verified_objects": [
+        {
+          "part_name": "headphones (cake prop)",
+          "bbox_px": [
+            36.6,
+            29.5,
+            299.3,
+            203.7
+          ],
+          "short_description": "fondant headphones on birthday cake",
+          "candidate_catalog_id": "ELEC-HDP",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "Hennessy bottle cake",
+          "bbox_px": [
+            7.0,
+            91.7,
+            365.4,
+            479.5
+          ],
+          "short_description": "fondant bottle decoration",
+          "candidate_catalog_id": "CONT-BTL",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "eyeglasses (cake prop)",
+          "bbox_px": [
+            391.0,
+            170.9,
+            597.8,
+            307.7
+          ],
+          "short_description": "fondant glasses",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        }
+      ],
+      "source_target": {
+        "catalog_id": "ELEC-HDP",
+        "class_name": "Headphones",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            36.6,
+            29.5,
+            299.3,
+            203.7
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"Hennessy bottle cake\", \"bbox\": [11, 191, 571, 999], \"short_description\": \"black bottle-shaped cake with Hennessy logo\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"headphones\", \"bbox\": [60, 56, 511, 441], \"short_description\": \"black headphones with silver accents\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.97}, {\"part_name\": \"glasses\", \"bbox\": [611, 356, 934, 641], \"short_description\": \"black-framed glasses on a cake\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.96}]}",
+        "raw_objects": [
+          {
+            "part_name": "Hennessy bottle cake",
+            "bbox": [
+              11,
+              191,
+              571,
+              999
+            ],
+            "short_description": "black bottle-shaped cake with Hennessy logo",
+            "candidate_catalog_id": "CONT-BTL",
+            "confidence": 0.98,
+            "raw_bbox": [
+              11,
+              191,
+              571,
+              999
+            ],
+            "bbox_px": [
+              7.0,
+              91.7,
+              365.4,
+              479.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1894
+          },
+          {
+            "part_name": "headphones",
+            "bbox": [
+              60,
+              56,
+              511,
+              441
+            ],
+            "short_description": "black headphones with silver accents",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.97,
+            "raw_bbox": [
+              60,
+              56,
+              511,
+              441
+            ],
+            "bbox_px": [
+              38.4,
+              26.9,
+              327.0,
+              211.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.8472
+          },
+          {
+            "part_name": "glasses",
+            "bbox": [
+              611,
+              356,
+              934,
+              641
+            ],
+            "short_description": "black-framed glasses on a cake",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.96,
+            "raw_bbox": [
+              611,
+              356,
+              934,
+              641
+            ],
+            "bbox_px": [
+              391.0,
+              170.9,
+              597.8,
+              307.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "Hennessy bottle cake",
+            "bbox": [
+              11,
+              191,
+              571,
+              999
+            ],
+            "short_description": "black bottle-shaped cake with Hennessy logo",
+            "candidate_catalog_id": "CONT-BTL",
+            "confidence": 0.98,
+            "raw_bbox": [
+              11,
+              191,
+              571,
+              999
+            ],
+            "bbox_px": [
+              7.0,
+              91.7,
+              365.4,
+              479.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1894
+          },
+          {
+            "part_name": "headphones",
+            "bbox": [
+              60,
+              56,
+              511,
+              441
+            ],
+            "short_description": "black headphones with silver accents",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.97,
+            "raw_bbox": [
+              60,
+              56,
+              511,
+              441
+            ],
+            "bbox_px": [
+              38.4,
+              26.9,
+              327.0,
+              211.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.8472
+          },
+          {
+            "part_name": "glasses",
+            "bbox": [
+              611,
+              356,
+              934,
+              641
+            ],
+            "short_description": "black-framed glasses on a cake",
+            "candidate_catalog_id": "ELEC-HDP",
+            "confidence": 0.96,
+            "raw_bbox": [
+              611,
+              356,
+              934,
+              641
+            ],
+            "bbox_px": [
+              391.0,
+              170.9,
+              597.8,
+              307.7
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [],
+        "best_ref_iou": 0.8472
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "ambiguous_manual_inspection",
+      "batch": 9,
+      "batch_item_idx": 84,
+      "image_id": "a19ea8b9aa84053f",
+      "image_path": "data/distill/images/a19ea8b9aa84053f.jpg",
+      "split": "train",
+      "category_key": "ELEC-PHN:Mobile phone",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+      "candidate_confidence": 0.0,
+      "details": "Photo shows an Amazon Kindle Fire tablet in a folio case (parent explicitly predicted part_name='tablet' mapped to ELEC-PHN, IoU 0.808 vs noisy OI Mobile phone ref). Clarify policy: map tablet to unknown (out-of-catalog) or accept OI Mobile phone label.",
+      "image_evidence": {
+        "decoded": true,
+        "width": 640,
+        "height": 466,
+        "dimension_match": true,
+        "mean_luma": 0.5194,
+        "contrast_std": 0.355,
+        "laplacian_var": 2422.76,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 2,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "ELEC-PHN",
+          "unknown"
+        ],
+        "best_ref_iou": 0.808,
+        "matched_refs": 2,
+        "total_refs": 2,
+        "near_full_frame_box": false,
+        "issues": []
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 2,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:ELEC-PHN",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "correct_tablet_unknown",
+          "label": "Option A: Relabel Kindle Fire tablet to unknown (out-of-catalog)",
+          "status": "corrected",
+          "verified_objects": [
+            {
+              "part_name": "tablet",
+              "bbox_px": [
+                277.8,
+                54.1,
+                512.0,
+                415.2
+              ],
+              "short_description": "Amazon Kindle Fire tablet",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "case",
+              "bbox_px": [
+                55.7,
+                34.5,
+                305.3,
+                452.5
+              ],
+              "short_description": "leather folio tablet case",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            }
+          ],
+          "notes": "Strict mobile-phone vs tablet separation."
+        },
+        {
+          "option_key": "accept_parent",
+          "label": "Option B: Accept ELEC-PHN (follows noisy OI Mobile phone ref)",
+          "status": "accepted",
+          "verified_objects": [
+            {
+              "part_name": "tablet",
+              "bbox_px": [
+                277.8,
+                54.1,
+                512.0,
+                415.2
+              ],
+              "short_description": "electronic device with screen displaying apps",
+              "candidate_catalog_id": "ELEC-PHN",
+              "confidence": 0.98
+            },
+            {
+              "part_name": "case",
+              "bbox_px": [
+                55.7,
+                34.5,
+                305.3,
+                452.5
+              ],
+              "short_description": "black leather-like protective cover with vertical stripes",
+              "candidate_catalog_id": "unknown",
+              "confidence": 0.97
+            }
+          ],
+          "notes": "Matches OI source category."
+        }
+      ],
+      "proposed_verified_objects": [
+        {
+          "part_name": "tablet",
+          "bbox_px": [
+            277.8,
+            54.1,
+            512.0,
+            415.2
+          ],
+          "short_description": "Amazon Kindle Fire tablet",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "case",
+          "bbox_px": [
+            55.7,
+            34.5,
+            305.3,
+            452.5
+          ],
+          "short_description": "leather folio tablet case",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        }
+      ],
+      "source_target": {
+        "catalog_id": "ELEC-PHN",
+        "class_name": "Mobile phone",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            279.2,
+            37.3,
+            545.7,
+            451.8
+          ],
+          [
+            308.0,
+            72.3,
+            507.8,
+            416.3
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"a19ea8b9aa84053f\", \"objects\": [{\"part_name\": \"tablet\", \"bbox\": [434, 116, 800, 891], \"short_description\": \"electronic device with screen displaying apps\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"case\", \"bbox\": [87, 74, 477, 971], \"short_description\": \"black leather-like protective cover with vertical stripes\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"tablet\", \"bbox\": [434, 116, 800, 891], \"short_description\": \"electronic device with screen displaying apps\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}]}",
+        "raw_objects": [
+          {
+            "part_name": "tablet",
+            "bbox": [
+              434,
+              116,
+              800,
+              891
+            ],
+            "short_description": "electronic device with screen displaying apps",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.98,
+            "raw_bbox": [
+              434,
+              116,
+              800,
+              891
+            ],
+            "bbox_px": [
+              277.8,
+              54.1,
+              512.0,
+              415.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.808
+          },
+          {
+            "part_name": "case",
+            "bbox": [
+              87,
+              74,
+              477,
+              971
+            ],
+            "short_description": "black leather-like protective cover with vertical stripes",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              87,
+              74,
+              477,
+              971
+            ],
+            "bbox_px": [
+              55.7,
+              34.5,
+              305.3,
+              452.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.053
+          },
+          {
+            "part_name": "tablet",
+            "bbox": [
+              434,
+              116,
+              800,
+              891
+            ],
+            "short_description": "electronic device with screen displaying apps",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.98,
+            "raw_bbox": [
+              434,
+              116,
+              800,
+              891
+            ],
+            "bbox_px": [
+              277.8,
+              54.1,
+              512.0,
+              415.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.808
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "tablet",
+            "bbox": [
+              434,
+              116,
+              800,
+              891
+            ],
+            "short_description": "electronic device with screen displaying apps",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.98,
+            "raw_bbox": [
+              434,
+              116,
+              800,
+              891
+            ],
+            "bbox_px": [
+              277.8,
+              54.1,
+              512.0,
+              415.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.808
+          },
+          {
+            "part_name": "case",
+            "bbox": [
+              87,
+              74,
+              477,
+              971
+            ],
+            "short_description": "black leather-like protective cover with vertical stripes",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              87,
+              74,
+              477,
+              971
+            ],
+            "bbox_px": [
+              55.7,
+              34.5,
+              305.3,
+              452.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.053
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "tablet",
+            "bbox": [
+              434,
+              116,
+              800,
+              891
+            ],
+            "short_description": "electronic device with screen displaying apps",
+            "candidate_catalog_id": "ELEC-PHN",
+            "confidence": 0.98,
+            "raw_bbox": [
+              434,
+              116,
+              800,
+              891
+            ],
+            "bbox_px": [
+              277.8,
+              54.1,
+              512.0,
+              415.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.808,
+            "suppression": {
+              "reason": "duplicate_same_class",
+              "parent_part_name": "tablet",
+              "parent_bbox_px": [
+                277.8,
+                54.1,
+                512.0,
+                415.2
+              ],
+              "iou": 1.0,
+              "containment": 1.0
+            }
+          }
+        ],
+        "containment_warnings": [],
+        "best_ref_iou": 0.808
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "automated_quality_gate_failed",
+      "batch": 10,
+      "batch_item_idx": 99,
+      "image_id": "19c9b309c8709868",
+      "image_path": "data/distill/images/19c9b309c8709868.jpg",
+      "split": "test",
+      "category_key": "EQP-LMP:Lamp",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "SUGGEST_CORRECT",
+      "candidate_confidence": 0.83,
+      "details": "Outdoor burning wood fire pit under mesh dome; noisy OI dataset mislabeled it Lamp (EQP-LMP), while parent detected 'fire pit' yet mapped it to IND-AUT. Correct to unknown [37.3, 88.8, 616.8, 554.5] (out-of-catalog).",
+      "image_evidence": {
+        "decoded": true,
+        "width": 640,
+        "height": 640,
+        "dimension_match": true,
+        "mean_luma": 0.2336,
+        "contrast_std": 0.2422,
+        "laplacian_var": 66.43,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "IND-AUT",
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.6445,
+        "matched_refs": 1,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "missing_expected_catalog_id:EQP-LMP"
+        ]
+      },
+      "proposed_evidence": {
+        "num_objects": 2,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 1.0,
+        "matched_refs": 1,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "missing_expected_catalog_id:EQP-LMP"
+        ]
+      },
+      "ruling_options": [],
+      "proposed_verified_objects": [
+        {
+          "part_name": "fire pit",
+          "bbox_px": [
+            37.3,
+            88.8,
+            616.8,
+            554.5
+          ],
+          "short_description": "outdoor burning mesh wood fire pit",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "fire",
+          "bbox_px": [
+            172.8,
+            142.1,
+            391.0,
+            316.2
+          ],
+          "short_description": "fire flames",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        }
+      ],
+      "source_target": {
+        "catalog_id": "EQP-LMP",
+        "class_name": "Lamp",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            37.3,
+            88.8,
+            616.8,
+            554.5
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"19c9b309c8709868\", \"objects\": [{\"part_name\": \"fire pit\", \"bbox\": [61, 138, 946, 619], \"short_description\": \"metallic fire pit with mesh cover and flames inside\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.95}, {\"part_name\": \"fire\", \"bbox\": [270, 222, 611, 494], \"short_description\": \"flames of fire burning in a fire pit\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"fire pit base\", \"bbox\": [214, 571, 814, 871], \"short_description\": \"dark base of the fire pit\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+        "raw_objects": [
+          {
+            "part_name": "fire pit",
+            "bbox": [
+              61,
+              138,
+              946,
+              619
+            ],
+            "short_description": "metallic fire pit with mesh cover and flames inside",
+            "candidate_catalog_id": "IND-AUT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              61,
+              138,
+              946,
+              619
+            ],
+            "bbox_px": [
+              39.0,
+              88.3,
+              605.4,
+              396.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.6445
+          },
+          {
+            "part_name": "fire",
+            "bbox": [
+              270,
+              222,
+              611,
+              494
+            ],
+            "short_description": "flames of fire burning in a fire pit",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              270,
+              222,
+              611,
+              494
+            ],
+            "bbox_px": [
+              172.8,
+              142.1,
+              391.0,
+              316.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1408
+          },
+          {
+            "part_name": "fire pit base",
+            "bbox": [
+              214,
+              571,
+              814,
+              871
+            ],
+            "short_description": "dark base of the fire pit",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              214,
+              571,
+              814,
+              871
+            ],
+            "bbox_px": [
+              137.0,
+              365.4,
+              521.0,
+              557.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.268
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "fire pit",
+            "bbox": [
+              61,
+              138,
+              946,
+              619
+            ],
+            "short_description": "metallic fire pit with mesh cover and flames inside",
+            "candidate_catalog_id": "IND-AUT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              61,
+              138,
+              946,
+              619
+            ],
+            "bbox_px": [
+              39.0,
+              88.3,
+              605.4,
+              396.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.6445
+          },
+          {
+            "part_name": "fire",
+            "bbox": [
+              270,
+              222,
+              611,
+              494
+            ],
+            "short_description": "flames of fire burning in a fire pit",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              270,
+              222,
+              611,
+              494
+            ],
+            "bbox_px": [
+              172.8,
+              142.1,
+              391.0,
+              316.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1408
+          },
+          {
+            "part_name": "fire pit base",
+            "bbox": [
+              214,
+              571,
+              814,
+              871
+            ],
+            "short_description": "dark base of the fire pit",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              214,
+              571,
+              814,
+              871
+            ],
+            "bbox_px": [
+              137.0,
+              365.4,
+              521.0,
+              557.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.268
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "fire pit",
+            "kept_catalog_id": "IND-AUT",
+            "other_part_name": "fire",
+            "other_catalog_id": "unknown",
+            "iou": 0.2178,
+            "containment_in_kept": 1.0
+          }
+        ],
+        "best_ref_iou": 0.6445
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "ambiguous_manual_inspection",
+      "batch": 11,
+      "batch_item_idx": 108,
+      "image_id": "f8f2ccd1466b7238",
+      "image_path": "data/distill/images/f8f2ccd1466b7238.jpg",
+      "split": "val",
+      "category_key": "PPE-BOT:Boot",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+      "candidate_confidence": 0.0,
+      "details": "Overhead close-up of a low-cut brown leather dress Oxford shoe (cuff covers ankle); OI labeled it Boot [210.8, 51.4, 748.1, 539.9] including untied laces, while parent boxed shoe core [311.0, 54.5, 627.8, 539.5] (IoU 0.5854). Decide whether low-cut dress shoes count as PPE-BOT or unknown.",
+      "image_evidence": {
+        "decoded": true,
+        "width": 960,
+        "height": 540,
+        "dimension_match": true,
+        "mean_luma": 0.3518,
+        "contrast_std": 0.0888,
+        "laplacian_var": 54.58,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 2,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "PPE-BOT",
+          "unknown"
+        ],
+        "best_ref_iou": 0.5854,
+        "matched_refs": 1,
+        "total_refs": 1,
+        "near_full_frame_box": true,
+        "issues": []
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:PPE-BOT",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "correct_oxford_unknown",
+          "label": "Option A: Relabel low-cut dress Oxford shoe to unknown",
+          "status": "corrected",
+          "verified_objects": [
+            {
+              "part_name": "dress shoe",
+              "bbox_px": [
+                210.8,
+                51.4,
+                748.1,
+                539.9
+              ],
+              "short_description": "low-cut brown leather dress Oxford shoe",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "floor",
+              "bbox_px": [
+                0.0,
+                0.0,
+                960.0,
+                540.0
+              ],
+              "short_description": "grey floor",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            }
+          ],
+          "notes": "Strictly separates dress Oxford shoe from PPE-BOT Boot."
+        },
+        {
+          "option_key": "correct_ppe_bot_ref",
+          "label": "Option B: Keep OI Boot label with full ref box [210.8, 51.4, 748.1, 539.9]",
+          "status": "corrected",
+          "verified_objects": [
+            {
+              "part_name": "boot / shoe",
+              "bbox_px": [
+                210.8,
+                51.4,
+                748.1,
+                539.9
+              ],
+              "short_description": "brown leather footwear matching OI Boot ref",
+              "candidate_catalog_id": "PPE-BOT",
+              "confidence": 1.0
+            },
+            {
+              "part_name": "floor",
+              "bbox_px": [
+                0.0,
+                0.0,
+                960.0,
+                540.0
+              ],
+              "short_description": "grey floor",
+              "candidate_catalog_id": "unknown",
+              "confidence": 1.0
+            }
+          ],
+          "notes": "Follows OI Boot annotation including untied laces."
+        }
+      ],
+      "proposed_verified_objects": [
+        {
+          "part_name": "dress shoe",
+          "bbox_px": [
+            210.8,
+            51.4,
+            748.1,
+            539.9
+          ],
+          "short_description": "low-cut brown leather dress Oxford shoe",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        },
+        {
+          "part_name": "floor",
+          "bbox_px": [
+            0.0,
+            0.0,
+            960.0,
+            540.0
+          ],
+          "short_description": "grey floor",
+          "candidate_catalog_id": "unknown",
+          "confidence": 1.0
+        }
+      ],
+      "source_target": {
+        "catalog_id": "PPE-BOT",
+        "class_name": "Boot",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            210.8,
+            51.4,
+            748.1,
+            539.9
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"f8f2ccd1466b7238\", \"objects\": [{\"part_name\": \"boot\", \"bbox\": [324, 101, 654, 999], \"short_description\": \"brown leather shoe with laces\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.95}, {\"part_name\": \"sock\", \"bbox\": [388, 101, 654, 311], \"short_description\": \"green corduroy sock\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.95}, {\"part_name\": \"floor\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"gray carpeted floor\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+        "raw_objects": [
+          {
+            "part_name": "boot",
+            "bbox": [
+              324,
+              101,
+              654,
+              999
+            ],
+            "short_description": "brown leather shoe with laces",
+            "candidate_catalog_id": "PPE-BOT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              324,
+              101,
+              654,
+              999
+            ],
+            "bbox_px": [
+              311.0,
+              54.5,
+              627.8,
+              539.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5854
+          },
+          {
+            "part_name": "sock",
+            "bbox": [
+              388,
+              101,
+              654,
+              311
+            ],
+            "short_description": "green corduroy sock",
+            "candidate_catalog_id": "PPE-BOT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              388,
+              101,
+              654,
+              311
+            ],
+            "bbox_px": [
+              372.5,
+              54.5,
+              627.8,
+              167.9
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1103
+          },
+          {
+            "part_name": "floor",
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "short_description": "gray carpeted floor",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              960.0,
+              540.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5063
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "boot",
+            "bbox": [
+              324,
+              101,
+              654,
+              999
+            ],
+            "short_description": "brown leather shoe with laces",
+            "candidate_catalog_id": "PPE-BOT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              324,
+              101,
+              654,
+              999
+            ],
+            "bbox_px": [
+              311.0,
+              54.5,
+              627.8,
+              539.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5854
+          },
+          {
+            "part_name": "floor",
+            "bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "short_description": "gray carpeted floor",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              0,
+              0,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              0.0,
+              960.0,
+              540.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.5063
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "sock",
+            "bbox": [
+              388,
+              101,
+              654,
+              311
+            ],
+            "short_description": "green corduroy sock",
+            "candidate_catalog_id": "PPE-BOT",
+            "confidence": 0.95,
+            "raw_bbox": [
+              388,
+              101,
+              654,
+              311
+            ],
+            "bbox_px": [
+              372.5,
+              54.5,
+              627.8,
+              167.9
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1103,
+            "suppression": {
+              "reason": "subpart_contained_same_class",
+              "parent_part_name": "boot",
+              "parent_bbox_px": [
+                311.0,
+                54.5,
+                627.8,
+                539.5
+              ],
+              "iou": 0.1884,
+              "containment": 1.0
+            }
+          }
+        ],
+        "containment_warnings": [
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "floor",
+            "kept_catalog_id": "unknown",
+            "other_part_name": "boot",
+            "other_catalog_id": "PPE-BOT",
+            "iou": 0.2964,
+            "containment_in_kept": 1.0
+          },
+          {
+            "warning": "cross_class_containment",
+            "kept_part_name": "floor",
+            "kept_catalog_id": "unknown",
+            "other_part_name": "sock",
+            "other_catalog_id": "PPE-BOT",
+            "iou": 0.0558,
+            "containment_in_kept": 1.0
+          }
+        ],
+        "best_ref_iou": 0.5854
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "ambiguous_manual_inspection",
+      "batch": 12,
+      "batch_item_idx": 117,
+      "image_id": "a483bc16bb58bc08",
+      "image_path": "data/distill/images/a483bc16bb58bc08.jpg",
+      "split": "train",
+      "category_key": "PPE-HLM:Helmet",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+      "candidate_confidence": 0.0,
+      "details": "Promotional giant fiberglass sculpture wearing an oversized red baseball cap (not a safety/protective helmet); OI labeled cap [50.9, 61.1, 822.4, 751.8] Helmet while parent boxed [34.5, 58.6, 823.5, 835.2] (IoU 0.8697) as PPE-HLM. Decide whether to reject baseball-cap prop or keep OI cap bounds.",
+      "image_evidence": {
+        "decoded": true,
+        "width": 842,
+        "height": 960,
+        "dimension_match": true,
+        "mean_luma": 0.4559,
+        "contrast_std": 0.2367,
+        "laplacian_var": 90.86,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 1,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "PPE-HLM"
+        ],
+        "best_ref_iou": 0.8697,
+        "matched_refs": 1,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": []
+      },
+      "proposed_evidence": {
+        "num_objects": 0,
+        "zero_conf_count": 0,
+        "catalog_ids": [],
+        "best_ref_iou": 0.0,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "no_valid_objects",
+          "missing_expected_catalog_id:PPE-HLM",
+          "low_ref_alignment:0.000"
+        ]
+      },
+      "ruling_options": [
+        {
+          "option_key": "correct_cap_oi",
+          "label": "Option A: Align cap sculpture to OI box [50.9, 61.1, 822.4, 751.8] PPE-HLM",
+          "status": "corrected",
+          "verified_objects": [
+            {
+              "part_name": "cap sculpture",
+              "bbox_px": [
+                50.9,
+                61.1,
+                822.4,
+                751.8
+              ],
+              "short_description": "giant red cap sculpture matching OI Helmet ref",
+              "candidate_catalog_id": "PPE-HLM",
+              "confidence": 1.0
+            }
+          ],
+          "notes": "Follows OI Helmet label cleanly without over-extending onto head."
+        },
+        {
+          "option_key": "reject",
+          "label": "Option B: Reject non-helmet promotional baseball cap statue",
+          "status": "rejected",
+          "verified_objects": [],
+          "notes": "Promotional fiberglass baseball cap prop, not protective helmet."
+        }
+      ],
+      "proposed_verified_objects": [
+        {
+          "part_name": "cap sculpture",
+          "bbox_px": [
+            50.9,
+            61.1,
+            822.4,
+            751.8
+          ],
+          "short_description": "giant red cap sculpture matching OI Helmet ref",
+          "candidate_catalog_id": "PPE-HLM",
+          "confidence": 1.0
+        }
+      ],
+      "source_target": {
+        "catalog_id": "PPE-HLM",
+        "class_name": "Helmet",
+        "is_unknown": false,
+        "reference_boxes_px": [
+          [
+            50.9,
+            61.1,
+            822.4,
+            751.8
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"a483bc16bb58bc08\", \"objects\": [{\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet\", \"bbox\": [41, 61, 978, 870], \"short_description\": \"red helmet with black trim and yellow hair\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}]}",
+        "raw_objects": [
+          {
+            "part_name": "helmet",
+            "bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "short_description": "red helmet with black trim and yellow hair",
+            "candidate_catalog_id": "PPE-HLM",
+            "confidence": 0.98,
+            "raw_bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "bbox_px": [
+              34.5,
+              58.6,
+              823.5,
+              835.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.8697
+          },
+          {
+            "part_name": "helmet",
+            "bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "short_description": "red helmet with black trim and yellow hair",
+            "candidate_catalog_id": "PPE-HLM",
+            "confidence": 0.98,
+            "raw_bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "bbox_px": [
+              34.5,
+              58.6,
+              823.5,
+              835.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.8697
+          },
+          {
+            "part_name": "helmet",
+            "bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "short_description": "red helmet with black trim and yellow hair",
+            "candidate_catalog_id": "PPE-HLM",
+            "confidence": 0.98,
+            "raw_bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "bbox_px": [
+              34.5,
+              58.6,
+              823.5,
+              835.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.8697
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "helmet",
+            "bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "short_description": "red helmet with black trim and yellow hair",
+            "candidate_catalog_id": "PPE-HLM",
+            "confidence": 0.98,
+            "raw_bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "bbox_px": [
+              34.5,
+              58.6,
+              823.5,
+              835.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.8697
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "helmet",
+            "bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "short_description": "red helmet with black trim and yellow hair",
+            "candidate_catalog_id": "PPE-HLM",
+            "confidence": 0.98,
+            "raw_bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "bbox_px": [
+              34.5,
+              58.6,
+              823.5,
+              835.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.8697,
+            "suppression": {
+              "reason": "duplicate_same_class",
+              "parent_part_name": "helmet",
+              "parent_bbox_px": [
+                34.5,
+                58.6,
+                823.5,
+                835.2
+              ],
+              "iou": 1.0,
+              "containment": 1.0
+            }
+          },
+          {
+            "part_name": "helmet",
+            "bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "short_description": "red helmet with black trim and yellow hair",
+            "candidate_catalog_id": "PPE-HLM",
+            "confidence": 0.98,
+            "raw_bbox": [
+              41,
+              61,
+              978,
+              870
+            ],
+            "bbox_px": [
+              34.5,
+              58.6,
+              823.5,
+              835.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.8697,
+            "suppression": {
+              "reason": "duplicate_same_class",
+              "parent_part_name": "helmet",
+              "parent_bbox_px": [
+                34.5,
+                58.6,
+                823.5,
+                835.2
+              ],
+              "iou": 1.0,
+              "containment": 1.0
+            }
+          }
+        ],
+        "containment_warnings": [],
+        "best_ref_iou": 0.8697
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "automated_quality_gate_failed",
+      "batch": 14,
+      "batch_item_idx": 132,
+      "image_id": "7f7d7a46972c4668",
+      "image_path": "data/distill/images/7f7d7a46972c4668.jpg",
+      "split": "train",
+      "category_key": "unknown:Clock",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "SUGGEST_ACCEPT",
+      "candidate_confidence": 0.8,
+      "details": "Two-sided concrete clock tower and dials all correctly labeled unknown (out-of-catalog; flags=[]).",
+      "image_evidence": {
+        "decoded": true,
+        "width": 640,
+        "height": 398,
+        "dimension_match": true,
+        "mean_luma": 0.6325,
+        "contrast_std": 0.2693,
+        "laplacian_var": 1188.95,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.2944,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "low_ref_alignment:0.294"
+        ]
+      },
+      "proposed_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.2944,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "low_ref_alignment:0.294"
+        ]
+      },
+      "ruling_options": [],
+      "proposed_verified_objects": [
+        {
+          "part_name": "clock tower",
+          "bbox_px": [
+            160.6,
+            10.3,
+            512.6,
+            348.2
+          ],
+          "short_description": "concrete clock tower with black hands and orange accents",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.95
+        },
+        {
+          "part_name": "clock face",
+          "bbox_px": [
+            217.0,
+            115.8,
+            410.2,
+            228.5
+          ],
+          "short_description": "black hands and dots on a clock face",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.95
+        },
+        {
+          "part_name": "metal railing",
+          "bbox_px": [
+            121.0,
+            255.1,
+            546.6,
+            396.8
+          ],
+          "short_description": "metallic railing on the platform of the clock tower",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.95
+        }
+      ],
+      "source_target": {
+        "catalog_id": "unknown",
+        "class_name": "Clock",
+        "is_unknown": true,
+        "reference_boxes_px": [
+          [
+            302.8,
+            33.9,
+            459.1,
+            235.1
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"7f7d7a46972c4668\", \"objects\": [{\"part_name\": \"clock tower\", \"bbox\": [251, 26, 801, 875], \"short_description\": \"concrete clock tower with black hands and orange accents\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"clock face\", \"bbox\": [339, 291, 641, 574], \"short_description\": \"black hands and dots on a clock face\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"metal railing\", \"bbox\": [189, 641, 854, 997], \"short_description\": \"metallic railing on the platform of the clock tower\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+        "raw_objects": [
+          {
+            "part_name": "clock tower",
+            "bbox": [
+              251,
+              26,
+              801,
+              875
+            ],
+            "short_description": "concrete clock tower with black hands and orange accents",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              251,
+              26,
+              801,
+              875
+            ],
+            "bbox_px": [
+              160.6,
+              10.3,
+              512.6,
+              348.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2644
+          },
+          {
+            "part_name": "clock face",
+            "bbox": [
+              339,
+              291,
+              641,
+              574
+            ],
+            "short_description": "black hands and dots on a clock face",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              339,
+              291,
+              641,
+              574
+            ],
+            "bbox_px": [
+              217.0,
+              115.8,
+              410.2,
+              228.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2944
+          },
+          {
+            "part_name": "metal railing",
+            "bbox": [
+              189,
+              641,
+              854,
+              997
+            ],
+            "short_description": "metallic railing on the platform of the clock tower",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              189,
+              641,
+              854,
+              997
+            ],
+            "bbox_px": [
+              121.0,
+              255.1,
+              546.6,
+              396.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "clock tower",
+            "bbox": [
+              251,
+              26,
+              801,
+              875
+            ],
+            "short_description": "concrete clock tower with black hands and orange accents",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              251,
+              26,
+              801,
+              875
+            ],
+            "bbox_px": [
+              160.6,
+              10.3,
+              512.6,
+              348.2
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2644
+          },
+          {
+            "part_name": "clock face",
+            "bbox": [
+              339,
+              291,
+              641,
+              574
+            ],
+            "short_description": "black hands and dots on a clock face",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              339,
+              291,
+              641,
+              574
+            ],
+            "bbox_px": [
+              217.0,
+              115.8,
+              410.2,
+              228.5
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.2944
+          },
+          {
+            "part_name": "metal railing",
+            "bbox": [
+              189,
+              641,
+              854,
+              997
+            ],
+            "short_description": "metallic railing on the platform of the clock tower",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.95,
+            "raw_bbox": [
+              189,
+              641,
+              854,
+              997
+            ],
+            "bbox_px": [
+              121.0,
+              255.1,
+              546.6,
+              396.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [],
+        "best_ref_iou": 0.2944
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "automated_quality_gate_failed",
+      "batch": 14,
+      "batch_item_idx": 133,
+      "image_id": "9f5120f3993bba7a",
+      "image_path": "data/distill/images/9f5120f3993bba7a.jpg",
+      "split": "train",
+      "category_key": "unknown:Clock",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "SUGGEST_ACCEPT",
+      "candidate_confidence": 0.72,
+      "details": "Antique mahogany grandfather clock ([170.4, 66.6, 298.1, 595.8]) and pendulum both correctly labeled unknown (IoU 0.1261 reflects full clock vs OI dial-only ref); wooden case duplicate suppressed.",
+      "image_evidence": {
+        "decoded": true,
+        "width": 480,
+        "height": 640,
+        "dimension_match": true,
+        "mean_luma": 0.1092,
+        "contrast_std": 0.1731,
+        "laplacian_var": 423.81,
+        "image_quality_flags": [
+          "very_dark_image"
+        ]
+      },
+      "parent_evidence": {
+        "num_objects": 2,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.1261,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "low_ref_alignment:0.126"
+        ]
+      },
+      "proposed_evidence": {
+        "num_objects": 2,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.1261,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "low_ref_alignment:0.126"
+        ]
+      },
+      "ruling_options": [],
+      "proposed_verified_objects": [
+        {
+          "part_name": "grandfather clock",
+          "bbox_px": [
+            170.4,
+            66.6,
+            298.1,
+            595.8
+          ],
+          "short_description": "wooden clock with a pendulum and glass case",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.98
+        },
+        {
+          "part_name": "pendulum",
+          "bbox_px": [
+            213.1,
+            220.2,
+            259.7,
+            397.4
+          ],
+          "short_description": "metallic pendulum with a glass enclosure",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.98
+        }
+      ],
+      "source_target": {
+        "catalog_id": "unknown",
+        "class_name": "Clock",
+        "is_unknown": true,
+        "reference_boxes_px": [
+          [
+            196.4,
+            84.0,
+            286.4,
+            178.7
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"9f5120f3993bba7a\", \"objects\": [{\"part_name\": \"grandfather clock\", \"bbox\": [355, 104, 621, 931], \"short_description\": \"wooden clock with a pendulum and glass case\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"wooden case\", \"bbox\": [355, 104, 621, 931], \"short_description\": \"wooden frame of the clock with a glass case\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"pendulum\", \"bbox\": [444, 344, 541, 621], \"short_description\": \"metallic pendulum with a glass enclosure\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+        "raw_objects": [
+          {
+            "part_name": "grandfather clock",
+            "bbox": [
+              355,
+              104,
+              621,
+              931
+            ],
+            "short_description": "wooden clock with a pendulum and glass case",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              355,
+              104,
+              621,
+              931
+            ],
+            "bbox_px": [
+              170.4,
+              66.6,
+              298.1,
+              595.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1261
+          },
+          {
+            "part_name": "wooden case",
+            "bbox": [
+              355,
+              104,
+              621,
+              931
+            ],
+            "short_description": "wooden frame of the clock with a glass case",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              355,
+              104,
+              621,
+              931
+            ],
+            "bbox_px": [
+              170.4,
+              66.6,
+              298.1,
+              595.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1261
+          },
+          {
+            "part_name": "pendulum",
+            "bbox": [
+              444,
+              344,
+              541,
+              621
+            ],
+            "short_description": "metallic pendulum with a glass enclosure",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              444,
+              344,
+              541,
+              621
+            ],
+            "bbox_px": [
+              213.1,
+              220.2,
+              259.7,
+              397.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "grandfather clock",
+            "bbox": [
+              355,
+              104,
+              621,
+              931
+            ],
+            "short_description": "wooden clock with a pendulum and glass case",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              355,
+              104,
+              621,
+              931
+            ],
+            "bbox_px": [
+              170.4,
+              66.6,
+              298.1,
+              595.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1261
+          },
+          {
+            "part_name": "pendulum",
+            "bbox": [
+              444,
+              344,
+              541,
+              621
+            ],
+            "short_description": "metallic pendulum with a glass enclosure",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              444,
+              344,
+              541,
+              621
+            ],
+            "bbox_px": [
+              213.1,
+              220.2,
+              259.7,
+              397.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "wooden case",
+            "bbox": [
+              355,
+              104,
+              621,
+              931
+            ],
+            "short_description": "wooden frame of the clock with a glass case",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              355,
+              104,
+              621,
+              931
+            ],
+            "bbox_px": [
+              170.4,
+              66.6,
+              298.1,
+              595.8
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1261,
+            "suppression": {
+              "reason": "duplicate_same_class",
+              "parent_part_name": "grandfather clock",
+              "parent_bbox_px": [
+                170.4,
+                66.6,
+                298.1,
+                595.8
+              ],
+              "iou": 1.0,
+              "containment": 1.0
+            }
+          }
+        ],
+        "containment_warnings": [],
+        "best_ref_iou": 0.1261
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "automated_quality_gate_failed",
+      "batch": 14,
+      "batch_item_idx": 134,
+      "image_id": "b819103d6933da36",
+      "image_path": "data/distill/images/b819103d6933da36.jpg",
+      "split": "train",
+      "category_key": "unknown:Clock",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "SUGGEST_ACCEPT",
+      "candidate_confidence": 0.8,
+      "details": "Red painted Swedish grandfather clock ([199.7, 25.6, 355.7, 633.0]), wooden floor, and wall all correctly classified unknown (IoU 0.1433 reflects full clock vs OI dial-only); flags=[].",
+      "image_evidence": {
+        "decoded": true,
+        "width": 480,
+        "height": 640,
+        "dimension_match": true,
+        "mean_luma": 0.5335,
+        "contrast_std": 0.1939,
+        "laplacian_var": 1094.94,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.1433,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "low_ref_alignment:0.143"
+        ]
+      },
+      "proposed_evidence": {
+        "num_objects": 3,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "unknown",
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.1433,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "low_ref_alignment:0.143"
+        ]
+      },
+      "ruling_options": [],
+      "proposed_verified_objects": [
+        {
+          "part_name": "grandfather clock",
+          "bbox_px": [
+            199.7,
+            25.6,
+            355.7,
+            633.0
+          ],
+          "short_description": "red wooden clock with gold trim and floral design",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.98
+        },
+        {
+          "part_name": "wooden floor",
+          "bbox_px": [
+            0.0,
+            596.5,
+            480.0,
+            640.0
+          ],
+          "short_description": "dark wooden floor with visible grain",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.97
+        },
+        {
+          "part_name": "wall",
+          "bbox_px": [
+            0.0,
+            16.6,
+            479.0,
+            605.4
+          ],
+          "short_description": "white textured wall with subtle pattern",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.96
+        }
+      ],
+      "source_target": {
+        "catalog_id": "unknown",
+        "class_name": "Clock",
+        "is_unknown": true,
+        "reference_boxes_px": [
+          [
+            223.8,
+            66.4,
+            334.2,
+            189.4
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"b819103d6933da36\", \"objects\": [{\"part_name\": \"grandfather clock\", \"bbox\": [416, 40, 741, 989], \"short_description\": \"red wooden clock with gold trim and floral design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"wooden floor\", \"bbox\": [0, 932, 1000, 1000], \"short_description\": \"dark wooden floor with visible grain\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"wall\", \"bbox\": [0, 26, 998, 946], \"short_description\": \"white textured wall with subtle pattern\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+        "raw_objects": [
+          {
+            "part_name": "grandfather clock",
+            "bbox": [
+              416,
+              40,
+              741,
+              989
+            ],
+            "short_description": "red wooden clock with gold trim and floral design",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              416,
+              40,
+              741,
+              989
+            ],
+            "bbox_px": [
+              199.7,
+              25.6,
+              355.7,
+              633.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1433
+          },
+          {
+            "part_name": "wooden floor",
+            "bbox": [
+              0,
+              932,
+              1000,
+              1000
+            ],
+            "short_description": "dark wooden floor with visible grain",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              0,
+              932,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              596.5,
+              480.0,
+              640.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          },
+          {
+            "part_name": "wall",
+            "bbox": [
+              0,
+              26,
+              998,
+              946
+            ],
+            "short_description": "white textured wall with subtle pattern",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.96,
+            "raw_bbox": [
+              0,
+              26,
+              998,
+              946
+            ],
+            "bbox_px": [
+              0.0,
+              16.6,
+              479.0,
+              605.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0481
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "grandfather clock",
+            "bbox": [
+              416,
+              40,
+              741,
+              989
+            ],
+            "short_description": "red wooden clock with gold trim and floral design",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              416,
+              40,
+              741,
+              989
+            ],
+            "bbox_px": [
+              199.7,
+              25.6,
+              355.7,
+              633.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1433
+          },
+          {
+            "part_name": "wooden floor",
+            "bbox": [
+              0,
+              932,
+              1000,
+              1000
+            ],
+            "short_description": "dark wooden floor with visible grain",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              0,
+              932,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              0.0,
+              596.5,
+              480.0,
+              640.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0
+          },
+          {
+            "part_name": "wall",
+            "bbox": [
+              0,
+              26,
+              998,
+              946
+            ],
+            "short_description": "white textured wall with subtle pattern",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.96,
+            "raw_bbox": [
+              0,
+              26,
+              998,
+              946
+            ],
+            "bbox_px": [
+              0.0,
+              16.6,
+              479.0,
+              605.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.0481
+          }
+        ],
+        "suppressed_objects": [],
+        "containment_warnings": [],
+        "best_ref_iou": 0.1433
+      }
+    },
+    {
+      "priority": 3,
+      "queue_reason": "automated_quality_gate_failed",
+      "batch": 14,
+      "batch_item_idx": 139,
+      "image_id": "289082c48549ab9d",
+      "image_path": "data/distill/images/289082c48549ab9d.jpg",
+      "split": "test",
+      "category_key": "unknown:Clock",
+      "risk_tier": "standard",
+      "current_saved_status": "pending_review",
+      "ai_recommendation": "SUGGEST_ACCEPT",
+      "candidate_confidence": 0.8,
+      "details": "Openwork brass pocket watch ([0.0, 43.5, 463.4, 605.4]) and chain correctly labeled unknown (IoU 0.4894 reflects full case vs OI dial-only ref); duplicate watch box suppressed.",
+      "image_evidence": {
+        "decoded": true,
+        "width": 640,
+        "height": 640,
+        "dimension_match": true,
+        "mean_luma": 0.5178,
+        "contrast_std": 0.251,
+        "laplacian_var": 1080.71,
+        "image_quality_flags": []
+      },
+      "parent_evidence": {
+        "num_objects": 2,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.4894,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "low_ref_alignment:0.489"
+        ]
+      },
+      "proposed_evidence": {
+        "num_objects": 2,
+        "zero_conf_count": 0,
+        "catalog_ids": [
+          "unknown",
+          "unknown"
+        ],
+        "best_ref_iou": 0.4894,
+        "matched_refs": 0,
+        "total_refs": 1,
+        "near_full_frame_box": false,
+        "issues": [
+          "low_ref_alignment:0.489"
+        ]
+      },
+      "ruling_options": [],
+      "proposed_verified_objects": [
+        {
+          "part_name": "pocket watch",
+          "bbox_px": [
+            0.0,
+            43.5,
+            463.4,
+            605.4
+          ],
+          "short_description": "antique brass pocket watch with intricate design and chain",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.98
+        },
+        {
+          "part_name": "chain",
+          "bbox_px": [
+            297.0,
+            50.6,
+            640.0,
+            640.0
+          ],
+          "short_description": "metallic chain link",
+          "candidate_catalog_id": "unknown",
+          "confidence": 0.97
+        }
+      ],
+      "source_target": {
+        "catalog_id": "unknown",
+        "class_name": "Clock",
+        "is_unknown": true,
+        "reference_boxes_px": [
+          [
+            43.0,
+            186.6,
+            407.6,
+            536.1
+          ]
+        ]
+      },
+      "original_parent_prediction": {
+        "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+        "json_valid": true,
+        "error": null,
+        "raw_response_text": "{\"image_id\": \"289082c48549ab9d\", \"objects\": [{\"part_name\": \"pocket watch\", \"bbox\": [0, 68, 724, 946], \"short_description\": \"antique brass pocket watch with intricate design and chain\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"chain\", \"bbox\": [464, 79, 1000, 1000], \"short_description\": \"metallic chain link\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"pocket watch\", \"bbox\": [0, 68, 724, 946], \"short_description\": \"antique brass pocket watch with intricate design and chain\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+        "raw_objects": [
+          {
+            "part_name": "pocket watch",
+            "bbox": [
+              0,
+              68,
+              724,
+              946
+            ],
+            "short_description": "antique brass pocket watch with intricate design and chain",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              0,
+              68,
+              724,
+              946
+            ],
+            "bbox_px": [
+              0.0,
+              43.5,
+              463.4,
+              605.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.4894
+          },
+          {
+            "part_name": "chain",
+            "bbox": [
+              464,
+              79,
+              1000,
+              1000
+            ],
+            "short_description": "metallic chain link",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              464,
+              79,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              297.0,
+              50.6,
+              640.0,
+              640.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1329
+          },
+          {
+            "part_name": "pocket watch",
+            "bbox": [
+              0,
+              68,
+              724,
+              946
+            ],
+            "short_description": "antique brass pocket watch with intricate design and chain",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              0,
+              68,
+              724,
+              946
+            ],
+            "bbox_px": [
+              0.0,
+              43.5,
+              463.4,
+              605.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.4894
+          }
+        ],
+        "filtered_objects": [
+          {
+            "part_name": "pocket watch",
+            "bbox": [
+              0,
+              68,
+              724,
+              946
+            ],
+            "short_description": "antique brass pocket watch with intricate design and chain",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              0,
+              68,
+              724,
+              946
+            ],
+            "bbox_px": [
+              0.0,
+              43.5,
+              463.4,
+              605.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.4894
+          },
+          {
+            "part_name": "chain",
+            "bbox": [
+              464,
+              79,
+              1000,
+              1000
+            ],
+            "short_description": "metallic chain link",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.97,
+            "raw_bbox": [
+              464,
+              79,
+              1000,
+              1000
+            ],
+            "bbox_px": [
+              297.0,
+              50.6,
+              640.0,
+              640.0
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.1329
+          }
+        ],
+        "suppressed_objects": [
+          {
+            "part_name": "pocket watch",
+            "bbox": [
+              0,
+              68,
+              724,
+              946
+            ],
+            "short_description": "antique brass pocket watch with intricate design and chain",
+            "candidate_catalog_id": "unknown",
+            "confidence": 0.98,
+            "raw_bbox": [
+              0,
+              68,
+              724,
+              946
+            ],
+            "bbox_px": [
+              0.0,
+              43.5,
+              463.4,
+              605.4
+            ],
+            "bbox_scale_inferred": "relative_0_1000",
+            "bbox_sane": true,
+            "ref_iou": 0.4894,
+            "suppression": {
+              "reason": "duplicate_same_class",
+              "parent_part_name": "pocket watch",
+              "parent_bbox_px": [
+                0.0,
+                43.5,
+                463.4,
+                605.4
+              ],
+              "iou": 1.0,
+              "containment": 1.0
+            }
+          }
+        ],
+        "containment_warnings": [],
+        "best_ref_iou": 0.4894
+      }
+    }
+  ]
+}

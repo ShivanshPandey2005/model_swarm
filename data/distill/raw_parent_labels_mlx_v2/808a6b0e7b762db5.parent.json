@@ -1,0 +1,224 @@
+{
+  "image_id": "808a6b0e7b762db5",
+  "image_path": "data/distill/images/808a6b0e7b762db5.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 480,
+  "expected_catalog_id": "ELEC-PHN",
+  "expected_class": "Mobile phone",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      163.7,
+      26.4,
+      448.3,
+      479.2
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"808a6b0e7b762db5\", \"objects\": [{\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [256, 64, 704, 1000], \"short_description\": \"silver mobile phone with screen displaying calendar\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Hand\", \"bbox\": [291, 0, 474, 100], \"short_description\": \"finger of person holding phone\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"Laptop\", \"bbox\": [291, 0, 474, 100], \"short_description\": \"part of person's hand holding phone\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9806,
+  "raw_best_ref_iou": 0.9806,
+  "top_predicted_catalog_id": "ELEC-PHN",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11764.44,
+  "generation_meta": {
+    "prompt_tokens": 725,
+    "generation_tokens": 209,
+    "total_tokens": 934,
+    "prompt_tps": 198.08,
+    "generation_tps": 26.09,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox": [
+        256,
+        64,
+        704,
+        1000
+      ],
+      "short_description": "silver mobile phone with screen displaying calendar",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        256,
+        64,
+        704,
+        1000
+      ],
+      "bbox_px": [
+        163.8,
+        30.7,
+        450.6,
+        480.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9806
+    },
+    {
+      "part_name": "Hand",
+      "bbox": [
+        291,
+        0,
+        474,
+        100
+      ],
+      "short_description": "finger of person holding phone",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        291,
+        0,
+        474,
+        100
+      ],
+      "bbox_px": [
+        186.2,
+        0.0,
+        303.4,
+        48.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0192
+    },
+    {
+      "part_name": "Laptop",
+      "bbox": [
+        291,
+        0,
+        474,
+        100
+      ],
+      "short_description": "part of person's hand holding phone",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        291,
+        0,
+        474,
+        100
+      ],
+      "bbox_px": [
+        186.2,
+        0.0,
+        303.4,
+        48.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0192
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox": [
+        256,
+        64,
+        704,
+        1000
+      ],
+      "short_description": "silver mobile phone with screen displaying calendar",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        256,
+        64,
+        704,
+        1000
+      ],
+      "bbox_px": [
+        163.8,
+        30.7,
+        450.6,
+        480.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9806
+    },
+    {
+      "part_name": "Hand",
+      "bbox": [
+        291,
+        0,
+        474,
+        100
+      ],
+      "short_description": "finger of person holding phone",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        291,
+        0,
+        474,
+        100
+      ],
+      "bbox_px": [
+        186.2,
+        0.0,
+        303.4,
+        48.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0192
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "Laptop",
+      "bbox": [
+        291,
+        0,
+        474,
+        100
+      ],
+      "short_description": "part of person's hand holding phone",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        291,
+        0,
+        474,
+        100
+      ],
+      "bbox_px": [
+        186.2,
+        0.0,
+        303.4,
+        48.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0192,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "Hand",
+        "parent_bbox_px": [
+          186.2,
+          0.0,
+          303.4,
+          48.0
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

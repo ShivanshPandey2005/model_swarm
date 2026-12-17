@@ -1,0 +1,211 @@
+{
+  "image_id": "48b248b79058099b",
+  "image_path": "data/distill/images/48b248b79058099b.jpg",
+  "split": "train",
+  "width": 612,
+  "height": 612,
+  "expected_catalog_id": "IND-AUT",
+  "expected_class": "Auto part",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      147.8,
+      0.6,
+      459.6,
+      55.8
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"48b248b79058099b\", \"objects\": [{\"part_name\": \"vinyl record\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"black vinyl record with white text and design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"vinyl record label\", \"bbox\": [0, 345, 819, 1000], \"short_description\": \"white circular label with metallic center and bird design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"vinyl record surface\", \"bbox\": [0, 0, 1000, 612], \"short_description\": \"black surface of vinyl record with writing and design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.0751,
+  "raw_best_ref_iou": 0.0751,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 15176.89,
+  "generation_meta": {
+    "prompt_tokens": 787,
+    "generation_tokens": 214,
+    "total_tokens": 1001,
+    "prompt_tps": 154.71,
+    "generation_tps": 21.37,
+    "mlx_result_peak_memory_gb": 2.4166,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "vinyl record",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "black vinyl record with white text and design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        612.0,
+        612.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.046
+    },
+    {
+      "part_name": "vinyl record label",
+      "bbox": [
+        0,
+        345,
+        819,
+        1000
+      ],
+      "short_description": "white circular label with metallic center and bird design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        345,
+        819,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        211.1,
+        501.2,
+        612.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "vinyl record surface",
+      "bbox": [
+        0,
+        0,
+        1000,
+        612
+      ],
+      "short_description": "black surface of vinyl record with writing and design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        612
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        612.0,
+        374.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0751
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "vinyl record",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "black vinyl record with white text and design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        612.0,
+        612.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.046
+    },
+    {
+      "part_name": "vinyl record label",
+      "bbox": [
+        0,
+        345,
+        819,
+        1000
+      ],
+      "short_description": "white circular label with metallic center and bird design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        345,
+        819,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        211.1,
+        501.2,
+        612.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "vinyl record surface",
+      "bbox": [
+        0,
+        0,
+        1000,
+        612
+      ],
+      "short_description": "black surface of vinyl record with writing and design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        612
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        612.0,
+        374.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0751
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

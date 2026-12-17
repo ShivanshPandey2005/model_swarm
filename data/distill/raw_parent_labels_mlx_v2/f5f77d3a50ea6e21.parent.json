@@ -1,0 +1,221 @@
+{
+  "image_id": "f5f77d3a50ea6e21",
+  "image_path": "data/distill/images/f5f77d3a50ea6e21.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 480,
+  "expected_catalog_id": "ELEC-KEY",
+  "expected_class": "Computer keyboard",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      33.7,
+      321.1,
+      371.3,
+      399.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [51, 662, 584, 831], \"short_description\": \"white computer keyboard on desk\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.95}, {\"part_name\": \"monitor\", \"bbox\": [279, 122, 702, 544], \"short_description\": \"black monitor displaying audio software\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.95}, {\"part_name\": \"desk\", \"bbox\": [29, 544, 859, 996], \"short_description\": \"wooden desk with various equipment\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9423,
+  "raw_best_ref_iou": 0.9423,
+  "top_predicted_catalog_id": "ELEC-KEY",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11944.05,
+  "generation_meta": {
+    "prompt_tokens": 724,
+    "generation_tokens": 194,
+    "total_tokens": 918,
+    "prompt_tps": 173.24,
+    "generation_tps": 25.31,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox": [
+        51,
+        662,
+        584,
+        831
+      ],
+      "short_description": "white computer keyboard on desk",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.95,
+      "raw_bbox": [
+        51,
+        662,
+        584,
+        831
+      ],
+      "bbox_px": [
+        32.6,
+        317.8,
+        373.8,
+        398.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9423
+    },
+    {
+      "part_name": "monitor",
+      "bbox": [
+        279,
+        122,
+        702,
+        544
+      ],
+      "short_description": "black monitor displaying audio software",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.95,
+      "raw_bbox": [
+        279,
+        122,
+        702,
+        544
+      ],
+      "bbox_px": [
+        178.6,
+        58.6,
+        449.3,
+        261.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "desk",
+      "bbox": [
+        29,
+        544,
+        859,
+        996
+      ],
+      "short_description": "wooden desk with various equipment",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        29,
+        544,
+        859,
+        996
+      ],
+      "bbox_px": [
+        18.6,
+        261.1,
+        549.8,
+        478.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2296
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox": [
+        51,
+        662,
+        584,
+        831
+      ],
+      "short_description": "white computer keyboard on desk",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.95,
+      "raw_bbox": [
+        51,
+        662,
+        584,
+        831
+      ],
+      "bbox_px": [
+        32.6,
+        317.8,
+        373.8,
+        398.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9423
+    },
+    {
+      "part_name": "monitor",
+      "bbox": [
+        279,
+        122,
+        702,
+        544
+      ],
+      "short_description": "black monitor displaying audio software",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.95,
+      "raw_bbox": [
+        279,
+        122,
+        702,
+        544
+      ],
+      "bbox_px": [
+        178.6,
+        58.6,
+        449.3,
+        261.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "desk",
+      "bbox": [
+        29,
+        544,
+        859,
+        996
+      ],
+      "short_description": "wooden desk with various equipment",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        29,
+        544,
+        859,
+        996
+      ],
+      "bbox_px": [
+        18.6,
+        261.1,
+        549.8,
+        478.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2296
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "desk",
+      "kept_catalog_id": "unknown",
+      "other_part_name": "computer keyboard",
+      "other_catalog_id": "ELEC-KEY",
+      "iou": 0.2401,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

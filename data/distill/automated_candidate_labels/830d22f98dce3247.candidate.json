@@ -1,0 +1,303 @@
+{
+  "image_id": "830d22f98dce3247",
+  "image_path": "data/distill/images/830d22f98dce3247.jpg",
+  "width": 454,
+  "height": 302,
+  "split": "train",
+  "category_key": "PPE-BOT:Boot",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.8862,
+  "ai_reason": "Brown leather high-top boot accurately localized (PPE-BOT, conf 0.98, IoU 0.9506 vs OI [16.3, 12.1, 448.8, 271.2]); inner lacing/sole subparts marked unknown.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 454,
+    "height": 302,
+    "dimension_match": true,
+    "mean_luma": 0.6024,
+    "contrast_std": 0.3969,
+    "laplacian_var": 582.58,
+    "image_quality_flags": [
+      "low_resolution"
+    ]
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "PPE-BOT",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9506,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "PPE-BOT",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9506,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "boot",
+      "bbox_px": [
+        18.6,
+        9.4,
+        452.2,
+        264.2
+      ],
+      "short_description": "brown leather high-top boot with laces",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "lacing",
+      "bbox_px": [
+        122.6,
+        42.6,
+        322.8,
+        163.4
+      ],
+      "short_description": "yellow and black laces on a boot",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    },
+    {
+      "part_name": "sole",
+      "bbox_px": [
+        18.6,
+        201.1,
+        452.2,
+        264.2
+      ],
+      "short_description": "black rubber sole with tread pattern",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/830d22f98dce3247.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"830d22f98dce3247\", \"objects\": [{\"part_name\": \"boot\", \"bbox\": [41, 31, 996, 875], \"short_description\": \"brown leather high-top boot with laces\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"lacing\", \"bbox\": [270, 141, 711, 541], \"short_description\": \"yellow and black laces on a boot\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"sole\", \"bbox\": [41, 666, 996, 875], \"short_description\": \"black rubber sole with tread pattern\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          41,
+          31,
+          996,
+          875
+        ],
+        "short_description": "brown leather high-top boot with laces",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          31,
+          996,
+          875
+        ],
+        "bbox_px": [
+          18.6,
+          9.4,
+          452.2,
+          264.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9506
+      },
+      {
+        "part_name": "lacing",
+        "bbox": [
+          270,
+          141,
+          711,
+          541
+        ],
+        "short_description": "yellow and black laces on a boot",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          270,
+          141,
+          711,
+          541
+        ],
+        "bbox_px": [
+          122.6,
+          42.6,
+          322.8,
+          163.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2158
+      },
+      {
+        "part_name": "sole",
+        "bbox": [
+          41,
+          666,
+          996,
+          875
+        ],
+        "short_description": "black rubber sole with tread pattern",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          41,
+          666,
+          996,
+          875
+        ],
+        "bbox_px": [
+          18.6,
+          201.1,
+          452.2,
+          264.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2418
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          41,
+          31,
+          996,
+          875
+        ],
+        "short_description": "brown leather high-top boot with laces",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          41,
+          31,
+          996,
+          875
+        ],
+        "bbox_px": [
+          18.6,
+          9.4,
+          452.2,
+          264.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9506
+      },
+      {
+        "part_name": "lacing",
+        "bbox": [
+          270,
+          141,
+          711,
+          541
+        ],
+        "short_description": "yellow and black laces on a boot",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          270,
+          141,
+          711,
+          541
+        ],
+        "bbox_px": [
+          122.6,
+          42.6,
+          322.8,
+          163.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2158
+      },
+      {
+        "part_name": "sole",
+        "bbox": [
+          41,
+          666,
+          996,
+          875
+        ],
+        "short_description": "black rubber sole with tread pattern",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          41,
+          666,
+          996,
+          875
+        ],
+        "bbox_px": [
+          18.6,
+          201.1,
+          452.2,
+          264.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2418
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "boot",
+        "kept_catalog_id": "PPE-BOT",
+        "other_part_name": "sole",
+        "other_catalog_id": "unknown",
+        "iou": 0.2476,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "boot",
+        "kept_catalog_id": "PPE-BOT",
+        "other_part_name": "lacing",
+        "other_catalog_id": "unknown",
+        "iou": 0.2189,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.9506
+  },
+  "source_target": {
+    "catalog_id": "PPE-BOT",
+    "class_name": "Boot",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        16.3,
+        12.1,
+        448.8,
+        271.2
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.544001+00:00"
+}

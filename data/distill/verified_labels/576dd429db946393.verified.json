@@ -1,0 +1,224 @@
+{
+  "image_id": "576dd429db946393",
+  "image_path": "data/distill/images/576dd429db946393.jpg",
+  "split": "train",
+  "category_key": "unknown:Camera",
+  "risk_tier": "high_risk",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "original_url": "https://farm4.staticflickr.com/6205/6034965717_1c513b8b87_o.jpg",
+  "review_status": "rejected",
+  "reviewer": "human_reviewer",
+  "reviewed_at": "2026-12-17T12:39:51.342444+00:00",
+  "notes": "Rejected in Streamlit review",
+  "audit_flags_at_review": [
+    "cross_class_containment_warning",
+    "false_known_on_unknown_source"
+  ],
+  "verified_objects": [],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/576dd429db946393.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "raw_response_text": "{\"image_id\": \"576dd429db946393\", \"objects\": [{\"part_name\": \"Polaroid camera\", \"bbox\": [103, 107, 884, 914], \"short_description\": \"old-style instant camera with brown leather accents and silver metal casing\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"camera strap\", \"bbox\": [103, 479, 300, 666], \"short_description\": \"brown leather strap attached to camera body\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"camera lens\", \"bbox\": [611, 579, 778, 721], \"short_description\": \"large circular lens on camera body\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "Polaroid camera",
+        "bbox": [
+          103,
+          107,
+          884,
+          914
+        ],
+        "short_description": "old-style instant camera with brown leather accents and silver metal casing",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          103,
+          107,
+          884,
+          914
+        ],
+        "bbox_px": [
+          65.9,
+          51.3,
+          565.8,
+          437.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9676
+      },
+      {
+        "part_name": "camera strap",
+        "bbox": [
+          103,
+          479,
+          300,
+          666
+        ],
+        "short_description": "brown leather strap attached to camera body",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          103,
+          479,
+          300,
+          666
+        ],
+        "bbox_px": [
+          65.9,
+          229.4,
+          192.0,
+          319.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0598
+      },
+      {
+        "part_name": "camera lens",
+        "bbox": [
+          611,
+          579,
+          778,
+          721
+        ],
+        "short_description": "large circular lens on camera body",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          611,
+          579,
+          778,
+          721
+        ],
+        "bbox_px": [
+          391.0,
+          277.3,
+          497.9,
+          345.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0385
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Polaroid camera",
+        "bbox": [
+          103,
+          107,
+          884,
+          914
+        ],
+        "short_description": "old-style instant camera with brown leather accents and silver metal casing",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          103,
+          107,
+          884,
+          914
+        ],
+        "bbox_px": [
+          65.9,
+          51.3,
+          565.8,
+          437.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9676
+      },
+      {
+        "part_name": "camera strap",
+        "bbox": [
+          103,
+          479,
+          300,
+          666
+        ],
+        "short_description": "brown leather strap attached to camera body",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          103,
+          479,
+          300,
+          666
+        ],
+        "bbox_px": [
+          65.9,
+          229.4,
+          192.0,
+          319.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0598
+      },
+      {
+        "part_name": "camera lens",
+        "bbox": [
+          611,
+          579,
+          778,
+          721
+        ],
+        "short_description": "large circular lens on camera body",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          611,
+          579,
+          778,
+          721
+        ],
+        "bbox_px": [
+          391.0,
+          277.3,
+          497.9,
+          345.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0385
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Polaroid camera",
+        "kept_catalog_id": "PPE-BOT",
+        "other_part_name": "camera strap",
+        "other_catalog_id": "unknown",
+        "iou": 0.0585,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Polaroid camera",
+        "kept_catalog_id": "PPE-BOT",
+        "other_part_name": "camera lens",
+        "other_catalog_id": "unknown",
+        "iou": 0.0377,
+        "containment_in_kept": 1.0
+      }
+    ]
+  },
+  "audit_trail": [
+    {
+      "timestamp": "2026-12-17T12:39:51.342444+00:00",
+      "reviewer": "human_reviewer",
+      "decision": "rejected",
+      "notes": "Rejected in Streamlit review",
+      "flags_seen": [
+        "cross_class_containment_warning",
+        "false_known_on_unknown_source"
+      ],
+      "verified_catalog_ids": []
+    }
+  ]
+}

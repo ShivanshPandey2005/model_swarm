@@ -1,0 +1,224 @@
+{
+  "image_id": "9c14f9bf3d3f68de",
+  "image_path": "data/distill/images/9c14f9bf3d3f68de.jpg",
+  "split": "train",
+  "width": 612,
+  "height": 612,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Coffee cup",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      42.1,
+      23.2,
+      572.7,
+      549.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"9c14f9bf3d3f68de\", \"objects\": [{\"part_name\": \"coffee cup\", \"bbox\": [74, 44, 944, 907], \"short_description\": \"white ceramic cup with latte art\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"latte art\", \"bbox\": [114, 74, 907, 841], \"short_description\": \"leaf-shaped foam pattern in coffee\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"metal table\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"metallic gray surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.99}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.8165,
+  "raw_best_ref_iou": 0.9667,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": true,
+  "template_copying_suspected": false,
+  "inference_ms": 11664.49,
+  "generation_meta": {
+    "prompt_tokens": 785,
+    "generation_tokens": 200,
+    "total_tokens": 985,
+    "prompt_tps": 183.0,
+    "generation_tps": 27.41,
+    "mlx_result_peak_memory_gb": 2.414,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "coffee cup",
+      "bbox": [
+        74,
+        44,
+        944,
+        907
+      ],
+      "short_description": "white ceramic cup with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        74,
+        44,
+        944,
+        907
+      ],
+      "bbox_px": [
+        45.3,
+        26.9,
+        577.7,
+        555.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9667
+    },
+    {
+      "part_name": "latte art",
+      "bbox": [
+        114,
+        74,
+        907,
+        841
+      ],
+      "short_description": "leaf-shaped foam pattern in coffee",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        114,
+        74,
+        907,
+        841
+      ],
+      "bbox_px": [
+        69.8,
+        45.3,
+        555.1,
+        514.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8165
+    },
+    {
+      "part_name": "metal table",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "metallic gray surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.99,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        612.0,
+        612.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7449
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "latte art",
+      "bbox": [
+        114,
+        74,
+        907,
+        841
+      ],
+      "short_description": "leaf-shaped foam pattern in coffee",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        114,
+        74,
+        907,
+        841
+      ],
+      "bbox_px": [
+        69.8,
+        45.3,
+        555.1,
+        514.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8165
+    },
+    {
+      "part_name": "metal table",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "metallic gray surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.99,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        612.0,
+        612.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7449
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "coffee cup",
+      "bbox": [
+        74,
+        44,
+        944,
+        907
+      ],
+      "short_description": "white ceramic cup with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        74,
+        44,
+        944,
+        907
+      ],
+      "bbox_px": [
+        45.3,
+        26.9,
+        577.7,
+        555.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9667,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "metal table",
+        "parent_bbox_px": [
+          0.0,
+          0.0,
+          612.0,
+          612.0
+        ],
+        "iou": 0.7508,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

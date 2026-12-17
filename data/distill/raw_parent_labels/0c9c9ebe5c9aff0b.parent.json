@@ -1,0 +1,30 @@
+{
+  "image_id": "0c9c9ebe5c9aff0b",
+  "image_path": "data/distill/images/0c9c9ebe5c9aff0b.jpg",
+  "width": 960,
+  "height": 540,
+  "parent_model": "qwen3-vl:2b",
+  "raw_response_text": "",
+  "json_valid": false,
+  "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+  "bbox_sane": false,
+  "best_ref_iou": 0.0,
+  "top_candidate_matches_manifest": false,
+  "predicted_unknown": true,
+  "latency_ms": 561.22,
+  "objects": [],
+  "compact": {
+    "idx": 3,
+    "image_id": "0c9c9ebe5c9aff0b",
+    "expected_catalog_id": "CONT-BOX",
+    "expected_class": "Box",
+    "top_predicted_catalog_id": "unknown",
+    "num_objects": 0,
+    "json_valid": false,
+    "bbox_sane": false,
+    "best_ref_iou": 0.0,
+    "latency_ms": 561.22,
+    "ollama_rss_mb": 27.94,
+    "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+  }
+}

@@ -1,0 +1,221 @@
+{
+  "image_id": "19c9b309c8709868",
+  "image_path": "data/distill/images/19c9b309c8709868.jpg",
+  "split": "test",
+  "width": 640,
+  "height": 640,
+  "expected_catalog_id": "EQP-LMP",
+  "expected_class": "Lamp",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      37.3,
+      88.8,
+      616.8,
+      554.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"19c9b309c8709868\", \"objects\": [{\"part_name\": \"fire pit\", \"bbox\": [61, 138, 946, 619], \"short_description\": \"metallic fire pit with mesh cover and flames inside\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.95}, {\"part_name\": \"fire\", \"bbox\": [270, 222, 611, 494], \"short_description\": \"flames of fire burning in a fire pit\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"fire pit base\", \"bbox\": [214, 571, 814, 871], \"short_description\": \"dark base of the fire pit\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.6445,
+  "raw_best_ref_iou": 0.6445,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 12737.15,
+  "generation_meta": {
+    "prompt_tokens": 826,
+    "generation_tokens": 215,
+    "total_tokens": 1041,
+    "prompt_tps": 183.74,
+    "generation_tps": 26.36,
+    "mlx_result_peak_memory_gb": 2.4436,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "fire pit",
+      "bbox": [
+        61,
+        138,
+        946,
+        619
+      ],
+      "short_description": "metallic fire pit with mesh cover and flames inside",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.95,
+      "raw_bbox": [
+        61,
+        138,
+        946,
+        619
+      ],
+      "bbox_px": [
+        39.0,
+        88.3,
+        605.4,
+        396.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6445
+    },
+    {
+      "part_name": "fire",
+      "bbox": [
+        270,
+        222,
+        611,
+        494
+      ],
+      "short_description": "flames of fire burning in a fire pit",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        270,
+        222,
+        611,
+        494
+      ],
+      "bbox_px": [
+        172.8,
+        142.1,
+        391.0,
+        316.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1408
+    },
+    {
+      "part_name": "fire pit base",
+      "bbox": [
+        214,
+        571,
+        814,
+        871
+      ],
+      "short_description": "dark base of the fire pit",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        214,
+        571,
+        814,
+        871
+      ],
+      "bbox_px": [
+        137.0,
+        365.4,
+        521.0,
+        557.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.268
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "fire pit",
+      "bbox": [
+        61,
+        138,
+        946,
+        619
+      ],
+      "short_description": "metallic fire pit with mesh cover and flames inside",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.95,
+      "raw_bbox": [
+        61,
+        138,
+        946,
+        619
+      ],
+      "bbox_px": [
+        39.0,
+        88.3,
+        605.4,
+        396.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6445
+    },
+    {
+      "part_name": "fire",
+      "bbox": [
+        270,
+        222,
+        611,
+        494
+      ],
+      "short_description": "flames of fire burning in a fire pit",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        270,
+        222,
+        611,
+        494
+      ],
+      "bbox_px": [
+        172.8,
+        142.1,
+        391.0,
+        316.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1408
+    },
+    {
+      "part_name": "fire pit base",
+      "bbox": [
+        214,
+        571,
+        814,
+        871
+      ],
+      "short_description": "dark base of the fire pit",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        214,
+        571,
+        814,
+        871
+      ],
+      "bbox_px": [
+        137.0,
+        365.4,
+        521.0,
+        557.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.268
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "fire pit",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "fire",
+      "other_catalog_id": "unknown",
+      "iou": 0.2178,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

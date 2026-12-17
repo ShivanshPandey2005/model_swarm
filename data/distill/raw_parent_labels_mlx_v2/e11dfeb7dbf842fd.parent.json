@@ -1,0 +1,211 @@
+{
+  "image_id": "e11dfeb7dbf842fd",
+  "image_path": "data/distill/images/e11dfeb7dbf842fd.jpg",
+  "split": "train",
+  "width": 637,
+  "height": 800,
+  "expected_catalog_id": "CONT-BTL",
+  "expected_class": "Bottle",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      295.4,
+      8.5,
+      473.9,
+      672.3
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"e11dfeb7dbf842fd\", \"objects\": [{\"part_name\": \"bottle\", \"bbox\": [451, 14, 748, 841], \"short_description\": \"blue bottle with red liquid\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.95}, {\"part_name\": \"glass\", \"bbox\": [474, 441, 784, 977], \"short_description\": \"glass with red liquid\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"glass\", \"bbox\": [101, 401, 378, 931], \"short_description\": \"glass with clear liquid\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9391,
+  "raw_best_ref_iou": 0.9391,
+  "top_predicted_catalog_id": "CONT-BTL",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14871.26,
+  "generation_meta": {
+    "prompt_tokens": 921,
+    "generation_tokens": 197,
+    "total_tokens": 1118,
+    "prompt_tps": 155.03,
+    "generation_tps": 22.36,
+    "mlx_result_peak_memory_gb": 2.5032,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "bottle",
+      "bbox": [
+        451,
+        14,
+        748,
+        841
+      ],
+      "short_description": "blue bottle with red liquid",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.95,
+      "raw_bbox": [
+        451,
+        14,
+        748,
+        841
+      ],
+      "bbox_px": [
+        287.3,
+        11.2,
+        476.5,
+        672.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9391
+    },
+    {
+      "part_name": "glass",
+      "bbox": [
+        474,
+        441,
+        784,
+        977
+      ],
+      "short_description": "glass with red liquid",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        474,
+        441,
+        784,
+        977
+      ],
+      "bbox_px": [
+        301.9,
+        352.8,
+        499.4,
+        781.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3708
+    },
+    {
+      "part_name": "glass",
+      "bbox": [
+        101,
+        401,
+        378,
+        931
+      ],
+      "short_description": "glass with clear liquid",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        101,
+        401,
+        378,
+        931
+      ],
+      "bbox_px": [
+        64.3,
+        320.8,
+        240.8,
+        744.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "bottle",
+      "bbox": [
+        451,
+        14,
+        748,
+        841
+      ],
+      "short_description": "blue bottle with red liquid",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.95,
+      "raw_bbox": [
+        451,
+        14,
+        748,
+        841
+      ],
+      "bbox_px": [
+        287.3,
+        11.2,
+        476.5,
+        672.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9391
+    },
+    {
+      "part_name": "glass",
+      "bbox": [
+        474,
+        441,
+        784,
+        977
+      ],
+      "short_description": "glass with red liquid",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        474,
+        441,
+        784,
+        977
+      ],
+      "bbox_px": [
+        301.9,
+        352.8,
+        499.4,
+        781.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3708
+    },
+    {
+      "part_name": "glass",
+      "bbox": [
+        101,
+        401,
+        378,
+        931
+      ],
+      "short_description": "glass with clear liquid",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        101,
+        401,
+        378,
+        931
+      ],
+      "bbox_px": [
+        64.3,
+        320.8,
+        240.8,
+        744.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

@@ -1,0 +1,264 @@
+{
+  "image_id": "77153a3efa75f4a4",
+  "image_path": "data/distill/images/77153a3efa75f4a4.jpg",
+  "width": 500,
+  "height": 381,
+  "split": "val",
+  "category_key": "CONT-BTL:Bottle",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "manual_review_required",
+  "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+  "candidate_confidence": 0.0,
+  "ai_reason": "Macro metal screw-top oil paint tube (OI labeled Bottle, VLM 'paint bottle' CONT-BTL IoU 0.9613); tube vs bottle semantics ambiguous.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 500,
+    "height": 381,
+    "dimension_match": true,
+    "mean_luma": 0.5966,
+    "contrast_std": 0.3132,
+    "laplacian_var": 635.4,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BTL",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9613,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": true,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 0,
+    "zero_conf_count": 0,
+    "catalog_ids": [],
+    "best_ref_iou": 0.0,
+    "matched_refs": 0,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "no_valid_objects",
+      "missing_expected_catalog_id:CONT-BTL",
+      "low_ref_alignment:0.000"
+    ]
+  },
+  "candidate_objects": [],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/77153a3efa75f4a4.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"77153a3efa75f4a4\", \"objects\": [{\"part_name\": \"paint bottle\", \"bbox\": [29, 139, 731, 879], \"short_description\": \"metallic silver bottle with red paint cap\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"paint\", \"bbox\": [474, 306, 731, 677], \"short_description\": \"red paint in a bottle cap\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"white surface\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"white textured surface, possibly a table or wall\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "paint bottle",
+        "bbox": [
+          29,
+          139,
+          731,
+          879
+        ],
+        "short_description": "metallic silver bottle with red paint cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          29,
+          139,
+          731,
+          879
+        ],
+        "bbox_px": [
+          14.5,
+          53.0,
+          365.5,
+          334.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9613
+      },
+      {
+        "part_name": "paint",
+        "bbox": [
+          474,
+          306,
+          731,
+          677
+        ],
+        "short_description": "red paint in a bottle cap",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          474,
+          306,
+          731,
+          677
+        ],
+        "bbox_px": [
+          237.0,
+          116.6,
+          365.5,
+          257.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.177
+      },
+      {
+        "part_name": "white surface",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "white textured surface, possibly a table or wall",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          500.0,
+          381.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5127
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "paint bottle",
+        "bbox": [
+          29,
+          139,
+          731,
+          879
+        ],
+        "short_description": "metallic silver bottle with red paint cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          29,
+          139,
+          731,
+          879
+        ],
+        "bbox_px": [
+          14.5,
+          53.0,
+          365.5,
+          334.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9613
+      },
+      {
+        "part_name": "paint",
+        "bbox": [
+          474,
+          306,
+          731,
+          677
+        ],
+        "short_description": "red paint in a bottle cap",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          474,
+          306,
+          731,
+          677
+        ],
+        "bbox_px": [
+          237.0,
+          116.6,
+          365.5,
+          257.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.177
+      },
+      {
+        "part_name": "white surface",
+        "bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "short_description": "white textured surface, possibly a table or wall",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          0,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          500.0,
+          381.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5127
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "white surface",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "paint bottle",
+        "other_catalog_id": "CONT-BTL",
+        "iou": 0.5194,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "paint bottle",
+        "kept_catalog_id": "CONT-BTL",
+        "other_part_name": "paint",
+        "other_catalog_id": "unknown",
+        "iou": 0.1835,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.9613
+  },
+  "source_target": {
+    "catalog_id": "CONT-BTL",
+    "class_name": "Bottle",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        12.2,
+        51.1,
+        360.3,
+        331.7
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.396350+00:00"
+}

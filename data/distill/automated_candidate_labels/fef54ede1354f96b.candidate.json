@@ -1,0 +1,284 @@
+{
+  "image_id": "fef54ede1354f96b",
+  "image_path": "data/distill/images/fef54ede1354f96b.jpg",
+  "width": 472,
+  "height": 640,
+  "split": "test",
+  "category_key": "unknown:Clock",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_test",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.911,
+  "ai_reason": "Living room scene with both a candelabra table lamp and a grandfather clock: parent accurately boxed the clock dial ([302.6, 124.2, 407.8, 222.7], part_name='Clock', IoU 0.7536) yet mapped it to EQP-LMP (false_known_on_unknown_source). Relabel Clock [302.6, 124.2, 407.8, 222.7] to unknown while keeping actual table Lamp [98.2, 124.2, 231.8, 391.0] as EQP-LMP.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 472,
+    "height": 640,
+    "dimension_match": true,
+    "mean_luma": 0.4518,
+    "contrast_std": 0.3091,
+    "laplacian_var": 4998.73,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "EQP-LMP",
+      "EQP-LMP",
+      "unknown"
+    ],
+    "best_ref_iou": 0.7536,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "known_class_on_unknown_source:['EQP-LMP', 'EQP-LMP']"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "EQP-LMP",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.7536,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Lamp",
+      "bbox_px": [
+        98.2,
+        124.2,
+        231.8,
+        391.0
+      ],
+      "short_description": "table lamp on sideboard",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Clock",
+      "bbox_px": [
+        302.6,
+        124.2,
+        407.8,
+        222.7
+      ],
+      "short_description": "antique grandfather clock dial",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Cabinet",
+      "bbox_px": [
+        0.0,
+        384.6,
+        292.2,
+        640.0
+      ],
+      "short_description": "wooden sideboard cabinet",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/fef54ede1354f96b.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"fef54ede1354f96b\", \"objects\": [{\"part_name\": \"Lamp\", \"bbox\": [208, 194, 491, 611], \"short_description\": \"ornate candelabra lamp with patterned shade\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.95}, {\"part_name\": \"Clock\", \"bbox\": [641, 194, 864, 348], \"short_description\": \"wooden clock with gold frame and white face\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.95}, {\"part_name\": \"Cabinet\", \"bbox\": [0, 601, 619, 1000], \"short_description\": \"dark wooden cabinet with drawer and ornate handle\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "Lamp",
+        "bbox": [
+          208,
+          194,
+          491,
+          611
+        ],
+        "short_description": "ornate candelabra lamp with patterned shade",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          208,
+          194,
+          491,
+          611
+        ],
+        "bbox_px": [
+          98.2,
+          124.2,
+          231.8,
+          391.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "Clock",
+        "bbox": [
+          641,
+          194,
+          864,
+          348
+        ],
+        "short_description": "wooden clock with gold frame and white face",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          641,
+          194,
+          864,
+          348
+        ],
+        "bbox_px": [
+          302.6,
+          124.2,
+          407.8,
+          222.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7536
+      },
+      {
+        "part_name": "Cabinet",
+        "bbox": [
+          0,
+          601,
+          619,
+          1000
+        ],
+        "short_description": "dark wooden cabinet with drawer and ornate handle",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          601,
+          619,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          384.6,
+          292.2,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Lamp",
+        "bbox": [
+          208,
+          194,
+          491,
+          611
+        ],
+        "short_description": "ornate candelabra lamp with patterned shade",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          208,
+          194,
+          491,
+          611
+        ],
+        "bbox_px": [
+          98.2,
+          124.2,
+          231.8,
+          391.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "Clock",
+        "bbox": [
+          641,
+          194,
+          864,
+          348
+        ],
+        "short_description": "wooden clock with gold frame and white face",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          641,
+          194,
+          864,
+          348
+        ],
+        "bbox_px": [
+          302.6,
+          124.2,
+          407.8,
+          222.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.7536
+      },
+      {
+        "part_name": "Cabinet",
+        "bbox": [
+          0,
+          601,
+          619,
+          1000
+        ],
+        "short_description": "dark wooden cabinet with drawer and ornate handle",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          601,
+          619,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          384.6,
+          292.2,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [],
+    "best_ref_iou": 0.7536
+  },
+  "source_target": {
+    "catalog_id": "unknown",
+    "class_name": "Clock",
+    "is_unknown": true,
+    "reference_boxes_px": [
+      [
+        313.8,
+        110.8,
+        410.8,
+        220.0
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.680937+00:00"
+}

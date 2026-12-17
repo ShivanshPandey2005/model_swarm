@@ -1,0 +1,78 @@
+{
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5",
+  "device": "Device(gpu, 0)",
+  "image_id": "043f3655deab6e7c",
+  "expected_catalog_id": "ELEC-PHN",
+  "expected_class": "Mobile phone",
+  "image_dimensions": [
+    960,
+    638
+  ],
+  "reference_boxes_px": [
+    [
+      296.4,
+      41.1,
+      661.0,
+      600.4
+    ]
+  ],
+  "model_load_ms": 2543.84,
+  "schema_build_ms": 2594.39,
+  "inference_ms": 18628.79,
+  "total_wall_ms": 23767.02,
+  "generation_meta": {
+    "prompt_tokens": 864,
+    "generation_tokens": 216,
+    "total_tokens": 1080,
+    "prompt_tps": 89.47,
+    "generation_tps": 25.31,
+    "mlx_result_peak_memory_gb": 2.4747,
+    "finish_reason": "stop"
+  },
+  "os_peak_rss_mb": 561.7,
+  "mlx_peak_memory_gb": 2.3047,
+  "mem_before": {
+    "python_rss_mb": 105.55,
+    "ollama_rss_mb": 3.62,
+    "combined_rss_mb": 109.17,
+    "pages_free": 4304,
+    "pages_wired_down": 142719,
+    "pageouts": 812480
+  },
+  "mem_after_load": {
+    "python_rss_mb": 505.88,
+    "ollama_rss_mb": 1.83,
+    "combined_rss_mb": 507.7,
+    "pages_free": 4410,
+    "pages_wired_down": 140333,
+    "pageouts": 812596
+  },
+  "mem_end": {
+    "python_rss_mb": 82.77,
+    "ollama_rss_mb": 1.48,
+    "combined_rss_mb": 84.25,
+    "pages_free": 13381,
+    "pages_wired_down": 258556,
+    "pageouts": 813000
+  },
+  "pageouts_delta": 520,
+  "memory_pressure_before": {
+    "raw": "The system has 8589934592 (524288 pages with a page size of 16384).\nSystem-wide memory free percentage: 37%",
+    "free_pct": 37
+  },
+  "memory_pressure_after": {
+    "raw": "The system has 8589934592 (524288 pages with a page size of 16384).\nSystem-wide memory free percentage: 34%",
+    "free_pct": 34
+  },
+  "json_valid": true,
+  "bbox_sane": true,
+  "num_objects": 3,
+  "top_predicted_catalog_id": "ELEC-PHN",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "template_copying_suspected": false,
+  "best_ref_iou": 0.9693,
+  "error": null,
+  "raw_response_file": "data/distill/raw_parent_labels_mlx_qwen3vl/043f3655deab6e7c.parent.json"
+}

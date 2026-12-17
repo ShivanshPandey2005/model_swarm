@@ -1,0 +1,131 @@
+{
+  "image_id": "0022e32008e479cb",
+  "image_path": "data/distill/images/0022e32008e479cb.jpg",
+  "width": 960,
+  "height": 642,
+  "expected_catalog_id": "IND-AUT",
+  "expected_class": "Auto part",
+  "reference_boxes_px": [
+    [
+      0.0,
+      18.3,
+      955.6,
+      461.0
+    ],
+    [
+      34.1,
+      276.5,
+      567.7,
+      307.8
+    ],
+    [
+      316.0,
+      294.5,
+      888.4,
+      520.6
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "raw_response_text": "{\"image_id\": \"0022e32008e479cb\", \"objects\": [{\"part_name\": \"windshield wiper\", \"bbox\": [41, 437, 932, 819], \"short_description\": \"black rubber blade and metal arm\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"windshield\", \"bbox\": [0, 0, 1000, 719], \"short_description\": \"reflective glass with reflections of sky and trees\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.97}, {\"part_name\": \"grille\", \"bbox\": [0, 719, 1000, 996], \"short_description\": \"white horizontal slats\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9547,
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "template_copying_suspected": false,
+  "inference_ms": 15687.14,
+  "generation_meta": {
+    "prompt_tokens": 865,
+    "generation_tokens": 210,
+    "total_tokens": 1075,
+    "prompt_tps": 160.24,
+    "generation_tps": 21.52,
+    "mlx_result_peak_memory_gb": 2.4747,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "windshield wiper",
+      "bbox": [
+        41,
+        437,
+        932,
+        819
+      ],
+      "short_description": "black rubber blade and metal arm",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        41,
+        437,
+        932,
+        819
+      ],
+      "bbox_px": [
+        39.4,
+        280.6,
+        894.7,
+        525.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6171
+    },
+    {
+      "part_name": "windshield",
+      "bbox": [
+        0,
+        0,
+        1000,
+        719
+      ],
+      "short_description": "reflective glass with reflections of sky and trees",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        719
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        960.0,
+        461.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9547
+    },
+    {
+      "part_name": "grille",
+      "bbox": [
+        0,
+        719,
+        1000,
+        996
+      ],
+      "short_description": "white horizontal slats",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.96,
+      "raw_bbox": [
+        0,
+        719,
+        1000,
+        996
+      ],
+      "bbox_px": [
+        0.0,
+        461.6,
+        960.0,
+        639.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1268
+    }
+  ]
+}

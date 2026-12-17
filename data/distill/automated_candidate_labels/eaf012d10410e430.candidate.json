@@ -1,0 +1,303 @@
+{
+  "image_id": "eaf012d10410e430",
+  "image_path": "data/distill/images/eaf012d10410e430.jpg",
+  "width": 640,
+  "height": 640,
+  "split": "val",
+  "category_key": "unknown:Coffee cup",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_val",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.9719,
+  "ai_reason": "Cappuccino cup ([0.0, 39.0, 592.0, 639.4], IoU 0.9711) was falsely mapped to CONT-BTL (false_known_on_unknown_source). Relabel to unknown (saucer/spoon already unknown).",
+  "image_evidence": {
+    "decoded": true,
+    "width": 640,
+    "height": 640,
+    "dimension_match": true,
+    "mean_luma": 0.4824,
+    "contrast_std": 0.2681,
+    "laplacian_var": 681.05,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BTL",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9711,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "known_class_on_unknown_source:['CONT-BTL']"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9711,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "coffee cup",
+      "bbox_px": [
+        0.0,
+        39.0,
+        592.0,
+        639.4
+      ],
+      "short_description": "white cappuccino cup with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "saucer",
+      "bbox_px": [
+        0.0,
+        314.2,
+        613.8,
+        640.0
+      ],
+      "short_description": "white ceramic saucer",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "spoon",
+      "bbox_px": [
+        169.0,
+        378.2,
+        576.6,
+        640.0
+      ],
+      "short_description": "metal spoon",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/eaf012d10410e430.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"eaf012d10410e430\", \"objects\": [{\"part_name\": \"coffee cup\", \"bbox\": [0, 61, 925, 999], \"short_description\": \"white ceramic coffee cup with heart latte art\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"saucer\", \"bbox\": [0, 491, 959, 1000], \"short_description\": \"white ceramic saucer with coffee cup\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}, {\"part_name\": \"spoon\", \"bbox\": [264, 591, 901, 1000], \"short_description\": \"metallic spoon on saucer\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "coffee cup",
+        "bbox": [
+          0,
+          61,
+          925,
+          999
+        ],
+        "short_description": "white ceramic coffee cup with heart latte art",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          61,
+          925,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          39.0,
+          592.0,
+          639.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9711
+      },
+      {
+        "part_name": "saucer",
+        "bbox": [
+          0,
+          491,
+          959,
+          1000
+        ],
+        "short_description": "white ceramic saucer with coffee cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          491,
+          959,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          314.2,
+          613.8,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5045
+      },
+      {
+        "part_name": "spoon",
+        "bbox": [
+          264,
+          591,
+          901,
+          1000
+        ],
+        "short_description": "metallic spoon on saucer",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          264,
+          591,
+          901,
+          1000
+        ],
+        "bbox_px": [
+          169.0,
+          378.2,
+          576.6,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2847
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "coffee cup",
+        "bbox": [
+          0,
+          61,
+          925,
+          999
+        ],
+        "short_description": "white ceramic coffee cup with heart latte art",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          61,
+          925,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          39.0,
+          592.0,
+          639.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9711
+      },
+      {
+        "part_name": "saucer",
+        "bbox": [
+          0,
+          491,
+          959,
+          1000
+        ],
+        "short_description": "white ceramic saucer with coffee cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          491,
+          959,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          314.2,
+          613.8,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.5045
+      },
+      {
+        "part_name": "spoon",
+        "bbox": [
+          264,
+          591,
+          901,
+          1000
+        ],
+        "short_description": "metallic spoon on saucer",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          264,
+          591,
+          901,
+          1000
+        ],
+        "bbox_px": [
+          169.0,
+          378.2,
+          576.6,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2847
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "coffee cup",
+        "kept_catalog_id": "CONT-BTL",
+        "other_part_name": "saucer",
+        "other_catalog_id": "unknown",
+        "iou": 0.5305,
+        "containment_in_kept": 0.9627
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "coffee cup",
+        "kept_catalog_id": "CONT-BTL",
+        "other_part_name": "spoon",
+        "other_catalog_id": "unknown",
+        "iou": 0.2993,
+        "containment_in_kept": 0.9977
+      }
+    ],
+    "best_ref_iou": 0.9711
+  },
+  "source_target": {
+    "catalog_id": "unknown",
+    "class_name": "Coffee cup",
+    "is_unknown": true,
+    "reference_boxes_px": [
+      [
+        0.6,
+        38.5,
+        590.9,
+        624.2
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.705020+00:00"
+}

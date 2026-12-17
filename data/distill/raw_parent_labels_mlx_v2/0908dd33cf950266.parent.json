@@ -1,0 +1,234 @@
+{
+  "image_id": "0908dd33cf950266",
+  "image_path": "data/distill/images/0908dd33cf950266.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 427,
+  "expected_catalog_id": "ELEC-HDP",
+  "expected_class": "Headphones",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      191.4,
+      38.3,
+      581.6,
+      320.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"0908dd33cf950266\", \"objects\": [{\"part_name\": \"headphones\", \"bbox\": [296, 88, 914, 750], \"short_description\": \"red and black headphones with a silver band\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"glass\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"reflective glass surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"laptop on the table\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9829,
+  "raw_best_ref_iou": 0.9829,
+  "top_predicted_catalog_id": "ELEC-HDP",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11705.86,
+  "generation_meta": {
+    "prompt_tokens": 684,
+    "generation_tokens": 201,
+    "total_tokens": 885,
+    "prompt_tps": 187.18,
+    "generation_tps": 25.27,
+    "mlx_result_peak_memory_gb": 2.3184,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "headphones",
+      "bbox": [
+        296,
+        88,
+        914,
+        750
+      ],
+      "short_description": "red and black headphones with a silver band",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        296,
+        88,
+        914,
+        750
+      ],
+      "bbox_px": [
+        189.4,
+        37.6,
+        585.0,
+        320.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9829
+    },
+    {
+      "part_name": "glass",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "reflective glass surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        640.0,
+        427.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4029
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "laptop on the table",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        640.0,
+        427.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4029
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "headphones",
+      "bbox": [
+        296,
+        88,
+        914,
+        750
+      ],
+      "short_description": "red and black headphones with a silver band",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        296,
+        88,
+        914,
+        750
+      ],
+      "bbox_px": [
+        189.4,
+        37.6,
+        585.0,
+        320.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9829
+    },
+    {
+      "part_name": "glass",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "reflective glass surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        640.0,
+        427.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4029
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "laptop",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "laptop on the table",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        640.0,
+        427.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4029,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "glass",
+        "parent_bbox_px": [
+          0.0,
+          0.0,
+          640.0,
+          427.0
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "glass",
+      "kept_catalog_id": "unknown",
+      "other_part_name": "headphones",
+      "other_catalog_id": "ELEC-HDP",
+      "iou": 0.4091,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

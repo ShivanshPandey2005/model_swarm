@@ -1,0 +1,281 @@
+{
+  "image_id": "aaca2745929bc274",
+  "image_path": "data/distill/images/aaca2745929bc274.jpg",
+  "width": 600,
+  "height": 800,
+  "split": "train",
+  "category_key": "EQP-LMP:Lamp",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.9742,
+  "ai_reason": "Stained-glass table lamp accurately localized (EQP-LMP, conf 0.98, IoU 0.9793 vs OI [3.9, 20.2, 528.9, 780.9]); Lamp base subpart cleanly suppressed.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 600,
+    "height": 800,
+    "dimension_match": true,
+    "mean_luma": 0.2743,
+    "contrast_std": 0.2187,
+    "laplacian_var": 109.72,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "EQP-LMP",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9793,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "EQP-LMP",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9793,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Lamp",
+      "bbox_px": [
+        9.0,
+        21.6,
+        532.8,
+        782.4
+      ],
+      "short_description": "stained glass lamp with a hexagonal base",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "Table",
+      "bbox_px": [
+        0.0,
+        592.8,
+        600.0,
+        800.0
+      ],
+      "short_description": "wooden table surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/aaca2745929bc274.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"aaca2745929bc274\", \"objects\": [{\"part_name\": \"Lamp\", \"bbox\": [15, 27, 888, 978], \"short_description\": \"stained glass lamp with a hexagonal base\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.98}, {\"part_name\": \"Table\", \"bbox\": [0, 741, 1000, 1000], \"short_description\": \"wooden table surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"Lamp base\", \"bbox\": [225, 629, 666, 978], \"short_description\": \"metallic hexagonal base of the lamp\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "Lamp",
+        "bbox": [
+          15,
+          27,
+          888,
+          978
+        ],
+        "short_description": "stained glass lamp with a hexagonal base",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          15,
+          27,
+          888,
+          978
+        ],
+        "bbox_px": [
+          9.0,
+          21.6,
+          532.8,
+          782.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9793
+      },
+      {
+        "part_name": "Table",
+        "bbox": [
+          0,
+          741,
+          1000,
+          1000
+        ],
+        "short_description": "wooden table surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          741,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          592.8,
+          600.0,
+          800.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2324
+      },
+      {
+        "part_name": "Lamp base",
+        "bbox": [
+          225,
+          629,
+          666,
+          978
+        ],
+        "short_description": "metallic hexagonal base of the lamp",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.97,
+        "raw_bbox": [
+          225,
+          629,
+          666,
+          978
+        ],
+        "bbox_px": [
+          135.0,
+          503.2,
+          399.6,
+          782.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1838
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Lamp",
+        "bbox": [
+          15,
+          27,
+          888,
+          978
+        ],
+        "short_description": "stained glass lamp with a hexagonal base",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          15,
+          27,
+          888,
+          978
+        ],
+        "bbox_px": [
+          9.0,
+          21.6,
+          532.8,
+          782.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9793
+      },
+      {
+        "part_name": "Table",
+        "bbox": [
+          0,
+          741,
+          1000,
+          1000
+        ],
+        "short_description": "wooden table surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          741,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          592.8,
+          600.0,
+          800.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2324
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "Lamp base",
+        "bbox": [
+          225,
+          629,
+          666,
+          978
+        ],
+        "short_description": "metallic hexagonal base of the lamp",
+        "candidate_catalog_id": "EQP-LMP",
+        "confidence": 0.97,
+        "raw_bbox": [
+          225,
+          629,
+          666,
+          978
+        ],
+        "bbox_px": [
+          135.0,
+          503.2,
+          399.6,
+          782.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1838,
+        "suppression": {
+          "reason": "subpart_contained_same_class",
+          "parent_part_name": "Lamp",
+          "parent_bbox_px": [
+            9.0,
+            21.6,
+            532.8,
+            782.4
+          ],
+          "iou": 0.1854,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9793
+  },
+  "source_target": {
+    "catalog_id": "EQP-LMP",
+    "class_name": "Lamp",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        3.9,
+        20.2,
+        528.9,
+        780.9
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.520124+00:00"
+}

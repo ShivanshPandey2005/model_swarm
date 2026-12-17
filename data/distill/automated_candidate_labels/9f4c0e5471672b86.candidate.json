@@ -1,0 +1,249 @@
+{
+  "image_id": "9f4c0e5471672b86",
+  "image_path": "data/distill/images/9f4c0e5471672b86.jpg",
+  "width": 960,
+  "height": 720,
+  "split": "train",
+  "category_key": "PPE-HLM:Helmet",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "rejected_unusable_candidate",
+  "ai_recommendation": "SUGGEST_REJECT",
+  "candidate_confidence": 0.0,
+  "ai_reason": "Photo shows a vintage red 3-button dome computer mouse beside a white Teletype keyboard \u2014 NO helmet exists. OI source mistakenly labeled the red mouse Helmet (PPE-HLM), and parent rightly saw 'red mouse' yet falsely mapped it to ELEC-HDP (IoU 0.9816). Reject corrupted PPE-HLM source sample (or retag red mouse to unknown, keeping keyboard ELEC-KEY).",
+  "image_evidence": {
+    "decoded": true,
+    "width": 960,
+    "height": 720,
+    "dimension_match": true,
+    "mean_luma": 0.4809,
+    "contrast_std": 0.2333,
+    "laplacian_var": 21.18,
+    "image_quality_flags": [
+      "blurry_or_low_detail"
+    ]
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-HDP",
+      "ELEC-KEY",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9816,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "missing_expected_catalog_id:PPE-HLM"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 0,
+    "zero_conf_count": 0,
+    "catalog_ids": [],
+    "best_ref_iou": 0.0,
+    "matched_refs": 0,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "no_valid_objects",
+      "missing_expected_catalog_id:PPE-HLM",
+      "low_ref_alignment:0.000"
+    ]
+  },
+  "candidate_objects": [],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/9f4c0e5471672b86.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"9f4c0e5471672b86\", \"objects\": [{\"part_name\": \"red mouse\", \"bbox\": [199, 234, 724, 731], \"short_description\": \"red, dome-shaped computer mouse with black buttons\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.95}, {\"part_name\": \"white keyboard\", \"bbox\": [520, 41, 1000, 311], \"short_description\": \"white computer keyboard with 'TELETYPE' logo\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.92}, {\"part_name\": \"white cable\", \"bbox\": [467, 14, 764, 571], \"short_description\": \"white wire connecting to the mouse\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "red mouse",
+        "bbox": [
+          199,
+          234,
+          724,
+          731
+        ],
+        "short_description": "red, dome-shaped computer mouse with black buttons",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          199,
+          234,
+          724,
+          731
+        ],
+        "bbox_px": [
+          191.0,
+          168.5,
+          695.0,
+          526.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9816
+      },
+      {
+        "part_name": "white keyboard",
+        "bbox": [
+          520,
+          41,
+          1000,
+          311
+        ],
+        "short_description": "white computer keyboard with 'TELETYPE' logo",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.92,
+        "raw_bbox": [
+          520,
+          41,
+          1000,
+          311
+        ],
+        "bbox_px": [
+          499.2,
+          29.5,
+          960.0,
+          223.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.04
+      },
+      {
+        "part_name": "white cable",
+        "bbox": [
+          467,
+          14,
+          764,
+          571
+        ],
+        "short_description": "white wire connecting to the mouse",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          467,
+          14,
+          764,
+          571
+        ],
+        "bbox_px": [
+          448.3,
+          10.1,
+          733.4,
+          411.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2503
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "red mouse",
+        "bbox": [
+          199,
+          234,
+          724,
+          731
+        ],
+        "short_description": "red, dome-shaped computer mouse with black buttons",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          199,
+          234,
+          724,
+          731
+        ],
+        "bbox_px": [
+          191.0,
+          168.5,
+          695.0,
+          526.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9816
+      },
+      {
+        "part_name": "white keyboard",
+        "bbox": [
+          520,
+          41,
+          1000,
+          311
+        ],
+        "short_description": "white computer keyboard with 'TELETYPE' logo",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.92,
+        "raw_bbox": [
+          520,
+          41,
+          1000,
+          311
+        ],
+        "bbox_px": [
+          499.2,
+          29.5,
+          960.0,
+          223.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.04
+      },
+      {
+        "part_name": "white cable",
+        "bbox": [
+          467,
+          14,
+          764,
+          571
+        ],
+        "short_description": "white wire connecting to the mouse",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          467,
+          14,
+          764,
+          571
+        ],
+        "bbox_px": [
+          448.3,
+          10.1,
+          733.4,
+          411.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2503
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9816
+  },
+  "source_target": {
+    "catalog_id": "PPE-HLM",
+    "class_name": "Helmet",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        192.7,
+        170.3,
+        691.3,
+        527.3
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.585718+00:00"
+}

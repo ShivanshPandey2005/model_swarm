@@ -1,0 +1,187 @@
+{
+  "image_id": "00a36f96e31731c4",
+  "image_path": "data/distill/images/00a36f96e31731c4.jpg",
+  "width": 960,
+  "height": 720,
+  "parent_model": "granite3.2-vision:2b",
+  "raw_response_text": "{\n  \"image_id\": \"00a36f96e31731c4\",\n  \"objects\": [\n    {\n      \"bbox\": [100, 100, 200, 200],\n      \"candidate_catalog_id\": \"CONT-BOX\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Box (packaging)\",\n      \"short_description\": \"A box, likely for packaging or storage of items. The material appears to be plastic or metal, and the shape is rectangular with rounded edges. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [100, 100, 200, 200].\"\n    },\n    {\n      \"bbox\": [200, 100, 300, 200],\n      \"candidate_catalog_id\": \"CONT-BTL\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Bottle (container)\",\n      \"short_description\": \"A bottle, likely for holding liquids. The material appears to be glass or plastic, and the shape is cylindrical with a narrow neck and a wider base. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [200, 100, 300, 200].\"\n    },\n    {\n      \"bbox\": [300, 100, 400, 200],\n      \"candidate_catalog_id\": \"ELEC-PHN\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Mobile phone (handheld_device)\",\n      \"short_description\": \"A mobile phone, likely a smartphone or a feature phone. The material appears to be plastic or metal, and the shape is rectangular with rounded edges. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [300, 100, 400, 200].\"\n    },\n    {\n      \"bbox\": [400, 100, 500, 200],\n      \"candidate_catalog_id\": \"IND-AUT\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Auto part (mechanical_component)\",\n      \"short_description\": \"An auto part, likely a mechanical component for a vehicle. The material appears to be metal, and the shape is rectangular with rounded edges. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [400, 100, 500, 200].\"\n    },\n    {\n      \"bbox\": [500, 100, 600, 200],\n      \"candidate_catalog_id\": \"PPE-HLM\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Helmet (safety_gear)\",\n      \"short_description\": \"A helmet, likely for motorcycling or biking. The material appears to be plastic or metal, and the shape is rectangular with rounded edges. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [500, 100, 600, 200].\"\n    },\n    {\n      \"bbox\": [600, 100, 700, 200],\n      \"candidate_catalog_id\": \"unknown\",\n      \"confidence\": 1.0,\n      \"part_name\": \"Object does not match any listed catalog item\",\n      \"short_description\": \"An object that does not clearly match any of the listed catalog items. The material appears to be plastic or metal, and the shape is rectangular with rounded edges. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [600, 100, 700, 200].\"\n    }\n  ]\n}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.0,
+  "top_candidate_matches_manifest": true,
+  "predicted_unknown": false,
+  "latency_ms": 148142.71,
+  "objects": [
+    {
+      "bbox": [
+        100,
+        100,
+        200,
+        200
+      ],
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 1.0,
+      "part_name": "Box (packaging)",
+      "short_description": "A box, likely for packaging or storage of items. The material appears to be plastic or metal, and the shape is rectangular with rounded edges. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [100, 100, 200, 200].",
+      "raw_bbox": [
+        100,
+        100,
+        200,
+        200
+      ],
+      "bbox_px": [
+        96.0,
+        72.0,
+        192.0,
+        144.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        200,
+        100,
+        300,
+        200
+      ],
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 1.0,
+      "part_name": "Bottle (container)",
+      "short_description": "A bottle, likely for holding liquids. The material appears to be glass or plastic, and the shape is cylindrical with a narrow neck and a wider base. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [200, 100, 300, 200].",
+      "raw_bbox": [
+        200,
+        100,
+        300,
+        200
+      ],
+      "bbox_px": [
+        192.0,
+        72.0,
+        288.0,
+        144.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        300,
+        100,
+        400,
+        200
+      ],
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 1.0,
+      "part_name": "Mobile phone (handheld_device)",
+      "short_description": "A mobile phone, likely a smartphone or a feature phone. The material appears to be plastic or metal, and the shape is rectangular with rounded edges. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [300, 100, 400, 200].",
+      "raw_bbox": [
+        300,
+        100,
+        400,
+        200
+      ],
+      "bbox_px": [
+        288.0,
+        72.0,
+        384.0,
+        144.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        400,
+        100,
+        500,
+        200
+      ],
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 1.0,
+      "part_name": "Auto part (mechanical_component)",
+      "short_description": "An auto part, likely a mechanical component for a vehicle. The material appears to be metal, and the shape is rectangular with rounded edges. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [400, 100, 500, 200].",
+      "raw_bbox": [
+        400,
+        100,
+        500,
+        200
+      ],
+      "bbox_px": [
+        384.0,
+        72.0,
+        480.0,
+        144.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        500,
+        100,
+        600,
+        200
+      ],
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 1.0,
+      "part_name": "Helmet (safety_gear)",
+      "short_description": "A helmet, likely for motorcycling or biking. The material appears to be plastic or metal, and the shape is rectangular with rounded edges. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [500, 100, 600, 200].",
+      "raw_bbox": [
+        500,
+        100,
+        600,
+        200
+      ],
+      "bbox_px": [
+        480.0,
+        72.0,
+        576.0,
+        144.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    },
+    {
+      "bbox": [
+        600,
+        100,
+        700,
+        200
+      ],
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0,
+      "part_name": "Object does not match any listed catalog item",
+      "short_description": "An object that does not clearly match any of the listed catalog items. The material appears to be plastic or metal, and the shape is rectangular with rounded edges. The color is not clearly visible due to the image's lighting and focus. The bounding box coordinates are [600, 100, 700, 200].",
+      "raw_bbox": [
+        600,
+        100,
+        700,
+        200
+      ],
+      "bbox_px": [
+        576.0,
+        72.0,
+        672.0,
+        144.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true
+    }
+  ],
+  "compact": {
+    "idx": 2,
+    "image_id": "00a36f96e31731c4",
+    "expected_catalog_id": "CONT-BTL",
+    "expected_class": "Bottle",
+    "top_predicted_catalog_id": "CONT-BOX",
+    "num_objects": 6,
+    "json_valid": true,
+    "bbox_sane": true,
+    "best_ref_iou": 0.0,
+    "latency_ms": 148142.71,
+    "ollama_rss_mb": 2963.58,
+    "error": null
+  }
+}

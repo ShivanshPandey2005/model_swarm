@@ -1,0 +1,230 @@
+{
+  "image_id": "5581a1b7d2f0f2b4",
+  "image_path": "data/distill/images/5581a1b7d2f0f2b4.jpg",
+  "split": "train",
+  "width": 612,
+  "height": 612,
+  "expected_catalog_id": "IND-TIR",
+  "expected_class": "Tire",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      427.9,
+      363.8,
+      523.6,
+      473.7
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"5581a1b7d2f0f2b4\", \"objects\": [{\"part_name\": \"Audi car\", \"bbox\": [143, 348, 861, 778], \"short_description\": \"silver sedan with license plate\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [688, 588, 856, 778], \"short_description\": \"black tire and rim\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"license plate\", \"bbox\": [414, 607, 561, 678], \"short_description\": \"white license plate with black text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.8805,
+  "raw_best_ref_iou": 0.8805,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11673.24,
+  "generation_meta": {
+    "prompt_tokens": 787,
+    "generation_tokens": 208,
+    "total_tokens": 995,
+    "prompt_tps": 192.17,
+    "generation_tps": 27.77,
+    "mlx_result_peak_memory_gb": 2.4166,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Audi car",
+      "bbox": [
+        143,
+        348,
+        861,
+        778
+      ],
+      "short_description": "silver sedan with license plate",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        143,
+        348,
+        861,
+        778
+      ],
+      "bbox_px": [
+        87.5,
+        213.0,
+        526.9,
+        476.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.091
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        688,
+        588,
+        856,
+        778
+      ],
+      "short_description": "black tire and rim",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        688,
+        588,
+        856,
+        778
+      ],
+      "bbox_px": [
+        421.1,
+        359.9,
+        523.9,
+        476.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8805
+    },
+    {
+      "part_name": "license plate",
+      "bbox": [
+        414,
+        607,
+        561,
+        678
+      ],
+      "short_description": "white license plate with black text",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        414,
+        607,
+        561,
+        678
+      ],
+      "bbox_px": [
+        253.4,
+        371.5,
+        343.3,
+        414.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Audi car",
+      "bbox": [
+        143,
+        348,
+        861,
+        778
+      ],
+      "short_description": "silver sedan with license plate",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        143,
+        348,
+        861,
+        778
+      ],
+      "bbox_px": [
+        87.5,
+        213.0,
+        526.9,
+        476.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.091
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        688,
+        588,
+        856,
+        778
+      ],
+      "short_description": "black tire and rim",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        688,
+        588,
+        856,
+        778
+      ],
+      "bbox_px": [
+        421.1,
+        359.9,
+        523.9,
+        476.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8805
+    },
+    {
+      "part_name": "license plate",
+      "bbox": [
+        414,
+        607,
+        561,
+        678
+      ],
+      "short_description": "white license plate with black text",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        414,
+        607,
+        561,
+        678
+      ],
+      "bbox_px": [
+        253.4,
+        371.5,
+        343.3,
+        414.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Audi car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.1033,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Audi car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "license plate",
+      "other_catalog_id": "unknown",
+      "iou": 0.0337,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

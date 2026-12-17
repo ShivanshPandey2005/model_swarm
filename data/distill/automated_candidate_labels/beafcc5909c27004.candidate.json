@@ -1,0 +1,307 @@
+{
+  "image_id": "beafcc5909c27004",
+  "image_path": "data/distill/images/beafcc5909c27004.jpg",
+  "width": 480,
+  "height": 640,
+  "split": "test",
+  "category_key": "CONT-BOX:Box",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_test",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.95,
+  "ai_reason": "'B Crew' brown cardboard craft boxes (CONT-BOX, IoU 0.8199).",
+  "image_evidence": {
+    "decoded": true,
+    "width": 480,
+    "height": 640,
+    "dimension_match": true,
+    "mean_luma": 0.5408,
+    "contrast_std": 0.205,
+    "laplacian_var": 299.52,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BOX",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.8199,
+    "matched_refs": 1,
+    "total_refs": 2,
+    "near_full_frame_box": true,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BOX",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.8199,
+    "matched_refs": 1,
+    "total_refs": 2,
+    "near_full_frame_box": true,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "CONT-BOX",
+      "bbox_px": [
+        0.0,
+        0.6,
+        480.0,
+        639.4
+      ],
+      "short_description": "large brown cardboard box with decorations and a label",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "unknown",
+      "bbox_px": [
+        53.3,
+        125.4,
+        234.2,
+        371.8
+      ],
+      "short_description": "white and pink circular patterned paper",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    },
+    {
+      "part_name": "unknown",
+      "bbox_px": [
+        319.7,
+        96.6,
+        419.5,
+        368.0
+      ],
+      "short_description": "white paper fan-shaped decoration",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/beafcc5909c27004.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"beafcc5909c27004\", \"objects\": [{\"part_name\": \"CONT-BOX\", \"bbox\": [0, 1, 1000, 999], \"short_description\": \"large brown cardboard box with decorations and a label\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"unknown\", \"bbox\": [111, 196, 488, 581], \"short_description\": \"white and pink circular patterned paper\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"unknown\", \"bbox\": [666, 151, 874, 575], \"short_description\": \"white paper fan-shaped decoration\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "CONT-BOX",
+        "bbox": [
+          0,
+          1,
+          1000,
+          999
+        ],
+        "short_description": "large brown cardboard box with decorations and a label",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          1,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          0.6,
+          480.0,
+          639.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8199
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          111,
+          196,
+          488,
+          581
+        ],
+        "short_description": "white and pink circular patterned paper",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          111,
+          196,
+          488,
+          581
+        ],
+        "bbox_px": [
+          53.3,
+          125.4,
+          234.2,
+          371.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1773
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          666,
+          151,
+          874,
+          575
+        ],
+        "short_description": "white paper fan-shaped decoration",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          666,
+          151,
+          874,
+          575
+        ],
+        "bbox_px": [
+          319.7,
+          96.6,
+          419.5,
+          368.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1077
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "CONT-BOX",
+        "bbox": [
+          0,
+          1,
+          1000,
+          999
+        ],
+        "short_description": "large brown cardboard box with decorations and a label",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          1,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          0.6,
+          480.0,
+          639.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8199
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          111,
+          196,
+          488,
+          581
+        ],
+        "short_description": "white and pink circular patterned paper",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          111,
+          196,
+          488,
+          581
+        ],
+        "bbox_px": [
+          53.3,
+          125.4,
+          234.2,
+          371.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1773
+      },
+      {
+        "part_name": "unknown",
+        "bbox": [
+          666,
+          151,
+          874,
+          575
+        ],
+        "short_description": "white paper fan-shaped decoration",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          666,
+          151,
+          874,
+          575
+        ],
+        "bbox_px": [
+          319.7,
+          96.6,
+          419.5,
+          368.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1077
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "CONT-BOX",
+        "kept_catalog_id": "CONT-BOX",
+        "other_part_name": "unknown",
+        "other_catalog_id": "unknown",
+        "iou": 0.1454,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "CONT-BOX",
+        "kept_catalog_id": "CONT-BOX",
+        "other_part_name": "unknown",
+        "other_catalog_id": "unknown",
+        "iou": 0.0883,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.8199
+  },
+  "source_target": {
+    "catalog_id": "CONT-BOX",
+    "class_name": "Box",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        0.0,
+        34.3,
+        421.2,
+        631.2
+      ],
+      [
+        0.0,
+        13.0,
+        92.2,
+        495.1
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.372148+00:00"
+}

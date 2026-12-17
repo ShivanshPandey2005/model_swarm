@@ -1,0 +1,217 @@
+{
+  "image_id": "116cb9c709ca88e7",
+  "image_path": "data/distill/images/116cb9c709ca88e7.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 426,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Coffee cup",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      140.8,
+      72.9,
+      555.6,
+      406.6
+    ],
+    [
+      582.6,
+      71.7,
+      639.4,
+      367.3
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"116cb9c709ca88e7\", \"objects\": [{\"part_name\": \"coffee mug\", \"bbox\": [218, 168, 874, 944], \"short_description\": \"black and white coffee mug with latte art\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"coffee\", \"bbox\": [256, 200, 798, 750], \"short_description\": \"latte with leaf pattern and brown topping\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"cup\", \"bbox\": [901, 175, 1000, 999], \"short_description\": \"white cup with vertical lines\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9709,
+  "raw_best_ref_iou": 0.9709,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": true,
+  "template_copying_suspected": false,
+  "inference_ms": 11021.43,
+  "generation_meta": {
+    "prompt_tokens": 684,
+    "generation_tokens": 208,
+    "total_tokens": 892,
+    "prompt_tps": 193.99,
+    "generation_tps": 28.09,
+    "mlx_result_peak_memory_gb": 2.3183,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "coffee mug",
+      "bbox": [
+        218,
+        168,
+        874,
+        944
+      ],
+      "short_description": "black and white coffee mug with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        218,
+        168,
+        874,
+        944
+      ],
+      "bbox_px": [
+        139.5,
+        71.6,
+        559.4,
+        402.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9709
+    },
+    {
+      "part_name": "coffee",
+      "bbox": [
+        256,
+        200,
+        798,
+        750
+      ],
+      "short_description": "latte with leaf pattern and brown topping",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        256,
+        200,
+        798,
+        750
+      ],
+      "bbox_px": [
+        163.8,
+        85.2,
+        510.7,
+        319.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5872
+    },
+    {
+      "part_name": "cup",
+      "bbox": [
+        901,
+        175,
+        1000,
+        999
+      ],
+      "short_description": "white cup with vertical lines",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        901,
+        175,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        576.6,
+        74.5,
+        640.0,
+        425.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7418
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "coffee mug",
+      "bbox": [
+        218,
+        168,
+        874,
+        944
+      ],
+      "short_description": "black and white coffee mug with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        218,
+        168,
+        874,
+        944
+      ],
+      "bbox_px": [
+        139.5,
+        71.6,
+        559.4,
+        402.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9709
+    },
+    {
+      "part_name": "coffee",
+      "bbox": [
+        256,
+        200,
+        798,
+        750
+      ],
+      "short_description": "latte with leaf pattern and brown topping",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        256,
+        200,
+        798,
+        750
+      ],
+      "bbox_px": [
+        163.8,
+        85.2,
+        510.7,
+        319.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5872
+    },
+    {
+      "part_name": "cup",
+      "bbox": [
+        901,
+        175,
+        1000,
+        999
+      ],
+      "short_description": "white cup with vertical lines",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        901,
+        175,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        576.6,
+        74.5,
+        640.0,
+        425.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7418
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

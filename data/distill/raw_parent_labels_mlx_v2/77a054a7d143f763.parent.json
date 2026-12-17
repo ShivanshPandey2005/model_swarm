@@ -1,0 +1,211 @@
+{
+  "image_id": "77a054a7d143f763",
+  "image_path": "data/distill/images/77a054a7d143f763.jpg",
+  "split": "test",
+  "width": 640,
+  "height": 400,
+  "expected_catalog_id": "IND-WHL",
+  "expected_class": "Wheel",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      513.8,
+      280.8,
+      599.9,
+      387.8
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"77a054a7d143f763\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [437, 464, 1000, 999], \"short_description\": \"silver car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"car\", \"bbox\": [0, 521, 437, 999], \"short_description\": \"silver car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.97}, {\"part_name\": \"triangle\", \"bbox\": [206, 0, 683, 683], \"short_description\": \"large triangle with green clover\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.99}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.1195,
+  "raw_best_ref_iou": 0.1195,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 10125.94,
+  "generation_meta": {
+    "prompt_tokens": 666,
+    "generation_tokens": 197,
+    "total_tokens": 863,
+    "prompt_tps": 212.38,
+    "generation_tps": 28.38,
+    "mlx_result_peak_memory_gb": 2.3063,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        437,
+        464,
+        1000,
+        999
+      ],
+      "short_description": "silver car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        437,
+        464,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        279.7,
+        185.6,
+        640.0,
+        399.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1195
+    },
+    {
+      "part_name": "car",
+      "bbox": [
+        0,
+        521,
+        437,
+        999
+      ],
+      "short_description": "silver car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        521,
+        437,
+        999
+      ],
+      "bbox_px": [
+        0.0,
+        208.4,
+        279.7,
+        399.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "triangle",
+      "bbox": [
+        206,
+        0,
+        683,
+        683
+      ],
+      "short_description": "large triangle with green clover",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.99,
+      "raw_bbox": [
+        206,
+        0,
+        683,
+        683
+      ],
+      "bbox_px": [
+        131.8,
+        0.0,
+        437.1,
+        273.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        437,
+        464,
+        1000,
+        999
+      ],
+      "short_description": "silver car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        437,
+        464,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        279.7,
+        185.6,
+        640.0,
+        399.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1195
+    },
+    {
+      "part_name": "car",
+      "bbox": [
+        0,
+        521,
+        437,
+        999
+      ],
+      "short_description": "silver car",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        521,
+        437,
+        999
+      ],
+      "bbox_px": [
+        0.0,
+        208.4,
+        279.7,
+        399.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "triangle",
+      "bbox": [
+        206,
+        0,
+        683,
+        683
+      ],
+      "short_description": "large triangle with green clover",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.99,
+      "raw_bbox": [
+        206,
+        0,
+        683,
+        683
+      ],
+      "bbox_px": [
+        131.8,
+        0.0,
+        437.1,
+        273.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

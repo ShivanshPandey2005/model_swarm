@@ -1,0 +1,236 @@
+{
+  "image_id": "d657b9e208b3cfe9",
+  "image_path": "data/distill/images/d657b9e208b3cfe9.jpg",
+  "split": "val",
+  "width": 800,
+  "height": 600,
+  "expected_catalog_id": "IND-AUT",
+  "expected_class": "Auto part",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      92.5,
+      433.1,
+      439.8,
+      501.4
+    ],
+    [
+      511.0,
+      85.8,
+      585.2,
+      362.6
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"d657b9e208b3cfe9\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [114, 114, 788, 944], \"short_description\": \"red vintage car with a rounded body and a transparent roof\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [724, 514, 778, 679], \"short_description\": \"black tire and rim on a red car\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"license plate\", \"bbox\": [196, 624, 342, 729], \"short_description\": \"white license plate with black letters and numbers\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.0883,
+  "raw_best_ref_iou": 0.0883,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14311.09,
+  "generation_meta": {
+    "prompt_tokens": 899,
+    "generation_tokens": 217,
+    "total_tokens": 1116,
+    "prompt_tps": 170.03,
+    "generation_tps": 24.25,
+    "mlx_result_peak_memory_gb": 2.4935,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        114,
+        114,
+        788,
+        944
+      ],
+      "short_description": "red vintage car with a rounded body and a transparent roof",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        114,
+        114,
+        788,
+        944
+      ],
+      "bbox_px": [
+        91.2,
+        68.4,
+        630.4,
+        566.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0883
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        724,
+        514,
+        778,
+        679
+      ],
+      "short_description": "black tire and rim on a red car",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        724,
+        514,
+        778,
+        679
+      ],
+      "bbox_px": [
+        579.2,
+        308.4,
+        622.4,
+        407.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0133
+    },
+    {
+      "part_name": "license plate",
+      "bbox": [
+        196,
+        624,
+        342,
+        729
+      ],
+      "short_description": "white license plate with black letters and numbers",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        196,
+        624,
+        342,
+        729
+      ],
+      "bbox_px": [
+        156.8,
+        374.4,
+        273.6,
+        437.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0164
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        114,
+        114,
+        788,
+        944
+      ],
+      "short_description": "red vintage car with a rounded body and a transparent roof",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        114,
+        114,
+        788,
+        944
+      ],
+      "bbox_px": [
+        91.2,
+        68.4,
+        630.4,
+        566.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0883
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        724,
+        514,
+        778,
+        679
+      ],
+      "short_description": "black tire and rim on a red car",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        724,
+        514,
+        778,
+        679
+      ],
+      "bbox_px": [
+        579.2,
+        308.4,
+        622.4,
+        407.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0133
+    },
+    {
+      "part_name": "license plate",
+      "bbox": [
+        196,
+        624,
+        342,
+        729
+      ],
+      "short_description": "white license plate with black letters and numbers",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        196,
+        624,
+        342,
+        729
+      ],
+      "bbox_px": [
+        156.8,
+        374.4,
+        273.6,
+        437.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0164
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "license plate",
+      "other_catalog_id": "unknown",
+      "iou": 0.0274,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.0159,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

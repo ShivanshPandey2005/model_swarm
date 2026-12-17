@@ -1,0 +1,284 @@
+{
+  "image_id": "a358a9eb26b043d3",
+  "image_path": "data/distill/images/a358a9eb26b043d3.jpg",
+  "width": 612,
+  "height": 612,
+  "split": "train",
+  "category_key": "unknown:Coffee cup",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.9739,
+  "ai_reason": "Ceramic coffee cup (IoU 0.9783) and saucer were both falsely mapped to CONT-BOX (false_known_on_unknown_source). Relabel cup [25.1, 33.0, 469.4, 438.8] and saucer [306.0, 151.8, 592.4, 519.0] to unknown.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 612,
+    "height": 612,
+    "dimension_match": true,
+    "mean_luma": 0.5783,
+    "contrast_std": 0.2538,
+    "laplacian_var": 368.62,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BOX",
+      "CONT-BOX",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9783,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "known_class_on_unknown_source:['CONT-BOX', 'CONT-BOX']"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9783,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "cup",
+      "bbox_px": [
+        25.1,
+        33.0,
+        469.4,
+        438.8
+      ],
+      "short_description": "ceramic coffee cup",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "saucer",
+      "bbox_px": [
+        306.0,
+        151.8,
+        592.4,
+        519.0
+      ],
+      "short_description": "ceramic saucer",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "sugar packet",
+      "bbox_px": [
+        23.3,
+        325.6,
+        151.8,
+        482.3
+      ],
+      "short_description": "sugar packet",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/a358a9eb26b043d3.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"a358a9eb26b043d3\", \"objects\": [{\"part_name\": \"cup\", \"bbox\": [41, 54, 767, 717], \"short_description\": \"white ceramic cup with dark liquid\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.95}, {\"part_name\": \"saucer\", \"bbox\": [500, 248, 968, 848], \"short_description\": \"white ceramic saucer with cup\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.92}, {\"part_name\": \"sugar packet\", \"bbox\": [38, 532, 248, 788], \"short_description\": \"red and white sugar packet with text\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "cup",
+        "bbox": [
+          41,
+          54,
+          767,
+          717
+        ],
+        "short_description": "white ceramic cup with dark liquid",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.95,
+        "raw_bbox": [
+          41,
+          54,
+          767,
+          717
+        ],
+        "bbox_px": [
+          25.1,
+          33.0,
+          469.4,
+          438.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9783
+      },
+      {
+        "part_name": "saucer",
+        "bbox": [
+          500,
+          248,
+          968,
+          848
+        ],
+        "short_description": "white ceramic saucer with cup",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.92,
+        "raw_bbox": [
+          500,
+          248,
+          968,
+          848
+        ],
+        "bbox_px": [
+          306.0,
+          151.8,
+          592.4,
+          519.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1938
+      },
+      {
+        "part_name": "sugar packet",
+        "bbox": [
+          38,
+          532,
+          248,
+          788
+        ],
+        "short_description": "red and white sugar packet with text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          38,
+          532,
+          248,
+          788
+        ],
+        "bbox_px": [
+          23.3,
+          325.6,
+          151.8,
+          482.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0795
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "cup",
+        "bbox": [
+          41,
+          54,
+          767,
+          717
+        ],
+        "short_description": "white ceramic cup with dark liquid",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.95,
+        "raw_bbox": [
+          41,
+          54,
+          767,
+          717
+        ],
+        "bbox_px": [
+          25.1,
+          33.0,
+          469.4,
+          438.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9783
+      },
+      {
+        "part_name": "saucer",
+        "bbox": [
+          500,
+          248,
+          968,
+          848
+        ],
+        "short_description": "white ceramic saucer with cup",
+        "candidate_catalog_id": "CONT-BOX",
+        "confidence": 0.92,
+        "raw_bbox": [
+          500,
+          248,
+          968,
+          848
+        ],
+        "bbox_px": [
+          306.0,
+          151.8,
+          592.4,
+          519.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1938
+      },
+      {
+        "part_name": "sugar packet",
+        "bbox": [
+          38,
+          532,
+          248,
+          788
+        ],
+        "short_description": "red and white sugar packet with text",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.98,
+        "raw_bbox": [
+          38,
+          532,
+          248,
+          788
+        ],
+        "bbox_px": [
+          23.3,
+          325.6,
+          151.8,
+          482.3
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0795
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9783
+  },
+  "source_target": {
+    "catalog_id": "unknown",
+    "class_name": "Coffee cup",
+    "is_unknown": true,
+    "reference_boxes_px": [
+      [
+        22.6,
+        35.7,
+        466.3,
+        439.9
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.695474+00:00"
+}

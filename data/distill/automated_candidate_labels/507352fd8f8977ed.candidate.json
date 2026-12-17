@@ -1,0 +1,279 @@
+{
+  "image_id": "507352fd8f8977ed",
+  "image_path": "data/distill/images/507352fd8f8977ed.jpg",
+  "width": 298,
+  "height": 367,
+  "split": "train",
+  "category_key": "PPE-BOT:Boot",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.9,
+  "ai_reason": "Tall black boot localized (PPE-BOT, IoU 0.8434), but parent emitted two 0.0-conf hallucinated unknown boxes ('laptop'/'camera') inside the cuff and clipped the right cuff corner (x=230.7 vs 257.4). Drop 0.0-conf ghosts and align PPE-BOT to [68.9, 39.5, 257.4, 329.5].",
+  "image_evidence": {
+    "decoded": true,
+    "width": 298,
+    "height": 367,
+    "dimension_match": true,
+    "mean_luma": 0.795,
+    "contrast_std": 0.361,
+    "laplacian_var": 537.31,
+    "image_quality_flags": [
+      "low_resolution"
+    ]
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 2,
+    "catalog_ids": [
+      "PPE-BOT",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.8434,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "zero_or_tiny_conf_ghost:2"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "PPE-BOT"
+    ],
+    "best_ref_iou": 1.0,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "boot",
+      "bbox_px": [
+        68.9,
+        39.5,
+        257.4,
+        329.5
+      ],
+      "short_description": "tall black pull-on boot",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/507352fd8f8977ed.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"507352fd8f8977ed\", \"objects\": [{\"part_name\": \"boot\", \"bbox\": [224, 105, 774, 901], \"short_description\": \"black safety boot\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"laptop\", \"bbox\": [414, 111, 514, 211], \"short_description\": \"black laptop\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}, {\"part_name\": \"camera\", \"bbox\": [666, 111, 744, 211], \"short_description\": \"black camera\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}]}",
+    "raw_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          224,
+          105,
+          774,
+          901
+        ],
+        "short_description": "black safety boot",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          224,
+          105,
+          774,
+          901
+        ],
+        "bbox_px": [
+          66.8,
+          38.5,
+          230.7,
+          330.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8434
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          414,
+          111,
+          514,
+          211
+        ],
+        "short_description": "black laptop",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          414,
+          111,
+          514,
+          211
+        ],
+        "bbox_px": [
+          123.4,
+          40.7,
+          153.2,
+          77.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.02
+      },
+      {
+        "part_name": "camera",
+        "bbox": [
+          666,
+          111,
+          744,
+          211
+        ],
+        "short_description": "black camera",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          666,
+          111,
+          744,
+          211
+        ],
+        "bbox_px": [
+          198.5,
+          40.7,
+          221.7,
+          77.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0156
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "boot",
+        "bbox": [
+          224,
+          105,
+          774,
+          901
+        ],
+        "short_description": "black safety boot",
+        "candidate_catalog_id": "PPE-BOT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          224,
+          105,
+          774,
+          901
+        ],
+        "bbox_px": [
+          66.8,
+          38.5,
+          230.7,
+          330.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.8434
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          414,
+          111,
+          514,
+          211
+        ],
+        "short_description": "black laptop",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          414,
+          111,
+          514,
+          211
+        ],
+        "bbox_px": [
+          123.4,
+          40.7,
+          153.2,
+          77.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.02
+      },
+      {
+        "part_name": "camera",
+        "bbox": [
+          666,
+          111,
+          744,
+          211
+        ],
+        "short_description": "black camera",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          666,
+          111,
+          744,
+          211
+        ],
+        "bbox_px": [
+          198.5,
+          40.7,
+          221.7,
+          77.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0156
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "boot",
+        "kept_catalog_id": "PPE-BOT",
+        "other_part_name": "laptop",
+        "other_catalog_id": "unknown",
+        "iou": 0.0228,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "boot",
+        "kept_catalog_id": "PPE-BOT",
+        "other_part_name": "camera",
+        "other_catalog_id": "unknown",
+        "iou": 0.0178,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.8434
+  },
+  "source_target": {
+    "catalog_id": "PPE-BOT",
+    "class_name": "Boot",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        68.9,
+        39.5,
+        257.4,
+        329.5
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.534423+00:00"
+}

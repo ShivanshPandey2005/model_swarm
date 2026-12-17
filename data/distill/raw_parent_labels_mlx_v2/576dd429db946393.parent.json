@@ -1,0 +1,230 @@
+{
+  "image_id": "576dd429db946393",
+  "image_path": "data/distill/images/576dd429db946393.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 479,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Camera",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      63.2,
+      54.1,
+      560.5,
+      434.1
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"576dd429db946393\", \"objects\": [{\"part_name\": \"Polaroid camera\", \"bbox\": [103, 107, 884, 914], \"short_description\": \"old-style instant camera with brown leather accents and silver metal casing\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"camera strap\", \"bbox\": [103, 479, 300, 666], \"short_description\": \"brown leather strap attached to camera body\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"camera lens\", \"bbox\": [611, 579, 778, 721], \"short_description\": \"large circular lens on camera body\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9676,
+  "raw_best_ref_iou": 0.9676,
+  "top_predicted_catalog_id": "PPE-BOT",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11191.42,
+  "generation_meta": {
+    "prompt_tokens": 724,
+    "generation_tokens": 217,
+    "total_tokens": 941,
+    "prompt_tps": 205.7,
+    "generation_tps": 28.49,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Polaroid camera",
+      "bbox": [
+        103,
+        107,
+        884,
+        914
+      ],
+      "short_description": "old-style instant camera with brown leather accents and silver metal casing",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        103,
+        107,
+        884,
+        914
+      ],
+      "bbox_px": [
+        65.9,
+        51.3,
+        565.8,
+        437.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9676
+    },
+    {
+      "part_name": "camera strap",
+      "bbox": [
+        103,
+        479,
+        300,
+        666
+      ],
+      "short_description": "brown leather strap attached to camera body",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        103,
+        479,
+        300,
+        666
+      ],
+      "bbox_px": [
+        65.9,
+        229.4,
+        192.0,
+        319.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0598
+    },
+    {
+      "part_name": "camera lens",
+      "bbox": [
+        611,
+        579,
+        778,
+        721
+      ],
+      "short_description": "large circular lens on camera body",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        611,
+        579,
+        778,
+        721
+      ],
+      "bbox_px": [
+        391.0,
+        277.3,
+        497.9,
+        345.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0385
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Polaroid camera",
+      "bbox": [
+        103,
+        107,
+        884,
+        914
+      ],
+      "short_description": "old-style instant camera with brown leather accents and silver metal casing",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        103,
+        107,
+        884,
+        914
+      ],
+      "bbox_px": [
+        65.9,
+        51.3,
+        565.8,
+        437.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9676
+    },
+    {
+      "part_name": "camera strap",
+      "bbox": [
+        103,
+        479,
+        300,
+        666
+      ],
+      "short_description": "brown leather strap attached to camera body",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        103,
+        479,
+        300,
+        666
+      ],
+      "bbox_px": [
+        65.9,
+        229.4,
+        192.0,
+        319.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0598
+    },
+    {
+      "part_name": "camera lens",
+      "bbox": [
+        611,
+        579,
+        778,
+        721
+      ],
+      "short_description": "large circular lens on camera body",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        611,
+        579,
+        778,
+        721
+      ],
+      "bbox_px": [
+        391.0,
+        277.3,
+        497.9,
+        345.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0385
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Polaroid camera",
+      "kept_catalog_id": "PPE-BOT",
+      "other_part_name": "camera strap",
+      "other_catalog_id": "unknown",
+      "iou": 0.0585,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Polaroid camera",
+      "kept_catalog_id": "PPE-BOT",
+      "other_part_name": "camera lens",
+      "other_catalog_id": "unknown",
+      "iou": 0.0377,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

@@ -1,0 +1,600 @@
+{
+  "generated_at": "2026-12-17T13:15:22.194803+00:00",
+  "ready_for_student_training": false,
+  "blockers": [
+    "143 items remain pending human verification."
+  ],
+  "overall_status_counts": {
+    "total": 150,
+    "accepted": 5,
+    "corrected": 1,
+    "rejected": 1,
+    "pending_review": 143,
+    "verified_for_training_train_val": 5
+  },
+  "decision_audit": {
+    "verified_files_found": 7,
+    "valid_records_with_full_provenance": 7,
+    "status_counts": {
+      "accepted": 5,
+      "corrected": 1,
+      "rejected": 1
+    },
+    "audit_trail_entries_total": 7,
+    "missing_audit_trail_count": 0,
+    "missing_parent_provenance_count": 0,
+    "unknown_image_ids": []
+  },
+  "manifest_verification": {
+    "source_train_images": 105,
+    "source_val_images": 15,
+    "source_test_images": 30,
+    "verified_train_images": 4,
+    "verified_val_images": 1,
+    "heldout_test_manifest_total": 30,
+    "heldout_test_manifest_verified_isolated": 1,
+    "source_leakage_check": {
+      "overlapping_image_ids": 0,
+      "overlapping_urls": 0,
+      "near_duplicate_phash_cross_split": 0
+    }
+  },
+  "isolation_verification": {
+    "pending_or_rejected_in_training_manifest": 0,
+    "unverified_in_training_manifest": 0,
+    "test_split_in_training_manifest": 0,
+    "heldout_test_isolated_count": 1,
+    "heldout_test_total_count": 30
+  },
+  "image_integrity": {
+    "total_images": 150,
+    "decoded_and_matched": 150,
+    "missing_count": 0,
+    "decode_failed_count": 0,
+    "dimension_mismatch_count": 0
+  },
+  "high_risk_categories": [
+    "IND-AUT:Auto part",
+    "IND-TIR:Tire",
+    "IND-WHL:Wheel",
+    "unknown:Camera"
+  ],
+  "per_split": {
+    "train": {
+      "accepted": 3,
+      "corrected": 1,
+      "rejected": 1,
+      "pending_review": 100,
+      "total": 105,
+      "isolated_from_training": false
+    },
+    "val": {
+      "accepted": 1,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 14,
+      "total": 15,
+      "isolated_from_training": false
+    },
+    "test": {
+      "accepted": 1,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 29,
+      "total": 30,
+      "isolated_from_training": true
+    }
+  },
+  "per_category": {
+    "IND-AUT:Auto part": {
+      "risk_tier": "high_risk",
+      "total": 10,
+      "flagged": 8,
+      "clean": 2,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "IND-TIR:Tire": {
+      "risk_tier": "high_risk",
+      "total": 10,
+      "flagged": 10,
+      "clean": 0,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "IND-WHL:Wheel": {
+      "risk_tier": "high_risk",
+      "total": 10,
+      "flagged": 10,
+      "clean": 0,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "unknown:Camera": {
+      "risk_tier": "high_risk",
+      "total": 10,
+      "flagged": 9,
+      "clean": 1,
+      "accepted": 5,
+      "corrected": 1,
+      "rejected": 1,
+      "pending_review": 3,
+      "verified_for_training": 5,
+      "by_split": {
+        "train": {
+          "accepted": 3,
+          "corrected": 1,
+          "rejected": 1,
+          "pending_review": 2,
+          "total": 7
+        },
+        "val": {
+          "accepted": 1,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 0,
+          "total": 1
+        },
+        "test": {
+          "accepted": 1,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 2
+        }
+      }
+    },
+    "CONT-BOX:Box": {
+      "risk_tier": "standard",
+      "total": 10,
+      "flagged": 10,
+      "clean": 0,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "CONT-BTL:Bottle": {
+      "risk_tier": "standard",
+      "total": 10,
+      "flagged": 8,
+      "clean": 2,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "ELEC-HDP:Headphones": {
+      "risk_tier": "standard",
+      "total": 10,
+      "flagged": 10,
+      "clean": 0,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "ELEC-KEY:Computer keyboard": {
+      "risk_tier": "standard",
+      "total": 10,
+      "flagged": 9,
+      "clean": 1,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "ELEC-PHN:Mobile phone": {
+      "risk_tier": "standard",
+      "total": 10,
+      "flagged": 9,
+      "clean": 1,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "EQP-LMP:Lamp": {
+      "risk_tier": "standard",
+      "total": 10,
+      "flagged": 8,
+      "clean": 2,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "PPE-BOT:Boot": {
+      "risk_tier": "standard",
+      "total": 10,
+      "flagged": 9,
+      "clean": 1,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "PPE-HLM:Helmet": {
+      "risk_tier": "standard",
+      "total": 10,
+      "flagged": 10,
+      "clean": 0,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "STAT-PEN:Pen": {
+      "risk_tier": "standard",
+      "total": 10,
+      "flagged": 9,
+      "clean": 1,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "unknown:Clock": {
+      "risk_tier": "standard",
+      "total": 10,
+      "flagged": 5,
+      "clean": 5,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    },
+    "unknown:Coffee cup": {
+      "risk_tier": "standard",
+      "total": 10,
+      "flagged": 6,
+      "clean": 4,
+      "accepted": 0,
+      "corrected": 0,
+      "rejected": 0,
+      "pending_review": 10,
+      "verified_for_training": 0,
+      "by_split": {
+        "train": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 7,
+          "total": 7
+        },
+        "val": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 1,
+          "total": 1
+        },
+        "test": {
+          "accepted": 0,
+          "corrected": 0,
+          "rejected": 0,
+          "pending_review": 2,
+          "total": 2
+        }
+      }
+    }
+  }
+}

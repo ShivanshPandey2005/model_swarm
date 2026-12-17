@@ -1,0 +1,224 @@
+{
+  "image_id": "a65e9ea046327e8c",
+  "image_path": "data/distill/images/a65e9ea046327e8c.jpg",
+  "split": "train",
+  "width": 200,
+  "height": 333,
+  "expected_catalog_id": "EQP-LMP",
+  "expected_class": "Lamp",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      15.4,
+      17.8,
+      183.0,
+      313.6
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"a65e9ea046327e8c\", \"objects\": [{\"part_name\": \"Lamp\", \"bbox\": [54, 61, 941, 941], \"short_description\": \"lamp with a gold-colored shade and a white, shell-shaped base\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.98}, {\"part_name\": \"wooden post\", \"bbox\": [0, 401, 102, 891], \"short_description\": \"dark wooden post with a vertical grain pattern\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"lampshade\", \"bbox\": [54, 61, 941, 411], \"short_description\": \"gold-colored cylindrical lampshade\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9366,
+  "raw_best_ref_iou": 0.9366,
+  "top_predicted_catalog_id": "EQP-LMP",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 9441.69,
+  "generation_meta": {
+    "prompt_tokens": 501,
+    "generation_tokens": 215,
+    "total_tokens": 716,
+    "prompt_tps": 260.23,
+    "generation_tps": 28.81,
+    "mlx_result_peak_memory_gb": 2.1645,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Lamp",
+      "bbox": [
+        54,
+        61,
+        941,
+        941
+      ],
+      "short_description": "lamp with a gold-colored shade and a white, shell-shaped base",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        54,
+        61,
+        941,
+        941
+      ],
+      "bbox_px": [
+        10.8,
+        20.3,
+        188.2,
+        313.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9366
+    },
+    {
+      "part_name": "wooden post",
+      "bbox": [
+        0,
+        401,
+        102,
+        891
+      ],
+      "short_description": "dark wooden post with a vertical grain pattern",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        401,
+        102,
+        891
+      ],
+      "bbox_px": [
+        0.0,
+        133.5,
+        20.4,
+        296.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0157
+    },
+    {
+      "part_name": "lampshade",
+      "bbox": [
+        54,
+        61,
+        941,
+        411
+      ],
+      "short_description": "gold-colored cylindrical lampshade",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        54,
+        61,
+        941,
+        411
+      ],
+      "bbox_px": [
+        10.8,
+        20.3,
+        188.2,
+        136.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3853
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Lamp",
+      "bbox": [
+        54,
+        61,
+        941,
+        941
+      ],
+      "short_description": "lamp with a gold-colored shade and a white, shell-shaped base",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        54,
+        61,
+        941,
+        941
+      ],
+      "bbox_px": [
+        10.8,
+        20.3,
+        188.2,
+        313.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9366
+    },
+    {
+      "part_name": "wooden post",
+      "bbox": [
+        0,
+        401,
+        102,
+        891
+      ],
+      "short_description": "dark wooden post with a vertical grain pattern",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        401,
+        102,
+        891
+      ],
+      "bbox_px": [
+        0.0,
+        133.5,
+        20.4,
+        296.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0157
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "lampshade",
+      "bbox": [
+        54,
+        61,
+        941,
+        411
+      ],
+      "short_description": "gold-colored cylindrical lampshade",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        54,
+        61,
+        941,
+        411
+      ],
+      "bbox_px": [
+        10.8,
+        20.3,
+        188.2,
+        136.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3853,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "Lamp",
+        "parent_bbox_px": [
+          10.8,
+          20.3,
+          188.2,
+          313.4
+        ],
+        "iou": 0.3978,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

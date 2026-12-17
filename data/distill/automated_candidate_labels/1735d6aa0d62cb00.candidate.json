@@ -1,0 +1,281 @@
+{
+  "image_id": "1735d6aa0d62cb00",
+  "image_path": "data/distill/images/1735d6aa0d62cb00.jpg",
+  "width": 640,
+  "height": 480,
+  "split": "train",
+  "category_key": "ELEC-KEY:Computer keyboard",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.9771,
+  "ai_reason": "White Japanese CRT desktop keyboard (ELEC-KEY, IoU 0.9896), plus top CRT monitor [91.5,0.0,640.0,134.9] mislabeled ELEC-KEY; retag monitor to unknown.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 640,
+    "height": 480,
+    "dimension_match": true,
+    "mean_luma": 0.4329,
+    "contrast_std": 0.1593,
+    "laplacian_var": 699.58,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-KEY",
+      "ELEC-KEY"
+    ],
+    "best_ref_iou": 0.9896,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-KEY",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9896,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox_px": [
+        0.0,
+        132.0,
+        640.0,
+        425.8
+      ],
+      "short_description": "white Japanese computer keyboard",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "CRT monitor",
+      "bbox_px": [
+        91.5,
+        0.0,
+        640.0,
+        134.9
+      ],
+      "short_description": "beige CRT desktop monitor",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/1735d6aa0d62cb00.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"1735d6aa0d62cb00\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [0, 275, 1000, 887], \"short_description\": \"white computer keyboard with various keys and symbols\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"monitor\", \"bbox\": [143, 0, 1000, 281], \"short_description\": \"white monitor with green power light\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.97}, {\"part_name\": \"keyboard\", \"bbox\": [0, 275, 1000, 887], \"short_description\": \"white computer keyboard with various keys and symbols\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "short_description": "white computer keyboard with various keys and symbols",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "bbox_px": [
+          0.0,
+          132.0,
+          640.0,
+          425.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9896
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          143,
+          0,
+          1000,
+          281
+        ],
+        "short_description": "white monitor with green power light",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.97,
+        "raw_bbox": [
+          143,
+          0,
+          1000,
+          281
+        ],
+        "bbox_px": [
+          91.5,
+          0.0,
+          640.0,
+          134.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.004
+      },
+      {
+        "part_name": "keyboard",
+        "bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "short_description": "white computer keyboard with various keys and symbols",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "bbox_px": [
+          0.0,
+          132.0,
+          640.0,
+          425.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9896
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "short_description": "white computer keyboard with various keys and symbols",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "bbox_px": [
+          0.0,
+          132.0,
+          640.0,
+          425.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9896
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          143,
+          0,
+          1000,
+          281
+        ],
+        "short_description": "white monitor with green power light",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.97,
+        "raw_bbox": [
+          143,
+          0,
+          1000,
+          281
+        ],
+        "bbox_px": [
+          91.5,
+          0.0,
+          640.0,
+          134.9
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.004
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "keyboard",
+        "bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "short_description": "white computer keyboard with various keys and symbols",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          275,
+          1000,
+          887
+        ],
+        "bbox_px": [
+          0.0,
+          132.0,
+          640.0,
+          425.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9896,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "computer keyboard",
+          "parent_bbox_px": [
+            0.0,
+            132.0,
+            640.0,
+            425.8
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9896
+  },
+  "source_target": {
+    "catalog_id": "ELEC-KEY",
+    "class_name": "Computer keyboard",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        0.1,
+        133.0,
+        640.0,
+        423.8
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.435752+00:00"
+}

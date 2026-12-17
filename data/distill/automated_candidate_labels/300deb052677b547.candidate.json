@@ -1,0 +1,296 @@
+{
+  "image_id": "300deb052677b547",
+  "image_path": "data/distill/images/300deb052677b547.jpg",
+  "width": 352,
+  "height": 288,
+  "split": "test",
+  "category_key": "CONT-BTL:Bottle",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_test",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.87,
+  "ai_reason": "Bathroom toiletries bottles (CONT-BTL, IoU 0.6982 / 0.6650) + cup (unknown), flags=[] (optionally add 3rd bottle ref [168.4,10.3,216.1,216.7]).",
+  "image_evidence": {
+    "decoded": true,
+    "width": 352,
+    "height": 288,
+    "dimension_match": true,
+    "mean_luma": 0.516,
+    "contrast_std": 0.2291,
+    "laplacian_var": 485.39,
+    "image_quality_flags": [
+      "low_resolution"
+    ]
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BTL",
+      "CONT-BTL",
+      "unknown"
+    ],
+    "best_ref_iou": 0.6982,
+    "matched_refs": 2,
+    "total_refs": 3,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BTL",
+      "CONT-BTL",
+      "unknown"
+    ],
+    "best_ref_iou": 0.6982,
+    "matched_refs": 2,
+    "total_refs": 3,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Bottle (container)",
+      "bbox_px": [
+        112.3,
+        21.3,
+        179.9,
+        235.0
+      ],
+      "short_description": "yellow liquid bottle with black cap",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "Bottle (container)",
+      "bbox_px": [
+        178.1,
+        32.0,
+        242.5,
+        235.0
+      ],
+      "short_description": "brown liquid bottle with white label and black cap",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "glass",
+      "bbox_px": [
+        242.5,
+        92.4,
+        352.0,
+        287.7
+      ],
+      "short_description": "transparent glass cup",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/300deb052677b547.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"300deb052677b547\", \"objects\": [{\"part_name\": \"Bottle (container)\", \"bbox\": [319, 74, 511, 816], \"short_description\": \"yellow liquid bottle with black cap\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.95}, {\"part_name\": \"Bottle (container)\", \"bbox\": [506, 111, 689, 816], \"short_description\": \"brown liquid bottle with white label and black cap\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.95}, {\"part_name\": \"glass\", \"bbox\": [689, 321, 1000, 999], \"short_description\": \"transparent glass cup\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          319,
+          74,
+          511,
+          816
+        ],
+        "short_description": "yellow liquid bottle with black cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          319,
+          74,
+          511,
+          816
+        ],
+        "bbox_px": [
+          112.3,
+          21.3,
+          179.9,
+          235.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.665
+      },
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          506,
+          111,
+          689,
+          816
+        ],
+        "short_description": "brown liquid bottle with white label and black cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          506,
+          111,
+          689,
+          816
+        ],
+        "bbox_px": [
+          178.1,
+          32.0,
+          242.5,
+          235.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6982
+      },
+      {
+        "part_name": "glass",
+        "bbox": [
+          689,
+          321,
+          1000,
+          999
+        ],
+        "short_description": "transparent glass cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          689,
+          321,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          242.5,
+          92.4,
+          352.0,
+          287.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          319,
+          74,
+          511,
+          816
+        ],
+        "short_description": "yellow liquid bottle with black cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          319,
+          74,
+          511,
+          816
+        ],
+        "bbox_px": [
+          112.3,
+          21.3,
+          179.9,
+          235.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.665
+      },
+      {
+        "part_name": "Bottle (container)",
+        "bbox": [
+          506,
+          111,
+          689,
+          816
+        ],
+        "short_description": "brown liquid bottle with white label and black cap",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.95,
+        "raw_bbox": [
+          506,
+          111,
+          689,
+          816
+        ],
+        "bbox_px": [
+          178.1,
+          32.0,
+          242.5,
+          235.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6982
+      },
+      {
+        "part_name": "glass",
+        "bbox": [
+          689,
+          321,
+          1000,
+          999
+        ],
+        "short_description": "transparent glass cup",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          689,
+          321,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          242.5,
+          92.4,
+          352.0,
+          287.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [],
+    "best_ref_iou": 0.6982
+  },
+  "source_target": {
+    "catalog_id": "CONT-BTL",
+    "class_name": "Bottle",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        127.4,
+        27.1,
+        174.4,
+        231.5
+      ],
+      [
+        168.4,
+        10.3,
+        216.1,
+        216.7
+      ],
+      [
+        184.5,
+        35.2,
+        231.5,
+        243.0
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.397873+00:00"
+}

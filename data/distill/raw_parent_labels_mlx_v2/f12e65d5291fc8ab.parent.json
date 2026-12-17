@@ -1,0 +1,230 @@
+{
+  "image_id": "f12e65d5291fc8ab",
+  "image_path": "data/distill/images/f12e65d5291fc8ab.jpg",
+  "split": "train",
+  "width": 960,
+  "height": 736,
+  "expected_catalog_id": "IND-AUT",
+  "expected_class": "Auto part",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      139.5,
+      24.2,
+      866.2,
+      735.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"f12e65d5291fc8ab\", \"objects\": [{\"part_name\": \"Kenwood car audio system\", \"bbox\": [201, 91, 841, 641], \"short_description\": \"black car audio system with screen and control buttons\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.95}, {\"part_name\": \"Car interior dashboard\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"black and gray car interior with carbon fiber trim\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"Car airbag control panel\", \"bbox\": [201, 1, 841, 1000], \"short_description\": \"black and gray car airbag control panel with buttons and screen\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.8215,
+  "raw_best_ref_iou": 0.8215,
+  "top_predicted_catalog_id": "ELEC-HDP",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 17647.53,
+  "generation_meta": {
+    "prompt_tokens": 1113,
+    "generation_tokens": 223,
+    "total_tokens": 1336,
+    "prompt_tps": 152.14,
+    "generation_tps": 21.77,
+    "mlx_result_peak_memory_gb": 2.5804,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Kenwood car audio system",
+      "bbox": [
+        201,
+        91,
+        841,
+        641
+      ],
+      "short_description": "black car audio system with screen and control buttons",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        201,
+        91,
+        841,
+        641
+      ],
+      "bbox_px": [
+        193.0,
+        67.0,
+        807.4,
+        471.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4815
+    },
+    {
+      "part_name": "Car interior dashboard",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "black and gray car interior with carbon fiber trim",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        960.0,
+        736.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7311
+    },
+    {
+      "part_name": "Car airbag control panel",
+      "bbox": [
+        201,
+        1,
+        841,
+        1000
+      ],
+      "short_description": "black and gray car airbag control panel with buttons and screen",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        201,
+        1,
+        841,
+        1000
+      ],
+      "bbox_px": [
+        193.0,
+        0.7,
+        807.4,
+        736.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8215
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Kenwood car audio system",
+      "bbox": [
+        201,
+        91,
+        841,
+        641
+      ],
+      "short_description": "black car audio system with screen and control buttons",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        201,
+        91,
+        841,
+        641
+      ],
+      "bbox_px": [
+        193.0,
+        67.0,
+        807.4,
+        471.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4815
+    },
+    {
+      "part_name": "Car interior dashboard",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "black and gray car interior with carbon fiber trim",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        960.0,
+        736.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.7311
+    },
+    {
+      "part_name": "Car airbag control panel",
+      "bbox": [
+        201,
+        1,
+        841,
+        1000
+      ],
+      "short_description": "black and gray car airbag control panel with buttons and screen",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        201,
+        1,
+        841,
+        1000
+      ],
+      "bbox_px": [
+        193.0,
+        0.7,
+        807.4,
+        736.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8215
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Car interior dashboard",
+      "kept_catalog_id": "unknown",
+      "other_part_name": "Kenwood car audio system",
+      "other_catalog_id": "ELEC-HDP",
+      "iou": 0.352,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Car airbag control panel",
+      "kept_catalog_id": "unknown",
+      "other_part_name": "Kenwood car audio system",
+      "other_catalog_id": "ELEC-HDP",
+      "iou": 0.5505,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

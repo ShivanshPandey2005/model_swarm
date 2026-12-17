@@ -1,0 +1,227 @@
+{
+  "image_id": "8160e2de243b12ba",
+  "image_path": "data/distill/images/8160e2de243b12ba.jpg",
+  "split": "train",
+  "width": 500,
+  "height": 500,
+  "expected_catalog_id": "PPE-BOT",
+  "expected_class": "Boot",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      50.1,
+      42.9,
+      234.4,
+      466.3
+    ],
+    [
+      237.2,
+      55.9,
+      426.8,
+      463.4
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"8160e2de243b12ba\", \"objects\": [{\"part_name\": \"boot\", \"bbox\": [119, 88, 466, 932], \"short_description\": \"black leather boot with buckle straps and platform sole\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"boot\", \"bbox\": [474, 111, 846, 932], \"short_description\": \"black leather boot with buckle straps and platform sole\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"unknown\", \"bbox\": [119, 88, 466, 932], \"short_description\": \"black leather boot with buckle straps and platform sole\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.02}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9719,
+  "raw_best_ref_iou": 0.9719,
+  "top_predicted_catalog_id": "PPE-BOT",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11952.95,
+  "generation_meta": {
+    "prompt_tokens": 680,
+    "generation_tokens": 215,
+    "total_tokens": 895,
+    "prompt_tps": 199.13,
+    "generation_tps": 25.51,
+    "mlx_result_peak_memory_gb": 2.315,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "boot",
+      "bbox": [
+        119,
+        88,
+        466,
+        932
+      ],
+      "short_description": "black leather boot with buckle straps and platform sole",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        119,
+        88,
+        466,
+        932
+      ],
+      "bbox_px": [
+        59.5,
+        44.0,
+        233.0,
+        466.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9383
+    },
+    {
+      "part_name": "boot",
+      "bbox": [
+        474,
+        111,
+        846,
+        932
+      ],
+      "short_description": "black leather boot with buckle straps and platform sole",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        474,
+        111,
+        846,
+        932
+      ],
+      "bbox_px": [
+        237.0,
+        55.5,
+        423.0,
+        466.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9719
+    },
+    {
+      "part_name": "unknown",
+      "bbox": [
+        119,
+        88,
+        466,
+        932
+      ],
+      "short_description": "black leather boot with buckle straps and platform sole",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.02,
+      "raw_bbox": [
+        119,
+        88,
+        466,
+        932
+      ],
+      "bbox_px": [
+        59.5,
+        44.0,
+        233.0,
+        466.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9383
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "boot",
+      "bbox": [
+        119,
+        88,
+        466,
+        932
+      ],
+      "short_description": "black leather boot with buckle straps and platform sole",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        119,
+        88,
+        466,
+        932
+      ],
+      "bbox_px": [
+        59.5,
+        44.0,
+        233.0,
+        466.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9383
+    },
+    {
+      "part_name": "boot",
+      "bbox": [
+        474,
+        111,
+        846,
+        932
+      ],
+      "short_description": "black leather boot with buckle straps and platform sole",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        474,
+        111,
+        846,
+        932
+      ],
+      "bbox_px": [
+        237.0,
+        55.5,
+        423.0,
+        466.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9719
+    },
+    {
+      "part_name": "unknown",
+      "bbox": [
+        119,
+        88,
+        466,
+        932
+      ],
+      "short_description": "black leather boot with buckle straps and platform sole",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.02,
+      "raw_bbox": [
+        119,
+        88,
+        466,
+        932
+      ],
+      "bbox_px": [
+        59.5,
+        44.0,
+        233.0,
+        466.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9383
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "boot",
+      "kept_catalog_id": "PPE-BOT",
+      "other_part_name": "unknown",
+      "other_catalog_id": "unknown",
+      "iou": 1.0,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

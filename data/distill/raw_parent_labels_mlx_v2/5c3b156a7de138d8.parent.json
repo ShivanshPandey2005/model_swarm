@@ -1,0 +1,233 @@
+{
+  "image_id": "5c3b156a7de138d8",
+  "image_path": "data/distill/images/5c3b156a7de138d8.jpg",
+  "split": "train",
+  "width": 600,
+  "height": 503,
+  "expected_catalog_id": "ELEC-PHN",
+  "expected_class": "Mobile phone",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      17.0,
+      10.2,
+      76.1,
+      491.9
+    ],
+    [
+      81.3,
+      11.5,
+      329.3,
+      493.2
+    ],
+    [
+      333.5,
+      9.7,
+      585.3,
+      492.7
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"5c3b156a7de138d8\", \"objects\": [{\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [146, 19, 579, 975], \"short_description\": \"black smartphone with a screen displaying a clock and music app\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Mobile phone (handheld_device)\", \"bbox\": [579, 19, 1000, 975], \"short_description\": \"black back cover of a mobile phone with a camera and flash\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"Battery\", \"bbox\": [411, 199, 461, 248], \"short_description\": \"battery icon on the phone screen\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.8999,
+  "raw_best_ref_iou": 0.8999,
+  "top_predicted_catalog_id": "ELEC-PHN",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 12730.75,
+  "generation_meta": {
+    "prompt_tokens": 729,
+    "generation_tokens": 229,
+    "total_tokens": 958,
+    "prompt_tps": 194.8,
+    "generation_tps": 25.73,
+    "mlx_result_peak_memory_gb": 2.3483,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox": [
+        146,
+        19,
+        579,
+        975
+      ],
+      "short_description": "black smartphone with a screen displaying a clock and music app",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        146,
+        19,
+        579,
+        975
+      ],
+      "bbox_px": [
+        87.6,
+        9.6,
+        347.4,
+        490.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8999
+    },
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox": [
+        579,
+        19,
+        1000,
+        975
+      ],
+      "short_description": "black back cover of a mobile phone with a camera and flash",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        579,
+        19,
+        1000,
+        975
+      ],
+      "bbox_px": [
+        347.4,
+        9.6,
+        600.0,
+        490.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8885
+    },
+    {
+      "part_name": "Battery",
+      "bbox": [
+        411,
+        199,
+        461,
+        248
+      ],
+      "short_description": "battery icon on the phone screen",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        411,
+        199,
+        461,
+        248
+      ],
+      "bbox_px": [
+        246.6,
+        100.1,
+        276.6,
+        124.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0062
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox": [
+        146,
+        19,
+        579,
+        975
+      ],
+      "short_description": "black smartphone with a screen displaying a clock and music app",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        146,
+        19,
+        579,
+        975
+      ],
+      "bbox_px": [
+        87.6,
+        9.6,
+        347.4,
+        490.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8999
+    },
+    {
+      "part_name": "Mobile phone (handheld_device)",
+      "bbox": [
+        579,
+        19,
+        1000,
+        975
+      ],
+      "short_description": "black back cover of a mobile phone with a camera and flash",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        579,
+        19,
+        1000,
+        975
+      ],
+      "bbox_px": [
+        347.4,
+        9.6,
+        600.0,
+        490.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8885
+    },
+    {
+      "part_name": "Battery",
+      "bbox": [
+        411,
+        199,
+        461,
+        248
+      ],
+      "short_description": "battery icon on the phone screen",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        411,
+        199,
+        461,
+        248
+      ],
+      "bbox_px": [
+        246.6,
+        100.1,
+        276.6,
+        124.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0062
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Mobile phone (handheld_device)",
+      "kept_catalog_id": "ELEC-PHN",
+      "other_part_name": "Battery",
+      "other_catalog_id": "unknown",
+      "iou": 0.0059,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

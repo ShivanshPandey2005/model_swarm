@@ -1,0 +1,224 @@
+{
+  "image_id": "b1b39e439466ed24",
+  "image_path": "data/distill/images/b1b39e439466ed24.jpg",
+  "split": "train",
+  "width": 424,
+  "height": 318,
+  "expected_catalog_id": "EQP-LMP",
+  "expected_class": "Lamp",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      72.1,
+      24.9,
+      266.9,
+      318.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"b1b39e439466ed24\", \"objects\": [{\"part_name\": \"Lamp (lighting_inspection)\", \"bbox\": [271, 78, 621, 641], \"short_description\": \"metallic lamp with white cloth covering the light source\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.95}, {\"part_name\": \"Towel\", \"bbox\": [171, 641, 408, 1000], \"short_description\": \"white towel hanging from the lamp arm\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"Light fixture\", \"bbox\": [11, 11, 611, 641], \"short_description\": \"illuminated lamp with metal reflector and white cloth\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.4485,
+  "raw_best_ref_iou": 0.4649,
+  "top_predicted_catalog_id": "EQP-LMP",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 10825.63,
+  "generation_meta": {
+    "prompt_tokens": 554,
+    "generation_tokens": 225,
+    "total_tokens": 779,
+    "prompt_tps": 224.7,
+    "generation_tps": 27.07,
+    "mlx_result_peak_memory_gb": 2.2295,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Lamp (lighting_inspection)",
+      "bbox": [
+        271,
+        78,
+        621,
+        641
+      ],
+      "short_description": "metallic lamp with white cloth covering the light source",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        271,
+        78,
+        621,
+        641
+      ],
+      "bbox_px": [
+        114.9,
+        24.8,
+        263.3,
+        203.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4649
+    },
+    {
+      "part_name": "Towel",
+      "bbox": [
+        171,
+        641,
+        408,
+        1000
+      ],
+      "short_description": "white towel hanging from the lamp arm",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        171,
+        641,
+        408,
+        1000
+      ],
+      "bbox_px": [
+        72.5,
+        203.8,
+        173.0,
+        318.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.201
+    },
+    {
+      "part_name": "Light fixture",
+      "bbox": [
+        11,
+        11,
+        611,
+        641
+      ],
+      "short_description": "illuminated lamp with metal reflector and white cloth",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        11,
+        11,
+        611,
+        641
+      ],
+      "bbox_px": [
+        4.7,
+        3.5,
+        259.1,
+        203.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4485
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Light fixture",
+      "bbox": [
+        11,
+        11,
+        611,
+        641
+      ],
+      "short_description": "illuminated lamp with metal reflector and white cloth",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        11,
+        11,
+        611,
+        641
+      ],
+      "bbox_px": [
+        4.7,
+        3.5,
+        259.1,
+        203.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4485
+    },
+    {
+      "part_name": "Towel",
+      "bbox": [
+        171,
+        641,
+        408,
+        1000
+      ],
+      "short_description": "white towel hanging from the lamp arm",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        171,
+        641,
+        408,
+        1000
+      ],
+      "bbox_px": [
+        72.5,
+        203.8,
+        173.0,
+        318.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.201
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "Lamp (lighting_inspection)",
+      "bbox": [
+        271,
+        78,
+        621,
+        641
+      ],
+      "short_description": "metallic lamp with white cloth covering the light source",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.95,
+      "raw_bbox": [
+        271,
+        78,
+        621,
+        641
+      ],
+      "bbox_px": [
+        114.9,
+        24.8,
+        263.3,
+        203.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4649,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "Light fixture",
+        "parent_bbox_px": [
+          4.7,
+          3.5,
+          259.1,
+          203.8
+        ],
+        "iou": 0.4992,
+        "containment": 0.9717
+      }
+    }
+  ],
+  "containment_warnings": []
+}

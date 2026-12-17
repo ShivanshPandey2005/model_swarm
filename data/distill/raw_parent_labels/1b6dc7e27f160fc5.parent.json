@@ -1,0 +1,30 @@
+{
+  "image_id": "1b6dc7e27f160fc5",
+  "image_path": "data/distill/images/1b6dc7e27f160fc5.jpg",
+  "width": 960,
+  "height": 643,
+  "parent_model": "qwen3-vl:2b",
+  "raw_response_text": "",
+  "json_valid": false,
+  "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500",
+  "bbox_sane": false,
+  "best_ref_iou": 0.0,
+  "top_candidate_matches_manifest": false,
+  "predicted_unknown": true,
+  "latency_ms": 557.43,
+  "objects": [],
+  "compact": {
+    "idx": 4,
+    "image_id": "1b6dc7e27f160fc5",
+    "expected_catalog_id": "PPE-HLM",
+    "expected_class": "Helmet",
+    "top_predicted_catalog_id": "unknown",
+    "num_objects": 0,
+    "json_valid": false,
+    "bbox_sane": false,
+    "best_ref_iou": 0.0,
+    "latency_ms": 557.43,
+    "ollama_rss_mb": 27.98,
+    "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+  }
+}

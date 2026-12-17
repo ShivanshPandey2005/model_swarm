@@ -1,0 +1,281 @@
+{
+  "image_id": "7b2089013aedb3c2",
+  "image_path": "data/distill/images/7b2089013aedb3c2.jpg",
+  "width": 533,
+  "height": 600,
+  "split": "train",
+  "category_key": "CONT-BTL:Bottle",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.9771,
+  "ai_reason": "4-panel collage with glass bottle rose vase (CONT-BTL, IoU 0.9895) + rose (unknown).",
+  "image_evidence": {
+    "decoded": true,
+    "width": 533,
+    "height": 600,
+    "dimension_match": true,
+    "mean_luma": 0.4331,
+    "contrast_std": 0.2185,
+    "laplacian_var": 767.77,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BTL",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9895,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "CONT-BTL",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9895,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "bottle",
+      "bbox_px": [
+        49.6,
+        0.0,
+        357.6,
+        600.0
+      ],
+      "short_description": "clear glass bottle with floral ribbon and tag",
+      "candidate_catalog_id": "CONT-BTL",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "rose",
+      "bbox_px": [
+        433.9,
+        248.4,
+        497.8,
+        320.4
+      ],
+      "short_description": "red rose flower with green leaves",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/7b2089013aedb3c2.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"7b2089013aedb3c2\", \"objects\": [{\"part_name\": \"bottle\", \"bbox\": [93, 0, 671, 1000], \"short_description\": \"clear glass bottle with floral ribbon and tag\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}, {\"part_name\": \"rose\", \"bbox\": [814, 414, 934, 534], \"short_description\": \"red rose flower with green leaves\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"glass\", \"bbox\": [93, 0, 671, 1000], \"short_description\": \"transparent glass bottle with floral ribbon and tag\", \"candidate_catalog_id\": \"CONT-BTL\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "bottle",
+        "bbox": [
+          93,
+          0,
+          671,
+          1000
+        ],
+        "short_description": "clear glass bottle with floral ribbon and tag",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          93,
+          0,
+          671,
+          1000
+        ],
+        "bbox_px": [
+          49.6,
+          0.0,
+          357.6,
+          600.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9895
+      },
+      {
+        "part_name": "rose",
+        "bbox": [
+          814,
+          414,
+          934,
+          534
+        ],
+        "short_description": "red rose flower with green leaves",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          814,
+          414,
+          934,
+          534
+        ],
+        "bbox_px": [
+          433.9,
+          248.4,
+          497.8,
+          320.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "glass",
+        "bbox": [
+          93,
+          0,
+          671,
+          1000
+        ],
+        "short_description": "transparent glass bottle with floral ribbon and tag",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          93,
+          0,
+          671,
+          1000
+        ],
+        "bbox_px": [
+          49.6,
+          0.0,
+          357.6,
+          600.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9895
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "bottle",
+        "bbox": [
+          93,
+          0,
+          671,
+          1000
+        ],
+        "short_description": "clear glass bottle with floral ribbon and tag",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          93,
+          0,
+          671,
+          1000
+        ],
+        "bbox_px": [
+          49.6,
+          0.0,
+          357.6,
+          600.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9895
+      },
+      {
+        "part_name": "rose",
+        "bbox": [
+          814,
+          414,
+          934,
+          534
+        ],
+        "short_description": "red rose flower with green leaves",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          814,
+          414,
+          934,
+          534
+        ],
+        "bbox_px": [
+          433.9,
+          248.4,
+          497.8,
+          320.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "glass",
+        "bbox": [
+          93,
+          0,
+          671,
+          1000
+        ],
+        "short_description": "transparent glass bottle with floral ribbon and tag",
+        "candidate_catalog_id": "CONT-BTL",
+        "confidence": 0.98,
+        "raw_bbox": [
+          93,
+          0,
+          671,
+          1000
+        ],
+        "bbox_px": [
+          49.6,
+          0.0,
+          357.6,
+          600.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9895,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "bottle",
+          "parent_bbox_px": [
+            49.6,
+            0.0,
+            357.6,
+            600.0
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9895
+  },
+  "source_target": {
+    "catalog_id": "CONT-BTL",
+    "class_name": "Bottle",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        48.9,
+        0.0,
+        355.1,
+        599.9
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.386191+00:00"
+}

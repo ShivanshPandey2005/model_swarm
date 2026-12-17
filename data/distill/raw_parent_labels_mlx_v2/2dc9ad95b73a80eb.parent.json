@@ -1,0 +1,227 @@
+{
+  "image_id": "2dc9ad95b73a80eb",
+  "image_path": "data/distill/images/2dc9ad95b73a80eb.jpg",
+  "split": "train",
+  "width": 428,
+  "height": 640,
+  "expected_catalog_id": "IND-TIR",
+  "expected_class": "Tire",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      112.1,
+      385.2,
+      364.6,
+      580.7
+    ],
+    [
+      130.8,
+      258.7,
+      368.7,
+      453.4
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"2dc9ad95b73a80eb\", \"objects\": [{\"part_name\": \"Tire\", \"bbox\": [301, 407, 864, 711], \"short_description\": \"black rubber tire with worn tread\", \"candidate_catalog_id\": \"IND-TIR\", \"confidence\": 0.95}, {\"part_name\": \"Tire\", \"bbox\": [274, 607, 854, 907], \"short_description\": \"black rubber tire with worn tread\", \"candidate_catalog_id\": \"IND-TIR\", \"confidence\": 0.95}, {\"part_name\": \"Wooden structure\", \"bbox\": [0, 0, 1000, 781], \"short_description\": \"wooden platform and steps with metal bars\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9702,
+  "raw_best_ref_iou": 0.9702,
+  "top_predicted_catalog_id": "IND-TIR",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 10876.52,
+  "generation_meta": {
+    "prompt_tokens": 683,
+    "generation_tokens": 208,
+    "total_tokens": 891,
+    "prompt_tps": 199.06,
+    "generation_tps": 28.56,
+    "mlx_result_peak_memory_gb": 2.3177,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Tire",
+      "bbox": [
+        301,
+        407,
+        864,
+        711
+      ],
+      "short_description": "black rubber tire with worn tread",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 0.95,
+      "raw_bbox": [
+        301,
+        407,
+        864,
+        711
+      ],
+      "bbox_px": [
+        128.8,
+        260.5,
+        369.8,
+        455.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9702
+    },
+    {
+      "part_name": "Tire",
+      "bbox": [
+        274,
+        607,
+        854,
+        907
+      ],
+      "short_description": "black rubber tire with worn tread",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 0.95,
+      "raw_bbox": [
+        274,
+        607,
+        854,
+        907
+      ],
+      "bbox_px": [
+        117.3,
+        388.5,
+        365.5,
+        580.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9585
+    },
+    {
+      "part_name": "Wooden structure",
+      "bbox": [
+        0,
+        0,
+        1000,
+        781
+      ],
+      "short_description": "wooden platform and steps with metal bars",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        781
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        428.0,
+        499.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2165
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Tire",
+      "bbox": [
+        301,
+        407,
+        864,
+        711
+      ],
+      "short_description": "black rubber tire with worn tread",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 0.95,
+      "raw_bbox": [
+        301,
+        407,
+        864,
+        711
+      ],
+      "bbox_px": [
+        128.8,
+        260.5,
+        369.8,
+        455.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9702
+    },
+    {
+      "part_name": "Tire",
+      "bbox": [
+        274,
+        607,
+        854,
+        907
+      ],
+      "short_description": "black rubber tire with worn tread",
+      "candidate_catalog_id": "IND-TIR",
+      "confidence": 0.95,
+      "raw_bbox": [
+        274,
+        607,
+        854,
+        907
+      ],
+      "bbox_px": [
+        117.3,
+        388.5,
+        365.5,
+        580.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9585
+    },
+    {
+      "part_name": "Wooden structure",
+      "bbox": [
+        0,
+        0,
+        1000,
+        781
+      ],
+      "short_description": "wooden platform and steps with metal bars",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        781
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        428.0,
+        499.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2165
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Wooden structure",
+      "kept_catalog_id": "unknown",
+      "other_part_name": "Tire",
+      "other_catalog_id": "IND-TIR",
+      "iou": 0.2191,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

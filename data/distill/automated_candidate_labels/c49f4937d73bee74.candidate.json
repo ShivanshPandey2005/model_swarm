@@ -1,0 +1,294 @@
+{
+  "image_id": "c49f4937d73bee74",
+  "image_path": "data/distill/images/c49f4937d73bee74.jpg",
+  "width": 427,
+  "height": 640,
+  "split": "train",
+  "category_key": "unknown:Clock",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.962,
+  "ai_reason": "Matfer digital kitchen timer cleanly localized ([104.2, 370.6, 351.8, 602.2], IoU 0.9358 vs OI [104.0, 366.3, 349.6, 611.5]), but parent mapped 'digital timer' to ELEC-HDP (false_known_on_unknown_source). Relabel to unknown.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 427,
+    "height": 640,
+    "dimension_match": true,
+    "mean_luma": 0.7333,
+    "contrast_std": 0.2411,
+    "laplacian_var": 174.97,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-HDP",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9358,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "known_class_on_unknown_source:['ELEC-HDP']"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9358,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "digital timer",
+      "bbox_px": [
+        104.2,
+        370.6,
+        351.8,
+        602.2
+      ],
+      "short_description": "white Matfer digital kitchen timer",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "teapot",
+      "bbox_px": [
+        0.0,
+        0.0,
+        360.4,
+        435.8
+      ],
+      "short_description": "black cast-iron teapot",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "white table",
+      "bbox_px": [
+        0.0,
+        346.2,
+        427.0,
+        640.0
+      ],
+      "short_description": "white surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/c49f4937d73bee74.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"c49f4937d73bee74\", \"objects\": [{\"part_name\": \"digital timer\", \"bbox\": [244, 579, 824, 941], \"short_description\": \"white digital timer with blue buttons\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.95}, {\"part_name\": \"teapot\", \"bbox\": [0, 0, 844, 681], \"short_description\": \"dark gray teapot with black handle\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"white table\", \"bbox\": [0, 541, 1000, 1000], \"short_description\": \"white flat surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "digital timer",
+        "bbox": [
+          244,
+          579,
+          824,
+          941
+        ],
+        "short_description": "white digital timer with blue buttons",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          244,
+          579,
+          824,
+          941
+        ],
+        "bbox_px": [
+          104.2,
+          370.6,
+          351.8,
+          602.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9358
+      },
+      {
+        "part_name": "teapot",
+        "bbox": [
+          0,
+          0,
+          844,
+          681
+        ],
+        "short_description": "dark gray teapot with black handle",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          844,
+          681
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          360.4,
+          435.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0853
+      },
+      {
+        "part_name": "white table",
+        "bbox": [
+          0,
+          541,
+          1000,
+          1000
+        ],
+        "short_description": "white flat surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          541,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          346.2,
+          427.0,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.48
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "digital timer",
+        "bbox": [
+          244,
+          579,
+          824,
+          941
+        ],
+        "short_description": "white digital timer with blue buttons",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.95,
+        "raw_bbox": [
+          244,
+          579,
+          824,
+          941
+        ],
+        "bbox_px": [
+          104.2,
+          370.6,
+          351.8,
+          602.2
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9358
+      },
+      {
+        "part_name": "teapot",
+        "bbox": [
+          0,
+          0,
+          844,
+          681
+        ],
+        "short_description": "dark gray teapot with black handle",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          844,
+          681
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          360.4,
+          435.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0853
+      },
+      {
+        "part_name": "white table",
+        "bbox": [
+          0,
+          541,
+          1000,
+          1000
+        ],
+        "short_description": "white flat surface",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          541,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          346.2,
+          427.0,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.48
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "white table",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "digital timer",
+        "other_catalog_id": "ELEC-HDP",
+        "iou": 0.4571,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.9358
+  },
+  "source_target": {
+    "catalog_id": "unknown",
+    "class_name": "Clock",
+    "is_unknown": true,
+    "reference_boxes_px": [
+      [
+        104.0,
+        366.3,
+        349.6,
+        611.5
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.664375+00:00"
+}

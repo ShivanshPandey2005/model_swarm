@@ -1,0 +1,327 @@
+{
+  "image_id": "85f7b5e14866c5e0",
+  "image_path": "data/distill/images/85f7b5e14866c5e0.jpg",
+  "width": 620,
+  "height": 437,
+  "split": "train",
+  "category_key": "IND-AUT:Auto part",
+  "risk_tier": "high_risk",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.98,
+  "ai_reason": "Front of silver GMC truck; parent boxed whole GMC truck (IND-AUT) + bogus bottom strip [119.7,334.3,509.0,388.1] (IND-WHL, dup tire suppressed). Correct to IND-AUT on OI component refs [[170.7,64.3,455.9,155.5],[198.2,182.7,433.2,268.4],[201.7,305.2,433.7,343.3]]; drop bogus IND-WHL.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 620,
+    "height": 437,
+    "dimension_match": true,
+    "mean_luma": 0.3634,
+    "contrast_std": 0.2584,
+    "laplacian_var": 1584.03,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-AUT",
+      "IND-WHL"
+    ],
+    "best_ref_iou": 0.2055,
+    "matched_refs": 0,
+    "total_refs": 3,
+    "near_full_frame_box": false,
+    "issues": [
+      "low_ref_alignment:0.206"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-AUT",
+      "IND-AUT",
+      "IND-AUT"
+    ],
+    "best_ref_iou": 1.0,
+    "matched_refs": 3,
+    "total_refs": 3,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Auto part",
+      "bbox_px": [
+        170.7,
+        64.3,
+        455.9,
+        155.5
+      ],
+      "short_description": "GMC truck front grille / headlights / bumper",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Auto part",
+      "bbox_px": [
+        198.2,
+        182.7,
+        433.2,
+        268.4
+      ],
+      "short_description": "GMC truck front grille / headlights / bumper",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "Auto part",
+      "bbox_px": [
+        201.7,
+        305.2,
+        433.7,
+        343.3
+      ],
+      "short_description": "GMC truck front grille / headlights / bumper",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/85f7b5e14866c5e0.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"85f7b5e14866c5e0\", \"objects\": [{\"part_name\": \"GMC truck\", \"bbox\": [193, 148, 821, 888], \"short_description\": \"silver pickup truck\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [193, 765, 821, 888], \"short_description\": \"black tire and rim\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"tire\", \"bbox\": [193, 765, 821, 888], \"short_description\": \"black rubber tire\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}]}",
+    "raw_objects": [
+      {
+        "part_name": "GMC truck",
+        "bbox": [
+          193,
+          148,
+          821,
+          888
+        ],
+        "short_description": "silver pickup truck",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          193,
+          148,
+          821,
+          888
+        ],
+        "bbox_px": [
+          119.7,
+          64.7,
+          509.0,
+          388.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2055
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          193,
+          765,
+          821,
+          888
+        ],
+        "short_description": "black tire and rim",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          193,
+          765,
+          821,
+          888
+        ],
+        "bbox_px": [
+          119.7,
+          334.3,
+          509.0,
+          388.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0754
+      },
+      {
+        "part_name": "tire",
+        "bbox": [
+          193,
+          765,
+          821,
+          888
+        ],
+        "short_description": "black rubber tire",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          193,
+          765,
+          821,
+          888
+        ],
+        "bbox_px": [
+          119.7,
+          334.3,
+          509.0,
+          388.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0754
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "GMC truck",
+        "bbox": [
+          193,
+          148,
+          821,
+          888
+        ],
+        "short_description": "silver pickup truck",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          193,
+          148,
+          821,
+          888
+        ],
+        "bbox_px": [
+          119.7,
+          64.7,
+          509.0,
+          388.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2055
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          193,
+          765,
+          821,
+          888
+        ],
+        "short_description": "black tire and rim",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          193,
+          765,
+          821,
+          888
+        ],
+        "bbox_px": [
+          119.7,
+          334.3,
+          509.0,
+          388.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0754
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "tire",
+        "bbox": [
+          193,
+          765,
+          821,
+          888
+        ],
+        "short_description": "black rubber tire",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          193,
+          765,
+          821,
+          888
+        ],
+        "bbox_px": [
+          119.7,
+          334.3,
+          509.0,
+          388.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0754,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "wheel",
+          "parent_bbox_px": [
+            119.7,
+            334.3,
+            509.0,
+            388.1
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "GMC truck",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.1664,
+        "containment_in_kept": 1.0
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "GMC truck",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "tire",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.1664,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.2055
+  },
+  "source_target": {
+    "catalog_id": "IND-AUT",
+    "class_name": "Auto part",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        170.7,
+        64.3,
+        455.9,
+        155.5
+      ],
+      [
+        198.2,
+        182.7,
+        433.2,
+        268.4
+      ],
+      [
+        201.7,
+        305.2,
+        433.7,
+        343.3
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.234208+00:00"
+}

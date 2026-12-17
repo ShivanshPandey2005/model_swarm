@@ -1,0 +1,224 @@
+{
+  "image_id": "1b6dc7e27f160fc5",
+  "image_path": "data/distill/images/1b6dc7e27f160fc5.jpg",
+  "split": "test",
+  "width": 960,
+  "height": 643,
+  "expected_catalog_id": "PPE-HLM",
+  "expected_class": "Helmet",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      123.5,
+      39.1,
+      854.2,
+      639.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"1b6dc7e27f160fc5\", \"objects\": [{\"part_name\": \"helmet\", \"bbox\": [134, 64, 891, 964], \"short_description\": \"white and black motorcycle helmet with clear visor\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"helmet mouthpiece\", \"bbox\": [577, 631, 891, 999], \"short_description\": \"black helmet mouthpiece\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.98}, {\"part_name\": \"table\", \"bbox\": [0, 643, 1000, 999], \"short_description\": \"wooden table surface\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9564,
+  "raw_best_ref_iou": 0.9564,
+  "top_predicted_catalog_id": "PPE-HLM",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14068.03,
+  "generation_meta": {
+    "prompt_tokens": 1024,
+    "generation_tokens": 209,
+    "total_tokens": 1233,
+    "prompt_tps": 169.89,
+    "generation_tps": 26.29,
+    "mlx_result_peak_memory_gb": 2.5324,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "helmet",
+      "bbox": [
+        134,
+        64,
+        891,
+        964
+      ],
+      "short_description": "white and black motorcycle helmet with clear visor",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        134,
+        64,
+        891,
+        964
+      ],
+      "bbox_px": [
+        128.6,
+        41.2,
+        855.4,
+        619.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9564
+    },
+    {
+      "part_name": "helmet mouthpiece",
+      "bbox": [
+        577,
+        631,
+        891,
+        999
+      ],
+      "short_description": "black helmet mouthpiece",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        577,
+        631,
+        891,
+        999
+      ],
+      "bbox_px": [
+        553.9,
+        405.7,
+        855.4,
+        642.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1594
+    },
+    {
+      "part_name": "table",
+      "bbox": [
+        0,
+        643,
+        1000,
+        999
+      ],
+      "short_description": "wooden table surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        643,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        0.0,
+        413.4,
+        960.0,
+        642.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3341
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "helmet",
+      "bbox": [
+        134,
+        64,
+        891,
+        964
+      ],
+      "short_description": "white and black motorcycle helmet with clear visor",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        134,
+        64,
+        891,
+        964
+      ],
+      "bbox_px": [
+        128.6,
+        41.2,
+        855.4,
+        619.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9564
+    },
+    {
+      "part_name": "table",
+      "bbox": [
+        0,
+        643,
+        1000,
+        999
+      ],
+      "short_description": "wooden table surface",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        643,
+        1000,
+        999
+      ],
+      "bbox_px": [
+        0.0,
+        413.4,
+        960.0,
+        642.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.3341
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "helmet mouthpiece",
+      "bbox": [
+        577,
+        631,
+        891,
+        999
+      ],
+      "short_description": "black helmet mouthpiece",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.98,
+      "raw_bbox": [
+        577,
+        631,
+        891,
+        999
+      ],
+      "bbox_px": [
+        553.9,
+        405.7,
+        855.4,
+        642.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1594,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "helmet",
+        "parent_bbox_px": [
+          128.6,
+          41.2,
+          855.4,
+          619.9
+        ],
+        "iou": 0.1511,
+        "containment": 0.9049
+      }
+    }
+  ],
+  "containment_warnings": []
+}

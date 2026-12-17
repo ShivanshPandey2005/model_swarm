@@ -1,0 +1,221 @@
+{
+  "image_id": "48942b0a3a3665e8",
+  "image_path": "data/distill/images/48942b0a3a3665e8.jpg",
+  "split": "train",
+  "width": 960,
+  "height": 720,
+  "expected_catalog_id": "EQP-LMP",
+  "expected_class": "Lamp",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      139.0,
+      21.2,
+      849.4,
+      720.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"48942b0a3a3665e8\", \"objects\": [{\"part_name\": \"Lamp\", \"bbox\": [148, 101, 874, 999], \"short_description\": \"ornate metal lantern with frosted glass globe and chains\", \"candidate_catalog_id\": \"EQP-LMP\", \"confidence\": 0.98}, {\"part_name\": \"Chain\", \"bbox\": [0, 0, 1000, 661], \"short_description\": \"metallic chain links suspending the lamp\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"Light source\", \"bbox\": [417, 388, 588, 611], \"short_description\": \"illuminated bulb within the lamp's glass globe\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9077,
+  "raw_best_ref_iou": 0.9077,
+  "top_predicted_catalog_id": "EQP-LMP",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14997.51,
+  "generation_meta": {
+    "prompt_tokens": 1086,
+    "generation_tokens": 217,
+    "total_tokens": 1303,
+    "prompt_tps": 161.33,
+    "generation_tps": 26.51,
+    "mlx_result_peak_memory_gb": 2.5673,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Lamp",
+      "bbox": [
+        148,
+        101,
+        874,
+        999
+      ],
+      "short_description": "ornate metal lantern with frosted glass globe and chains",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        148,
+        101,
+        874,
+        999
+      ],
+      "bbox_px": [
+        142.1,
+        72.7,
+        839.0,
+        719.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9077
+    },
+    {
+      "part_name": "Chain",
+      "bbox": [
+        0,
+        0,
+        1000,
+        661
+      ],
+      "short_description": "metallic chain links suspending the lamp",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        661
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        960.0,
+        475.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5125
+    },
+    {
+      "part_name": "Light source",
+      "bbox": [
+        417,
+        388,
+        588,
+        611
+      ],
+      "short_description": "illuminated bulb within the lamp's glass globe",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        417,
+        388,
+        588,
+        611
+      ],
+      "bbox_px": [
+        400.3,
+        279.4,
+        564.5,
+        439.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0531
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Lamp",
+      "bbox": [
+        148,
+        101,
+        874,
+        999
+      ],
+      "short_description": "ornate metal lantern with frosted glass globe and chains",
+      "candidate_catalog_id": "EQP-LMP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        148,
+        101,
+        874,
+        999
+      ],
+      "bbox_px": [
+        142.1,
+        72.7,
+        839.0,
+        719.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9077
+    },
+    {
+      "part_name": "Chain",
+      "bbox": [
+        0,
+        0,
+        1000,
+        661
+      ],
+      "short_description": "metallic chain links suspending the lamp",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        661
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        960.0,
+        475.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5125
+    },
+    {
+      "part_name": "Light source",
+      "bbox": [
+        417,
+        388,
+        588,
+        611
+      ],
+      "short_description": "illuminated bulb within the lamp's glass globe",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        417,
+        388,
+        588,
+        611
+      ],
+      "bbox_px": [
+        400.3,
+        279.4,
+        564.5,
+        439.9
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0531
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Lamp",
+      "kept_catalog_id": "EQP-LMP",
+      "other_part_name": "Light source",
+      "other_catalog_id": "unknown",
+      "iou": 0.0585,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

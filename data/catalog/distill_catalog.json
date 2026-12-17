@@ -1,0 +1,198 @@
+{
+  "catalog": [
+    {
+      "catalog_id": "IND-AUT",
+      "name": "Automotive & Mechanical Assemblies",
+      "category": "mechanical_component",
+      "description": "Vehicle subassemblies, engine hardware, wipers, calipers, and brackets",
+      "unit_weight_g": 1250.0,
+      "active": true
+    },
+    {
+      "catalog_id": "IND-WHL",
+      "name": "Industrial & Vehicle Wheel Rim",
+      "category": "mechanical_component",
+      "description": "Cast alloy or steel wheel rim assembly",
+      "unit_weight_g": 4500.0,
+      "active": true
+    },
+    {
+      "catalog_id": "IND-TIR",
+      "name": "Rubber Pneumatic Tire",
+      "category": "mechanical_component",
+      "description": "Heavy tread rubber tire assembly",
+      "unit_weight_g": 6200.0,
+      "active": true
+    },
+    {
+      "catalog_id": "PPE-HLM",
+      "name": "Protective Safety Helmet",
+      "category": "safety_gear",
+      "description": "Impact-rated protective helmet for warehouse & workshop zones",
+      "unit_weight_g": 420.0,
+      "active": true
+    },
+    {
+      "catalog_id": "PPE-BOT",
+      "name": "Reinforced Work Boot",
+      "category": "safety_footwear",
+      "description": "Protective work footwear with treaded sole",
+      "unit_weight_g": 980.0,
+      "active": true
+    },
+    {
+      "catalog_id": "CONT-BOX",
+      "name": "Packaging Carton & Storage Box",
+      "category": "packaging",
+      "description": "Corrugated carton or rigid storage case for parts intake",
+      "unit_weight_g": 310.0,
+      "active": true
+    },
+    {
+      "catalog_id": "CONT-BTL",
+      "name": "Industrial Fluid / Sample Bottle",
+      "category": "container",
+      "description": "Sealed glass or polymer container bottle",
+      "unit_weight_g": 260.0,
+      "active": true
+    },
+    {
+      "catalog_id": "STAT-PEN",
+      "name": "Bench Marking Pen",
+      "category": "bench_marking",
+      "description": "Ballpoint or technical bench marking instrument",
+      "unit_weight_g": 22.0,
+      "active": true
+    },
+    {
+      "catalog_id": "EQP-LMP",
+      "name": "Inspection Work Lamp",
+      "category": "lighting_inspection",
+      "description": "Benchtop or ceiling inspection luminaire",
+      "unit_weight_g": 780.0,
+      "active": true
+    },
+    {
+      "catalog_id": "ELEC-KEY",
+      "name": "Workstation Computer Keyboard",
+      "category": "bench_peripheral",
+      "description": "Mechanical or membrane workstation keyboard",
+      "unit_weight_g": 820.0,
+      "active": true
+    },
+    {
+      "catalog_id": "ELEC-PHN",
+      "name": "Handheld Mobile Device",
+      "category": "handheld_device",
+      "description": "Shop-floor mobile scanner or phone",
+      "unit_weight_g": 195.0,
+      "active": true
+    },
+    {
+      "catalog_id": "ELEC-HDP",
+      "name": "Noise-Attenuating Headset",
+      "category": "audio_ppe",
+      "description": "Over-ear acoustic comms headset",
+      "unit_weight_g": 310.0,
+      "active": true
+    }
+  ],
+  "orders": [
+    {
+      "order_id": "PO-DISTILL-AUT-1",
+      "catalog_id": "IND-AUT",
+      "expected_qty": 2,
+      "received_qty": 0,
+      "status": "open",
+      "notes": "Mechanical intake check"
+    },
+    {
+      "order_id": "PO-DISTILL-WHL-1",
+      "catalog_id": "IND-WHL",
+      "expected_qty": 1,
+      "received_qty": 0,
+      "status": "open",
+      "notes": "Single wheel assembly replenishment"
+    },
+    {
+      "order_id": "PO-DISTILL-TIR-1",
+      "catalog_id": "IND-TIR",
+      "expected_qty": 4,
+      "received_qty": 1,
+      "status": "open",
+      "notes": "Partial tire bay delivery"
+    },
+    {
+      "order_id": "PO-DISTILL-HLM-1",
+      "catalog_id": "PPE-HLM",
+      "expected_qty": 1,
+      "received_qty": 0,
+      "status": "open",
+      "notes": "PPE helmet cage intake"
+    },
+    {
+      "order_id": "PO-DISTILL-BOT-1",
+      "catalog_id": "PPE-BOT",
+      "expected_qty": 2,
+      "received_qty": 0,
+      "status": "open",
+      "notes": "PPE footwear rack refill"
+    },
+    {
+      "order_id": "PO-DISTILL-BOX-1",
+      "catalog_id": "CONT-BOX",
+      "expected_qty": 3,
+      "received_qty": 0,
+      "status": "open",
+      "notes": "Packaging replenishment"
+    },
+    {
+      "order_id": "PO-DISTILL-BTL-1",
+      "catalog_id": "CONT-BTL",
+      "expected_qty": 2,
+      "received_qty": 0,
+      "status": "hold",
+      "notes": "Quality hold pending chemical seal verification"
+    },
+    {
+      "order_id": "PO-DISTILL-PEN-1",
+      "catalog_id": "STAT-PEN",
+      "expected_qty": 5,
+      "received_qty": 0,
+      "status": "open",
+      "notes": "Bench stationary stock"
+    },
+    {
+      "order_id": "PO-DISTILL-LMP-1",
+      "catalog_id": "EQP-LMP",
+      "expected_qty": 1,
+      "received_qty": 0,
+      "status": "open",
+      "notes": "Inspection bench lamp check"
+    },
+    {
+      "order_id": "PO-DISTILL-KEY-1",
+      "catalog_id": "ELEC-KEY",
+      "expected_qty": 1,
+      "received_qty": 0,
+      "status": "open",
+      "notes": "Workstation terminal keyboard"
+    },
+    {
+      "order_id": "PO-DISTILL-PHN-1",
+      "catalog_id": "ELEC-PHN",
+      "expected_qty": 2,
+      "received_qty": 0,
+      "status": "open",
+      "notes": "Handheld barcode terminal batch A"
+    },
+    {
+      "order_id": "PO-DISTILL-PHN-2",
+      "catalog_id": "ELEC-PHN",
+      "expected_qty": 3,
+      "received_qty": 0,
+      "status": "open",
+      "notes": "Ambiguous secondary mobile order - requires escalation if single scan"
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "image_id": "ed4fcc1defe53f54",
+  "image_path": "data/distill/images/ed4fcc1defe53f54.jpg",
+  "width": 480,
+  "height": 640,
+  "split": "train",
+  "category_key": "ELEC-KEY:Computer keyboard",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.9631,
+  "ai_reason": "Dark desk scene with black desktop keyboard accurately localized (ELEC-KEY, conf 0.98, IoU 0.9397 vs OI [118.4, 134.9, 428.6, 221.3]); background table and monitor correctly labeled unknown.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 480,
+    "height": 640,
+    "dimension_match": true,
+    "mean_luma": 0.5148,
+    "contrast_std": 0.3016,
+    "laplacian_var": 689.57,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-KEY",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9397,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-KEY",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9397,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox_px": [
+        121.0,
+        133.1,
+        432.5,
+        219.5
+      ],
+      "short_description": "black computer keyboard on a table",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98
+    },
+    {
+      "part_name": "table",
+      "bbox_px": [
+        0.0,
+        115.8,
+        480.0,
+        640.0
+      ],
+      "short_description": "dark wooden table with a keyboard and mouse",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97
+    },
+    {
+      "part_name": "monitor",
+      "bbox_px": [
+        0.0,
+        0.0,
+        261.1,
+        141.4
+      ],
+      "short_description": "black monitor on a desk",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/ed4fcc1defe53f54.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"ed4fcc1defe53f54\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [252, 208, 901, 343], \"short_description\": \"black computer keyboard on a table\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"table\", \"bbox\": [0, 181, 1000, 1000], \"short_description\": \"dark wooden table with a keyboard and mouse\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"monitor\", \"bbox\": [0, 0, 544, 221], \"short_description\": \"black monitor on a desk\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          252,
+          208,
+          901,
+          343
+        ],
+        "short_description": "black computer keyboard on a table",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          252,
+          208,
+          901,
+          343
+        ],
+        "bbox_px": [
+          121.0,
+          133.1,
+          432.5,
+          219.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9397
+      },
+      {
+        "part_name": "table",
+        "bbox": [
+          0,
+          181,
+          1000,
+          1000
+        ],
+        "short_description": "dark wooden table with a keyboard and mouse",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          181,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          115.8,
+          480.0,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1065
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          0,
+          0,
+          544,
+          221
+        ],
+        "short_description": "black monitor on a desk",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          0,
+          544,
+          221
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          261.1,
+          141.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0148
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          252,
+          208,
+          901,
+          343
+        ],
+        "short_description": "black computer keyboard on a table",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          252,
+          208,
+          901,
+          343
+        ],
+        "bbox_px": [
+          121.0,
+          133.1,
+          432.5,
+          219.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9397
+      },
+      {
+        "part_name": "table",
+        "bbox": [
+          0,
+          181,
+          1000,
+          1000
+        ],
+        "short_description": "dark wooden table with a keyboard and mouse",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.97,
+        "raw_bbox": [
+          0,
+          181,
+          1000,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          115.8,
+          480.0,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.1065
+      },
+      {
+        "part_name": "monitor",
+        "bbox": [
+          0,
+          0,
+          544,
+          221
+        ],
+        "short_description": "black monitor on a desk",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.96,
+        "raw_bbox": [
+          0,
+          0,
+          544,
+          221
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          261.1,
+          141.4
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0148
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "table",
+        "kept_catalog_id": "unknown",
+        "other_part_name": "computer keyboard",
+        "other_catalog_id": "ELEC-KEY",
+        "iou": 0.107,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.9397
+  },
+  "source_target": {
+    "catalog_id": "ELEC-KEY",
+    "class_name": "Computer keyboard",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        118.4,
+        134.9,
+        428.6,
+        221.3
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.449389+00:00"
+}

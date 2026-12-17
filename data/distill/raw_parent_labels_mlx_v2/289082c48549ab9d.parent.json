@@ -1,0 +1,224 @@
+{
+  "image_id": "289082c48549ab9d",
+  "image_path": "data/distill/images/289082c48549ab9d.jpg",
+  "split": "test",
+  "width": 640,
+  "height": 640,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Clock",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      43.0,
+      186.6,
+      407.6,
+      536.1
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"289082c48549ab9d\", \"objects\": [{\"part_name\": \"pocket watch\", \"bbox\": [0, 68, 724, 946], \"short_description\": \"antique brass pocket watch with intricate design and chain\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"chain\", \"bbox\": [464, 79, 1000, 1000], \"short_description\": \"metallic chain link\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"pocket watch\", \"bbox\": [0, 68, 724, 946], \"short_description\": \"antique brass pocket watch with intricate design and chain\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.4894,
+  "raw_best_ref_iou": 0.4894,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": true,
+  "template_copying_suspected": false,
+  "inference_ms": 12787.81,
+  "generation_meta": {
+    "prompt_tokens": 825,
+    "generation_tokens": 208,
+    "total_tokens": 1033,
+    "prompt_tps": 176.26,
+    "generation_tps": 25.98,
+    "mlx_result_peak_memory_gb": 2.4414,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "pocket watch",
+      "bbox": [
+        0,
+        68,
+        724,
+        946
+      ],
+      "short_description": "antique brass pocket watch with intricate design and chain",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        68,
+        724,
+        946
+      ],
+      "bbox_px": [
+        0.0,
+        43.5,
+        463.4,
+        605.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4894
+    },
+    {
+      "part_name": "chain",
+      "bbox": [
+        464,
+        79,
+        1000,
+        1000
+      ],
+      "short_description": "metallic chain link",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        464,
+        79,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        297.0,
+        50.6,
+        640.0,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1329
+    },
+    {
+      "part_name": "pocket watch",
+      "bbox": [
+        0,
+        68,
+        724,
+        946
+      ],
+      "short_description": "antique brass pocket watch with intricate design and chain",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        68,
+        724,
+        946
+      ],
+      "bbox_px": [
+        0.0,
+        43.5,
+        463.4,
+        605.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4894
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "pocket watch",
+      "bbox": [
+        0,
+        68,
+        724,
+        946
+      ],
+      "short_description": "antique brass pocket watch with intricate design and chain",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        68,
+        724,
+        946
+      ],
+      "bbox_px": [
+        0.0,
+        43.5,
+        463.4,
+        605.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4894
+    },
+    {
+      "part_name": "chain",
+      "bbox": [
+        464,
+        79,
+        1000,
+        1000
+      ],
+      "short_description": "metallic chain link",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        464,
+        79,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        297.0,
+        50.6,
+        640.0,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1329
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "pocket watch",
+      "bbox": [
+        0,
+        68,
+        724,
+        946
+      ],
+      "short_description": "antique brass pocket watch with intricate design and chain",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        68,
+        724,
+        946
+      ],
+      "bbox_px": [
+        0.0,
+        43.5,
+        463.4,
+        605.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.4894,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "pocket watch",
+        "parent_bbox_px": [
+          0.0,
+          43.5,
+          463.4,
+          605.4
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

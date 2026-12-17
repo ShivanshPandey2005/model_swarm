@@ -1,0 +1,234 @@
+{
+  "image_id": "d7d770f170f8f333",
+  "image_path": "data/distill/images/d7d770f170f8f333.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 426,
+  "expected_catalog_id": "ELEC-HDP",
+  "expected_class": "Headphones",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      32.8,
+      23.6,
+      569.0,
+      402.6
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"d7d770f170f8f333\", \"objects\": [{\"part_name\": \"headphones\", \"bbox\": [56, 54, 888, 945], \"short_description\": \"black and green gaming headphones with a microphone\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"microphone\", \"bbox\": [790, 260, 888, 477], \"short_description\": \"black microphone attached to headphones\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.97}, {\"part_name\": \"laptop\", \"bbox\": [666, 191, 788, 414], \"short_description\": \"laptop screen with white and black design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9915,
+  "raw_best_ref_iou": 0.9915,
+  "top_predicted_catalog_id": "ELEC-HDP",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11782.37,
+  "generation_meta": {
+    "prompt_tokens": 685,
+    "generation_tokens": 214,
+    "total_tokens": 899,
+    "prompt_tps": 193.32,
+    "generation_tps": 26.26,
+    "mlx_result_peak_memory_gb": 2.3184,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "headphones",
+      "bbox": [
+        56,
+        54,
+        888,
+        945
+      ],
+      "short_description": "black and green gaming headphones with a microphone",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        56,
+        54,
+        888,
+        945
+      ],
+      "bbox_px": [
+        35.8,
+        23.0,
+        568.3,
+        402.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9915
+    },
+    {
+      "part_name": "microphone",
+      "bbox": [
+        790,
+        260,
+        888,
+        477
+      ],
+      "short_description": "black microphone attached to headphones",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.97,
+      "raw_bbox": [
+        790,
+        260,
+        888,
+        477
+      ],
+      "bbox_px": [
+        505.6,
+        110.8,
+        568.3,
+        203.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0285
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        666,
+        191,
+        788,
+        414
+      ],
+      "short_description": "laptop screen with white and black design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        666,
+        191,
+        788,
+        414
+      ],
+      "bbox_px": [
+        426.2,
+        81.4,
+        504.3,
+        176.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0365
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "headphones",
+      "bbox": [
+        56,
+        54,
+        888,
+        945
+      ],
+      "short_description": "black and green gaming headphones with a microphone",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.98,
+      "raw_bbox": [
+        56,
+        54,
+        888,
+        945
+      ],
+      "bbox_px": [
+        35.8,
+        23.0,
+        568.3,
+        402.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9915
+    },
+    {
+      "part_name": "laptop",
+      "bbox": [
+        666,
+        191,
+        788,
+        414
+      ],
+      "short_description": "laptop screen with white and black design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        666,
+        191,
+        788,
+        414
+      ],
+      "bbox_px": [
+        426.2,
+        81.4,
+        504.3,
+        176.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0365
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "microphone",
+      "bbox": [
+        790,
+        260,
+        888,
+        477
+      ],
+      "short_description": "black microphone attached to headphones",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 0.97,
+      "raw_bbox": [
+        790,
+        260,
+        888,
+        477
+      ],
+      "bbox_px": [
+        505.6,
+        110.8,
+        568.3,
+        203.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0285,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "headphones",
+        "parent_bbox_px": [
+          35.8,
+          23.0,
+          568.3,
+          402.6
+        ],
+        "iou": 0.0287,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "headphones",
+      "kept_catalog_id": "ELEC-HDP",
+      "other_part_name": "laptop",
+      "other_catalog_id": "unknown",
+      "iou": 0.0367,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

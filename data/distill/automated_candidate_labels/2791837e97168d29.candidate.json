@@ -1,0 +1,283 @@
+{
+  "image_id": "2791837e97168d29",
+  "image_path": "data/distill/images/2791837e97168d29.jpg",
+  "width": 700,
+  "height": 465,
+  "split": "train",
+  "category_key": "STAT-PEN:Pen",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.9619,
+  "ai_reason": "Black tray of sliced raw meat with a blue pen tip in the bottom-right corner; parent localized the pen [589.4, 348.8, 700.0, 464.5] (IoU 0.9353 vs OI [593.1, 345.3, 700.0, 465.0]) yet mapped it to unknown (false_unknown_on_known_source). Relabel [589.4, 348.8, 700.0, 464.5] to STAT-PEN (or reject if meat tray off-domain).",
+  "image_evidence": {
+    "decoded": true,
+    "width": 700,
+    "height": 465,
+    "dimension_match": true,
+    "mean_luma": 0.3046,
+    "contrast_std": 0.28,
+    "laplacian_var": 289.76,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9353,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": true,
+    "issues": [
+      "missing_expected_catalog_id:STAT-PEN"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "STAT-PEN",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9353,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": true,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "pen",
+      "bbox_px": [
+        589.4,
+        348.8,
+        700.0,
+        464.5
+      ],
+      "short_description": "blue ballpoint pen tip",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "black container",
+      "bbox_px": [
+        0.0,
+        5.1,
+        700.0,
+        464.5
+      ],
+      "short_description": "black tray of raw sliced meat",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/2791837e97168d29.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"2791837e97168d29\", \"objects\": [{\"part_name\": \"meat\", \"bbox\": [11, 166, 843, 991], \"short_description\": \"raw sliced meat with marbling\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"black container\", \"bbox\": [0, 11, 1000, 999], \"short_description\": \"black rectangular container\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"pen\", \"bbox\": [842, 750, 1000, 999], \"short_description\": \"blue pen\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "meat",
+        "bbox": [
+          11,
+          166,
+          843,
+          991
+        ],
+        "short_description": "raw sliced meat with marbling",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          11,
+          166,
+          843,
+          991
+        ],
+        "bbox_px": [
+          7.7,
+          77.2,
+          590.1,
+          460.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      },
+      {
+        "part_name": "black container",
+        "bbox": [
+          0,
+          11,
+          1000,
+          999
+        ],
+        "short_description": "black rectangular container",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          11,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          5.1,
+          700.0,
+          464.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0396
+      },
+      {
+        "part_name": "pen",
+        "bbox": [
+          842,
+          750,
+          1000,
+          999
+        ],
+        "short_description": "blue pen",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          842,
+          750,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          589.4,
+          348.8,
+          700.0,
+          464.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9353
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "black container",
+        "bbox": [
+          0,
+          11,
+          1000,
+          999
+        ],
+        "short_description": "black rectangular container",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          11,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          0.0,
+          5.1,
+          700.0,
+          464.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0396
+      },
+      {
+        "part_name": "pen",
+        "bbox": [
+          842,
+          750,
+          1000,
+          999
+        ],
+        "short_description": "blue pen",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          842,
+          750,
+          1000,
+          999
+        ],
+        "bbox_px": [
+          589.4,
+          348.8,
+          700.0,
+          464.5
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9353
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "meat",
+        "bbox": [
+          11,
+          166,
+          843,
+          991
+        ],
+        "short_description": "raw sliced meat with marbling",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          11,
+          166,
+          843,
+          991
+        ],
+        "bbox_px": [
+          7.7,
+          77.2,
+          590.1,
+          460.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "black container",
+          "parent_bbox_px": [
+            0.0,
+            5.1,
+            700.0,
+            464.5
+          ],
+          "iou": 0.6947,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9353
+  },
+  "source_target": {
+    "catalog_id": "STAT-PEN",
+    "class_name": "Pen",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        593.1,
+        345.3,
+        700.0,
+        465.0
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.616720+00:00"
+}

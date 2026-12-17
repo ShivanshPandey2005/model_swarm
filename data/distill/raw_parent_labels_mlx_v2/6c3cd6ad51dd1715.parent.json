@@ -1,0 +1,243 @@
+{
+  "image_id": "6c3cd6ad51dd1715",
+  "image_path": "data/distill/images/6c3cd6ad51dd1715.jpg",
+  "split": "train",
+  "width": 560,
+  "height": 371,
+  "expected_catalog_id": "PPE-HLM",
+  "expected_class": "Helmet",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      208.8,
+      51.8,
+      467.8,
+      292.1
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"6c3cd6ad51dd1715\", \"objects\": [{\"part_name\": \"Helmet\", \"bbox\": [369, 144, 846, 774], \"short_description\": \"white and red racing helmet with logos\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.95}, {\"part_name\": \"Racing car\", \"bbox\": [0, 0, 1000, 1000], \"short_description\": \"yellow and red racing car with sponsor logos\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.95}, {\"part_name\": \"F1 helmet\", \"bbox\": [369, 144, 846, 774], \"short_description\": \"white and red F1 helmet with Red Bull logo\", \"candidate_catalog_id\": \"PPE-HLM\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9439,
+  "raw_best_ref_iou": 0.9439,
+  "top_predicted_catalog_id": "PPE-HLM",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 10611.68,
+  "generation_meta": {
+    "prompt_tokens": 639,
+    "generation_tokens": 218,
+    "total_tokens": 857,
+    "prompt_tps": 219.14,
+    "generation_tps": 28.48,
+    "mlx_result_peak_memory_gb": 2.2872,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Helmet",
+      "bbox": [
+        369,
+        144,
+        846,
+        774
+      ],
+      "short_description": "white and red racing helmet with logos",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        369,
+        144,
+        846,
+        774
+      ],
+      "bbox_px": [
+        206.6,
+        53.4,
+        473.8,
+        287.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9439
+    },
+    {
+      "part_name": "Racing car",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "yellow and red racing car with sponsor logos",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        560.0,
+        371.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2996
+    },
+    {
+      "part_name": "F1 helmet",
+      "bbox": [
+        369,
+        144,
+        846,
+        774
+      ],
+      "short_description": "white and red F1 helmet with Red Bull logo",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        369,
+        144,
+        846,
+        774
+      ],
+      "bbox_px": [
+        206.6,
+        53.4,
+        473.8,
+        287.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9439
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Helmet",
+      "bbox": [
+        369,
+        144,
+        846,
+        774
+      ],
+      "short_description": "white and red racing helmet with logos",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        369,
+        144,
+        846,
+        774
+      ],
+      "bbox_px": [
+        206.6,
+        53.4,
+        473.8,
+        287.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9439
+    },
+    {
+      "part_name": "Racing car",
+      "bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "short_description": "yellow and red racing car with sponsor logos",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        0,
+        1000,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        0.0,
+        560.0,
+        371.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2996
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "F1 helmet",
+      "bbox": [
+        369,
+        144,
+        846,
+        774
+      ],
+      "short_description": "white and red F1 helmet with Red Bull logo",
+      "candidate_catalog_id": "PPE-HLM",
+      "confidence": 0.95,
+      "raw_bbox": [
+        369,
+        144,
+        846,
+        774
+      ],
+      "bbox_px": [
+        206.6,
+        53.4,
+        473.8,
+        287.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9439,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "Helmet",
+        "parent_bbox_px": [
+          206.6,
+          53.4,
+          473.8,
+          287.2
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Racing car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "Helmet",
+      "other_catalog_id": "PPE-HLM",
+      "iou": 0.3007,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Racing car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "F1 helmet",
+      "other_catalog_id": "PPE-HLM",
+      "iou": 0.3007,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

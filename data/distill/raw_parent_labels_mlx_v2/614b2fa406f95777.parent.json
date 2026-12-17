@@ -1,0 +1,236 @@
+{
+  "image_id": "614b2fa406f95777",
+  "image_path": "data/distill/images/614b2fa406f95777.jpg",
+  "split": "val",
+  "width": 436,
+  "height": 436,
+  "expected_catalog_id": "IND-TIR",
+  "expected_class": "Tire",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      20.9,
+      244.3,
+      95.0,
+      351.1
+    ],
+    [
+      238.6,
+      245.9,
+      325.8,
+      382.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"614b2fa406f95777\", \"objects\": [{\"part_name\": \"car\", \"bbox\": [0, 161, 1000, 875], \"short_description\": \"red two-door sedan\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [521, 544, 711, 875], \"short_description\": \"silver multi-spoke tire with black rubber\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"wheel\", \"bbox\": [41, 571, 211, 811], \"short_description\": \"silver multi-spoke tire with black rubber\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.8636,
+  "raw_best_ref_iou": 0.8636,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 10422.52,
+  "generation_meta": {
+    "prompt_tokens": 621,
+    "generation_tokens": 209,
+    "total_tokens": 830,
+    "prompt_tps": 215.82,
+    "generation_tps": 27.84,
+    "mlx_result_peak_memory_gb": 2.2741,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        0,
+        161,
+        1000,
+        875
+      ],
+      "short_description": "red two-door sedan",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        161,
+        1000,
+        875
+      ],
+      "bbox_px": [
+        0.0,
+        70.2,
+        436.0,
+        381.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0871
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        521,
+        544,
+        711,
+        875
+      ],
+      "short_description": "silver multi-spoke tire with black rubber",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        521,
+        544,
+        711,
+        875
+      ],
+      "bbox_px": [
+        227.2,
+        237.2,
+        310.0,
+        381.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6829
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        41,
+        571,
+        211,
+        811
+      ],
+      "short_description": "silver multi-spoke tire with black rubber",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.96,
+      "raw_bbox": [
+        41,
+        571,
+        211,
+        811
+      ],
+      "bbox_px": [
+        17.9,
+        249.0,
+        92.0,
+        353.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8636
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "car",
+      "bbox": [
+        0,
+        161,
+        1000,
+        875
+      ],
+      "short_description": "red two-door sedan",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        0,
+        161,
+        1000,
+        875
+      ],
+      "bbox_px": [
+        0.0,
+        70.2,
+        436.0,
+        381.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0871
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        521,
+        544,
+        711,
+        875
+      ],
+      "short_description": "silver multi-spoke tire with black rubber",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        521,
+        544,
+        711,
+        875
+      ],
+      "bbox_px": [
+        227.2,
+        237.2,
+        310.0,
+        381.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6829
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        41,
+        571,
+        211,
+        811
+      ],
+      "short_description": "silver multi-spoke tire with black rubber",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.96,
+      "raw_bbox": [
+        41,
+        571,
+        211,
+        811
+      ],
+      "bbox_px": [
+        17.9,
+        249.0,
+        92.0,
+        353.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.8636
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.088,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "car",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.0571,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

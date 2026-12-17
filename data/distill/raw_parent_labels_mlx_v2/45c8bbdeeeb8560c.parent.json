@@ -1,0 +1,236 @@
+{
+  "image_id": "45c8bbdeeeb8560c",
+  "image_path": "data/distill/images/45c8bbdeeeb8560c.jpg",
+  "split": "train",
+  "width": 624,
+  "height": 600,
+  "expected_catalog_id": "PPE-BOT",
+  "expected_class": "Boot",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      61.1,
+      39.9,
+      578.5,
+      562.9
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"45c8bbdeeeb8560c\", \"objects\": [{\"part_name\": \"boot\", \"bbox\": [102, 69, 932, 941], \"short_description\": \"brown suede ankle boot with lace-up design and wedge heel\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"lacing\", \"bbox\": [382, 134, 666, 721], \"short_description\": \"dark brown laces with metallic eyelets\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.95}, {\"part_name\": \"wedge heel\", \"bbox\": [107, 451, 932, 941], \"short_description\": \"wooden textured wedge heel boot sole\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9832,
+  "raw_best_ref_iou": 0.9832,
+  "top_predicted_catalog_id": "PPE-BOT",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14422.66,
+  "generation_meta": {
+    "prompt_tokens": 803,
+    "generation_tokens": 220,
+    "total_tokens": 1023,
+    "prompt_tps": 181.21,
+    "generation_tps": 22.21,
+    "mlx_result_peak_memory_gb": 2.4276,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "boot",
+      "bbox": [
+        102,
+        69,
+        932,
+        941
+      ],
+      "short_description": "brown suede ankle boot with lace-up design and wedge heel",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        102,
+        69,
+        932,
+        941
+      ],
+      "bbox_px": [
+        63.6,
+        41.4,
+        581.6,
+        564.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9832
+    },
+    {
+      "part_name": "lacing",
+      "bbox": [
+        382,
+        134,
+        666,
+        721
+      ],
+      "short_description": "dark brown laces with metallic eyelets",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.95,
+      "raw_bbox": [
+        382,
+        134,
+        666,
+        721
+      ],
+      "bbox_px": [
+        238.4,
+        80.4,
+        415.6,
+        432.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2306
+    },
+    {
+      "part_name": "wedge heel",
+      "bbox": [
+        107,
+        451,
+        932,
+        941
+      ],
+      "short_description": "wooden textured wedge heel boot sole",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.97,
+      "raw_bbox": [
+        107,
+        451,
+        932,
+        941
+      ],
+      "bbox_px": [
+        66.8,
+        270.6,
+        581.6,
+        564.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5491
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "boot",
+      "bbox": [
+        102,
+        69,
+        932,
+        941
+      ],
+      "short_description": "brown suede ankle boot with lace-up design and wedge heel",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        102,
+        69,
+        932,
+        941
+      ],
+      "bbox_px": [
+        63.6,
+        41.4,
+        581.6,
+        564.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9832
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "wedge heel",
+      "bbox": [
+        107,
+        451,
+        932,
+        941
+      ],
+      "short_description": "wooden textured wedge heel boot sole",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.97,
+      "raw_bbox": [
+        107,
+        451,
+        932,
+        941
+      ],
+      "bbox_px": [
+        66.8,
+        270.6,
+        581.6,
+        564.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.5491,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "boot",
+        "parent_bbox_px": [
+          63.6,
+          41.4,
+          581.6,
+          564.6
+        ],
+        "iou": 0.5585,
+        "containment": 1.0
+      }
+    },
+    {
+      "part_name": "lacing",
+      "bbox": [
+        382,
+        134,
+        666,
+        721
+      ],
+      "short_description": "dark brown laces with metallic eyelets",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.95,
+      "raw_bbox": [
+        382,
+        134,
+        666,
+        721
+      ],
+      "bbox_px": [
+        238.4,
+        80.4,
+        415.6,
+        432.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2306,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "boot",
+        "parent_bbox_px": [
+          63.6,
+          41.4,
+          581.6,
+          564.6
+        ],
+        "iou": 0.2303,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

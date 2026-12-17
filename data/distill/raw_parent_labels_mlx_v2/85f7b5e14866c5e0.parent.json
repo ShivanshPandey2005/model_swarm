@@ -1,0 +1,255 @@
+{
+  "image_id": "85f7b5e14866c5e0",
+  "image_path": "data/distill/images/85f7b5e14866c5e0.jpg",
+  "split": "train",
+  "width": 620,
+  "height": 437,
+  "expected_catalog_id": "IND-AUT",
+  "expected_class": "Auto part",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      170.7,
+      64.3,
+      455.9,
+      155.5
+    ],
+    [
+      198.2,
+      182.7,
+      433.2,
+      268.4
+    ],
+    [
+      201.7,
+      305.2,
+      433.7,
+      343.3
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"85f7b5e14866c5e0\", \"objects\": [{\"part_name\": \"GMC truck\", \"bbox\": [193, 148, 821, 888], \"short_description\": \"silver pickup truck\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [193, 765, 821, 888], \"short_description\": \"black tire and rim\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"tire\", \"bbox\": [193, 765, 821, 888], \"short_description\": \"black rubber tire\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.2055,
+  "raw_best_ref_iou": 0.2055,
+  "top_predicted_catalog_id": "IND-AUT",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 11911.43,
+  "generation_meta": {
+    "prompt_tokens": 692,
+    "generation_tokens": 205,
+    "total_tokens": 897,
+    "prompt_tps": 188.09,
+    "generation_tps": 25.14,
+    "mlx_result_peak_memory_gb": 2.3238,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "GMC truck",
+      "bbox": [
+        193,
+        148,
+        821,
+        888
+      ],
+      "short_description": "silver pickup truck",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        193,
+        148,
+        821,
+        888
+      ],
+      "bbox_px": [
+        119.7,
+        64.7,
+        509.0,
+        388.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2055
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        193,
+        765,
+        821,
+        888
+      ],
+      "short_description": "black tire and rim",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        193,
+        765,
+        821,
+        888
+      ],
+      "bbox_px": [
+        119.7,
+        334.3,
+        509.0,
+        388.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0754
+    },
+    {
+      "part_name": "tire",
+      "bbox": [
+        193,
+        765,
+        821,
+        888
+      ],
+      "short_description": "black rubber tire",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        193,
+        765,
+        821,
+        888
+      ],
+      "bbox_px": [
+        119.7,
+        334.3,
+        509.0,
+        388.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0754
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "GMC truck",
+      "bbox": [
+        193,
+        148,
+        821,
+        888
+      ],
+      "short_description": "silver pickup truck",
+      "candidate_catalog_id": "IND-AUT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        193,
+        148,
+        821,
+        888
+      ],
+      "bbox_px": [
+        119.7,
+        64.7,
+        509.0,
+        388.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.2055
+    },
+    {
+      "part_name": "wheel",
+      "bbox": [
+        193,
+        765,
+        821,
+        888
+      ],
+      "short_description": "black tire and rim",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        193,
+        765,
+        821,
+        888
+      ],
+      "bbox_px": [
+        119.7,
+        334.3,
+        509.0,
+        388.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0754
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "tire",
+      "bbox": [
+        193,
+        765,
+        821,
+        888
+      ],
+      "short_description": "black rubber tire",
+      "candidate_catalog_id": "IND-WHL",
+      "confidence": 0.97,
+      "raw_bbox": [
+        193,
+        765,
+        821,
+        888
+      ],
+      "bbox_px": [
+        119.7,
+        334.3,
+        509.0,
+        388.1
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0754,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "wheel",
+        "parent_bbox_px": [
+          119.7,
+          334.3,
+          509.0,
+          388.1
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "GMC truck",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "wheel",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.1664,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "GMC truck",
+      "kept_catalog_id": "IND-AUT",
+      "other_part_name": "tire",
+      "other_catalog_id": "IND-WHL",
+      "iou": 0.1664,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "image_id": "286de7c921469cec",
+  "image_path": "data/distill/images/286de7c921469cec.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 640,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Coffee cup",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      0.2,
+      310.2,
+      625.1,
+      640.0
+    ],
+    [
+      332.2,
+      201.6,
+      606.7,
+      384.3
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"286de7c921469cec\", \"objects\": [{\"part_name\": \"coffee cup\", \"bbox\": [0, 484, 984, 1000], \"short_description\": \"white ceramic coffee cup with latte art\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"coffee cup\", \"bbox\": [516, 314, 952, 601], \"short_description\": \"white ceramic coffee cup with latte art\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"mobile phone\", \"bbox\": [798, 268, 1000, 338], \"short_description\": \"black mobile phone on table\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.991,
+  "raw_best_ref_iou": 0.991,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": true,
+  "template_copying_suspected": false,
+  "inference_ms": 12313.64,
+  "generation_meta": {
+    "prompt_tokens": 823,
+    "generation_tokens": 207,
+    "total_tokens": 1030,
+    "prompt_tps": 187.86,
+    "generation_tps": 26.32,
+    "mlx_result_peak_memory_gb": 2.441,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "coffee cup",
+      "bbox": [
+        0,
+        484,
+        984,
+        1000
+      ],
+      "short_description": "white ceramic coffee cup with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        484,
+        984,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        309.8,
+        629.8,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.991
+    },
+    {
+      "part_name": "coffee cup",
+      "bbox": [
+        516,
+        314,
+        952,
+        601
+      ],
+      "short_description": "white ceramic coffee cup with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        516,
+        314,
+        952,
+        601
+      ],
+      "bbox_px": [
+        330.2,
+        201.0,
+        609.3,
+        384.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9787
+    },
+    {
+      "part_name": "mobile phone",
+      "bbox": [
+        798,
+        268,
+        1000,
+        338
+      ],
+      "short_description": "black mobile phone on table",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        798,
+        268,
+        1000,
+        338
+      ],
+      "bbox_px": [
+        510.7,
+        171.5,
+        640.0,
+        216.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0259
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "coffee cup",
+      "bbox": [
+        0,
+        484,
+        984,
+        1000
+      ],
+      "short_description": "white ceramic coffee cup with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        0,
+        484,
+        984,
+        1000
+      ],
+      "bbox_px": [
+        0.0,
+        309.8,
+        629.8,
+        640.0
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.991
+    },
+    {
+      "part_name": "coffee cup",
+      "bbox": [
+        516,
+        314,
+        952,
+        601
+      ],
+      "short_description": "white ceramic coffee cup with latte art",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        516,
+        314,
+        952,
+        601
+      ],
+      "bbox_px": [
+        330.2,
+        201.0,
+        609.3,
+        384.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9787
+    },
+    {
+      "part_name": "mobile phone",
+      "bbox": [
+        798,
+        268,
+        1000,
+        338
+      ],
+      "short_description": "black mobile phone on table",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        798,
+        268,
+        1000,
+        338
+      ],
+      "bbox_px": [
+        510.7,
+        171.5,
+        640.0,
+        216.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0259
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

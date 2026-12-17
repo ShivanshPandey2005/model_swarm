@@ -1,0 +1,211 @@
+{
+  "image_id": "0765e6dc62dcca57",
+  "image_path": "data/distill/images/0765e6dc62dcca57.jpg",
+  "split": "train",
+  "width": 900,
+  "height": 710,
+  "expected_catalog_id": "STAT-PEN",
+  "expected_class": "Pen",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      307.9,
+      209.3,
+      362.2,
+      700.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"0765e6dc62dcca57\", \"objects\": [{\"part_name\": \"pen\", \"bbox\": [330, 294, 417, 991], \"short_description\": \"green and white pen with green cap\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.95}, {\"part_name\": \"pen\", \"bbox\": [497, 0, 577, 971], \"short_description\": \"green and white pen with green cap\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.95}, {\"part_name\": \"pen\", \"bbox\": [674, 154, 797, 971], \"short_description\": \"green pen with green cap and green eraser\", \"candidate_catalog_id\": \"STAT-PEN\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.6876,
+  "raw_best_ref_iou": 0.6876,
+  "top_predicted_catalog_id": "STAT-PEN",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 14255.97,
+  "generation_meta": {
+    "prompt_tokens": 1039,
+    "generation_tokens": 210,
+    "total_tokens": 1249,
+    "prompt_tps": 165.36,
+    "generation_tps": 26.65,
+    "mlx_result_peak_memory_gb": 2.5557,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "pen",
+      "bbox": [
+        330,
+        294,
+        417,
+        991
+      ],
+      "short_description": "green and white pen with green cap",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        330,
+        294,
+        417,
+        991
+      ],
+      "bbox_px": [
+        297.0,
+        208.7,
+        375.3,
+        703.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6876
+    },
+    {
+      "part_name": "pen",
+      "bbox": [
+        497,
+        0,
+        577,
+        971
+      ],
+      "short_description": "green and white pen with green cap",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        497,
+        0,
+        577,
+        971
+      ],
+      "bbox_px": [
+        447.3,
+        0.0,
+        519.3,
+        689.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "pen",
+      "bbox": [
+        674,
+        154,
+        797,
+        971
+      ],
+      "short_description": "green pen with green cap and green eraser",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        674,
+        154,
+        797,
+        971
+      ],
+      "bbox_px": [
+        606.6,
+        109.3,
+        717.3,
+        689.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "pen",
+      "bbox": [
+        330,
+        294,
+        417,
+        991
+      ],
+      "short_description": "green and white pen with green cap",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        330,
+        294,
+        417,
+        991
+      ],
+      "bbox_px": [
+        297.0,
+        208.7,
+        375.3,
+        703.6
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.6876
+    },
+    {
+      "part_name": "pen",
+      "bbox": [
+        497,
+        0,
+        577,
+        971
+      ],
+      "short_description": "green and white pen with green cap",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        497,
+        0,
+        577,
+        971
+      ],
+      "bbox_px": [
+        447.3,
+        0.0,
+        519.3,
+        689.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "pen",
+      "bbox": [
+        674,
+        154,
+        797,
+        971
+      ],
+      "short_description": "green pen with green cap and green eraser",
+      "candidate_catalog_id": "STAT-PEN",
+      "confidence": 0.95,
+      "raw_bbox": [
+        674,
+        154,
+        797,
+        971
+      ],
+      "bbox_px": [
+        606.6,
+        109.3,
+        717.3,
+        689.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

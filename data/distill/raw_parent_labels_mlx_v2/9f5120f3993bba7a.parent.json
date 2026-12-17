@@ -1,0 +1,224 @@
+{
+  "image_id": "9f5120f3993bba7a",
+  "image_path": "data/distill/images/9f5120f3993bba7a.jpg",
+  "split": "train",
+  "width": 480,
+  "height": 640,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Clock",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      196.4,
+      84.0,
+      286.4,
+      178.7
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"9f5120f3993bba7a\", \"objects\": [{\"part_name\": \"grandfather clock\", \"bbox\": [355, 104, 621, 931], \"short_description\": \"wooden clock with a pendulum and glass case\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"wooden case\", \"bbox\": [355, 104, 621, 931], \"short_description\": \"wooden frame of the clock with a glass case\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"pendulum\", \"bbox\": [444, 344, 541, 621], \"short_description\": \"metallic pendulum with a glass enclosure\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.1261,
+  "raw_best_ref_iou": 0.1261,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": true,
+  "template_copying_suspected": false,
+  "inference_ms": 11663.68,
+  "generation_meta": {
+    "prompt_tokens": 725,
+    "generation_tokens": 218,
+    "total_tokens": 943,
+    "prompt_tps": 200.86,
+    "generation_tps": 27.24,
+    "mlx_result_peak_memory_gb": 2.3458,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "grandfather clock",
+      "bbox": [
+        355,
+        104,
+        621,
+        931
+      ],
+      "short_description": "wooden clock with a pendulum and glass case",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        355,
+        104,
+        621,
+        931
+      ],
+      "bbox_px": [
+        170.4,
+        66.6,
+        298.1,
+        595.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1261
+    },
+    {
+      "part_name": "wooden case",
+      "bbox": [
+        355,
+        104,
+        621,
+        931
+      ],
+      "short_description": "wooden frame of the clock with a glass case",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        355,
+        104,
+        621,
+        931
+      ],
+      "bbox_px": [
+        170.4,
+        66.6,
+        298.1,
+        595.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1261
+    },
+    {
+      "part_name": "pendulum",
+      "bbox": [
+        444,
+        344,
+        541,
+        621
+      ],
+      "short_description": "metallic pendulum with a glass enclosure",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        444,
+        344,
+        541,
+        621
+      ],
+      "bbox_px": [
+        213.1,
+        220.2,
+        259.7,
+        397.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "grandfather clock",
+      "bbox": [
+        355,
+        104,
+        621,
+        931
+      ],
+      "short_description": "wooden clock with a pendulum and glass case",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        355,
+        104,
+        621,
+        931
+      ],
+      "bbox_px": [
+        170.4,
+        66.6,
+        298.1,
+        595.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1261
+    },
+    {
+      "part_name": "pendulum",
+      "bbox": [
+        444,
+        344,
+        541,
+        621
+      ],
+      "short_description": "metallic pendulum with a glass enclosure",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        444,
+        344,
+        541,
+        621
+      ],
+      "bbox_px": [
+        213.1,
+        220.2,
+        259.7,
+        397.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "wooden case",
+      "bbox": [
+        355,
+        104,
+        621,
+        931
+      ],
+      "short_description": "wooden frame of the clock with a glass case",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        355,
+        104,
+        621,
+        931
+      ],
+      "bbox_px": [
+        170.4,
+        66.6,
+        298.1,
+        595.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.1261,
+      "suppression": {
+        "reason": "duplicate_same_class",
+        "parent_part_name": "grandfather clock",
+        "parent_bbox_px": [
+          170.4,
+          66.6,
+          298.1,
+          595.8
+        ],
+        "iou": 1.0,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

@@ -1,0 +1,224 @@
+{
+  "image_id": "cdd09c6c115ca5be",
+  "image_path": "data/distill/images/cdd09c6c115ca5be.jpg",
+  "split": "test",
+  "width": 640,
+  "height": 640,
+  "expected_catalog_id": "ELEC-PHN",
+  "expected_class": "Mobile phone",
+  "is_unknown_image": false,
+  "reference_boxes_px": [
+    [
+      176.6,
+      72.3,
+      485.4,
+      179.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"cdd09c6c115ca5be\", \"objects\": [{\"part_name\": \"projector\", \"bbox\": [101, 343, 914, 741], \"short_description\": \"black electronic device with lens and ventilation\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.98}, {\"part_name\": \"mobile phone\", \"bbox\": [279, 114, 761, 274], \"short_description\": \"black smartphone with charging cable\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.97}, {\"part_name\": \"projector light\", \"bbox\": [474, 591, 589, 741], \"short_description\": \"projector light emitting beam\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9488,
+  "raw_best_ref_iou": 0.9488,
+  "top_predicted_catalog_id": "ELEC-PHN",
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 12154.17,
+  "generation_meta": {
+    "prompt_tokens": 822,
+    "generation_tokens": 213,
+    "total_tokens": 1035,
+    "prompt_tps": 189.57,
+    "generation_tps": 27.47,
+    "mlx_result_peak_memory_gb": 2.4407,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "projector",
+      "bbox": [
+        101,
+        343,
+        914,
+        741
+      ],
+      "short_description": "black electronic device with lens and ventilation",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        101,
+        343,
+        914,
+        741
+      ],
+      "bbox_px": [
+        64.6,
+        219.5,
+        585.0,
+        474.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "mobile phone",
+      "bbox": [
+        279,
+        114,
+        761,
+        274
+      ],
+      "short_description": "black smartphone with charging cable",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.97,
+      "raw_bbox": [
+        279,
+        114,
+        761,
+        274
+      ],
+      "bbox_px": [
+        178.6,
+        73.0,
+        487.0,
+        175.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9488
+    },
+    {
+      "part_name": "projector light",
+      "bbox": [
+        474,
+        591,
+        589,
+        741
+      ],
+      "short_description": "projector light emitting beam",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.96,
+      "raw_bbox": [
+        474,
+        591,
+        589,
+        741
+      ],
+      "bbox_px": [
+        303.4,
+        378.2,
+        377.0,
+        474.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "projector",
+      "bbox": [
+        101,
+        343,
+        914,
+        741
+      ],
+      "short_description": "black electronic device with lens and ventilation",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.98,
+      "raw_bbox": [
+        101,
+        343,
+        914,
+        741
+      ],
+      "bbox_px": [
+        64.6,
+        219.5,
+        585.0,
+        474.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    },
+    {
+      "part_name": "mobile phone",
+      "bbox": [
+        279,
+        114,
+        761,
+        274
+      ],
+      "short_description": "black smartphone with charging cable",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.97,
+      "raw_bbox": [
+        279,
+        114,
+        761,
+        274
+      ],
+      "bbox_px": [
+        178.6,
+        73.0,
+        487.0,
+        175.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9488
+    }
+  ],
+  "suppressed_objects": [
+    {
+      "part_name": "projector light",
+      "bbox": [
+        474,
+        591,
+        589,
+        741
+      ],
+      "short_description": "projector light emitting beam",
+      "candidate_catalog_id": "ELEC-PHN",
+      "confidence": 0.96,
+      "raw_bbox": [
+        474,
+        591,
+        589,
+        741
+      ],
+      "bbox_px": [
+        303.4,
+        378.2,
+        377.0,
+        474.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0,
+      "suppression": {
+        "reason": "subpart_contained_same_class",
+        "parent_part_name": "projector",
+        "parent_bbox_px": [
+          64.6,
+          219.5,
+          585.0,
+          474.2
+        ],
+        "iou": 0.0533,
+        "containment": 1.0
+      }
+    }
+  ],
+  "containment_warnings": []
+}

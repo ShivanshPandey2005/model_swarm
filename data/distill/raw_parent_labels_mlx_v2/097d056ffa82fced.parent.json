@@ -1,0 +1,211 @@
+{
+  "image_id": "097d056ffa82fced",
+  "image_path": "data/distill/images/097d056ffa82fced.jpg",
+  "split": "train",
+  "width": 640,
+  "height": 431,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Clock",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      227.2,
+      209.6,
+      387.3,
+      291.5
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"097d056ffa82fced\", \"objects\": [{\"part_name\": \"clock\", \"bbox\": [351, 478, 611, 674], \"short_description\": \"large clock with Roman numerals\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"tower\", \"bbox\": [123, 11, 848, 990], \"short_description\": \"ancient stone tower with clock\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"weather vane\", \"bbox\": [438, 0, 500, 145], \"short_description\": \"metallic cross-shaped weather vane on top of tower\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9108,
+  "raw_best_ref_iou": 0.9108,
+  "top_predicted_catalog_id": "unknown",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": true,
+  "template_copying_suspected": false,
+  "inference_ms": 11864.74,
+  "generation_meta": {
+    "prompt_tokens": 682,
+    "generation_tokens": 204,
+    "total_tokens": 886,
+    "prompt_tps": 200.42,
+    "generation_tps": 24.25,
+    "mlx_result_peak_memory_gb": 2.3174,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "clock",
+      "bbox": [
+        351,
+        478,
+        611,
+        674
+      ],
+      "short_description": "large clock with Roman numerals",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        351,
+        478,
+        611,
+        674
+      ],
+      "bbox_px": [
+        224.6,
+        206.0,
+        391.0,
+        290.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9108
+    },
+    {
+      "part_name": "tower",
+      "bbox": [
+        123,
+        11,
+        848,
+        990
+      ],
+      "short_description": "ancient stone tower with clock",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        123,
+        11,
+        848,
+        990
+      ],
+      "bbox_px": [
+        78.7,
+        4.7,
+        542.7,
+        426.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.067
+    },
+    {
+      "part_name": "weather vane",
+      "bbox": [
+        438,
+        0,
+        500,
+        145
+      ],
+      "short_description": "metallic cross-shaped weather vane on top of tower",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        438,
+        0,
+        500,
+        145
+      ],
+      "bbox_px": [
+        280.3,
+        0.0,
+        320.0,
+        62.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "clock",
+      "bbox": [
+        351,
+        478,
+        611,
+        674
+      ],
+      "short_description": "large clock with Roman numerals",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        351,
+        478,
+        611,
+        674
+      ],
+      "bbox_px": [
+        224.6,
+        206.0,
+        391.0,
+        290.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9108
+    },
+    {
+      "part_name": "tower",
+      "bbox": [
+        123,
+        11,
+        848,
+        990
+      ],
+      "short_description": "ancient stone tower with clock",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        123,
+        11,
+        848,
+        990
+      ],
+      "bbox_px": [
+        78.7,
+        4.7,
+        542.7,
+        426.7
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.067
+    },
+    {
+      "part_name": "weather vane",
+      "bbox": [
+        438,
+        0,
+        500,
+        145
+      ],
+      "short_description": "metallic cross-shaped weather vane on top of tower",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95,
+      "raw_bbox": [
+        438,
+        0,
+        500,
+        145
+      ],
+      "bbox_px": [
+        280.3,
+        0.0,
+        320.0,
+        62.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": []
+}

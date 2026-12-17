@@ -1,0 +1,129 @@
+{
+  "parent_model": "qwen3-vl:2b",
+  "images_processed": 5,
+  "json_valid_count": 0,
+  "json_valid_rate": 0.0,
+  "bbox_sane_count": 0,
+  "bbox_sane_rate": 0.0,
+  "mean_best_ref_iou": 0.0,
+  "known_evaluated": 5,
+  "known_match_rate_vs_open_images": 0.0,
+  "unknown_evaluated": 0,
+  "unknown_predicted_as_unknown": 0,
+  "latency_p50_ms": 565.32,
+  "latency_p95_ms": 612.85,
+  "mem_start": {
+    "python_rss_mb": 35.45,
+    "ollama_rss_mb": 6.3,
+    "combined_rss_mb": 41.75,
+    "pages_free": 5202,
+    "pages_wired_down": 164408,
+    "pageouts": 634973
+  },
+  "mem_end": {
+    "python_rss_mb": 34.72,
+    "ollama_rss_mb": 27.62,
+    "combined_rss_mb": 62.34,
+    "pages_free": 4053,
+    "pages_wired_down": 159996,
+    "pageouts": 635018
+  },
+  "peak_ollama_rss_mb": 28.03,
+  "peak_combined_rss_mb": 66.58,
+  "pageouts_delta": 45,
+  "failed_count": 5,
+  "failed_items": [
+    {
+      "image_id": "0022e32008e479cb",
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    },
+    {
+      "image_id": "00a36f96e31731c4",
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    },
+    {
+      "image_id": "0c9c9ebe5c9aff0b",
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    },
+    {
+      "image_id": "1b6dc7e27f160fc5",
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    },
+    {
+      "image_id": "043f3655deab6e7c",
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    }
+  ],
+  "samples": [
+    {
+      "idx": 1,
+      "image_id": "0022e32008e479cb",
+      "expected_catalog_id": "IND-AUT",
+      "expected_class": "Auto part",
+      "top_predicted_catalog_id": "unknown",
+      "num_objects": 0,
+      "json_valid": false,
+      "bbox_sane": false,
+      "best_ref_iou": 0.0,
+      "latency_ms": 7281.51,
+      "ollama_rss_mb": 27.23,
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    },
+    {
+      "idx": 2,
+      "image_id": "00a36f96e31731c4",
+      "expected_catalog_id": "CONT-BTL",
+      "expected_class": "Bottle",
+      "top_predicted_catalog_id": "unknown",
+      "num_objects": 0,
+      "json_valid": false,
+      "bbox_sane": false,
+      "best_ref_iou": 0.0,
+      "latency_ms": 565.32,
+      "ollama_rss_mb": 27.94,
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    },
+    {
+      "idx": 3,
+      "image_id": "0c9c9ebe5c9aff0b",
+      "expected_catalog_id": "CONT-BOX",
+      "expected_class": "Box",
+      "top_predicted_catalog_id": "unknown",
+      "num_objects": 0,
+      "json_valid": false,
+      "bbox_sane": false,
+      "best_ref_iou": 0.0,
+      "latency_ms": 561.22,
+      "ollama_rss_mb": 27.94,
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    },
+    {
+      "idx": 4,
+      "image_id": "1b6dc7e27f160fc5",
+      "expected_catalog_id": "PPE-HLM",
+      "expected_class": "Helmet",
+      "top_predicted_catalog_id": "unknown",
+      "num_objects": 0,
+      "json_valid": false,
+      "bbox_sane": false,
+      "best_ref_iou": 0.0,
+      "latency_ms": 557.43,
+      "ollama_rss_mb": 27.98,
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    },
+    {
+      "idx": 5,
+      "image_id": "043f3655deab6e7c",
+      "expected_catalog_id": "ELEC-PHN",
+      "expected_class": "Mobile phone",
+      "top_predicted_catalog_id": "unknown",
+      "num_objects": 0,
+      "json_valid": false,
+      "bbox_sane": false,
+      "best_ref_iou": 0.0,
+      "latency_ms": 612.85,
+      "ollama_rss_mb": 28.03,
+      "error": "Server error '500 Internal Server Error' for url 'http://127.0.0.1:11434/api/chat'\nFor more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/500"
+    }
+  ]
+}

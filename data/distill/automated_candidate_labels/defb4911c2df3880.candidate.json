@@ -1,0 +1,279 @@
+{
+  "image_id": "defb4911c2df3880",
+  "image_path": "data/distill/images/defb4911c2df3880.jpg",
+  "width": 640,
+  "height": 480,
+  "split": "train",
+  "category_key": "ELEC-KEY:Computer keyboard",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_ACCEPT",
+  "candidate_confidence": 0.9769,
+  "ai_reason": "Close-up black desktop keyboard accurately localized (ELEC-KEY, conf 0.98, IoU 0.9888 vs OI [0.0, 64.9, 640.0, 479.8]); duplicate keyboard/laptop detections at identical coordinates already suppressed.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 640,
+    "height": 480,
+    "dimension_match": true,
+    "mean_luma": 0.4642,
+    "contrast_std": 0.2469,
+    "laplacian_var": 1220.16,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-KEY"
+    ],
+    "best_ref_iou": 0.9888,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-KEY"
+    ],
+    "best_ref_iou": 0.9888,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "computer keyboard",
+      "bbox_px": [
+        0.0,
+        61.9,
+        640.0,
+        478.1
+      ],
+      "short_description": "black computer keyboard with white lettering",
+      "candidate_catalog_id": "ELEC-KEY",
+      "confidence": 0.98
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/defb4911c2df3880.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"image_1\", \"objects\": [{\"part_name\": \"computer keyboard\", \"bbox\": [0, 129, 1000, 996], \"short_description\": \"black computer keyboard with white lettering\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"keyboard\", \"bbox\": [0, 129, 1000, 996], \"short_description\": \"black computer keyboard with white lettering\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}, {\"part_name\": \"laptop\", \"bbox\": [0, 129, 1000, 996], \"short_description\": \"black computer keyboard with white lettering\", \"candidate_catalog_id\": \"ELEC-KEY\", \"confidence\": 0.98}]}",
+    "raw_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "short_description": "black computer keyboard with white lettering",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          61.9,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9888
+      },
+      {
+        "part_name": "keyboard",
+        "bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "short_description": "black computer keyboard with white lettering",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          61.9,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9888
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "short_description": "black computer keyboard with white lettering",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          61.9,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9888
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "computer keyboard",
+        "bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "short_description": "black computer keyboard with white lettering",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          61.9,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9888
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "keyboard",
+        "bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "short_description": "black computer keyboard with white lettering",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          61.9,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9888,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "computer keyboard",
+          "parent_bbox_px": [
+            0.0,
+            61.9,
+            640.0,
+            478.1
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "short_description": "black computer keyboard with white lettering",
+        "candidate_catalog_id": "ELEC-KEY",
+        "confidence": 0.98,
+        "raw_bbox": [
+          0,
+          129,
+          1000,
+          996
+        ],
+        "bbox_px": [
+          0.0,
+          61.9,
+          640.0,
+          478.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9888,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "computer keyboard",
+          "parent_bbox_px": [
+            0.0,
+            61.9,
+            640.0,
+            478.1
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9888
+  },
+  "source_target": {
+    "catalog_id": "ELEC-KEY",
+    "class_name": "Computer keyboard",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        0.0,
+        64.9,
+        640.0,
+        479.8
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.446232+00:00"
+}

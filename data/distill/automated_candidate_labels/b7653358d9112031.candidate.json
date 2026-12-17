@@ -1,0 +1,272 @@
+{
+  "image_id": "b7653358d9112031",
+  "image_path": "data/distill/images/b7653358d9112031.jpg",
+  "width": 500,
+  "height": 293,
+  "split": "val",
+  "category_key": "IND-WHL:Wheel",
+  "risk_tier": "high_risk",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "manual_review_required",
+  "ai_recommendation": "NEEDS_MANUAL_INSPECTION",
+  "candidate_confidence": 0.0,
+  "ai_reason": "Google+ social webpage screenshot of Ferrari 458 Speciale with UI header/buttons; rear wheel (IND-WHL, IoU 0.6238) + bogus sill IND-TIR. Either reject UI screenshot or correct to OI wheel refs [[22.1,103.3,68.9,182.8],[195.8,118.4,256.4,212.5]].",
+  "image_evidence": {
+    "decoded": true,
+    "width": 500,
+    "height": 293,
+    "dimension_match": true,
+    "mean_luma": 0.4516,
+    "contrast_std": 0.3472,
+    "laplacian_var": 1933.37,
+    "image_quality_flags": [
+      "low_resolution"
+    ]
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "IND-AUT",
+      "IND-WHL",
+      "IND-TIR"
+    ],
+    "best_ref_iou": 0.6238,
+    "matched_refs": 1,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "proposed_evidence": {
+    "num_objects": 0,
+    "zero_conf_count": 0,
+    "catalog_ids": [],
+    "best_ref_iou": 0.0,
+    "matched_refs": 0,
+    "total_refs": 2,
+    "near_full_frame_box": false,
+    "issues": [
+      "no_valid_objects",
+      "missing_expected_catalog_id:IND-WHL",
+      "low_ref_alignment:0.000"
+    ]
+  },
+  "candidate_objects": [],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/b7653358d9112031.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"b7653358d9112031\", \"objects\": [{\"part_name\": \"Ferrari 458 Speciale\", \"bbox\": [31, 111, 966, 741], \"short_description\": \"red sports car\", \"candidate_catalog_id\": \"IND-AUT\", \"confidence\": 0.98}, {\"part_name\": \"wheel\", \"bbox\": [29, 361, 171, 611], \"short_description\": \"silver and red wheel with yellow center\", \"candidate_catalog_id\": \"IND-WHL\", \"confidence\": 0.97}, {\"part_name\": \"tire\", \"bbox\": [171, 411, 311, 611], \"short_description\": \"red tire with black rubber\", \"candidate_catalog_id\": \"IND-TIR\", \"confidence\": 0.96}]}",
+    "raw_objects": [
+      {
+        "part_name": "Ferrari 458 Speciale",
+        "bbox": [
+          31,
+          111,
+          966,
+          741
+        ],
+        "short_description": "red sports car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          31,
+          111,
+          966,
+          741
+        ],
+        "bbox_px": [
+          15.5,
+          32.5,
+          483.0,
+          217.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0661
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          29,
+          361,
+          171,
+          611
+        ],
+        "short_description": "silver and red wheel with yellow center",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          29,
+          361,
+          171,
+          611
+        ],
+        "bbox_px": [
+          14.5,
+          105.8,
+          85.5,
+          179.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6238
+      },
+      {
+        "part_name": "tire",
+        "bbox": [
+          171,
+          411,
+          311,
+          611
+        ],
+        "short_description": "red tire with black rubber",
+        "candidate_catalog_id": "IND-TIR",
+        "confidence": 0.96,
+        "raw_bbox": [
+          171,
+          411,
+          311,
+          611
+        ],
+        "bbox_px": [
+          85.5,
+          120.4,
+          155.5,
+          179.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "Ferrari 458 Speciale",
+        "bbox": [
+          31,
+          111,
+          966,
+          741
+        ],
+        "short_description": "red sports car",
+        "candidate_catalog_id": "IND-AUT",
+        "confidence": 0.98,
+        "raw_bbox": [
+          31,
+          111,
+          966,
+          741
+        ],
+        "bbox_px": [
+          15.5,
+          32.5,
+          483.0,
+          217.1
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0661
+      },
+      {
+        "part_name": "wheel",
+        "bbox": [
+          29,
+          361,
+          171,
+          611
+        ],
+        "short_description": "silver and red wheel with yellow center",
+        "candidate_catalog_id": "IND-WHL",
+        "confidence": 0.97,
+        "raw_bbox": [
+          29,
+          361,
+          171,
+          611
+        ],
+        "bbox_px": [
+          14.5,
+          105.8,
+          85.5,
+          179.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.6238
+      },
+      {
+        "part_name": "tire",
+        "bbox": [
+          171,
+          411,
+          311,
+          611
+        ],
+        "short_description": "red tire with black rubber",
+        "candidate_catalog_id": "IND-TIR",
+        "confidence": 0.96,
+        "raw_bbox": [
+          171,
+          411,
+          311,
+          611
+        ],
+        "bbox_px": [
+          85.5,
+          120.4,
+          155.5,
+          179.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Ferrari 458 Speciale",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "wheel",
+        "other_catalog_id": "IND-WHL",
+        "iou": 0.0593,
+        "containment_in_kept": 0.9859
+      },
+      {
+        "warning": "cross_class_containment",
+        "kept_part_name": "Ferrari 458 Speciale",
+        "kept_catalog_id": "IND-AUT",
+        "other_part_name": "tire",
+        "other_catalog_id": "IND-TIR",
+        "iou": 0.0475,
+        "containment_in_kept": 1.0
+      }
+    ],
+    "best_ref_iou": 0.6238
+  },
+  "source_target": {
+    "catalog_id": "IND-WHL",
+    "class_name": "Wheel",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        22.1,
+        103.3,
+        68.9,
+        182.8
+      ],
+      [
+        195.8,
+        118.4,
+        256.4,
+        212.5
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.303464+00:00"
+}

@@ -1,0 +1,270 @@
+{
+  "image_id": "25d9787f2ccde077",
+  "image_path": "data/distill/images/25d9787f2ccde077.jpg",
+  "width": 640,
+  "height": 480,
+  "split": "train",
+  "category_key": "ELEC-HDP:Headphones",
+  "risk_tier": "standard",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_train",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.9586,
+  "ai_reason": "Bose QC20 wired earphones + battery pack (ELEC-HDP, IoU 0.9237) + 0.0-conf bogus unknown 'laptop'; drop 0.0-conf unknown.",
+  "image_evidence": {
+    "decoded": true,
+    "width": 640,
+    "height": 480,
+    "dimension_match": true,
+    "mean_luma": 0.7574,
+    "contrast_std": 0.2914,
+    "laplacian_var": 1872.88,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 2,
+    "zero_conf_count": 1,
+    "catalog_ids": [
+      "ELEC-HDP",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9237,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "zero_or_tiny_conf_ghost:1"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 1,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-HDP"
+    ],
+    "best_ref_iou": 0.9237,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "headphones",
+      "bbox_px": [
+        70.4,
+        30.7,
+        589.4,
+        474.7
+      ],
+      "short_description": "Bose QC20 wired in-ear headphones",
+      "candidate_catalog_id": "ELEC-HDP",
+      "confidence": 1.0
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/25d9787f2ccde077.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"25d9787f2ccde077\", \"objects\": [{\"part_name\": \"headphones\", \"bbox\": [110, 64, 921, 989], \"short_description\": \"black and white earphones with a charging module\", \"candidate_catalog_id\": \"ELEC-HDP\", \"confidence\": 0.98}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 306, 1000], \"short_description\": \"black laptop with a closed lid\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}, {\"part_name\": \"laptop\", \"bbox\": [0, 0, 306, 1000], \"short_description\": \"black laptop with a closed lid\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.0}]}",
+    "raw_objects": [
+      {
+        "part_name": "headphones",
+        "bbox": [
+          110,
+          64,
+          921,
+          989
+        ],
+        "short_description": "black and white earphones with a charging module",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          110,
+          64,
+          921,
+          989
+        ],
+        "bbox_px": [
+          70.4,
+          30.7,
+          589.4,
+          474.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9237
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          306,
+          1000
+        ],
+        "short_description": "black laptop with a closed lid",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          0,
+          0,
+          306,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          195.8,
+          480.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2381
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          306,
+          1000
+        ],
+        "short_description": "black laptop with a closed lid",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          0,
+          0,
+          306,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          195.8,
+          480.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2381
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "headphones",
+        "bbox": [
+          110,
+          64,
+          921,
+          989
+        ],
+        "short_description": "black and white earphones with a charging module",
+        "candidate_catalog_id": "ELEC-HDP",
+        "confidence": 0.98,
+        "raw_bbox": [
+          110,
+          64,
+          921,
+          989
+        ],
+        "bbox_px": [
+          70.4,
+          30.7,
+          589.4,
+          474.7
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9237
+      },
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          306,
+          1000
+        ],
+        "short_description": "black laptop with a closed lid",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          0,
+          0,
+          306,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          195.8,
+          480.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2381
+      }
+    ],
+    "suppressed_objects": [
+      {
+        "part_name": "laptop",
+        "bbox": [
+          0,
+          0,
+          306,
+          1000
+        ],
+        "short_description": "black laptop with a closed lid",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.0,
+        "raw_bbox": [
+          0,
+          0,
+          306,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          195.8,
+          480.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2381,
+        "suppression": {
+          "reason": "duplicate_same_class",
+          "parent_part_name": "laptop",
+          "parent_bbox_px": [
+            0.0,
+            0.0,
+            195.8,
+            480.0
+          ],
+          "iou": 1.0,
+          "containment": 1.0
+        }
+      }
+    ],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9237
+  },
+  "source_target": {
+    "catalog_id": "ELEC-HDP",
+    "class_name": "Headphones",
+    "is_unknown": false,
+    "reference_boxes_px": [
+      [
+        52.8,
+        21.8,
+        585.1,
+        466.5
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.408182+00:00"
+}

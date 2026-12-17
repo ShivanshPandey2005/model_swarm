@@ -1,0 +1,230 @@
+{
+  "image_id": "35e49214017c6b2e",
+  "image_path": "data/distill/images/35e49214017c6b2e.jpg",
+  "split": "train",
+  "width": 531,
+  "height": 640,
+  "expected_catalog_id": "unknown",
+  "expected_class": "Camera",
+  "is_unknown_image": true,
+  "reference_boxes_px": [
+    [
+      56.9,
+      37.0,
+      485.7,
+      640.0
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "schema_max_items": 3,
+  "max_tokens": 768,
+  "raw_response_text": "{\"image_id\": \"35e49214017c6b2e\", \"objects\": [{\"part_name\": \"Polaroid Electric Eye camera\", \"bbox\": [114, 68, 921, 941], \"short_description\": \"large, vintage camera with a collapsible lens and silver front panel\", \"candidate_catalog_id\": \"PPE-BOT\", \"confidence\": 0.98}, {\"part_name\": \"camera lens\", \"bbox\": [544, 524, 721, 681], \"short_description\": \"large, circular lens on the camera body\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}, {\"part_name\": \"camera handle\", \"bbox\": [271, 68, 748, 171], \"short_description\": \"black, adjustable handle on the camera's top\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.98}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9121,
+  "raw_best_ref_iou": 0.9121,
+  "top_predicted_catalog_id": "PPE-BOT",
+  "top1_catalog_match": false,
+  "any_catalog_match": false,
+  "unknown_rejected_cleanly": false,
+  "template_copying_suspected": false,
+  "inference_ms": 12110.51,
+  "generation_meta": {
+    "prompt_tokens": 766,
+    "generation_tokens": 224,
+    "total_tokens": 990,
+    "prompt_tps": 192.5,
+    "generation_tps": 27.72,
+    "mlx_result_peak_memory_gb": 2.3749,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "Polaroid Electric Eye camera",
+      "bbox": [
+        114,
+        68,
+        921,
+        941
+      ],
+      "short_description": "large, vintage camera with a collapsible lens and silver front panel",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        114,
+        68,
+        921,
+        941
+      ],
+      "bbox_px": [
+        60.5,
+        43.5,
+        489.1,
+        602.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9121
+    },
+    {
+      "part_name": "camera lens",
+      "bbox": [
+        544,
+        524,
+        721,
+        681
+      ],
+      "short_description": "large, circular lens on the camera body",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        544,
+        524,
+        721,
+        681
+      ],
+      "bbox_px": [
+        288.9,
+        335.4,
+        382.9,
+        435.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0365
+    },
+    {
+      "part_name": "camera handle",
+      "bbox": [
+        271,
+        68,
+        748,
+        171
+      ],
+      "short_description": "black, adjustable handle on the camera's top",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        271,
+        68,
+        748,
+        171
+      ],
+      "bbox_px": [
+        143.9,
+        43.5,
+        397.2,
+        109.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0646
+    }
+  ],
+  "filtered_objects": [
+    {
+      "part_name": "Polaroid Electric Eye camera",
+      "bbox": [
+        114,
+        68,
+        921,
+        941
+      ],
+      "short_description": "large, vintage camera with a collapsible lens and silver front panel",
+      "candidate_catalog_id": "PPE-BOT",
+      "confidence": 0.98,
+      "raw_bbox": [
+        114,
+        68,
+        921,
+        941
+      ],
+      "bbox_px": [
+        60.5,
+        43.5,
+        489.1,
+        602.2
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9121
+    },
+    {
+      "part_name": "camera lens",
+      "bbox": [
+        544,
+        524,
+        721,
+        681
+      ],
+      "short_description": "large, circular lens on the camera body",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        544,
+        524,
+        721,
+        681
+      ],
+      "bbox_px": [
+        288.9,
+        335.4,
+        382.9,
+        435.8
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0365
+    },
+    {
+      "part_name": "camera handle",
+      "bbox": [
+        271,
+        68,
+        748,
+        171
+      ],
+      "short_description": "black, adjustable handle on the camera's top",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.98,
+      "raw_bbox": [
+        271,
+        68,
+        748,
+        171
+      ],
+      "bbox_px": [
+        143.9,
+        43.5,
+        397.2,
+        109.4
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0646
+    }
+  ],
+  "suppressed_objects": [],
+  "containment_warnings": [
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Polaroid Electric Eye camera",
+      "kept_catalog_id": "PPE-BOT",
+      "other_part_name": "camera handle",
+      "other_catalog_id": "unknown",
+      "iou": 0.0697,
+      "containment_in_kept": 1.0
+    },
+    {
+      "warning": "cross_class_containment",
+      "kept_part_name": "Polaroid Electric Eye camera",
+      "kept_catalog_id": "PPE-BOT",
+      "other_part_name": "camera lens",
+      "other_catalog_id": "unknown",
+      "iou": 0.0394,
+      "containment_in_kept": 1.0
+    }
+  ]
+}

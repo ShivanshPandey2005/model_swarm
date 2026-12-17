@@ -1,0 +1,284 @@
+{
+  "image_id": "a3f411c71003a34a",
+  "image_path": "data/distill/images/a3f411c71003a34a.jpg",
+  "width": 480,
+  "height": 640,
+  "split": "test",
+  "category_key": "unknown:Camera",
+  "risk_tier": "high_risk",
+  "label_provenance": "automated_candidate_NOT_human_verified",
+  "human_verified": false,
+  "human_review_status": "pending_review",
+  "automated_disposition": "reliable_candidate_test",
+  "ai_recommendation": "SUGGEST_CORRECT",
+  "candidate_confidence": 0.98,
+  "ai_reason": "Person carrying Canon DSLR on shoulder strap; parent saw 'camera' (IoU 0.9519), wrong ELEC-PHN -> unknown [131.6,222.6,479.8,568.5].",
+  "image_evidence": {
+    "decoded": true,
+    "width": 480,
+    "height": 640,
+    "dimension_match": true,
+    "mean_luma": 0.4545,
+    "contrast_std": 0.3012,
+    "laplacian_var": 6141.63,
+    "image_quality_flags": []
+  },
+  "parent_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "ELEC-PHN",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 0.9519,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": [
+      "known_class_on_unknown_source:['ELEC-PHN']"
+    ]
+  },
+  "proposed_evidence": {
+    "num_objects": 3,
+    "zero_conf_count": 0,
+    "catalog_ids": [
+      "unknown",
+      "unknown",
+      "unknown"
+    ],
+    "best_ref_iou": 1.0,
+    "matched_refs": 1,
+    "total_refs": 1,
+    "near_full_frame_box": false,
+    "issues": []
+  },
+  "candidate_objects": [
+    {
+      "part_name": "Camera",
+      "bbox_px": [
+        131.6,
+        222.6,
+        479.8,
+        568.5
+      ],
+      "short_description": "black camera with lens and strap",
+      "candidate_catalog_id": "unknown",
+      "confidence": 1.0
+    },
+    {
+      "part_name": "camera strap",
+      "bbox_px": [
+        59.5,
+        0.0,
+        227.5,
+        245.8
+      ],
+      "short_description": "black fabric strap with pattern",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    },
+    {
+      "part_name": "shirt",
+      "bbox_px": [
+        0.0,
+        0.0,
+        293.3,
+        640.0
+      ],
+      "short_description": "patterned shirt with geometric design",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.95
+    }
+  ],
+  "source_raw_parent_file": "data/distill/raw_parent_labels_mlx_v2/a3f411c71003a34a.parent.json",
+  "original_parent_prediction": {
+    "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+    "json_valid": true,
+    "error": null,
+    "raw_response_text": "{\"image_id\": \"a3f411c71003a34a\", \"objects\": [{\"part_name\": \"camera\", \"bbox\": [276, 368, 1000, 884], \"short_description\": \"black camera with lens and strap\", \"candidate_catalog_id\": \"ELEC-PHN\", \"confidence\": 0.95}, {\"part_name\": \"camera strap\", \"bbox\": [124, 0, 474, 384], \"short_description\": \"black fabric strap with pattern\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}, {\"part_name\": \"shirt\", \"bbox\": [0, 0, 611, 1000], \"short_description\": \"patterned shirt with geometric design\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.95}]}",
+    "raw_objects": [
+      {
+        "part_name": "camera",
+        "bbox": [
+          276,
+          368,
+          1000,
+          884
+        ],
+        "short_description": "black camera with lens and strap",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          276,
+          368,
+          1000,
+          884
+        ],
+        "bbox_px": [
+          132.5,
+          235.5,
+          480.0,
+          565.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9519
+      },
+      {
+        "part_name": "camera strap",
+        "bbox": [
+          124,
+          0,
+          474,
+          384
+        ],
+        "short_description": "black fabric strap with pattern",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          124,
+          0,
+          474,
+          384
+        ],
+        "bbox_px": [
+          59.5,
+          0.0,
+          227.5,
+          245.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0139
+      },
+      {
+        "part_name": "shirt",
+        "bbox": [
+          0,
+          0,
+          611,
+          1000
+        ],
+        "short_description": "patterned shirt with geometric design",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          611,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          293.3,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2218
+      }
+    ],
+    "filtered_objects": [
+      {
+        "part_name": "camera",
+        "bbox": [
+          276,
+          368,
+          1000,
+          884
+        ],
+        "short_description": "black camera with lens and strap",
+        "candidate_catalog_id": "ELEC-PHN",
+        "confidence": 0.95,
+        "raw_bbox": [
+          276,
+          368,
+          1000,
+          884
+        ],
+        "bbox_px": [
+          132.5,
+          235.5,
+          480.0,
+          565.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.9519
+      },
+      {
+        "part_name": "camera strap",
+        "bbox": [
+          124,
+          0,
+          474,
+          384
+        ],
+        "short_description": "black fabric strap with pattern",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          124,
+          0,
+          474,
+          384
+        ],
+        "bbox_px": [
+          59.5,
+          0.0,
+          227.5,
+          245.8
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.0139
+      },
+      {
+        "part_name": "shirt",
+        "bbox": [
+          0,
+          0,
+          611,
+          1000
+        ],
+        "short_description": "patterned shirt with geometric design",
+        "candidate_catalog_id": "unknown",
+        "confidence": 0.95,
+        "raw_bbox": [
+          0,
+          0,
+          611,
+          1000
+        ],
+        "bbox_px": [
+          0.0,
+          0.0,
+          293.3,
+          640.0
+        ],
+        "bbox_scale_inferred": "relative_0_1000",
+        "bbox_sane": true,
+        "ref_iou": 0.2218
+      }
+    ],
+    "suppressed_objects": [],
+    "containment_warnings": [],
+    "best_ref_iou": 0.9519
+  },
+  "source_target": {
+    "catalog_id": "unknown",
+    "class_name": "Camera",
+    "is_unknown": true,
+    "reference_boxes_px": [
+      [
+        131.6,
+        222.6,
+        479.8,
+        568.5
+      ]
+    ]
+  },
+  "generated_at": "2026-12-17T13:15:22.335352+00:00"
+}

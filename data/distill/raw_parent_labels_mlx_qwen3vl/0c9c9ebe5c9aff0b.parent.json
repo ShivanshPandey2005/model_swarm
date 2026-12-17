@@ -1,0 +1,119 @@
+{
+  "image_id": "0c9c9ebe5c9aff0b",
+  "image_path": "data/distill/images/0c9c9ebe5c9aff0b.jpg",
+  "width": 960,
+  "height": 540,
+  "expected_catalog_id": "CONT-BOX",
+  "expected_class": "Box",
+  "reference_boxes_px": [
+    [
+      58.0,
+      30.7,
+      918.9,
+      539.6
+    ]
+  ],
+  "parent_model": "mlx-community/Qwen3-VL-2B-Instruct-4bit",
+  "runtime": "mlx-vlm 0.8.5 (Apple Metal)",
+  "raw_response_text": "{\"image_id\": \"0c9c9ebe5c9aff0b\", \"objects\": [{\"part_name\": \"MacBook box\", \"bbox\": [64, 64, 964, 999], \"short_description\": \"white box with 'MacBook' text\", \"candidate_catalog_id\": \"CONT-BOX\", \"confidence\": 0.98}, {\"part_name\": \"knife\", \"bbox\": [792, 771, 1000, 921], \"short_description\": \"metallic knife blade\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.97}, {\"part_name\": \"plastic bag\", \"bbox\": [194, 0, 477, 171], \"short_description\": \"transparent plastic bag\", \"candidate_catalog_id\": \"unknown\", \"confidence\": 0.96}]}",
+  "json_valid": true,
+  "error": null,
+  "bbox_sane": true,
+  "best_ref_iou": 0.9809,
+  "top1_catalog_match": true,
+  "any_catalog_match": true,
+  "template_copying_suspected": false,
+  "inference_ms": 14635.34,
+  "generation_meta": {
+    "prompt_tokens": 773,
+    "generation_tokens": 201,
+    "total_tokens": 974,
+    "prompt_tps": 146.33,
+    "generation_tps": 22.65,
+    "mlx_result_peak_memory_gb": 2.4205,
+    "finish_reason": "stop"
+  },
+  "objects": [
+    {
+      "part_name": "MacBook box",
+      "bbox": [
+        64,
+        64,
+        964,
+        999
+      ],
+      "short_description": "white box with 'MacBook' text",
+      "candidate_catalog_id": "CONT-BOX",
+      "confidence": 0.98,
+      "raw_bbox": [
+        64,
+        64,
+        964,
+        999
+      ],
+      "bbox_px": [
+        61.4,
+        34.6,
+        925.4,
+        539.5
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.9809
+    },
+    {
+      "part_name": "knife",
+      "bbox": [
+        792,
+        771,
+        1000,
+        921
+      ],
+      "short_description": "metallic knife blade",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.97,
+      "raw_bbox": [
+        792,
+        771,
+        1000,
+        921
+      ],
+      "bbox_px": [
+        760.3,
+        416.3,
+        960.0,
+        497.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0291
+    },
+    {
+      "part_name": "plastic bag",
+      "bbox": [
+        194,
+        0,
+        477,
+        171
+      ],
+      "short_description": "transparent plastic bag",
+      "candidate_catalog_id": "unknown",
+      "confidence": 0.96,
+      "raw_bbox": [
+        194,
+        0,
+        477,
+        171
+      ],
+      "bbox_px": [
+        186.2,
+        0.0,
+        457.9,
+        92.3
+      ],
+      "bbox_scale_inferred": "relative_0_1000",
+      "bbox_sane": true,
+      "ref_iou": 0.0375
+    }
+  ]
+}
