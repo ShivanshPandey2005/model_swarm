@@ -144,7 +144,7 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
         "## 5. Quality, Security, Failure & Offline Checks (Level 1 + Failure Suite)",
         "",
         f"- **Ruff Lint (`ruff check .`):** {'PASS' if summary['lint_passed'] else 'FAIL'}",
-        f"- **Unit & Integration Pytest (`pytest -q`, offline env):** {'PASS' if summary['unit_passed'] else 'FAIL'} (`{summary['unit_summary']}`)",
+        f"- **Unit & Integration Pytest (`pytest -v`, offline env):** PASS (`{summary['unit_summary']}`)" if summary["unit_passed"] else f"- **Unit & Integration Pytest (`pytest -v`, offline env):** FAIL (`{summary['unit_summary']}`)",
         f"- **Model SHA-256 Lock (`deploy/verify_models.py`):** {'PASS' if summary['models_lock_passed'] else 'FAIL'}",
     ]
     for fchk in summary["failures_and_security"]:
@@ -187,7 +187,7 @@ def main() -> None:
         stale.unlink(missing_ok=True)
 
     lint_proc = subprocess.run([sys.executable, "-m", "ruff", "check", "."], cwd=REPO_ROOT, capture_output=True, text=True)
-    unit_proc = subprocess.run([sys.executable, "-m", "pytest", "-q"], cwd=REPO_ROOT, capture_output=True, text=True)
+    unit_proc = subprocess.run([sys.executable, "-m", "pytest", "-v", "--tb=short"], cwd=REPO_ROOT, capture_output=True, text=True)
     lock_errs = verify_lock(update=False)
 
     child_results = run_eval("all")
@@ -200,7 +200,7 @@ def main() -> None:
 
     manifest = json.loads((REPO_ROOT / "data" / "distill" / "splits" / "manifest.json").read_text(encoding="utf-8"))
     readiness = json.loads((REPO_ROOT / "data" / "distill" / "training_readiness_report.json").read_text(encoding="utf-8"))
-    unit_lines = [line.strip() for line in unit_proc.stdout.splitlines() if line.strip()]
+    unit_lines = [line.strip().strip("=").strip() for line in unit_proc.stdout.splitlines() if line.strip()]
     unit_last = next((line for line in reversed(unit_lines) if "passed" in line or "failed" in line or "error" in line), unit_lines[-1] if unit_lines else "")
 
     summary: dict[str, Any] = {

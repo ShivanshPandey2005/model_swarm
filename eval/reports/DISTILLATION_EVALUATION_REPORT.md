@@ -1,6 +1,6 @@
 # Knowledge Distillation Held-Out Test & Comparison Report
 
-**Generated:** `2026-12-17T15:51:34.312481+00:00`  
+**Generated:** `2026-12-17T15:55:37.368527+00:00`  
 **Target Host Tested:** Apple Silicon (`arm64`, 8 GB Unified Memory, CPU offline inference)  
 **Evaluation Scope Disclosure:** `AUTOMATED CANDIDATE / OPEN IMAGES REFERENCE EVALUATION — NOT FULL HUMAN-VERIFIED GROUND TRUTH (143 items pending human review; 1/30 held-out test image human-accepted).`
 
@@ -42,17 +42,17 @@
 
 | Child 1 Target Reference | GT Boxes | Predictions | TP / FP / FN | Precision | Recall | `mAP@0.5` | Mean / p95 Latency |
 |---|---:|---:|---|---:|---:|---:|---:|
-| **Parent VLM Boxes (`raw_parent_labels_mlx_v2`)** | 70 | 50 | 29 / 21 / 41 | 0.5800 | 0.4143 | **0.3446** | 25.29 / 33.29 ms |
-| **Open Images V7 Reference Boxes** | 36 | 50 | 20 / 30 / 16 | 0.4000 | 0.5556 | **0.3391** | 25.29 / 33.29 ms |
+| **Parent VLM Boxes (`raw_parent_labels_mlx_v2`)** | 70 | 50 | 29 / 21 / 41 | 0.5800 | 0.4143 | **0.3446** | 24.24 / 27.31 ms |
+| **Open Images V7 Reference Boxes** | 36 | 50 | 20 / 30 / 16 | 0.4000 | 0.5556 | **0.3391** | 24.24 / 27.31 ms |
 
 ### Benchmark B: Child 2 Recognition vs. Parent on `30` Held-Out Test Images (Open Images Primary Boxes)
 
 | Model | Raw Top-1 Known | At-Thr Known Acc | Unknown Reject Acc | Unknown FPR | Sim Gap (`k - u`) | Mean / p95 Latency |
 |---|---:|---:|---:|---:|---:|---:|
 | **Parent (`Qwen3-VL-2B-4bit`, GPU)** | 0.7083 (`any=0.7917`) | 0.7083 | 0.5000 | 0.5000 | — | 12598.54 / 14830.82 ms |
-| **Zero-Shot DINOv2-small (Before KD, CPU)** | 0.8750 | 0.8333 | 0.6667 | 0.3333 | 0.2771 | 36.0 / 40.95 ms |
-| **From-Scratch CNN Student (MLX KD, CPU)** | 0.2500 | 0.0417 | 1.0000 | 0.0000 | 0.0528 | 3.47 / 6.65 ms |
-| **Distilled DINOv2-small Student (MLX KD, CPU)** | **0.8333** | **0.7917** | **0.6667** | **0.3333** | **0.2188** | **36.56 / 41.8 ms** |
+| **Zero-Shot DINOv2-small (Before KD, CPU)** | 0.8750 | 0.8333 | 0.6667 | 0.3333 | 0.2771 | 37.17 / 43.05 ms |
+| **From-Scratch CNN Student (MLX KD, CPU)** | 0.2500 | 0.0417 | 1.0000 | 0.0000 | 0.0528 | 3.43 / 6.7 ms |
+| **Distilled DINOv2-small Student (MLX KD, CPU)** | **0.8333** | **0.7917** | **0.6667** | **0.3333** | **0.2188** | **37.33 / 42.77 ms** |
 
 ### Benchmark C: `26` Clean AI-Audited Held-Out Candidate Crops (`candidate_heldout_test_eval.json`, Pseudo-Labels)
 
@@ -82,9 +82,9 @@
 
 ## 5. Offline End-to-End Orchestrator & Resource Benchmarks (`InMemorySwarmBus` + `SQLite`)
 
-- **Standalone Offline Student Runtime Peak CPU RSS:** `97.8 MB -> 227.86 MB` (`+130.06 MB` delta) | **Benchmark Suite Multi-Model Peak RSS:** `849.78 MB` | **Child 2 Training Peak Metal GPU Memory:** `1.0968 GB`
-- **Localized End-to-End (OI Box -> Child 2 Student -> Child 3 -> SQLite/Mother):** actions=`{'escalate': 9, 'log': 10, 'alert': 11}`, known_matched=`19/24`, unknown_escalated=`4/6`, Child 2 `p50/p95=36.45/41.21 ms`, Child 3 `p50=0.08 ms`, E2E `p50/p95=39.29/44.2 ms` (well below `300 ms` CPU target).
-- **Full-Frame with Trained `child1-yolo26n-oi-v1` (`30` cluttered Open Images photos):** actions=`{'ignore': 17, 'log': 7, 'alert': 2, 'escalate': 4}`, known_c2_exact=`8/24`, unknown_safe=`5/6`, Child 1 `p50/p95=25.53/33.23 ms`, Child 2 `p50/p95=39.31/46.03 ms`, E2E `p50/p95=34.35/79.14 ms`.
+- **Standalone Offline Student Runtime Peak CPU RSS:** `97.64 MB -> 235.22 MB` (`+137.58 MB` delta) | **Benchmark Suite Multi-Model Peak RSS:** `992.14 MB` | **Child 2 Training Peak Metal GPU Memory:** `1.0968 GB`
+- **Localized End-to-End (OI Box -> Child 2 Student -> Child 3 -> SQLite/Mother):** actions=`{'escalate': 9, 'log': 10, 'alert': 11}`, known_matched=`19/24`, unknown_escalated=`4/6`, Child 2 `p50/p95=35.7/46.57 ms`, Child 3 `p50=0.08 ms`, E2E `p50/p95=39.18/49.71 ms` (well below `300 ms` CPU target).
+- **Full-Frame with Trained `child1-yolo26n-oi-v1` (`30` cluttered Open Images photos):** actions=`{'ignore': 17, 'log': 7, 'alert': 2, 'escalate': 4}`, known_c2_exact=`8/24`, unknown_safe=`5/6`, Child 1 `p50/p95=25.44/33.81 ms`, Child 2 `p50/p95=42.4/53.92 ms`, E2E `p50/p95=40.06/80.96 ms`.
 
 ## 6. Failure & Edge Scenario Checks
 
