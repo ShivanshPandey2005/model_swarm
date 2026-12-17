@@ -163,7 +163,7 @@ def run_demo_scenarios(*, seed: int = 42) -> dict[str, Any]:
         corrupt_p = tmp / "corrupt.jpg"
         corrupt_p.write_bytes(b"")
         cam = CameraService(bus, frames_dir=tmp / "cam", rules=rules)
-        det = Child1Detector(crops_dir=tmp / "c1")
+        det = Child1Detector(model_dir=REPO_ROOT / "models" / "child1" / "child1-yolo26n-oi-v1", crops_dir=tmp / "c1")
         corrupt_err = ""
         try:
             det.detect_and_crop(str(corrupt_p), "demo-corrupt")

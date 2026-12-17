@@ -1,6 +1,6 @@
 # Knowledge Distillation Held-Out Test & Comparison Report
 
-**Generated:** `2026-12-17T15:02:12.357488+00:00`  
+**Generated:** `2026-12-17T15:51:34.312481+00:00`  
 **Target Host Tested:** Apple Silicon (`arm64`, 8 GB Unified Memory, CPU offline inference)  
 **Evaluation Scope Disclosure:** `AUTOMATED CANDIDATE / OPEN IMAGES REFERENCE EVALUATION — NOT FULL HUMAN-VERIFIED GROUND TRUTH (143 items pending human review; 1/30 held-out test image human-accepted).`
 
@@ -26,13 +26,13 @@
 | Role | Model | Runtime | Parameters | Model Bytes | Param Reduction | Size Reduction |
 |---|---|---|---:|---:|---:|---:|
 | **Parent VLM** | `mlx-community/Qwen3-VL-2B-Instruct-4bit` | `mlx-vlm 0.8.5` (Metal GPU) | 2,127,532,032 | 1699.49 MiB | 1.0x | 1.0x |
-| **Child 1 Baseline** | `child1-bench-v1` (`saliency_onnx`, untrained) | Offline ORT CPU | — | 0.58 KiB | — | >10,000x |
+| **Child 1 Student (`YOLO26n`)** | `child1-yolo26n-oi-v1` (`yolo_onnx`, `AGPL-3.0`) | Offline ORT CPU | 2,572,280 | 9.23 MiB | **827.1x** | **184.09x** |
 | **Child 2 Primary Student** | `child2-student-dinov2s-mlx-v1` (`dinov2-small` KD in MLX, `Apache-2.0`) | Offline ORT CPU + FAISS | 21,818,624 | 83.25 MiB | **97.51x** | **20.41x** |
 | **Child 2 From-Scratch Ablation** | `child2-student-scratch-mlx-v1` (4-Conv GELU in MLX, `Apache-2.0`) | Offline ORT CPU + FAISS | 257,792 | 0.99 MiB | **8252.9x** | **1724.92x** |
-| **Child 3 Action Engine** | `policy` deterministic fallback (`child3_action/reasoner.py`) | Offline Python + SQLite | 0 (rule engine) | — | — | — |
+| **Child 3 Action Engine** | `policy` deterministic fallback (`child3_action/reasoner.py`, NOT LoRA-tuned) | Offline Python + SQLite | 0 (rule engine) | — | — | — |
 
 ### Quantization Comparison (Child 2 FP32 vs. Dynamic INT8 ONNX on Validation)
-- **Measured Parity:** `fp32_vs_int8_onnx_min_cosine = 0.865933`, FP32 val balanced acc = `0.8619` vs. INT8 val balanced acc = `0.8286` (`known@thr`: `0.8667` -> `0.8`). Retained **`fp32`** ONNX (`83.25 MiB`, already `20.41x` smaller than parent) to avoid quantization accuracy drop. *(Child 1 INT8 quantization awaits trained YOLO/RF-DETR weights.)*
+- **Measured Parity:** `fp32_vs_int8_onnx_min_cosine = 0.865933`, FP32 val balanced acc = `0.8619` vs. INT8 val balanced acc = `0.8286` (`known@thr`: `0.8667` -> `0.8`). Retained **`fp32`** ONNX (`83.25 MiB`, already `20.41x` smaller than parent) to avoid quantization accuracy drop. *(Child 1 `yolo26n` is exported as FP32 ONNX opset 17 without INT8 calibration on this small 150-image dataset.)*
 
 ---
 
@@ -42,18 +42,17 @@
 
 | Child 1 Target Reference | GT Boxes | Predictions | TP / FP / FN | Precision | Recall | `mAP@0.5` | Mean / p95 Latency |
 |---|---:|---:|---|---:|---:|---:|---:|
-| **Parent VLM Boxes (`raw_parent_labels_mlx_v2`)** | 70 | 53 | 24 / 29 / 46 | 0.4528 | 0.3429 | **0.2303** | 13.87 / 21.75 ms |
-| **Open Images V7 Reference Boxes** | 36 | 53 | 12 / 41 / 24 | 0.2264 | 0.3333 | **0.1376** | 13.87 / 21.75 ms |
+| **Parent VLM Boxes (`raw_parent_labels_mlx_v2`)** | 70 | 50 | 29 / 21 / 41 | 0.5800 | 0.4143 | **0.3446** | 25.29 / 33.29 ms |
+| **Open Images V7 Reference Boxes** | 36 | 50 | 20 / 30 / 16 | 0.4000 | 0.5556 | **0.3391** | 25.29 / 33.29 ms |
 
 ### Benchmark B: Child 2 Recognition vs. Parent on `30` Held-Out Test Images (Open Images Primary Boxes)
 
 | Model | Raw Top-1 Known | At-Thr Known Acc | Unknown Reject Acc | Unknown FPR | Sim Gap (`k - u`) | Mean / p95 Latency |
 |---|---:|---:|---:|---:|---:|---:|
 | **Parent (`Qwen3-VL-2B-4bit`, GPU)** | 0.7083 (`any=0.7917`) | 0.7083 | 0.5000 | 0.5000 | — | 12598.54 / 14830.82 ms |
-| **Repo Baseline (`bench_onnx` LDA+SVD, CPU)** | 0.2500 | 0.0417 | 1.0000 | 0.0000 | -0.0495 | 3.03 / 6.18 ms |
-| **Zero-Shot DINOv2-small (Before KD, CPU)** | 0.8750 | 0.8333 | 0.6667 | 0.3333 | 0.2771 | 38.1 / 68.85 ms |
-| **From-Scratch CNN Student (MLX KD, CPU)** | 0.2500 | 0.0417 | 1.0000 | 0.0000 | 0.0528 | 2.93 / 5.71 ms |
-| **Distilled DINOv2-small Student (MLX KD, CPU)** | **0.8333** | **0.7917** | **0.6667** | **0.3333** | **0.2188** | **31.01 / 34.69 ms** |
+| **Zero-Shot DINOv2-small (Before KD, CPU)** | 0.8750 | 0.8333 | 0.6667 | 0.3333 | 0.2771 | 36.0 / 40.95 ms |
+| **From-Scratch CNN Student (MLX KD, CPU)** | 0.2500 | 0.0417 | 1.0000 | 0.0000 | 0.0528 | 3.47 / 6.65 ms |
+| **Distilled DINOv2-small Student (MLX KD, CPU)** | **0.8333** | **0.7917** | **0.6667** | **0.3333** | **0.2188** | **36.56 / 41.8 ms** |
 
 ### Benchmark C: `26` Clean AI-Audited Held-Out Candidate Crops (`candidate_heldout_test_eval.json`, Pseudo-Labels)
 
@@ -83,9 +82,9 @@
 
 ## 5. Offline End-to-End Orchestrator & Resource Benchmarks (`InMemorySwarmBus` + `SQLite`)
 
-- **Standalone Offline Student Runtime Peak CPU RSS:** `97.36 MB -> 223.31 MB` (`+125.95 MB` delta) | **Benchmark Suite Multi-Model Peak RSS:** `985.44 MB` | **Training Peak Metal GPU Memory:** `1.0968 GB`
-- **Localized End-to-End (OI Box -> Child 2 Student -> Child 3 -> SQLite/Mother):** actions=`{'escalate': 9, 'log': 10, 'alert': 11}`, known_matched=`19/24`, unknown_escalated=`4/6`, Child 2 `p50/p95=31.98/36.19 ms`, Child 3 `p50=0.07 ms`, E2E `p50/p95=34.79/39.57 ms` (well below `300 ms` CPU target).
-- **Full-Frame with `saliency.onnx` Child 1 Baseline (`30` cluttered Open Images photos):** actions=`{'escalate': 13, 'log': 10, 'alert': 5, 'ignore': 2}`, Child 1 `p50/p95=13.84/21.08 ms`, Child 2 `p50/p95=40.5/132.62 ms`, E2E `p50/p95=61.35/153.85 ms`.
+- **Standalone Offline Student Runtime Peak CPU RSS:** `97.8 MB -> 227.86 MB` (`+130.06 MB` delta) | **Benchmark Suite Multi-Model Peak RSS:** `849.78 MB` | **Child 2 Training Peak Metal GPU Memory:** `1.0968 GB`
+- **Localized End-to-End (OI Box -> Child 2 Student -> Child 3 -> SQLite/Mother):** actions=`{'escalate': 9, 'log': 10, 'alert': 11}`, known_matched=`19/24`, unknown_escalated=`4/6`, Child 2 `p50/p95=36.45/41.21 ms`, Child 3 `p50=0.08 ms`, E2E `p50/p95=39.29/44.2 ms` (well below `300 ms` CPU target).
+- **Full-Frame with Trained `child1-yolo26n-oi-v1` (`30` cluttered Open Images photos):** actions=`{'ignore': 17, 'log': 7, 'alert': 2, 'escalate': 4}`, known_c2_exact=`8/24`, unknown_safe=`5/6`, Child 1 `p50/p95=25.53/33.23 ms`, Child 2 `p50/p95=39.31/46.03 ms`, E2E `p50/p95=34.35/79.14 ms`.
 
 ## 6. Failure & Edge Scenario Checks
 
@@ -99,18 +98,18 @@
 ## 7. Failure Analysis, What We Would Not Ship Yet & 3-Month Roadmap
 
 ### Where It Fails Today
-1. **Child 1 Saliency Bottleneck on Real Cluttered Scenes:** `saliency.onnx` was designed for uniform desk corners (`mAP@0.5 = 0.2303` vs. parent boxes, `0.1376` vs. Open Images boxes) and over-segments background contours (`29` FP detections across `30` cluttered photos).
+1. **Child 1 Small-Dataset / CPU Time-Box Constraint (`mAP@0.5` = 0.3446 vs. parent, 0.3391 vs. OI ref):** Trained on `104` CPU images at `320 px` for `15` epochs; recall (`0.4143` vs. parent, `0.5556` vs. OI) and false positives on cluttered scenes (`21` FP vs. parent boxes) degrade full-frame downstream recognition when crops include background context.
 2. **Domain Overlap (`unknown:Camera` -> `ELEC-HDP`) & Low-Shot `IND-AUT`:** Both held-out `Camera` images exceeded `0.8689` cosine similarity against electronics embeddings (`0.0000` rejection), and `IND-AUT` scored `0.0000` raw top-1 (vs. `+1` sample on zero-shot `dinov2-small`, `0.8750` vs. `0.8333`) due to high visual diversity at 5–12 shots.
-3. **Untrained Child 3 LLM & Pseudo-Label Boundary:** Child 3 runs deterministic `policy` logic rather than fine-tuned `Qwen3.5` LoRA, and `143` training/audit items remain awaiting human sign-off.
+3. **Un-distilled Child 3 LLM & Pseudo-Label Boundary:** Child 3 runs deterministic `policy` logic (NOT LoRA-tuned; Ollama `0.40.21` is installed but stopped), and `143` training/audit items remain awaiting human sign-off (`1` hand-corrected).
 
 ### What We Would Not Ship Yet
 - Any weights trained before completing all `143` human reviews (`training_readiness_report.json` `BLOCKED`).
-- `saliency.onnx` on uncontrolled cluttered camera feeds, or `unknown:Camera` categories without hard-negative gallery mining.
+- A `15`-epoch `104`-image `YOLO26n` detector (`AGPL-3.0` commercial license restriction unless switched to `RF-DETR` `Apache-2.0`) or `unknown:Camera` handling without hard-negative gallery mining.
 - Development Postgres credentials (`change_me_local_only`) or the unverified Docker/Jetson deployment configurations documented in `KNOWN_LIMITATIONS.md`.
 
 ### What We Would Do With 3 More Months
-1. Complete human audit via `review/distill_app.py` (with `--use-verified-manifest`), then collect `5,000+` real workbench camera frames under varied lighting/occlusion with DVC versioning.
-2. Train an Apache-2.0 `RF-DETR` or enterprise-licensed `YOLO26n` detector for Child 1 on GPU hardware + calibrate static INT8 TensorRT/ONNX quantization.
+1. Complete human audit via `review/distill_app.py` (with `--use-verified-manifest`), collect `5,000+` real workbench camera frames under varied lighting/occlusion with DVC versioning, and replace automated pseudo-labels.
+2. Train an Apache-2.0 `RF-DETR` (or commercially licensed `YOLO`) detector at `640 px` for `50–100` epochs on GPU hardware + calibrate static INT8 TensorRT/ONNX quantization.
 3. Fine-tune a compact `0.5B–3B` `Qwen3.5` LoRA GGUF model for Child 3 on tool-calling JSON + hard negatives, and harden multi-container Compose (`child3_action` COPY fix, non-root mTLS keys), PostgreSQL 16, live Mosquitto, and an 8-hour Jetson Orin NX soak test.
 
 ### AI Coding Assistants Used

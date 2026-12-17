@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T15:02:12.357488+00:00",
+  "generated_at": "2026-12-17T15:51:34.312481+00:00",
   "evaluation_disclaimer": "AUTOMATED CANDIDATE / OPEN IMAGES REFERENCE EVALUATION \u2014 NOT FULL HUMAN-VERIFIED GROUND TRUTH (143 items pending human review; 1/30 held-out test image human-accepted).",
   "heldout_isolation_verified": true,
   "dataset_summary": {
@@ -60,109 +60,6 @@
     }
   },
   "heldout_oi30_reference_eval": {
-    "bench_lda_svd_baseline": {
-      "model_version": "bench_onnx-distill-reindexed-temp",
-      "backend": "bench_onnx",
-      "threshold": 0.8306,
-      "known_total": 24,
-      "raw_known_top1_acc": 0.25,
-      "at_thr_known_acc": 0.0417,
-      "known_abstained_to_unknown": 23,
-      "unknown_total": 6,
-      "unknown_reject_acc": 1.0,
-      "unknown_false_positive_rate": 0.0,
-      "known_sim_mean": 0.6151,
-      "unknown_sim_mean": 0.6646,
-      "sim_gap": -0.0495,
-      "latency_mean_ms": 3.03,
-      "latency_p50_ms": 2.82,
-      "latency_p95_ms": 6.18,
-      "per_class_raw_top1": {
-        "CONT-BOX": 0.5,
-        "CONT-BTL": 0.0,
-        "ELEC-HDP": 0.0,
-        "ELEC-KEY": 0.0,
-        "ELEC-PHN": 0.0,
-        "EQP-LMP": 0.5,
-        "IND-AUT": 0.5,
-        "IND-TIR": 0.5,
-        "IND-WHL": 0.5,
-        "PPE-BOT": 0.5,
-        "PPE-HLM": 0.0,
-        "STAT-PEN": 0.0
-      },
-      "per_unknown_cat_reject": {
-        "unknown:Camera": 1.0,
-        "unknown:Clock": 1.0,
-        "unknown:Coffee cup": 1.0
-      },
-      "sample_failures": [
-        {
-          "image_id": "483ac6e281e1ece5",
-          "category": "IND-AUT:Auto part",
-          "gt": "IND-AUT",
-          "raw_1nn": "PPE-BOT",
-          "pred_at_thr": "unknown",
-          "sim": 0.7957
-        },
-        {
-          "image_id": "ad63304a8d6f9628",
-          "category": "IND-AUT:Auto part",
-          "gt": "IND-AUT",
-          "raw_1nn": "IND-AUT",
-          "pred_at_thr": "unknown",
-          "sim": 0.6967
-        },
-        {
-          "image_id": "8f9d070358325f77",
-          "category": "PPE-BOT:Boot",
-          "gt": "PPE-BOT",
-          "raw_1nn": "PPE-BOT",
-          "pred_at_thr": "unknown",
-          "sim": 0.7118
-        },
-        {
-          "image_id": "f701a087f507f731",
-          "category": "PPE-BOT:Boot",
-          "gt": "PPE-BOT",
-          "raw_1nn": "IND-AUT",
-          "pred_at_thr": "unknown",
-          "sim": 0.4014
-        },
-        {
-          "image_id": "300deb052677b547",
-          "category": "CONT-BTL:Bottle",
-          "gt": "CONT-BTL",
-          "raw_1nn": "IND-AUT",
-          "pred_at_thr": "unknown",
-          "sim": 0.5496
-        },
-        {
-          "image_id": "b0b4407a9ec06def",
-          "category": "CONT-BTL:Bottle",
-          "gt": "CONT-BTL",
-          "raw_1nn": "IND-WHL",
-          "pred_at_thr": "unknown",
-          "sim": 0.6678
-        },
-        {
-          "image_id": "9a52929f906f2729",
-          "category": "CONT-BOX:Box",
-          "gt": "CONT-BOX",
-          "raw_1nn": "CONT-BOX",
-          "pred_at_thr": "unknown",
-          "sim": 0.7627
-        },
-        {
-          "image_id": "beafcc5909c27004",
-          "category": "CONT-BOX:Box",
-          "gt": "CONT-BOX",
-          "raw_1nn": "ELEC-PHN",
-          "pred_at_thr": "unknown",
-          "sim": 0.6411
-        }
-      ]
-    },
     "dinov2s_zeroshot_before_kd": {
       "model_version": "dinov2-small-zeroshot-temp",
       "backend": "dinov2_onnx",
@@ -177,9 +74,9 @@
       "known_sim_mean": 0.5471,
       "unknown_sim_mean": 0.27,
       "sim_gap": 0.2771,
-      "latency_mean_ms": 38.1,
-      "latency_p50_ms": 32.52,
-      "latency_p95_ms": 68.85,
+      "latency_mean_ms": 36.0,
+      "latency_p50_ms": 35.43,
+      "latency_p95_ms": 40.95,
       "per_class_raw_top1": {
         "CONT-BOX": 1.0,
         "CONT-BTL": 1.0,
@@ -262,9 +159,9 @@
       "known_sim_mean": 0.7051,
       "unknown_sim_mean": 0.6522,
       "sim_gap": 0.0528,
-      "latency_mean_ms": 2.93,
-      "latency_p50_ms": 2.97,
-      "latency_p95_ms": 5.71,
+      "latency_mean_ms": 3.47,
+      "latency_p50_ms": 3.55,
+      "latency_p95_ms": 6.65,
       "per_class_raw_top1": {
         "CONT-BOX": 1.0,
         "CONT-BTL": 0.5,
@@ -365,9 +262,9 @@
       "known_sim_mean": 0.9301,
       "unknown_sim_mean": 0.7112,
       "sim_gap": 0.2188,
-      "latency_mean_ms": 31.01,
-      "latency_p50_ms": 30.52,
-      "latency_p95_ms": 34.69,
+      "latency_mean_ms": 36.56,
+      "latency_p50_ms": 34.7,
+      "latency_p95_ms": 41.8,
       "per_class_raw_top1": {
         "CONT-BOX": 1.0,
         "CONT-BTL": 0.5,
@@ -446,117 +343,6 @@
     }
   },
   "heldout_clean26_candidate_crops_eval": {
-    "bench_lda_svd_baseline": {
-      "model_version": "bench_onnx-distill-reindexed-temp",
-      "backend": "bench_onnx",
-      "threshold": 0.8306,
-      "known_total": 32,
-      "raw_known_top1_acc": 0.2812,
-      "at_thr_known_acc": 0.0,
-      "known_abstained_to_unknown": 32,
-      "unknown_total": 23,
-      "unknown_reject_acc": 1.0,
-      "unknown_false_positive_rate": 0.0,
-      "known_sim_mean": 0.6181,
-      "unknown_sim_mean": 0.5965,
-      "sim_gap": 0.0216,
-      "latency_mean_ms": 3.06,
-      "latency_p50_ms": 2.37,
-      "latency_p95_ms": 6.09,
-      "per_class_raw_top1": {
-        "CONT-BOX": 0.6667,
-        "CONT-BTL": 0.0,
-        "ELEC-HDP": 0.0,
-        "ELEC-KEY": 0.0,
-        "ELEC-PHN": 0.0,
-        "EQP-LMP": 0.5,
-        "IND-AUT": 0.5,
-        "IND-TIR": 0.6667,
-        "IND-WHL": 0.5,
-        "PPE-BOT": 0.25,
-        "PPE-HLM": 0.0,
-        "STAT-PEN": 0.0
-      },
-      "per_unknown_cat_reject": {
-        "CONT-BOX:Box": 1.0,
-        "CONT-BTL:Bottle": 1.0,
-        "ELEC-PHN:Mobile phone": 1.0,
-        "IND-AUT:Auto part": 1.0,
-        "IND-WHL:Wheel": 1.0,
-        "PPE-BOT:Boot": 1.0,
-        "PPE-HLM:Helmet": 1.0,
-        "STAT-PEN:Pen": 1.0,
-        "unknown:Camera": 1.0,
-        "unknown:Clock": 1.0,
-        "unknown:Coffee cup": 1.0
-      },
-      "sample_failures": [
-        {
-          "image_id": "483ac6e281e1ece5",
-          "category": "IND-AUT:Auto part",
-          "gt": "IND-AUT",
-          "raw_1nn": "PPE-BOT",
-          "pred_at_thr": "unknown",
-          "sim": 0.7957
-        },
-        {
-          "image_id": "ad63304a8d6f9628",
-          "category": "IND-AUT:Auto part",
-          "gt": "IND-AUT",
-          "raw_1nn": "IND-AUT",
-          "pred_at_thr": "unknown",
-          "sim": 0.6735
-        },
-        {
-          "image_id": "ad63304a8d6f9628",
-          "category": "IND-AUT:Auto part",
-          "gt": "IND-AUT",
-          "raw_1nn": "IND-AUT",
-          "pred_at_thr": "unknown",
-          "sim": 0.6116
-        },
-        {
-          "image_id": "ad63304a8d6f9628",
-          "category": "IND-AUT:Auto part",
-          "gt": "IND-AUT",
-          "raw_1nn": "ELEC-KEY",
-          "pred_at_thr": "unknown",
-          "sim": 0.8051
-        },
-        {
-          "image_id": "379af54f8557b9ae",
-          "category": "IND-TIR:Tire",
-          "gt": "IND-TIR",
-          "raw_1nn": "IND-TIR",
-          "pred_at_thr": "unknown",
-          "sim": 0.6237
-        },
-        {
-          "image_id": "379af54f8557b9ae",
-          "category": "IND-TIR:Tire",
-          "gt": "IND-TIR",
-          "raw_1nn": "IND-TIR",
-          "pred_at_thr": "unknown",
-          "sim": 0.6575
-        },
-        {
-          "image_id": "423cba4a904f4ccc",
-          "category": "IND-TIR:Tire",
-          "gt": "IND-TIR",
-          "raw_1nn": "PPE-BOT",
-          "pred_at_thr": "unknown",
-          "sim": 0.2645
-        },
-        {
-          "image_id": "674e9f7974913cdd",
-          "category": "IND-WHL:Wheel",
-          "gt": "IND-WHL",
-          "raw_1nn": "ELEC-PHN",
-          "pred_at_thr": "unknown",
-          "sim": 0.6368
-        }
-      ]
-    },
     "dinov2s_zeroshot_before_kd": {
       "model_version": "dinov2-small-zeroshot-temp",
       "backend": "dinov2_onnx",
@@ -571,9 +357,9 @@
       "known_sim_mean": 0.5472,
       "unknown_sim_mean": 0.3506,
       "sim_gap": 0.1967,
-      "latency_mean_ms": 40.4,
-      "latency_p50_ms": 38.71,
-      "latency_p95_ms": 53.35,
+      "latency_mean_ms": 36.52,
+      "latency_p50_ms": 36.32,
+      "latency_p95_ms": 42.28,
       "per_class_raw_top1": {
         "CONT-BOX": 0.6667,
         "CONT-BTL": 1.0,
@@ -680,9 +466,9 @@
       "known_sim_mean": 0.6853,
       "unknown_sim_mean": 0.6874,
       "sim_gap": -0.0021,
-      "latency_mean_ms": 3.13,
-      "latency_p50_ms": 2.49,
-      "latency_p95_ms": 6.61,
+      "latency_mean_ms": 3.03,
+      "latency_p50_ms": 2.55,
+      "latency_p95_ms": 6.32,
       "per_class_raw_top1": {
         "CONT-BOX": 0.6667,
         "CONT-BTL": 0.0,
@@ -791,9 +577,9 @@
       "known_sim_mean": 0.914,
       "unknown_sim_mean": 0.7353,
       "sim_gap": 0.1788,
-      "latency_mean_ms": 44.57,
-      "latency_p50_ms": 41.06,
-      "latency_p95_ms": 64.87,
+      "latency_mean_ms": 41.33,
+      "latency_p50_ms": 36.52,
+      "latency_p95_ms": 66.54,
       "per_class_raw_top1": {
         "CONT-BOX": 0.6667,
         "CONT-BTL": 1.0,
@@ -888,52 +674,58 @@
     }
   },
   "child1_detector_heldout_eval": {
-    "model_version": "child1-bench-v1",
-    "backend": "saliency_onnx",
-    "onnx_bytes": 593,
+    "model_version": "child1-yolo26n-oi-v1",
+    "backend": "yolo_onnx",
+    "license": "AGPL-3.0 (Ultralytics YOLO)",
+    "inference_params": 2572280,
+    "onnx_bytes": 9680288,
+    "param_reduction_ratio": 827.1,
+    "size_reduction_ratio": 184.09,
+    "val_mAP50": 0.5157,
     "images": 30,
-    "latency_mean_ms": 13.87,
-    "latency_p50_ms": 12.91,
-    "latency_p95_ms": 21.75,
+    "latency_mean_ms": 25.29,
+    "latency_p50_ms": 24.62,
+    "latency_p95_ms": 33.29,
     "vs_parent_labels": {
       "gt_boxes": 70,
-      "predictions": 53,
-      "tp": 24,
-      "fp": 29,
-      "fn": 46,
-      "precision": 0.4528,
-      "recall": 0.3429,
-      "mAP50": 0.2303
+      "predictions": 50,
+      "tp": 29,
+      "fp": 21,
+      "fn": 41,
+      "precision": 0.58,
+      "recall": 0.4143,
+      "mAP50": 0.3446
     },
     "vs_open_images_ref": {
       "gt_boxes": 36,
-      "predictions": 53,
-      "tp": 12,
-      "fp": 41,
-      "fn": 24,
-      "precision": 0.2264,
-      "recall": 0.3333,
-      "mAP50": 0.1376
+      "predictions": 50,
+      "tp": 20,
+      "fp": 30,
+      "fn": 16,
+      "precision": 0.4,
+      "recall": 0.5556,
+      "mAP50": 0.3391
     }
   },
   "offline_e2e_orchestrator": {
-    "full_frame_with_saliency_c1": {
+    "full_frame_with_yolo26n_c1": {
       "images": 30,
       "actions": {
-        "escalate": 13,
-        "log": 10,
-        "alert": 5,
-        "ignore": 2
+        "ignore": 17,
+        "log": 7,
+        "alert": 2,
+        "escalate": 4
       },
-      "known_non_escalate_count": 14,
+      "known_non_escalate_count": 8,
+      "known_c2_exact_match": "8/24",
       "unknown_safe_handled": "5/6",
-      "c1_p50_ms": 13.84,
-      "c1_p95_ms": 21.08,
-      "c2_p50_ms": 40.5,
-      "c2_p95_ms": 132.62,
-      "c3_p50_ms": 0.07,
-      "e2e_p50_ms": 61.35,
-      "e2e_p95_ms": 153.85
+      "c1_p50_ms": 25.53,
+      "c1_p95_ms": 33.23,
+      "c2_p50_ms": 39.31,
+      "c2_p95_ms": 46.03,
+      "c3_p50_ms": 0.1,
+      "e2e_p50_ms": 34.35,
+      "e2e_p95_ms": 79.14
     },
     "localized_c2_student_c3_orchestrator": {
       "images": 30,
@@ -944,11 +736,11 @@
       },
       "known_matched_and_routed": "19/24",
       "unknown_escalated": "4/6",
-      "c2_p50_ms": 31.98,
-      "c2_p95_ms": 36.19,
-      "c3_p50_ms": 0.07,
-      "e2e_p50_ms": 34.79,
-      "e2e_p95_ms": 39.57
+      "c2_p50_ms": 36.45,
+      "c2_p95_ms": 41.21,
+      "c3_p50_ms": 0.08,
+      "e2e_p50_ms": 39.29,
+      "e2e_p95_ms": 44.2
     }
   },
   "failure_and_edge_checks": [
@@ -1000,10 +792,10 @@
     "selected_precision": "fp32"
   },
   "process_memory_mb": {
-    "benchmark_suite_before_mb": 135.45,
-    "benchmark_suite_peak_mb": 985.44,
-    "standalone_student_runtime_before_mb": 97.36,
-    "standalone_student_runtime_peak_mb": 223.31,
-    "standalone_student_runtime_delta_mb": 125.95
+    "benchmark_suite_before_mb": 523.95,
+    "benchmark_suite_peak_mb": 849.78,
+    "standalone_student_runtime_before_mb": 97.8,
+    "standalone_student_runtime_peak_mb": 227.86,
+    "standalone_student_runtime_delta_mb": 130.06
   }
 }

@@ -30,7 +30,6 @@ from child2_matching.distill_mlx import (
 )
 from child2_matching.matcher import Child2Matcher, l2_normalize
 from child2_matching.service import Child2Service
-from child2_matching.train import export_laptop_encoder_onnx
 from child3_action.reasoner import Child3Reasoner
 from child3_action.service import Child3Service
 from child3_action.tools import RuleViolationError, validate_tool_call
@@ -101,65 +100,6 @@ def _load_heldout_benchmark_sets() -> tuple[list[dict[str, Any]], list[dict[str,
                 }
             )
     return test_recs_30, oi_primary_crops, clean_cand_crops
-
-
-def _build_temp_bench_baseline(tmp_dir: Path) -> Path:
-    """Build Fisher LDA+SVD baseline (bench_onnx) indexed cleanly on ONLY distill train+val real crops."""
-    from child2_matching.distill_mlx import sha256_file
-
-    bundle = load_candidate_crops(img_size=64)
-    tmp_split = tmp_dir / "distill_train_proxy.json"
-    rows = []
-    for rec in bundle["train_records"]:
-        anns = [{"catalog_id": o["candidate_catalog_id"], "bbox": o["bbox_px"]} for o in rec["candidate_objects"]]
-        rows.append({"image_path": rec["image_path"], "annotations": anns})
-    tmp_split.write_text(json.dumps(rows), encoding="utf-8")
-
-    mdir = tmp_dir / "bench_baseline_distill"
-    export_laptop_encoder_onnx(mdir, train_split=tmp_split)
-
-    # Index known train crops with bench_onnx + calibrate threshold on val crops
-    import onnxruntime as ort
-
-    sess = ort.InferenceSession(str(mdir / "encoder.onnx"), providers=["CPUExecutionProvider"])
-    in_name = sess.get_inputs()[0].name
-    from child2_matching.matcher import preprocess_crop
-
-    gal_vecs, gal_labels = [], []
-    for bgr, y in zip(bundle["tr_bgr"], bundle["tr_y"], strict=True):
-        if y == "unknown":
-            continue
-        inp = preprocess_crop(bgr, "bench_onnx", 64)
-        vec = l2_normalize(sess.run(None, {in_name: inp})[0])[0]
-        gal_vecs.append(vec)
-        gal_labels.append(str(y))
-
-    mat = l2_normalize(np.stack(gal_vecs, axis=0))
-    idx = faiss.IndexFlatIP(mat.shape[1])
-    idx.add(mat)
-    faiss.write_index(idx, str(mdir / "index.faiss"))
-    (mdir / "labels.json").write_text(json.dumps(gal_labels, indent=2) + "\n", encoding="utf-8")
-
-    # Val threshold calibration cleanly
-    va_vecs = [l2_normalize(sess.run(None, {in_name: preprocess_crop(bgr, "bench_onnx", 64)})[0])[0] for bgr in bundle["va_bgr"]]
-    va_mat = l2_normalize(np.stack(va_vecs, axis=0))
-    sims, idxs = idx.search(va_mat, 1)
-    best_thr, best_bal = 0.80, -1.0
-    k_mask = bundle["va_y"] != "unknown"
-    for thr in np.linspace(0.30, 0.95, 50):
-        pred = np.where(sims[:, 0] >= float(thr), [gal_labels[int(i)] for i in idxs[:, 0]], "unknown")
-        k_acc = float((pred[k_mask] == bundle["va_y"][k_mask]).mean())
-        u_acc = float((pred[~k_mask] == "unknown").mean())
-        if 0.5 * (k_acc + u_acc) > best_bal:
-            best_bal = 0.5 * (k_acc + u_acc)
-            best_thr = round(float(thr), 4)
-
-    meta = json.loads((mdir / "metadata.json").read_text(encoding="utf-8"))
-    meta["model_version"] = "bench_onnx-distill-reindexed-temp"
-    meta["threshold"] = best_thr
-    meta["sha256"] = sha256_file(mdir / "encoder.onnx")
-    (mdir / "metadata.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-    return mdir
 
 
 def _build_temp_zeroshot_dinov2(tmp_dir: Path, student_meta: dict[str, Any]) -> Path:
@@ -468,11 +408,12 @@ def _eval_offline_e2e_orchestrator(
     rules = load_rules(REPO_ROOT / "orchestrator" / "rules_distill.yaml")
     matcher = Child2Matcher(model_dir=student_dir)
 
-    # Path A: Full-Frame Camera -> Child1 (saliency.onnx) -> Child2 (Distilled Student) -> Child3 -> Orchestrator -> Mother
+    # Path A: Full-Frame Camera -> Child1 (Trained YOLO26n ONNX) -> Child2 (Distilled Student) -> Child3 -> Orchestrator -> Mother
     db_a = SwarmDatabase(":memory:")
     db_a.upsert_catalog_and_orders(dist_cat["catalog"], dist_cat["orders"])
     bus_a = InMemorySwarmBus()
-    c1_det = Child1Detector(crops_dir=work_dir / "e2e_c1_crops")
+    yolo_dir = REPO_ROOT / "models" / "child1" / "child1-yolo26n-oi-v1"
+    c1_det = Child1Detector(model_dir=yolo_dir, crops_dir=work_dir / "e2e_c1_crops")
     Child1Service(bus_a, c1_det)
     Child2Service(bus_a, matcher)
     Child3Service(bus_a, Child3Reasoner(db_a, backend="policy", rules=rules))
@@ -482,7 +423,7 @@ def _eval_offline_e2e_orchestrator(
 
     c1_lats, c2_lats, c3_lats, e2e_lats = [], [], [], []
     full_actions: dict[str, int] = {}
-    unk_esc_full = unk_total_full = known_non_err = 0
+    unk_esc_full = unk_total_full = known_non_err = known_c2_exact = known_total_full = 0
 
     for idx, rec in enumerate(test_recs_30):
         cam_a.reset_motion_state()
@@ -496,15 +437,22 @@ def _eval_offline_e2e_orchestrator(
         if tr.get("c1_json"):
             c1_lats.append(float(json.loads(tr["c1_json"])["payload"]["latency_ms"]))
         if tr.get("c2_json"):
-            c2_lats.append(float(json.loads(tr["c2_json"])["payload"]["latency_ms"]))
+            c2_payload = json.loads(tr["c2_json"])["payload"]
+            c2_lats.append(float(c2_payload["latency_ms"]))
+        else:
+            c2_payload = {"matches": []}
         if tr.get("c3_json"):
             c3_lats.append(float(json.loads(tr["c3_json"])["payload"]["latency_ms"]))
         if rec.get("is_unknown"):
             unk_total_full += 1
             if act in {"escalate", "ignore"}:
                 unk_esc_full += 1
-        elif act in {"log", "alert"}:
-            known_non_err += 1
+        else:
+            known_total_full += 1
+            if act in {"log", "alert"}:
+                known_non_err += 1
+            if any(m["catalog_id"] == rec.get("catalog_id") for m in c2_payload.get("matches", [])):
+                known_c2_exact += 1
 
     bus_a.close()
     db_a.close()
@@ -602,10 +550,11 @@ def _eval_offline_e2e_orchestrator(
     bus_b.close()
     db_b.close()
     return {
-        "full_frame_with_saliency_c1": {
+        "full_frame_with_yolo26n_c1": {
             "images": len(test_recs_30),
             "actions": full_actions,
             "known_non_escalate_count": known_non_err,
+            "known_c2_exact_match": f"{known_c2_exact}/{known_total_full}",
             "unknown_safe_handled": f"{unk_esc_full}/{unk_total_full}",
             "c1_p50_ms": round(float(statistics.median(c1_lats)), 2) if c1_lats else 0.0,
             "c1_p95_ms": _p95(c1_lats),
@@ -697,8 +646,9 @@ def _compute_single_class_map50(
 
 
 def _eval_child1_detector_on_heldout(test_recs_30: list[dict[str, Any]], work_dir: Path) -> dict[str, Any]:
-    """Measure active Child 1 baseline (saliency.onnx) mAP@0.5 vs Parent VLM & Open Images boxes."""
-    detector = Child1Detector(crops_dir=work_dir / "c1_map_crops")
+    """Measure trained Child 1 YOLO26n ONNX detector mAP@0.5 vs Parent VLM & Open Images boxes."""
+    yolo_dir = REPO_ROOT / "models" / "child1" / "child1-yolo26n-oi-v1"
+    detector = Child1Detector(model_dir=yolo_dir, crops_dir=work_dir / "c1_map_crops")
     raw_dir = REPO_ROOT / "data" / "distill" / "raw_parent_labels_mlx_v2"
 
     preds_by_img: dict[str, list[dict[str, Any]]] = {}
@@ -723,11 +673,18 @@ def _eval_child1_detector_on_heldout(test_recs_30: list[dict[str, Any]], work_di
         else:
             gt_parent_by_img[img_id] = []
 
-    saliency_onnx = REPO_ROOT / "models" / "child1" / "child1-bench-v1" / "saliency.onnx"
+    yolo_onnx = yolo_dir / "model.onnx"
+    yolo_log = json.loads((yolo_dir / "training_log.json").read_text(encoding="utf-8"))
+    onnx_bytes = yolo_onnx.stat().st_size if yolo_onnx.exists() else 0
     return {
         "model_version": detector.model_version,
         "backend": detector.backend,
-        "onnx_bytes": saliency_onnx.stat().st_size if saliency_onnx.exists() else 0,
+        "license": yolo_log.get("license", "AGPL-3.0 (Ultralytics YOLO)"),
+        "inference_params": int(yolo_log.get("params", 2572280)),
+        "onnx_bytes": onnx_bytes,
+        "param_reduction_ratio": round(PARENT_LOGICAL_PARAMS / max(1, int(yolo_log.get("params", 2572280))), 2),
+        "size_reduction_ratio": round(PARENT_WEIGHT_BYTES / max(1, onnx_bytes), 2),
+        "val_mAP50": yolo_log.get("val_mAP50"),
         "images": len(test_recs_30),
         "latency_mean_ms": round(float(statistics.mean(latencies)), 2) if latencies else 0.0,
         "latency_p50_ms": round(float(statistics.median(latencies)), 2) if latencies else 0.0,
@@ -747,7 +704,7 @@ def _run_demo_failure_checks(student_dir: Path, work_dir: Path) -> list[dict[str
     # 1. Corrupted 0-byte image
     corrupt_path = work_dir / "corrupted_0byte.jpg"
     corrupt_path.write_bytes(b"")
-    det = Child1Detector(crops_dir=work_dir / "demo_c1_crops")
+    det = Child1Detector(model_dir=REPO_ROOT / "models" / "child1" / "child1-yolo26n-oi-v1", crops_dir=work_dir / "demo_c1_crops")
     corrupt_ok = False
     try:
         det.detect_and_crop(str(corrupt_path), "corrupt-trace")
@@ -811,22 +768,18 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
 
     with tempfile.TemporaryDirectory() as td:
         td_path = Path(td)
-        bench_dir = _build_temp_bench_baseline(td_path)
         zs_dir = _build_temp_zeroshot_dinov2(td_path, student_meta)
 
-        m_bench = Child2Matcher(model_dir=bench_dir)
         m_zs = Child2Matcher(model_dir=zs_dir)
         m_scratch = Child2Matcher(model_dir=scratch_dir)
         m_student = Child2Matcher(model_dir=student_dir)
 
         results_oi30 = {
-            "bench_lda_svd_baseline": _eval_matcher_on_crop_list(m_bench, oi_primary_crops, td_path / "c", "b_oi30"),
             "dinov2s_zeroshot_before_kd": _eval_matcher_on_crop_list(m_zs, oi_primary_crops, td_path / "c", "z_oi30"),
             "scratch_cnn_student_mlx": _eval_matcher_on_crop_list(m_scratch, oi_primary_crops, td_path / "c", "s_oi30"),
             "distilled_dinov2s_student_mlx": _eval_matcher_on_crop_list(m_student, oi_primary_crops, td_path / "c", "d_oi30"),
         }
         results_clean26 = {
-            "bench_lda_svd_baseline": _eval_matcher_on_crop_list(m_bench, clean_cand_crops, td_path / "c", "b_c26"),
             "dinov2s_zeroshot_before_kd": _eval_matcher_on_crop_list(m_zs, clean_cand_crops, td_path / "c", "z_c26"),
             "scratch_cnn_student_mlx": _eval_matcher_on_crop_list(m_scratch, clean_cand_crops, td_path / "c", "s_c26"),
             "distilled_dinov2s_student_mlx": _eval_matcher_on_crop_list(m_student, clean_cand_crops, td_path / "c", "d_c26"),
@@ -918,7 +871,6 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
     st_oi = results_oi30["distilled_dinov2s_student_mlx"]
     zs_oi = results_oi30["dinov2s_zeroshot_before_kd"]
     sc_oi = results_oi30["scratch_cnn_student_mlx"]
-    bn_oi = results_oi30["bench_lda_svd_baseline"]
     st_c26 = results_clean26["distilled_dinov2s_student_mlx"]
     c1_par = child1_eval["vs_parent_labels"]
     c1_ref = child1_eval["vs_open_images_ref"]
@@ -955,13 +907,13 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
         "| Role | Model | Runtime | Parameters | Model Bytes | Param Reduction | Size Reduction |",
         "|---|---|---|---:|---:|---:|---:|",
         f"| **Parent VLM** | `{PARENT_MODEL_ID}` | `mlx-vlm 0.8.5` (Metal GPU) | {PARENT_LOGICAL_PARAMS:,} | {PARENT_WEIGHT_BYTES / (1024**2):.2f} MiB | 1.0x | 1.0x |",
-        f"| **Child 1 Baseline** | `{child1_eval['model_version']}` (`{child1_eval['backend']}`, untrained) | Offline ORT CPU | — | {child1_eval['onnx_bytes'] / 1024:.2f} KiB | — | >10,000x |",
+        f"| **Child 1 Student (`YOLO26n`)** | `{child1_eval['model_version']}` (`{child1_eval['backend']}`, `AGPL-3.0`) | Offline ORT CPU | {child1_eval['inference_params']:,} | {child1_eval['onnx_bytes'] / (1024**2):.2f} MiB | **{child1_eval['param_reduction_ratio']}x** | **{child1_eval['size_reduction_ratio']}x** |",
         f"| **Child 2 Primary Student** | `child2-student-dinov2s-mlx-v1` (`dinov2-small` KD in MLX, `Apache-2.0`) | Offline ORT CPU + FAISS | {student_meta['student_inference_params']:,} | {student_meta['onnx_bytes'] / (1024**2):.2f} MiB | **{student_meta['param_reduction_ratio']}x** | **{student_meta['size_reduction_ratio']}x** |",
         f"| **Child 2 From-Scratch Ablation** | `child2-student-scratch-mlx-v1` (4-Conv GELU in MLX, `Apache-2.0`) | Offline ORT CPU + FAISS | {scratch_meta['student_inference_params']:,} | {scratch_meta['onnx_bytes'] / (1024**2):.2f} MiB | **{scratch_meta['param_reduction_ratio']}x** | **{scratch_meta['size_reduction_ratio']}x** |",
-        "| **Child 3 Action Engine** | `policy` deterministic fallback (`child3_action/reasoner.py`) | Offline Python + SQLite | 0 (rule engine) | — | — | — |",
+        "| **Child 3 Action Engine** | `policy` deterministic fallback (`child3_action/reasoner.py`, NOT LoRA-tuned) | Offline Python + SQLite | 0 (rule engine) | — | — | — |",
         "",
         "### Quantization Comparison (Child 2 FP32 vs. Dynamic INT8 ONNX on Validation)",
-        f"- **Measured Parity:** `fp32_vs_int8_onnx_min_cosine = {student_log.get('fp32_vs_int8_onnx_min_cosine')}`, FP32 val balanced acc = `{fp32_val.get('val_balanced_acc')}` vs. INT8 val balanced acc = `{int8_val.get('val_balanced_acc')}` (`known@thr`: `{fp32_val.get('val_known_acc_at_thr')}` -> `{int8_val.get('val_known_acc_at_thr')}`). Retained **`{student_meta.get('onnx_precision')}`** ONNX (`83.25 MiB`, already `20.41x` smaller than parent) to avoid quantization accuracy drop. *(Child 1 INT8 quantization awaits trained YOLO/RF-DETR weights.)*",
+        f"- **Measured Parity:** `fp32_vs_int8_onnx_min_cosine = {student_log.get('fp32_vs_int8_onnx_min_cosine')}`, FP32 val balanced acc = `{fp32_val.get('val_balanced_acc')}` vs. INT8 val balanced acc = `{int8_val.get('val_balanced_acc')}` (`known@thr`: `{fp32_val.get('val_known_acc_at_thr')}` -> `{int8_val.get('val_known_acc_at_thr')}`). Retained **`{student_meta.get('onnx_precision')}`** ONNX (`83.25 MiB`, already `20.41x` smaller than parent) to avoid quantization accuracy drop. *(Child 1 `yolo26n` is exported as FP32 ONNX opset 17 without INT8 calibration on this small 150-image dataset.)*",
         "",
         "---",
         "",
@@ -979,7 +931,6 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
         "| Model | Raw Top-1 Known | At-Thr Known Acc | Unknown Reject Acc | Unknown FPR | Sim Gap (`k - u`) | Mean / p95 Latency |",
         "|---|---:|---:|---:|---:|---:|---:|",
         f"| **Parent (`Qwen3-VL-2B-4bit`, GPU)** | {parent_test['known_top1_acc']:.4f} (`any={parent_test['known_any_object_match_acc']:.4f}`) | {parent_test['known_top1_acc']:.4f} | {parent_test['unknown_reject_acc']:.4f} | {parent_test['unknown_false_positive_rate']:.4f} | — | {parent_test['latency_mean_ms']} / {parent_test['latency_p95_ms']} ms |",
-        f"| **Repo Baseline (`bench_onnx` LDA+SVD, CPU)** | {bn_oi['raw_known_top1_acc']:.4f} | {bn_oi['at_thr_known_acc']:.4f} | {bn_oi['unknown_reject_acc']:.4f} | {bn_oi['unknown_false_positive_rate']:.4f} | {bn_oi['sim_gap']:.4f} | {bn_oi['latency_mean_ms']} / {bn_oi['latency_p95_ms']} ms |",
         f"| **Zero-Shot DINOv2-small (Before KD, CPU)** | {zs_oi['raw_known_top1_acc']:.4f} | {zs_oi['at_thr_known_acc']:.4f} | {zs_oi['unknown_reject_acc']:.4f} | {zs_oi['unknown_false_positive_rate']:.4f} | {zs_oi['sim_gap']:.4f} | {zs_oi['latency_mean_ms']} / {zs_oi['latency_p95_ms']} ms |",
         f"| **From-Scratch CNN Student (MLX KD, CPU)** | {sc_oi['raw_known_top1_acc']:.4f} | {sc_oi['at_thr_known_acc']:.4f} | {sc_oi['unknown_reject_acc']:.4f} | {sc_oi['unknown_false_positive_rate']:.4f} | {sc_oi['sim_gap']:.4f} | {sc_oi['latency_mean_ms']} / {sc_oi['latency_p95_ms']} ms |",
         f"| **Distilled DINOv2-small Student (MLX KD, CPU)** | **{st_oi['raw_known_top1_acc']:.4f}** | **{st_oi['at_thr_known_acc']:.4f}** | **{st_oi['unknown_reject_acc']:.4f}** | **{st_oi['unknown_false_positive_rate']:.4f}** | **{st_oi['sim_gap']:.4f}** | **{st_oi['latency_mean_ms']} / {st_oi['latency_p95_ms']} ms** |",
@@ -1000,16 +951,16 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
     for k, v in st_oi["per_unknown_cat_reject"].items():
         md_lines.append(f"| `{k}` (unknown rejection @ `thr={st_oi['threshold']}`) | {v:.4f} |")
 
-    ff = e2e_summary["full_frame_with_saliency_c1"]
+    ff = e2e_summary["full_frame_with_yolo26n_c1"]
     loc = e2e_summary["localized_c2_student_c3_orchestrator"]
     md_lines.extend(
         [
             "",
             "## 5. Offline End-to-End Orchestrator & Resource Benchmarks (`InMemorySwarmBus` + `SQLite`)",
             "",
-            f"- **Standalone Offline Student Runtime Peak CPU RSS:** `{standalone_rss['before_mb']} MB -> {standalone_rss['after_mb']} MB` (`+{standalone_rss['delta_mb']} MB` delta) | **Benchmark Suite Multi-Model Peak RSS:** `{rss_end} MB` | **Training Peak Metal GPU Memory:** `{student_log['peak_metal_gb']:.4f} GB`",
+            f"- **Standalone Offline Student Runtime Peak CPU RSS:** `{standalone_rss['before_mb']} MB -> {standalone_rss['after_mb']} MB` (`+{standalone_rss['delta_mb']} MB` delta) | **Benchmark Suite Multi-Model Peak RSS:** `{rss_end} MB` | **Child 2 Training Peak Metal GPU Memory:** `{student_log['peak_metal_gb']:.4f} GB`",
             f"- **Localized End-to-End (OI Box -> Child 2 Student -> Child 3 -> SQLite/Mother):** actions=`{loc['actions']}`, known_matched=`{loc['known_matched_and_routed']}`, unknown_escalated=`{loc['unknown_escalated']}`, Child 2 `p50/p95={loc['c2_p50_ms']}/{loc['c2_p95_ms']} ms`, Child 3 `p50={loc['c3_p50_ms']} ms`, E2E `p50/p95={loc['e2e_p50_ms']}/{loc['e2e_p95_ms']} ms` (well below `300 ms` CPU target).",
-            f"- **Full-Frame with `saliency.onnx` Child 1 Baseline (`30` cluttered Open Images photos):** actions=`{ff['actions']}`, Child 1 `p50/p95={ff['c1_p50_ms']}/{ff['c1_p95_ms']} ms`, Child 2 `p50/p95={ff['c2_p50_ms']}/{ff['c2_p95_ms']} ms`, E2E `p50/p95={ff['e2e_p50_ms']}/{ff['e2e_p95_ms']} ms`.",
+            f"- **Full-Frame with Trained `child1-yolo26n-oi-v1` (`30` cluttered Open Images photos):** actions=`{ff['actions']}`, known_c2_exact=`{ff['known_c2_exact_match']}`, unknown_safe=`{ff['unknown_safe_handled']}`, Child 1 `p50/p95={ff['c1_p50_ms']}/{ff['c1_p95_ms']} ms`, Child 2 `p50/p95={ff['c2_p50_ms']}/{ff['c2_p95_ms']} ms`, E2E `p50/p95={ff['e2e_p50_ms']}/{ff['e2e_p95_ms']} ms`.",
             "",
             "## 6. Failure & Edge Scenario Checks",
             "",
@@ -1025,18 +976,18 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
             "## 7. Failure Analysis, What We Would Not Ship Yet & 3-Month Roadmap",
             "",
             "### Where It Fails Today",
-            f"1. **Child 1 Saliency Bottleneck on Real Cluttered Scenes:** `saliency.onnx` was designed for uniform desk corners (`mAP@0.5 = {c1_par['mAP50']:.4f}` vs. parent boxes, `{c1_ref['mAP50']:.4f}` vs. Open Images boxes) and over-segments background contours (`{c1_par['fp']}` FP detections across `30` cluttered photos).",
+            f"1. **Child 1 Small-Dataset / CPU Time-Box Constraint (`mAP@0.5` = {c1_par['mAP50']:.4f} vs. parent, {c1_ref['mAP50']:.4f} vs. OI ref):** Trained on `104` CPU images at `320 px` for `15` epochs; recall (`{c1_par['recall']:.4f}` vs. parent, `{c1_ref['recall']:.4f}` vs. OI) and false positives on cluttered scenes (`{c1_par['fp']}` FP vs. parent boxes) degrade full-frame downstream recognition when crops include background context.",
             "2. **Domain Overlap (`unknown:Camera` -> `ELEC-HDP`) & Low-Shot `IND-AUT`:** Both held-out `Camera` images exceeded `0.8689` cosine similarity against electronics embeddings (`0.0000` rejection), and `IND-AUT` scored `0.0000` raw top-1 (vs. `+1` sample on zero-shot `dinov2-small`, `0.8750` vs. `0.8333`) due to high visual diversity at 5–12 shots.",
-            "3. **Untrained Child 3 LLM & Pseudo-Label Boundary:** Child 3 runs deterministic `policy` logic rather than fine-tuned `Qwen3.5` LoRA, and `143` training/audit items remain awaiting human sign-off.",
+            "3. **Un-distilled Child 3 LLM & Pseudo-Label Boundary:** Child 3 runs deterministic `policy` logic (NOT LoRA-tuned; Ollama `0.40.21` is installed but stopped), and `143` training/audit items remain awaiting human sign-off (`1` hand-corrected).",
             "",
             "### What We Would Not Ship Yet",
             "- Any weights trained before completing all `143` human reviews (`training_readiness_report.json` `BLOCKED`).",
-            "- `saliency.onnx` on uncontrolled cluttered camera feeds, or `unknown:Camera` categories without hard-negative gallery mining.",
+            "- A `15`-epoch `104`-image `YOLO26n` detector (`AGPL-3.0` commercial license restriction unless switched to `RF-DETR` `Apache-2.0`) or `unknown:Camera` handling without hard-negative gallery mining.",
             "- Development Postgres credentials (`change_me_local_only`) or the unverified Docker/Jetson deployment configurations documented in `KNOWN_LIMITATIONS.md`.",
             "",
             "### What We Would Do With 3 More Months",
-            "1. Complete human audit via `review/distill_app.py` (with `--use-verified-manifest`), then collect `5,000+` real workbench camera frames under varied lighting/occlusion with DVC versioning.",
-            "2. Train an Apache-2.0 `RF-DETR` or enterprise-licensed `YOLO26n` detector for Child 1 on GPU hardware + calibrate static INT8 TensorRT/ONNX quantization.",
+            "1. Complete human audit via `review/distill_app.py` (with `--use-verified-manifest`), collect `5,000+` real workbench camera frames under varied lighting/occlusion with DVC versioning, and replace automated pseudo-labels.",
+            "2. Train an Apache-2.0 `RF-DETR` (or commercially licensed `YOLO`) detector at `640 px` for `50–100` epochs on GPU hardware + calibrate static INT8 TensorRT/ONNX quantization.",
             "3. Fine-tune a compact `0.5B–3B` `Qwen3.5` LoRA GGUF model for Child 3 on tool-calling JSON + hard negatives, and harden multi-container Compose (`child3_action` COPY fix, non-root mTLS keys), PostgreSQL 16, live Mosquitto, and an 8-hour Jetson Orin NX soak test.",
             "",
             "### AI Coding Assistants Used",
