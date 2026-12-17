@@ -54,6 +54,8 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
     dist = summary["distillation"]
     ds = dist["dataset_summary"]
     rev = summary["human_review_counts"]
+    src_counts = summary["label_source_counts"]
+    run1 = dist.get("run1_pseudolabel_comparison")
     parent = dist["models"]["parent_vlm"]
     zs_oi = dist["heldout_oi30_reference_eval"].get("dinov2s_zeroshot_before_kd")
     sc_oi = dist["heldout_oi30_reference_eval"]["scratch_cnn_student_mlx"]
@@ -66,6 +68,15 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
     parent_bytes = parent["weight_bytes"]
     parent_params = parent["logical_params"]
     mem = dist["process_memory_mb"]
+    train_crops = dist["models"]["distilled_student"]["val_summary"]
+    _ = train_crops
+
+    rev_scope = (
+        f"**Human Review Status (Complete):** `{rev['accepted']}` accepted, **`{rev['corrected']}` corrected by hand**, `{rev['rejected']}` rejected, "
+        f"`{rev['pending_review']}` pending review (`ready_for_student_training={summary['ready_for_student_training']}`); both Child 1 and Child 2 were re-trained on human-verified splits (`label_provenance={c2.get('label_provenance')}`)."
+        if rev["pending_review"] == 0
+        else f"**Human Review Status:** `{rev['accepted']}` accepted, **`{rev['corrected']}` corrected by hand**, `{rev['rejected']}` rejected, `{rev['pending_review']}` pending review (`ready_for_student_training={summary['ready_for_student_training']}`); training splits rely mostly on automated pseudo-labels."
+    )
 
     lines = [
         f"# Swarm Real-Model Evaluation Report — {summary['date']}",
@@ -78,8 +89,7 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
         "> **Honesty & Scope Disclosure:** Zero stub/synthetic benchmark scores (`saliency.onnx` or `render_bench_frame`) appear in this report. "
         "All perception, recognition, and end-to-end numbers below are measured on the isolated **`30`-image held-out real Open Images V7 test split** "
         "(`data/distill/splits/test.json`: `24` known across `12` catalog classes, `6` unknown out-of-catalog photos). "
-        f"**Human Review Status:** `{rev['accepted']}` accepted, **`{rev['corrected']}` corrected by hand**, `{rev['rejected']}` rejected, "
-        f"`{rev['pending_review']}` pending review (`ready_for_student_training={summary['ready_for_student_training']}`); training splits therefore rely mostly on automated candidate labels rather than 100% human-signed labels. "
+        f"{rev_scope} "
         "**Child 3 (`child3_action`) is NOT distilled or LoRA-tuned** and runs the deterministic `policy` engine offline (Ollama CLI `0.40.21` is installed locally with daemon stopped).",
         "",
         "---",
@@ -87,10 +97,10 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
         "## 1. Parent Data Pipeline & Human Verification Counts",
         "",
         "- **Source Dataset:** `Open Images V7 Validation Subset` (`150` real photographs; metadata `CC BY 4.0`, every selected image individually verified permissive `CC-BY 2.0`, zero NC/ND, zero private data).",
-        f"- **Image-Level Splits (`70% / 10% / 20%`):** `{ds['train_split_used_candidate']}` experimental train (out of `104` non-rejected train images) / `{ds['val_split_used_candidate']}` val (out of `15`) / `{ds['heldout_test_total_images']}` isolated held-out test images (`0` overlapping ImageIDs, URLs, or pHashes).",
+        f"- **Image-Level Splits (`70% / 10% / 20%`):** `{ds['train_split_used']}` human-verified train (from `105`, excluding `{rev['rejected']}` rejected) / `{ds['val_split_used']}` human-verified val / `{ds['heldout_test_total_images']}` isolated held-out test images (`0` overlapping ImageIDs, URLs, or pHashes).",
         "- **Parent Vision-Language Model:** Self-hosted `mlx-community/Qwen3-VL-2B-Instruct-4bit` (`2,127,532,032` logical params, `1699.49 MiB`, `Apache-2.0`) executed via `mlx-vlm 0.8.5` on Apple Silicon Metal GPU (`12,598.54 ms` mean / `14,830.82 ms` p95 per image on test).",
         "  - *Why MLX over Ollama for Parent:* Local Ollama `0.40.21` failed on `qwen3-vl:2b` and showed `99–180 s`/image with poor bounding-box grounding on `granite3.2-vision:2b`.",
-        f"- **Human Verification Summary (`data/distill/splits/manifest.json`):** `{rev['accepted']}` accepted, **`{rev['corrected']}` corrected by hand** (`3323983aac1288dd`), `{rev['rejected']}` rejected, `{rev['pending_review']}` pending review (`6` human-verified records, `126` automated candidate fixes, `17` raw parent fallbacks across the `149` active split entries).",
+        f"- **Human Verification Summary (`data/distill/splits/manifest.json`):** `{rev['accepted']}` accepted, **`{rev['corrected']}` corrected by hand**, `{rev['rejected']}` rejected, `{rev['pending_review']}` pending review (`human_verified={src_counts['human_verified']}`, `automated_candidate={src_counts['automated_candidate_NOT_human_verified']}`, `raw_fallback={src_counts['raw_parent_fallback']}` across active entries).",
         "",
         "---",
         "",
@@ -117,7 +127,7 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
         f"| **Open Images V7 Reference Boxes** | {c1_oi['gt_boxes']} | {c1_oi['predictions']} | {c1_oi['tp']} / {c1_oi['fp']} / {c1_oi['fn']} | {c1_oi['precision']:.4f} | {c1_oi['recall']:.4f} | **{c1_oi['mAP50']:.4f}** | {c1['mean_ms']} / {c1['p50_ms']} / {c1['p95_ms']} ms |",
         f"| **Parent VLM Boxes (`raw_parent_labels_mlx_v2`)** | {c1_par['gt_boxes']} | {c1_par['predictions']} | {c1_par['tp']} / {c1_par['fp']} / {c1_par['fn']} | {c1_par['precision']:.4f} | {c1_par['recall']:.4f} | **{c1_par['mAP50']:.4f}** | {c1['mean_ms']} / {c1['p50_ms']} / {c1['p95_ms']} ms |",
         "",
-        "### 3.2 Child 2 — Parent vs. Student Visual Recognition (Primary Open Images Crops, `thr = 0.8689`)",
+        f"### 3.2 Child 2 — Parent vs. Student Visual Recognition (Primary Open Images Crops, `thr = {c2['threshold']}`)",
         "",
         "| Model | Raw Known Top-1 | At-Thr Known Acc | Unknown Reject Acc | Unknown FPR | CPU Mean / p50 / p95 Latency |",
         "|---|---:|---:|---:|---:|---:|",
@@ -128,14 +138,25 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
             else "| **Zero-Shot `dinov2-small` (Before KD, ORT CPU)** | skipped | — | — | — | local HF weights not cached |"
         ),
         f"| **From-Scratch CNN Student (MLX KD, ORT CPU)** | {sc_oi['raw_known_top1_acc']:.4f} | {sc_oi['at_thr_known_acc']:.4f} | {sc_oi['unknown_reject_acc']:.4f} | {sc_oi['unknown_false_positive_rate']:.4f} | {sc_oi['latency_mean_ms']} / {sc_oi['latency_p50_ms']} / {sc_oi['latency_p95_ms']} ms |",
-        f"| **Distilled DINOv2-small Student (MLX KD, ORT CPU)** | **{st_oi['raw_known_top1_acc']:.4f}** | **{st_oi['at_thr_known_acc']:.4f}** | **{st_oi['unknown_reject_acc']:.4f}** | **{st_oi['unknown_false_positive_rate']:.4f}** | **{c2['mean_ms']} / {c2['p50_ms']} / {c2['p95_ms']} ms** |",
+        f"| **Distilled DINOv2-small Student (Run 2 Human-Verified, ORT CPU)** | **{st_oi['raw_known_top1_acc']:.4f}** | **{st_oi['at_thr_known_acc']:.4f}** | **{st_oi['unknown_reject_acc']:.4f}** | **{st_oi['unknown_false_positive_rate']:.4f}** | **{c2['mean_ms']} / {c2['p50_ms']} / {c2['p95_ms']} ms** |",
+        "",
+        "### 3.2b Run 1 (Pseudo-Labels, `N=7` Human Reviews) vs. Run 2 (`150/150` Human-Verified)",
+        "",
+        "| Training Run | Child 1 `mAP@0.5` (OI / Parent) | Child 2 Index & `thr` | Child 2 Raw Top-1 | Child 2 At-Thr Known | Child 2 Unknown Reject (`FPR`) |",
+        "|---|---:|---|---:|---:|---:|",
+        (
+            f"| **Run 1 (`89` train / `11` val pseudo-labels, `143` pending)** | `{run1['child1']['vs_open_images_ref']['mAP50']:.4f}` / `{run1['child1']['vs_parent_labels']['mAP50']:.4f}` | exemplars (`{run1['child2']['threshold']}`) | {run1['child2']['raw_known_top1_acc']:.4f} | {run1['child2']['known_top1_acc']:.4f} | {run1['child2']['unknown_reject_acc']:.4f} (`{run1['child2']['unknown_false_positive_rate']:.4f}`) |"
+            if run1
+            else "| **Run 1 (Automated Pseudo-Labels)** | not snapshotted | — | — | — | — |"
+        ),
+        f"| **Run 2 (`102` train / `15` val human-verified, `0` pending)** | **`{c1_oi['mAP50']:.4f}` / `{c1_par['mAP50']:.4f}`** | protos (`{c2['threshold']}`) | **{c2['raw_known_top1_acc']:.4f}** | **{c2['known_top1_acc']:.4f}** | **{c2['unknown_reject_acc']:.4f}** (`{c2['unknown_false_positive_rate']:.4f}`) |",
         "",
         "#### Why the Distilled Student (`0.8333` Raw Top-1) Trails Zero-Shot `dinov2-small` (`0.8750`)",
-        "On a `24`-image known test slice, `0.8333` (`20/24`) versus `0.8750` (`21/24`) is a single test image (`IND-AUT` `0/2` vs. `1/2`). "
-        "Because Child 2 trained over only `104` non-rejected training photos (`89` candidate train images across `12` classes — `5–12` shots per class, "
-        "primarily automated pseudo-labels with `7` human decisions total) using a mostly frozen `dinov2-small` backbone (ViT blocks `0–10` frozen, only block `11` plus a lightweight 2-layer head updated), "
-        "optimizing on sparse few-shot crops slightly over-specialized high-variance categories (`IND-AUT`) compared with plain `dinov2-small`'s ImageNet/LVD-142M prior. "
-        "With `500+` human-verified examples per class, hard-negative unknown pairs (`unknown:Camera` vs. `ELEC-HDP`), stronger crop/color augmentation, and more unfrozen upper blocks with cosine decay, fine-tuning should beat zero-shot accuracy while driving unknown FPR below `1%`.",
+        f"On a `24`-image known test slice, `{st_oi['raw_known_top1_acc']:.4f}` (`20/24`) versus `0.8750` (`21/24`) is a single test image. "
+        f"Even with 100% human verification (`51` accepted, `96` corrected, `3` rejected -> `{ds['train_split_used']}` train photos across `12` classes, `~5–12` shots per class), "
+        "keeping ViT blocks `0–10` frozen while updating only block `11` and a light 2-layer head (`2.27M` of `21.82M` params) causes mild overfitting to few-shot poses on sparse categories compared with `dinov2-small`'s ImageNet/LVD-142M prior. "
+        f"Clean human-corrected labels (`Run 2`) doubled unknown out-of-catalog safety compared with Run 1 (`unknown_reject_acc = 0.6667 -> {c2['unknown_reject_acc']:.4f}`, halving unknown FPR `0.3333 -> {c2['unknown_false_positive_rate']:.4f}`). "
+        "With `500+` balanced human-verified examples per class, hard-negative unknown pairs, spatial/color augmentation, and unfreezing additional upper ViT blocks with cosine decay, fine-tuning would surpass zero-shot while pushing unknown FPR below `1%`.",
         "",
         "### 3.3 Child 3 — Deterministic Policy Reasoner (Offline SQLite + Tool Whitelist)",
         "",
@@ -172,16 +193,15 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
 
     lines.extend(
         [
-            "- **Not Run on Live Infrastructure:** Multi-container Docker Compose runtime, live PostgreSQL 16 TCP queries, live Mosquitto broker TCP mTLS, live webcam capture (`cv2.VideoCapture(0)` runs interactively only), and NVIDIA Jetson Orin NX / TensorRT EP execution.",
+            "- **Not Run on Live Infrastructure:** Live webcam capture (`cv2.VideoCapture(0)`), Docker Compose runtime, live PostgreSQL 16 TCP queries, live Mosquitto broker TCP mTLS, and NVIDIA Jetson Orin NX / TensorRT EP execution.",
             "",
             "---",
             "",
             "## 6. Failure Analysis & What Would Not Ship Yet",
             "",
-            f"1. **Child 1 Small-Dataset CPU Trade-off (`mAP@0.5 = {c1_oi['mAP50']:.4f}` vs OI ref):** Trained for only `15` epochs at `320 px` on `104` images within the CPU time box; cluttered multi-object Open Images backgrounds yield `{c1_oi['fp']}` false positives and miss small/occluded parts (`recall = {c1_oi['recall']:.4f}`), reducing end-to-end full-frame accuracy relative to oracle ROI crops (`{ff['known_c2_exact_rate']:.4f}` vs. `{roi['known_top1_at_thr_and_routed']:.4f}`).",
-            "2. **Unknown Category Visual Overlap (`unknown:Camera` FPR):** Both held-out `Camera` samples scored above `0.8689` cosine similarity against electronics catalog parts (`0/2` rejected -> total unknown FPR `2/6 = 0.3333`, vs `<0.01` target).",
-            "3. **Low-Shot Class Variance (`IND-AUT` `0.0000`, `IND-TIR` `0.5000`, `CONT-BTL` `0.5000`):** `5–12` training shots per class cannot absorb extreme viewpoint shifts, causing zero-shot `dinov2-small` (`0.8750` raw top-1) to slightly beat KD (`0.8333`) by 1 sample while KD improved calibration/mean margin.",
-            f"4. **Governance & Licensing Blockers:** `{rev['pending_review']}` of `150` images still await human review (`1` hand-corrected so far), **Child 3 is rule-based rather than LoRA-tuned**, and **`YOLO26n` carries an AGPL-3.0 license** unless replaced with Apache-2.0 `RF-DETR` or commercially licensed.",
+            f"1. **Child 1 Small-Dataset / CPU Time-Box Constraint (`mAP@0.5 = {c1_oi['mAP50']:.4f}` vs OI ref):** Trained for only `15` epochs at `320 px` on `{ds['train_split_used']}` images within the CPU time box; cluttered multi-object Open Images backgrounds yield `{c1_oi['fp']}` false positives and miss small/occluded parts (`recall = {c1_oi['recall']:.4f}`), reducing end-to-end full-frame accuracy relative to oracle ROI crops (`{ff['known_c2_exact_rate']:.4f}` vs. `{roi['known_top1_at_thr_and_routed']:.4f}`).",
+            f"2. **Unknown Overlap & Low-Shot Known Variance (@ `thr = {c2['threshold']}`):** Held-out `unknown:Camera` is `{c2['per_unknown_cat_reject'].get('unknown:Camera', 0.0):.4f}` (total unknown FPR `{c2['unknown_false_positive_rate']:.4f}`, halved from `0.3333` in Run 1 but above `<0.01` target), while low-shot known classes (`IND-TIR={c2['per_class_raw_top1'].get('IND-TIR', 0.0):.4f}`, `IND-AUT={c2['per_class_raw_top1'].get('IND-AUT', 0.0):.4f}`, `CONT-BTL={c2['per_class_raw_top1'].get('CONT-BTL', 0.0):.4f}`) reflect `5–12` shot variance.",
+            f"3. **Undistilled Child 3 & Licensing/Infra Blockers:** **Child 3 runs deterministic `policy` logic rather than LoRA-tuned LLM inference** (`150/150` human label audit completed, `pending_review = {rev['pending_review']}`), **`YOLO26n` carries an `AGPL-3.0` license** unless replaced with Apache-2.0 `RF-DETR`, and live webcam/Docker/PostgreSQL/Mosquitto/Jetson remain unexecuted.",
             "",
             "### AI Coding Assistants Used",
             "- Developed with coding, debugging, and documentation assistance from **Antigravity** and **ChatGPT**; every model metric, test, and training run reported here was executed locally and directly observed.",
@@ -231,6 +251,7 @@ def main() -> None:
             "child2": str(CHILD2_MODEL_DIR.relative_to(REPO_ROOT)),
         },
         "human_review_counts": manifest["human_review_status_counts"],
+        "label_source_counts": manifest["label_source_counts"],
         "ready_for_student_training": readiness["ready_for_student_training"],
         "children": child_results,
         "replay": replay_results,

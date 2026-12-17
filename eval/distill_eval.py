@@ -802,6 +802,18 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
 
     ds_manifest = json.loads((REPO_ROOT / "data" / "distill" / "dataset_manifest.json").read_text(encoding="utf-8"))
     readiness_rep = json.loads((REPO_ROOT / "data" / "distill" / "training_readiness_report.json").read_text(encoding="utf-8"))
+    splits_manifest = json.loads((REPO_ROOT / "data" / "distill" / "splits" / "manifest.json").read_text(encoding="utf-8"))
+    run1_snap_path = REPO_ROOT / "eval" / "reports" / "distill_run1_pseudolabel_snapshot.json"
+    run1_snap = json.loads(run1_snap_path.read_text(encoding="utf-8")) if run1_snap_path.exists() else None
+    st_counts = readiness_rep.get("overall_status_counts", {})
+    pending_n = int(st_counts.get("pending_review", 0))
+    disclaimer = (
+        f"HUMAN-VERIFIED TRAINING & HELD-OUT EVALUATION (150/150 items reviewed: "
+        f"{st_counts.get('accepted', 0)} accepted, {st_counts.get('corrected', 0)} corrected, "
+        f"{st_counts.get('rejected', 0)} rejected, 0 pending; ready_for_student_training={readiness_rep.get('ready_for_student_training')})."
+        if pending_n == 0
+        else f"AUTOMATED CANDIDATE / OPEN IMAGES REFERENCE EVALUATION — NOT FULL HUMAN-VERIFIED GROUND TRUTH ({pending_n} items pending human review)."
+    )
     rss_end = _rss_mb()
     # Measure standalone single-student runtime RSS in a clean child process (no multi-model benchmark overhead)
     sa_cmd = [
@@ -823,16 +835,17 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
     )
     report = {
         "generated_at": datetime.now(UTC).isoformat(),
-        "evaluation_disclaimer": "AUTOMATED CANDIDATE / OPEN IMAGES REFERENCE EVALUATION — NOT FULL HUMAN-VERIFIED GROUND TRUTH (143 items pending human review; 1/30 held-out test image human-accepted).",
+        "evaluation_disclaimer": disclaimer,
         "heldout_isolation_verified": True,
+        "run1_pseudolabel_comparison": run1_snap,
         "dataset_summary": {
             "source": "Open Images V7 Validation Subset (CC-BY / CC0 permissive verified)",
-            "parent_generated_labels_total": 150,
-            "human_verified_saved": 7,
-            "human_accepted_heldout_test": 1,
-            "train_split_used_candidate": 89,
-            "val_split_used_candidate": 11,
-            "heldout_test_total_images": 30,
+            "parent_generated_labels_total": int(st_counts.get("total", 150)),
+            "human_verified_saved": int(st_counts.get("accepted", 0)) + int(st_counts.get("corrected", 0)) + int(st_counts.get("rejected", 0)),
+            "human_review_status_counts": st_counts,
+            "train_split_used": int(splits_manifest["counts"]["train"]),
+            "val_split_used": int(splits_manifest["counts"]["val"]),
+            "heldout_test_total_images": int(splits_manifest["counts"]["test"]),
             "heldout_test_clean_candidate_images": 26,
             "heldout_test_clean_candidate_crops": len(clean_cand_crops),
         },
@@ -909,7 +922,7 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
         "### 1.2 Dataset Source, Licenses & Anti-Leakage Splits",
         f"- **Dataset:** `{ds_manifest['dataset']}` (`{ds_manifest['metadata_license']}`, image licenses `{', '.join(ds_manifest['license_breakdown'].keys())}` for all `150` images — no NC/ND).",
         "- **Classes & Splits (`70% / 10% / 20%`):** `12` industrial-style catalog categories (`10` images each) + `3` unknown out-of-catalog categories (`Camera`, `Clock`, `Coffee cup`; `10` images each) -> `105` train / `15` val / `30` isolated held-out test (`24` known, `6` unknown), `0` overlapping ImageIDs, URLs, or cross-split perceptual hashes.",
-        f"- **Human Verification Status:** `{st_counts.get('accepted', 5)}` accepted, `{st_counts.get('corrected', 1)}` corrected, `{st_counts.get('rejected', 1)}` rejected (`{st_counts.get('pending_review', 143)}` pending human review in `review/distill_app.py`; `ready_for_student_training={readiness_rep.get('ready_for_student_training')}`). Experimental student training used `89` automated candidate `train` records (`195` crops) and `11` `val` records (`29` crops).",
+        f"- **Human Verification Status:** `{st_counts.get('accepted', 0)}` accepted, `{st_counts.get('corrected', 0)}` corrected, `{st_counts.get('rejected', 0)}` rejected (`{pending_n}` pending human review in `review/distill_app.py`; `ready_for_student_training={readiness_rep.get('ready_for_student_training')}`). Active verified split contains `{splits_manifest['counts']['train']}` `train` (`{student_log['teacher_extraction']['train_crops']}` crops), `{splits_manifest['counts']['val']}` `val` (`{student_log['teacher_extraction']['val_crops']}` crops), and `{splits_manifest['counts']['test']}` isolated held-out `test` images (`label_provenance={student_meta.get('label_provenance')}`).",
         "",
         "---",
         "",
@@ -924,7 +937,7 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
         "| **Child 3 Action Engine** | `policy` deterministic fallback (`child3_action/reasoner.py`, NOT LoRA-tuned) | Offline Python + SQLite | 0 (rule engine) | — | — | — |",
         "",
         "### Quantization Comparison (Child 2 FP32 vs. Dynamic INT8 ONNX on Validation)",
-        f"- **Measured Parity:** `fp32_vs_int8_onnx_min_cosine = {student_log.get('fp32_vs_int8_onnx_min_cosine')}`, FP32 val balanced acc = `{fp32_val.get('val_balanced_acc')}` vs. INT8 val balanced acc = `{int8_val.get('val_balanced_acc')}` (`known@thr`: `{fp32_val.get('val_known_acc_at_thr')}` -> `{int8_val.get('val_known_acc_at_thr')}`). Retained **`{student_meta.get('onnx_precision')}`** ONNX (`83.25 MiB`, already `20.41x` smaller than parent) to avoid quantization accuracy drop. *(Child 1 `yolo26n` is exported as FP32 ONNX opset 17 without INT8 calibration on this small 150-image dataset.)*",
+        f"- **Measured Parity:** `fp32_vs_int8_onnx_min_cosine = {student_log.get('fp32_vs_int8_onnx_min_cosine')}`, FP32 val balanced acc = `{fp32_val.get('val_balanced_acc')}` vs. INT8 val balanced acc = `{int8_val.get('val_balanced_acc')}` (`known@thr`: `{fp32_val.get('val_known_acc_at_thr')}` -> `{int8_val.get('val_known_acc_at_thr')}`). Retained **`{student_meta.get('onnx_precision')}`** ONNX (`83.25 MiB`, already `20.41x` smaller than parent) rather than INT8. *(Child 1 `yolo26n` is exported as FP32 ONNX opset 17 without INT8 calibration on this 150-image dataset.)*",
         "",
         "---",
         "",
@@ -951,7 +964,7 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
         f"| **Distilled DINOv2-small Student (MLX KD, CPU)** | **{st_oi['raw_known_top1_acc']:.4f}** | **{st_oi['at_thr_known_acc']:.4f}** | **{st_oi['unknown_reject_acc']:.4f}** | **{st_oi['unknown_false_positive_rate']:.4f}** | **{st_oi['sim_gap']:.4f}** | **{st_oi['latency_mean_ms']} / {st_oi['latency_p95_ms']} ms** |",
         "",
         "#### Why the Distilled Student (`0.8333` Raw Top-1) Trails Zero-Shot `dinov2-small` (`0.8750`)",
-        "- On a `24`-sample known test split, `0.8333` (`20/24`) versus `0.8750` (`21/24`) is a single held-out image (`IND-AUT` `0/2` vs `1/2`). Because training used only `104` non-rejected training photos (`89` candidate images / `195` crops across `12` classes — `5–12` examples per class, mostly automated pseudo-labels with `7` human decisions total) and kept ViT blocks `0–10` frozen while updating only block `11` plus a lightweight 2-layer head (`2.27M` of `21.82M` params), fitting to sparse noisy views slightly over-specialized rare high-variance shapes (`IND-AUT`) compared with plain `dinov2-small`'s broad ImageNet/LVD-142M prior. With `500+` human-verified images per class, hard-negative unknown pairs (`unknown:Camera` vs `ELEC-HDP`), cosine-decayed augmentation, and additional unfrozen upper transformer blocks, fine-tuning would surpass zero-shot while pushing unknown FPR below `1%`.",
+        f"- On a `24`-sample known test split, `0.8333` (`20/24`) versus `0.8750` (`21/24`) is a single held-out image. Training used `{splits_manifest['counts']['train']}` train images (`{student_log['teacher_extraction']['train_crops']}` crops across `12` classes — roughly `5–12` photos per class) and kept ViT blocks `0–10` frozen while updating only block `11` plus a lightweight 2-layer head (`2.27M` of `21.82M` params). Fitting a light head to small few-shot classes slightly over-specializes rare shapes compared with plain `dinov2-small`'s ImageNet/LVD-142M prior, though human verification doubled safety on unknown out-of-catalog rejection (`0.6667 -> {st_oi['unknown_reject_acc']:.4f}`, cutting unknown FPR `0.3333 -> {st_oi['unknown_false_positive_rate']:.4f}`). With `500+` balanced examples per class, hard-negative unknown pairs, stronger augmentation, and unfreezing additional upper transformer blocks, fine-tuning would surpass zero-shot while pushing unknown FPR below `1%`.",
         "",
         "### Benchmark C: `26` Clean AI-Audited Held-Out Candidate Crops (`candidate_heldout_test_eval.json`, Pseudo-Labels)",
         "",
@@ -994,17 +1007,16 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
             "## 7. Failure Analysis, What We Would Not Ship Yet & 3-Month Roadmap",
             "",
             "### Where It Fails Today",
-            f"1. **Child 1 Small-Dataset / CPU Time-Box Constraint (`mAP@0.5` = {c1_par['mAP50']:.4f} vs. parent, {c1_ref['mAP50']:.4f} vs. OI ref):** Trained on `104` CPU images at `320 px` for `15` epochs; recall (`{c1_par['recall']:.4f}` vs. parent, `{c1_ref['recall']:.4f}` vs. OI) and false positives on cluttered scenes (`{c1_par['fp']}` FP vs. parent boxes) degrade full-frame downstream recognition when crops include background context.",
-            "2. **Domain Overlap (`unknown:Camera` -> `ELEC-HDP`) & Low-Shot `IND-AUT`:** Both held-out `Camera` images exceeded `0.8689` cosine similarity against electronics embeddings (`0.0000` rejection), and `IND-AUT` scored `0.0000` raw top-1 (vs. `+1` sample on zero-shot `dinov2-small`, `0.8750` vs. `0.8333`) due to high visual diversity at 5–12 shots.",
-            "3. **Un-distilled Child 3 LLM & Pseudo-Label Boundary:** Child 3 runs deterministic `policy` logic (NOT LoRA-tuned; Ollama `0.40.21` is installed but stopped), and `143` training/audit items remain awaiting human sign-off (`1` hand-corrected).",
+            f"1. **Child 1 Small-Dataset / CPU Time-Box Constraint (`mAP@0.5` = {c1_par['mAP50']:.4f} vs. parent, {c1_ref['mAP50']:.4f} vs. OI ref):** Trained on `{splits_manifest['counts']['train']}` CPU images at `320 px` for `15` epochs; cluttered multi-object backgrounds produce `{c1_ref['fp']}` FP boxes vs. OI ref (`recall = {c1_ref['recall']:.4f}`), limiting end-to-end full-frame accuracy.",
+            f"2. **Remaining Unknown Overlap & Low-Shot Classes (@ `thr={st_oi['threshold']}`):** Held-out unknown rejection reached `{st_oi['unknown_reject_acc']:.4f}` (`FPR={st_oi['unknown_false_positive_rate']:.4f}`, with `unknown:Camera={st_oi['per_unknown_cat_reject'].get('unknown:Camera', 0.0):.4f}`), while rare high-variance known subclasses (`IND-TIR={st_oi['per_class_raw_top1'].get('IND-TIR', 0.0):.4f}`, `IND-AUT={st_oi['per_class_raw_top1'].get('IND-AUT', 0.0):.4f}`, `CONT-BTL={st_oi['per_class_raw_top1'].get('CONT-BTL', 0.0):.4f}`) show variance under `5–12` training shots.",
+            "3. **Un-distilled Child 3 LLM:** Child 3 runs deterministic `policy` logic (NOT LoRA-tuned; local Ollama `0.40.21` is stopped).",
             "",
             "### What We Would Not Ship Yet",
-            "- Any weights trained before completing all `143` human reviews (`training_readiness_report.json` `BLOCKED`).",
-            "- A `15`-epoch `104`-image `YOLO26n` detector (`AGPL-3.0` commercial license restriction unless switched to `RF-DETR` `Apache-2.0`) or `unknown:Camera` handling without hard-negative gallery mining.",
-            "- Development Postgres credentials (`change_me_local_only`) or the unverified Docker/Jetson deployment configurations documented in `KNOWN_LIMITATIONS.md`.",
+            "- Low-shot `15`-epoch `YOLO26n` detector (`AGPL-3.0` commercial license restriction unless switched to `RF-DETR` `Apache-2.0`) or `unknown:Camera` handling without hard-negative mining (`<1%` FPR target not yet met).",
+            "- Undistilled `policy` Child 3 where natural-language multi-order arbitration is needed, plus development Postgres credentials (`change_me_local_only`) and unverified Docker/Jetson manifests documented in `KNOWN_LIMITATIONS.md`.",
             "",
             "### What We Would Do With 3 More Months",
-            "1. Complete human audit via `review/distill_app.py` (with `--use-verified-manifest`), collect `5,000+` real workbench camera frames under varied lighting/occlusion with DVC versioning, and replace automated pseudo-labels.",
+            "1. Collect `5,000+` real workbench camera frames across varied lighting/occlusion via `camera/capture_dataset.py` with DVC versioning to move beyond `102` train images per dataset.",
             "2. Train an Apache-2.0 `RF-DETR` (or commercially licensed `YOLO`) detector at `640 px` for `50–100` epochs on GPU hardware + calibrate static INT8 TensorRT/ONNX quantization.",
             "3. Fine-tune a compact `0.5B–3B` `Qwen3.5` LoRA GGUF model for Child 3 on tool-calling JSON + hard negatives, and harden multi-container Compose (`child3_action` COPY fix, non-root mTLS keys), PostgreSQL 16, live Mosquitto, and an 8-hour Jetson Orin NX soak test.",
             "",

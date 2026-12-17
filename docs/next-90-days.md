@@ -4,20 +4,18 @@
 
 Based on direct verification against `eval/reports/2026-12-17.md`, the following gaps explicitly block production release right now:
 
-1. **Incomplete Human Verification (`143` Pending Review):** Out of `150` Open Images photos, only `7` have signed human decisions (`5` accepted, **`1` corrected by hand**, `1` rejected). Experimental student models were trained on automated candidate labels (`ready_for_student_training = false`) and must be re-trained from a 100% reviewed manifest before any field rollout.
-2. **Low-Epoch CPU Detector (`mAP@0.5 = 0.3391`) & `AGPL-3.0` License:** `child1-yolo26n-oi-v1` was trained for only `15` epochs at `320 px` on `104` images within our laptop CPU time box, resulting in `30` false positives and `0.3333` full-frame exact downstream matching on cluttered multi-object scenes. Additionally, Ultralytics YOLO is `AGPL-3.0` unless commercially licensed.
-3. **Unknown Overlap (`unknown:Camera` FPR = `0.3333`) & Low-Shot Variance:** Both held-out `Camera` samples scored above `0.8689` similarity against electronics catalog prototypes (`0/2` rejected), well above the `<1%` false-positive target, and `IND-AUT` scored `0/2` on held-out raw top-1.
-4. **Undistilled Child 3 Reasoner:** `child3_action` runs deterministic `policy` logic (`SWARM_C3_BACKEND=policy`) rather than a fine-tuned local LoRA model (Ollama `0.40.21` is stopped locally). Multi-order natural-language ambiguity still escalates via heuristics rather than learned tool reasoning.
-5. **Unverified Multi-Container / Jetson Infrastructure:** `deploy/docker-compose.yml` is syntactically validated only; multi-container runtime (`Dockerfile.python` missing `child3_action` copy, `0600` mTLS key UID mismatch), live PostgreSQL 16 TCP queries, live Mosquitto broker TCP mTLS, and Jetson Orin NX TensorRT execution remain untested on target hardware.
+1. **Low-Epoch Small-Dataset Detector (`mAP@0.5 = 0.3454` vs OI ref) & `AGPL-3.0` License:** `child1-yolo26n-oi-v1` was trained for only `15` epochs at `320 px` on `102` human-verified train images within our laptop CPU time box, resulting in `44` false positives (`recall = 0.5833`) and `0.5000` full-frame exact downstream matching on cluttered multi-object scenes. Additionally, Ultralytics YOLO is `AGPL-3.0` unless commercially licensed.
+2. **Unknown Overlap (`unknown:Camera = 0.5000`, total FPR = `0.1667`) & Low-Shot Variance:** While 100% human verification halved unknown false positives from `0.3333` (Run 1) to `0.1667` (Run 2), held-out `unknown:Camera` still reaches `0.5000` false acceptance above `0.3935`, short of `<1%` FPR; and sparse classes (`IND-TIR=0.0000`, `IND-AUT=0.5000`, `CONT-BTL=0.5000`) show high variance at `5–12` training shots.
+3. **Undistilled Child 3 Reasoner:** `child3_action` runs deterministic `policy` logic (`SWARM_C3_BACKEND=policy`) rather than a fine-tuned local LoRA model (Ollama `0.40.21` is stopped locally). Multi-order natural-language ambiguity still escalates via heuristics rather than learned tool reasoning.
+4. **Unverified Multi-Container / Jetson Infrastructure:** `deploy/docker-compose.yml` is syntactically validated only; multi-container runtime (`Dockerfile.python` missing `child3_action` copy, `0600` mTLS key UID mismatch), live PostgreSQL 16 TCP queries, live Mosquitto broker TCP mTLS, and Jetson Orin NX TensorRT execution remain untested on target hardware.
 
 ---
 
 ## 90-Day Engineering Plan
 
-### Days 1–30: Human Verification & Real Workbench Dataset
-- Clear all `143` remaining items in `review/distill_app.py` so `--use-verified-manifest` trains strictly on human-signed labels.
+### Days 1–30: Scale Beyond 102 Verified Train Images With Real Workbench Capture
 - Capture **`5,000+` real workbench images** across target lighting, conveyor clutter, partial occlusion, and 20+ hard-negative out-of-catalog objects using `camera/capture_dataset.py` (`cv2.VideoCapture(0)`), enforcing strict session-level splits and perceptual-hash deduplication.
-- Add hard-negative unknown prototypes (e.g., `Camera` vs. `ELEC-HDP`, reflective metal vs. `IND-AUT`) into Child 2 validation threshold tuning to drive unknown FPR below `1%` (`roc_auc` & temperature calibration).
+- Add hard-negative unknown prototypes (e.g., `Camera` vs. `ELEC-HDP`, reflective metal vs. `IND-AUT`) into Child 2 validation threshold tuning and exemplar/prototype ensembling to drive unknown FPR below `1%` without dropping known recall.
 
 ### Days 31–60: Permissive High-Res Detector & Genuine Child 3 LoRA Distillation
 - Replace the 15-epoch `AGPL-3.0` CPU `YOLO26n` model with an **Apache-2.0 `RF-DETR`** (or commercially licensed YOLO model) trained at `640 px` for `50–100` epochs on GPU hardware, followed by INT8 ONNX/TensorRT calibration (`>= 0.85` `mAP@0.5` target).

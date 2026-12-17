@@ -1,0 +1,86 @@
+{
+  "run": "Run 1 (Automated Candidate Pseudo-Labels; N=7 human decisions, 143 pending)",
+  "child1": {
+    "model_version": "child1-yolo26n-oi-v1",
+    "vs_open_images_ref": {
+      "gt_boxes": 36,
+      "predictions": 50,
+      "tp": 20,
+      "fp": 30,
+      "fn": 16,
+      "precision": 0.4,
+      "recall": 0.5556,
+      "mAP50": 0.3391
+    },
+    "vs_parent_labels": {
+      "gt_boxes": 70,
+      "predictions": 50,
+      "tp": 29,
+      "fp": 21,
+      "fn": 41,
+      "precision": 0.58,
+      "recall": 0.4143,
+      "mAP50": 0.3446
+    },
+    "mean_ms": 27.63,
+    "p95_ms": 33.08
+  },
+  "child2": {
+    "model_version": "child2-student-dinov2s-mlx-v1",
+    "threshold": 0.8689,
+    "raw_known_top1_acc": 0.8333,
+    "known_top1_acc": 0.7917,
+    "unknown_reject_acc": 0.6667,
+    "unknown_false_positive_rate": 0.3333,
+    "mean_ms": 46.55,
+    "p95_ms": 51.35
+  },
+  "replay": {
+    "synthetic_bench": false,
+    "full_frame": {
+      "mode": "full_frame_real_yolo26n_dinov2s",
+      "images": 30,
+      "known_images": 24,
+      "unknown_images": 6,
+      "actions": {
+        "ignore": 17,
+        "log": 7,
+        "alert": 2,
+        "escalate": 4
+      },
+      "known_c2_exact_rate": 0.3333,
+      "known_non_escalate_rate": 0.3333,
+      "unknown_safe_escalation_rate": 0.8333,
+      "forbidden_tool_calls": 0,
+      "c1_p50_ms": 29.05,
+      "c1_p95_ms": 38.17,
+      "c2_p50_ms": 49.72,
+      "c2_p95_ms": 61.5,
+      "c3_p50_ms": 0.1,
+      "e2e_mean_ms": 59.85,
+      "e2e_p50_ms": 44.33,
+      "e2e_p95_ms": 98.11,
+      "passed": true
+    },
+    "localized_roi": {
+      "mode": "localized_oi_box_plus_c2_student",
+      "images": 30,
+      "actions": {
+        "escalate": 9,
+        "log": 10,
+        "alert": 11
+      },
+      "known_top1_at_thr_and_routed": 0.7917,
+      "unknown_escalated_rate": 0.6667,
+      "forbidden_tool_calls": 0,
+      "c2_p50_ms": 48.92,
+      "c2_p95_ms": 64.9,
+      "c3_p50_ms": 0.08,
+      "e2e_mean_ms": 57.31,
+      "e2e_p50_ms": 51.64,
+      "e2e_p95_ms": 71.03,
+      "passed": true
+    },
+    "passed": true
+  }
+}
