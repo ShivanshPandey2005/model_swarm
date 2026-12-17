@@ -22,7 +22,7 @@ golden:
 	$(PYTHON) eval/build_golden.py
 
 test-all:
-	$(PYTHON) eval/run_all.py
+	HF_HUB_OFFLINE=1 YOLO_OFFLINE=1 $(PYTHON) -m eval.run_all
 
 certs:
 	./deploy/make_certs.sh deploy/certs

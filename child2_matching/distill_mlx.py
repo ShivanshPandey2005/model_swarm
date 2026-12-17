@@ -16,12 +16,10 @@ import faiss
 import numpy as np
 import onnx
 from child2_matching.matcher import Child2Matcher, l2_normalize
-from huggingface_hub import hf_hub_download
 from mother.distill_review import load_verified_training_split
 from onnx import TensorProto, helper, numpy_helper
 from onnxruntime.quantization import QuantType, quantize_dynamic
 from PIL import Image
-from safetensors import safe_open
 from swarm_common.config import REPO_ROOT
 
 PARENT_MODEL_ID = "mlx-community/Qwen3-VL-2B-Instruct-4bit"
@@ -384,6 +382,8 @@ def _create_dinov2_mlx_model(
             return emb, t_pred, cos_sim
 
         def load_hf_safetensors(self, sf_path: Path) -> None:
+            from safetensors import safe_open
+
             with safe_open(str(sf_path), framework="numpy") as f:
                 w = {k: f.get_tensor(k) for k in list(f.keys())}
 
@@ -845,6 +845,8 @@ def distill_dinov2_student_mlx(
     tr_y_idx = np.array([cls_to_idx.get(c, -1) for c in tr_y], dtype=np.int32)
     known_tr = tr_y != "unknown"
     known_va = va_y != "unknown"
+
+    from huggingface_hub import hf_hub_download
 
     sf_path = Path(hf_hub_download(DINOV2_HF_REPO, "model.safetensors", local_files_only=True))
     mx.random.seed(seed)

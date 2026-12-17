@@ -3,26 +3,31 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 import uuid
 from pathlib import Path
 from typing import Any
 
-import cv2
-import numpy as np
-from camera.capture import CameraService
-from child1_perception.detector import Child1Detector
-from child2_matching.matcher import Child2Matcher
-from child2_matching.service import Child2Service
-from child3_action.reasoner import Child3Reasoner
-from child3_action.service import Child3Service
-from child3_action.tools import RuleViolationError, validate_tool_call
-from contracts import make_envelope
-from mother.service import MotherEscalationService
-from orchestrator.pipeline import SwarmOrchestrator
-from swarm_common.config import REPO_ROOT, load_rules
-from swarm_common.db import SwarmDatabase
-from swarm_common.mqtt_client import InMemorySwarmBus
+_REPO_ROOT = Path(__file__).resolve().parents[1]
+if str(_REPO_ROOT) not in sys.path:
+    sys.path.insert(0, str(_REPO_ROOT))
+
+import cv2  # noqa: E402
+import numpy as np  # noqa: E402
+from camera.capture import CameraService  # noqa: E402
+from child1_perception.detector import Child1Detector  # noqa: E402
+from child2_matching.matcher import Child2Matcher  # noqa: E402
+from child2_matching.service import Child2Service  # noqa: E402
+from child3_action.reasoner import Child3Reasoner  # noqa: E402
+from child3_action.service import Child3Service  # noqa: E402
+from child3_action.tools import RuleViolationError, validate_tool_call  # noqa: E402
+from contracts import make_envelope  # noqa: E402
+from mother.service import MotherEscalationService  # noqa: E402
+from orchestrator.pipeline import SwarmOrchestrator  # noqa: E402
+from swarm_common.config import REPO_ROOT, load_rules  # noqa: E402
+from swarm_common.db import SwarmDatabase  # noqa: E402
+from swarm_common.mqtt_client import InMemorySwarmBus  # noqa: E402
 
 
 def run_demo_scenarios(*, seed: int = 42) -> dict[str, Any]:
