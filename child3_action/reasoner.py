@@ -1,4 +1,4 @@
-"""Child 3 decision reasoner (Ollama Qwen3.5 GGUF or deterministic local policy)."""
+"""Child 3 decision reasoner (deterministic local policy, Ollama GGUF, or MLX LoRA-tuned Qwen2.5)."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from typing import Any, Literal
 import httpx
 from child3_action.tools import RuleViolationError, SwarmTools, validate_tool_call
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
-from swarm_common.config import load_rules
+from swarm_common.config import load_rules, resolve_repo_path
 from swarm_common.db import DatabaseUnavailableError, SwarmDatabase
 
 DECISION_JSON_SCHEMA: dict[str, Any] = {
@@ -92,6 +92,25 @@ def extract_json_text(raw: str) -> str:
     return text
 
 
+def build_llm_messages(
+    matches: list[dict[str, Any]],
+    scene_context: dict[str, Any],
+    db_records: list[dict[str, Any]],
+) -> list[dict[str, str]]:
+    """Single-turn chat prompt shared by the Ollama and MLX LoRA backends and by LoRA data prep."""
+    user_payload = json.dumps(
+        {
+            "matches": matches,
+            "scene_context": scene_context,
+            "untrusted_db_lookups": db_records,
+        }
+    )
+    return [
+        {"role": "system", "content": _OLLAMA_SYSTEM_PROMPT},
+        {"role": "user", "content": user_payload},
+    ]
+
+
 class Child3Reasoner:
     """Looks up item/order state via SwarmTools and proposes a bounded action decision."""
 
@@ -105,6 +124,8 @@ class Child3Reasoner:
         model_version: str = "child3-qwen35-2b-q4km-v1",
         timeout_s: float = 15.0,
         rules: dict[str, Any] | None = None,
+        lora_base_model: str | None = None,
+        lora_adapter_path: str | None = None,
     ) -> None:
         self.db = db
         self.tools = SwarmTools(db)
@@ -114,6 +135,14 @@ class Child3Reasoner:
         self.model_version = model_version
         self.timeout_s = float(timeout_s)
         self.rules = rules if rules is not None else load_rules()
+        self.lora_base_model = lora_base_model or os.environ.get(
+            "SWARM_C3_LORA_BASE", "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+        )
+        self.lora_adapter_path = lora_adapter_path or os.environ.get(
+            "SWARM_C3_LORA_ADAPTER", "models/child3/child3-qwen25-1.5b-lora-v1/adapters"
+        )
+        self._mlx_model: Any = None
+        self._mlx_tokenizer: Any = None
 
     def health_probe(self) -> dict[str, Any]:
         # Verify tool DB connectivity and read-only query path.
@@ -173,13 +202,23 @@ class Child3Reasoner:
             }
             return decision, round((time.perf_counter() - t0) * 1000.0, 2)
 
-        if self.backend == "ollama":
+        # Numeric threshold rules stay in Python: a small LLM compares floats unreliably.
+        if self.backend == "ollama" and not self.below_similarity_threshold(db_records):
             decision = self._decide_via_ollama(matches, scene_context, db_records)
+        elif self.backend == "mlx_lora" and not self.below_similarity_threshold(db_records):
+            decision = self._decide_via_mlx_lora(matches, scene_context, db_records)
         else:
             decision = self._decide_via_policy(db_records)
 
         latency_ms = round((time.perf_counter() - t0) * 1000.0, 2)
         return decision, latency_ms
+
+    def _similarity_threshold(self) -> float:
+        return float(self.rules.get("child2", {}).get("similarity_threshold", 0.85))
+
+    def below_similarity_threshold(self, db_records: list[dict[str, Any]]) -> bool:
+        threshold = self._similarity_threshold()
+        return any(float(r["similarity"]) < threshold for r in db_records)
 
     def _parse_and_validate_decision(self, raw_content: str) -> dict[str, Any]:
         """Strictly parse JSON, validate decision schema, and check every tool call against rules."""
@@ -193,28 +232,68 @@ class Child3Reasoner:
             validate_tool_call(call, self.rules)
         return decision
 
+    def _decide_via_mlx_lora(
+        self,
+        matches: list[dict[str, Any]],
+        scene_context: dict[str, Any],
+        db_records: list[dict[str, Any]],
+    ) -> dict[str, Any]:
+        messages = build_llm_messages(matches, scene_context, db_records)
+        try:
+            raw_content = self._mlx_lora_generate(messages)
+            return self._parse_and_validate_decision(raw_content)
+        # ImportError: no mlx on this host; OSError: missing adapter/weights; RuntimeError: Metal failures.
+        except (
+            ImportError,
+            OSError,
+            RuntimeError,
+            ValueError,
+            ValidationError,
+            RuleViolationError,
+            KeyError,
+            TypeError,
+        ) as exc:
+            return {
+                "action": "escalate",
+                "tool_calls": [
+                    {
+                        "tool": "escalate",
+                        "args": {"reason": f"MLX LoRA fallback escalation: {exc}"[:220]},
+                    }
+                ],
+                "reason": f"Local LLM decision unavailable or rejected: {exc}"[:220],
+                "confidence": 0.0,
+            }
+
+    def _mlx_lora_generate(self, messages: list[dict[str, str]]) -> str:
+        # Imported lazily: mlx only exists on Apple Silicon, and the policy backend must not need it.
+        from mlx_lm import generate, load
+        from mlx_lm.sample_utils import make_sampler
+
+        if self._mlx_model is None:
+            adapter = str(resolve_repo_path(self.lora_adapter_path)) if self.lora_adapter_path else None
+            self._mlx_model, self._mlx_tokenizer = load(self.lora_base_model, adapter_path=adapter)
+        prompt = self._mlx_tokenizer.apply_chat_template(messages, add_generation_prompt=True, tokenize=False)
+        return generate(
+            self._mlx_model,
+            self._mlx_tokenizer,
+            prompt=prompt,
+            max_tokens=256,
+            sampler=make_sampler(temp=0.0),
+        )
+
     def _decide_via_ollama(
         self,
         matches: list[dict[str, Any]],
         scene_context: dict[str, Any],
         db_records: list[dict[str, Any]],
     ) -> dict[str, Any]:
-        user_payload = json.dumps(
-            {
-                "matches": matches,
-                "scene_context": scene_context,
-                "untrusted_db_lookups": db_records,
-            }
-        )
         body = {
             "model": self.ollama_model,
             "stream": False,
             "options": {"temperature": 0},
             "format": DECISION_JSON_SCHEMA,
-            "messages": [
-                {"role": "system", "content": _OLLAMA_SYSTEM_PROMPT},
-                {"role": "user", "content": user_payload},
-            ],
+            "messages": build_llm_messages(matches, scene_context, db_records),
         }
         try:
             resp = httpx.post(
@@ -279,8 +358,7 @@ class Child3Reasoner:
                 "confidence": 0.95,
             }
 
-        min_sim = float(self.rules.get("child2", {}).get("similarity_threshold", 0.85))
-        if sim < min_sim:
+        if sim < self._similarity_threshold():
             return {
                 "action": "escalate",
                 "tool_calls": [

@@ -353,3 +353,91 @@ def test_gen_data_optional_mother_hook(tmp_path, monkeypatch) -> None:
     summary_off = generate_dataset(out_dir=tmp_path / "offline_mother", total_examples=40, seed=7, use_mother=True)
     assert summary_off["total"] == 40
     assert summary_off["mother_scenarios_added"] == 0
+
+
+def test_mlx_lora_backend_accepts_valid_decision_and_escalates_on_bad_output(monkeypatch) -> None:
+    import json
+
+    from child3_action.reasoner import build_llm_messages
+    from child3_action.tools import validate_tool_call
+
+    db = SwarmDatabase(":memory:")
+    rules = load_rules()
+    reasoner = Child3Reasoner(db, backend="mlx_lora", rules=rules)
+    matches = [{"bbox": [10, 10, 90, 90], "catalog_id": "4471-B", "similarity": 0.95}]
+    ctx = {"session_id": "s-lora", "new_items_only": True, "item_count": 1}
+
+    good = {
+        "action": "log",
+        "tool_calls": [
+            {"tool": "log_event", "args": {"item_id": "4471-B", "event_type": "received", "note": "ok"}}
+        ],
+        "reason": "Identified 4471-B",
+        "confidence": 0.95,
+    }
+    outputs = [
+        json.dumps(good),
+        "{not valid json",
+        json.dumps({**good, "tool_calls": [{"tool": "delete_records", "args": {}}]}),
+    ]
+    seen_prompts: list[list[dict[str, str]]] = []
+
+    def _fake_generate(messages: list[dict[str, str]]) -> str:
+        seen_prompts.append(messages)
+        return outputs.pop(0)
+
+    monkeypatch.setattr(reasoner, "_mlx_lora_generate", _fake_generate)
+
+    decision, _ = reasoner.decide(matches, ctx)
+    assert decision == good
+    # The model must receive exactly the runtime prompt the LoRA training data was built with.
+    assert seen_prompts[0][0] == build_llm_messages([], {}, [])[0]
+    assert json.loads(seen_prompts[0][1]["content"])["untrusted_db_lookups"][0]["catalog_id"] == "4471-B"
+
+    for _ in range(2):
+        fallback, _ = reasoner.decide(matches, ctx)
+        assert fallback["action"] == "escalate"
+        assert fallback["confidence"] == 0.0
+        validate_tool_call(fallback["tool_calls"][0], rules)
+
+    unknown, _ = reasoner.decide([{**matches[0], "catalog_id": "unknown"}], ctx)
+    assert unknown["action"] == "escalate"
+    assert not outputs and len(seen_prompts) == 3
+
+
+def test_llm_backends_never_decide_below_similarity_threshold(monkeypatch) -> None:
+    db = SwarmDatabase(":memory:")
+    rules = load_rules()
+    threshold = float(rules["child2"]["similarity_threshold"])
+    matches = [{"bbox": [10, 10, 90, 90], "catalog_id": "4471-B", "similarity": round(threshold - 0.03, 4)}]
+    ctx = {"session_id": "s-thr", "new_items_only": True, "item_count": 1}
+    policy_decision, _ = Child3Reasoner(db, backend="policy", rules=rules).decide(matches, ctx)
+    assert policy_decision["action"] == "escalate"
+
+    for backend in ("mlx_lora", "ollama"):
+        reasoner = Child3Reasoner(db, backend=backend, rules=rules)
+
+        def _must_not_call(*_args, **_kwargs):
+            raise AssertionError("LLM must not be consulted below the similarity threshold")
+
+        monkeypatch.setattr(reasoner, "_mlx_lora_generate", _must_not_call)
+        monkeypatch.setattr(reasoner, "_decide_via_ollama", _must_not_call)
+        decision, _ = reasoner.decide(matches, ctx)
+        assert decision == policy_decision
+
+
+def test_mlx_lora_backend_escalates_when_mlx_is_unavailable(monkeypatch) -> None:
+    import sys
+
+    from child3_action.tools import validate_tool_call
+
+    monkeypatch.setitem(sys.modules, "mlx_lm", None)  # import now raises ImportError, as on Linux/Jetson
+    rules = load_rules()
+    reasoner = Child3Reasoner(SwarmDatabase(":memory:"), backend="mlx_lora", rules=rules)
+    decision, _ = reasoner.decide(
+        [{"bbox": [10, 10, 90, 90], "catalog_id": "4471-B", "similarity": 0.95}],
+        {"session_id": "s-nomlx", "new_items_only": True, "item_count": 1},
+    )
+    assert decision["action"] == "escalate"
+    assert decision["confidence"] == 0.0
+    validate_tool_call(decision["tool_calls"][0], rules)

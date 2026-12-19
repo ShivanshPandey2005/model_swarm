@@ -19,7 +19,7 @@ flowchart LR
     ORCH -->|swarm/c2/request| BUS -->|swarm/c2/request| C2["Child 2 Matching<br/>(child2_matching + FAISS)"]
     C2 -->|swarm/c2/result| BUS -->|swarm/c2/result| ORCH
 
-    ORCH -->|swarm/c3/request| BUS -->|swarm/c3/request| C3["Child 3 Reasoning<br/>(child3_action: policy / Ollama)"]
+    ORCH -->|swarm/c3/request| BUS -->|swarm/c3/request| C3["Child 3 Reasoning<br/>(child3_action: policy / Ollama / MLX LoRA)"]
     C3 -->|swarm/c3/result| BUS -->|swarm/c3/result| ORCH
 
     C3 -->|SELECT catalog, orders| DB[("SQLite / PostgreSQL 16<br/>(swarm_common/db.py)")]
@@ -63,7 +63,7 @@ For every incoming `swarm/frames` envelope, [`SwarmOrchestrator.process_frame`](
 5. **Scene Tracker (Duplicate Suppression):**
    - `_filter_new_scene_items` checks `IoU >= scene_tracker.iou_match_threshold` (`0.45`) and identical `catalog_id` within `cooldown_frames` (`30`) so stationary parts do not repeatedly trigger Child 3 PO actions.
 6. **Child 3 Reasoning & Retry-Once (`swarm/c3/request` -> `swarm/c3/result`, timeout `2.0 s`):**
-   - Child 3 queries read-only `get_item` and `get_open_orders` via [`SwarmTools`](child3_action/tools.py), then runs `policy` (local) or `ollama` (`_decide_via_ollama`).
+   - Child 3 queries read-only `get_item` and `get_open_orders` via [`SwarmTools`](child3_action/tools.py), then runs `policy` (local), `ollama` (`_decide_via_ollama`), or `mlx_lora` (`_decide_via_mlx_lora`); inputs below `similarity_threshold` always go to `policy`.
    - Every response in `ollama` mode must pass strict JSON extraction ([`extract_json_text`](child3_action/reasoner.py#L77-L92)), Pydantic `_DecisionModel`, and [`validate_tool_call`](child3_action/tools.py#L50-L105). Failures inside Child 3 safely fall back to `action="escalate"`.
    - Orchestrator independently validates every proposed `tool_calls` item against [orchestrator/rules.yaml](orchestrator/rules.yaml); on failure or timeout, retries once (`max_retries: 1`), then escalates.
 7. **Authoritative DB Execution (`not self.shadow_mode`):**

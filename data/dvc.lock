@@ -24,3 +24,64 @@ stages:
       hash: md5
       md5: 275ce8d649cee6fd66e4e5209ff53d92
       size: 16561
+  gen_child3_data:
+    cmd: python ../child3_action/gen_data.py --out-dir child3
+    deps:
+    - path: ../child3_action/gen_data.py
+      hash: md5
+      md5: 3aeb444aa8aa1abda054ea3ec5ba11cd
+      size: 15062
+    - path: ../orchestrator/rules.yaml
+      hash: md5
+      md5: c18fd5838cd3326e1774ea6124e94fd4
+      size: 1103
+    outs:
+    - path: child3/test.jsonl
+      hash: md5
+      md5: b817881d1f4fddc50e36a8b060ab5d5c
+      size: 683100
+    - path: child3/train.jsonl
+      hash: md5
+      md5: effc5d53684336b87144ac9fdab634bc
+      size: 3198466
+    - path: child3/val.jsonl
+      hash: md5
+      md5: 214918a1d8433d82f6171cfcb9954928
+      size: 678879
+  prep_child3_lora:
+    cmd: python ../child3_action/prepare_lora_data.py --in-dir child3 --out-dir 
+      child3_lora
+    deps:
+    - path: ../child3_action/prepare_lora_data.py
+      hash: md5
+      md5: 483296c5ee5b60d6ab57fb9fb9951538
+      size: 4335
+    - path: ../child3_action/reasoner.py
+      hash: md5
+      md5: cd607d61a7e7adf12ed3ebe9b8081973
+      size: 17834
+    - path: child3/test.jsonl
+      hash: md5
+      md5: b817881d1f4fddc50e36a8b060ab5d5c
+      size: 683100
+    - path: child3/train.jsonl
+      hash: md5
+      md5: effc5d53684336b87144ac9fdab634bc
+      size: 3198466
+    - path: child3/val.jsonl
+      hash: md5
+      md5: 214918a1d8433d82f6171cfcb9954928
+      size: 678879
+    outs:
+    - path: child3_lora/test.jsonl
+      hash: md5
+      md5: ab5f669f82c14eacb8232bf7fda43bf5
+      size: 671520
+    - path: child3_lora/train.jsonl
+      hash: md5
+      md5: b33c7434a024b43521f818c85bf440df
+      size: 3138281
+    - path: child3_lora/valid.jsonl
+      hash: md5
+      md5: 7f0561477d751c5c661a31b7924857e4
+      size: 668761

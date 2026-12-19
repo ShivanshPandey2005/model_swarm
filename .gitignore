@@ -29,7 +29,9 @@ deploy/certs/*.srl
 data/raw/
 data/splits/
 data/child3/
+data/child3_lora/
 eval/golden/
+models/**/adapters/0*_adapters.safetensors
 models/**/_build_crops/
 models/**/yolo_dataset/
 models/**/runs/

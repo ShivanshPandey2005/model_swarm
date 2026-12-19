@@ -36,3 +36,15 @@ stages:
       - child3/train.jsonl
       - child3/val.jsonl
       - child3/test.jsonl
+  prep_child3_lora:
+    cmd: python ../child3_action/prepare_lora_data.py --in-dir child3 --out-dir child3_lora
+    deps:
+      - ../child3_action/prepare_lora_data.py
+      - ../child3_action/reasoner.py
+      - child3/train.jsonl
+      - child3/val.jsonl
+      - child3/test.jsonl
+    outs:
+      - child3_lora/train.jsonl
+      - child3_lora/valid.jsonl
+      - child3_lora/test.jsonl

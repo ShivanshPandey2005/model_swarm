@@ -1,0 +1,13 @@
+{
+  "model_version": "child3-qwen25-1.5b-lora-v1",
+  "backend": "mlx_lora",
+  "base_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "base_model_license": "apache-2.0",
+  "adapter_path": "models/child3/child3-qwen25-1.5b-lora-v1/adapters",
+  "adapter_sha256": "618932dbc47e68fd5a608a4e824c1f94e95ab377eec467807b2914f4a56d5461",
+  "training_config": "child3_action/lora_config.yaml",
+  "training_data": "data/child3_lora (dvc stage prep_child3_lora)",
+  "mlx_version": "0.32.5",
+  "mlx_lm_version": "0.32.2",
+  "eval_report": "eval/reports/child3_lora_eval.json"
+}

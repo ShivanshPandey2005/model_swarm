@@ -1,0 +1,33 @@
+# MLX-LM LoRA fine-tuning config for Child 3 (reasoning/action).
+# Adapted from the intern build guide's spec (rank 16, alpha 32, lr 2e-4, 2-3 epochs,
+# max_seq_len 2048) for mlx-lm's own LoRA parameterization (rank + scale, not alpha
+# directly) and Apple Silicon, since Unsloth/TRL (CUDA-only) aren't available here.
+# lr 2e-4 (the guide value) diverged here: train loss 0.74 -> 1.63 -> 7.01 by iter 150,
+# because mlx-lm applies LoRA scale 20 (vs alpha/rank = 2 in PEFT). 2e-5 compensates.
+# Sized for an 8 GB unified-memory Mac: batch 8 OOMs on Metal, so micro-batch 2 with
+# 4-step gradient accumulation keeps an effective batch of 8. mlx-lm counts `iters` in
+# micro-batches: 600 x 2 = 1200 examples (~0.55 epoch over 2164 rows, 150 optimizer
+# updates). At ~6.4 s/iter on an A18 Pro the guide's 2-3 epochs would take ~6 h; the
+# task is highly templated, so convergence is judged from the val loss curve instead.
+model: "mlx-community/Qwen2.5-1.5B-Instruct-4bit"
+train: true
+data: "data/child3_lora"
+seed: 42
+fine_tune_type: lora
+num_layers: 16
+batch_size: 2
+grad_accumulation_steps: 4
+iters: 600
+val_batches: 25
+learning_rate: 2.0e-5
+steps_per_report: 50
+steps_per_eval: 200
+save_every: 200
+adapter_path: "models/child3/child3-qwen25-1.5b-lora-v1/adapters"
+max_seq_length: 768
+mask_prompt: true
+grad_checkpoint: true
+lora_parameters:
+  rank: 16
+  dropout: 0.0
+  scale: 20.0
