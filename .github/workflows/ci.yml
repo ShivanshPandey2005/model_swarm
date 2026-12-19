@@ -15,4 +15,5 @@ jobs:
           uv venv --python 3.12
           uv pip install pydantic jsonschema pyyaml paho-mqtt numpy pillow opencv-python-headless imagehash onnx onnxruntime faiss-cpu "psycopg[binary]" httpx pytest ruff hypothesis streamlit
       - run: .venv/bin/ruff check .
-      - run: .venv/bin/pytest
+      - run: ./deploy/make_certs.sh deploy/certs
+      - run: HF_HUB_OFFLINE=1 YOLO_OFFLINE=1 .venv/bin/pytest

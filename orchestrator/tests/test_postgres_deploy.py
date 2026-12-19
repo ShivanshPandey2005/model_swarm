@@ -223,6 +223,7 @@ def test_rollback_script_updates_env_versions_safely(tmp_path: Path) -> None:
             **os.environ,
             "SWARM_VERSIONS_FILE": str(env_file),
             "SWARM_MODEL_ROOT": str(model_root),
+            "SWARM_SKIP_COMPOSE_UP": "1",
             "PATH": "/usr/bin:/bin",
         },
         capture_output=True,

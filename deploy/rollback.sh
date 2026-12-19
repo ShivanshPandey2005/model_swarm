@@ -36,7 +36,9 @@ else
 fi
 
 echo "Updated ${VAR}=${VERSION} in ${ENV_FILE}"
-if command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
+if [[ -n "${SWARM_SKIP_COMPOSE_UP:-}" ]]; then
+  echo "SWARM_SKIP_COMPOSE_UP set; version pinned in ${ENV_FILE} without redeploying."
+elif command -v docker >/dev/null 2>&1 && docker info >/dev/null 2>&1; then
   docker compose --env-file "$ENV_FILE" -f "$COMPOSE_FILE" up -d --no-deps "$SERVICE"
 else
   echo "Docker daemon not active; version pinned in ${ENV_FILE} for next compose up."
