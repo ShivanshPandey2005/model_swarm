@@ -1,7 +1,7 @@
 # Known Limitations and Deployment Blockers
 
-**Audit Date:** 2026-12-17  
-**Overall Verdict:** Local CPU/SQLite pipeline passes all `76` unit/integration tests, synthetic `make test-all` gates, and experimental MLX student distillation held-out evaluations, but **containerized deployment, PostgreSQL/Mosquitto live integration, complete 150-image human label sign-off (`143` pending), cluttered-scene Child 1 object detection, and Jetson Orin NX readiness remain unverified or blocked**.
+**Audit Date:** 2026-12-17 (Docker build fix + updated below: 2026-12-19)  
+**Overall Verdict:** Local CPU/SQLite pipeline passes all `78` unit/integration tests, synthetic `make test-all` gates, and experimental MLX student distillation held-out evaluations. The `orchestrator` container build bug is now fixed and verified (see §2.1). Human label sign-off is complete (`150/150`, `0` pending). **PostgreSQL/Mosquitto live integration, cluttered-scene Child 1 object detection, and Jetson Orin NX readiness remain unverified or blocked.**
 
 ---
 
@@ -9,23 +9,23 @@
 
 | Severity | Area | Summary | Primary File(s) |
 |---|---|---|---|
-| **Critical** | Docker (`orchestrator`) | `Dockerfile.python` omits `child3_action` needed by `orchestrator/pipeline.py` -> `ModuleNotFoundError` at container startup | [Dockerfile.python](deploy/docker/Dockerfile.python), [pipeline.py](orchestrator/pipeline.py#L14-L19) |
+| ~~Critical~~ **FIXED** | Docker (`orchestrator`) | ~~`Dockerfile.python` omits `child3_action`~~ Now always `COPY child3_action /app/child3_action` regardless of `SERVICE_DIR`; verified with `docker build` + `python -c "from orchestrator.pipeline import SwarmOrchestrator"` inside the built image on 2026-12-19 | [Dockerfile.python](deploy/docker/Dockerfile.python), [pipeline.py](orchestrator/pipeline.py#L14-L19) |
 | **Critical** | mTLS Key Permissions | `make_certs.sh` sets `0600` host-owned keys while containers run as non-root `UID 10001` (`swarm`) / `UID 1883` (`mosquitto`) -> `PermissionError` | [make_certs.sh](deploy/make_certs.sh#L55-L60), [Dockerfile.python](deploy/docker/Dockerfile.python#L8-L18) |
-| **Critical** | Unverified Live Services | Live PostgreSQL 16 and Eclipse Mosquitto 2.0 have not been started (`orb status: Stopped`, binaries absent on host) | [init.sql](deploy/postgres/init.sql), [mosquitto.conf](deploy/mosquitto/mosquitto.conf) |
+| ~~Critical~~ **FIXED (locally)** | Live Services | Live PostgreSQL 16 and Eclipse Mosquitto 2.0 now installed via Homebrew and exercised directly: [contracts/tests/test_live_mosquitto_broker.py](contracts/tests/test_live_mosquitto_broker.py) boots a real `mosquitto` process with the repo's real `deploy/certs/*` and `deploy/mosquitto/acl` and drives it with the project's own `PahoSwarmBus`; [orchestrator/tests/test_live_postgres.py](orchestrator/tests/test_live_postgres.py) boots a real ephemeral Postgres 16 cluster, applies `init.sql`, and exercises `SwarmDatabase`'s transactional `record_receiving_event` + the `swarm_child3` least-privilege role, all against the real server (not `_FakePahoClient`/`_FakePgConn`). Both are skipped automatically on a machine without those binaries. **Still not run on the actual Jetson Orin NX target hardware or inside the Docker Compose network** — that specific gap remains open. | [init.sql](deploy/postgres/init.sql), [mosquitto.conf](deploy/mosquitto/mosquitto.conf) |
 | **High** | Compose `camera` & `ollama-child3` | `camera` exits on missing video device; `ollama-child3` mounts `/models:ro` without `ollama create` bootstrap; `child3` GGUF absent | [docker-compose.yml](deploy/docker-compose.yml#L48-L203), [Modelfile](child3_action/Modelfile) |
 | **High** | Jetson L4T Dockerfiles & TensorRT | `Dockerfile.child1`/`child2` request `python3.12` on Ubuntu 22.04 JetPack 6 and CPU `onnxruntime`; no direct `.engine` loader | [Dockerfile.child1](deploy/docker/Dockerfile.child1), [Dockerfile.child2](deploy/docker/Dockerfile.child2), [detector.py](child1_perception/detector.py) |
 | **High** | Synthetic Baselines vs. Target Models | Active models are synthetic CPU `saliency.onnx`, Fisher LDA+SVD 32-D ONNX, and `policy` backend — real `<1%` FPR & LLM accuracy unproven | [models.lock](deploy/models.lock), [reasoner.py](child3_action/reasoner.py) |
 | **High** | Dev Credentials & Single-Host SANs | Default password `change_me_local_only` in SQL/Compose; `broker.crt` lacks multi-host LAN IP SAN | [init.sql](deploy/postgres/init.sql), [docker-compose.yml](deploy/docker-compose.yml), [make_certs.sh](deploy/make_certs.sh#L25) |
-| **Medium** | Unimplemented Tooling / `.dvc` | `.dvc/` not initialized; no Trivy, Prometheus/Grafana, FiftyOne, CVAT, OpenVINO, vLLM, or Grounding DINO setup | [data/dvc.yaml](data/dvc.yaml), [docs/licenses.md](docs/licenses.md) |
+| ~~Medium~~ **PARTIALLY FIXED** | Unimplemented Tooling / `.dvc` | `.dvc/` now initialized with a local remote; `data/dvc.yaml`'s `prepare_splits` stage had a real bug (wrong relative paths, a `--raw-dir` flag that never existed) fixed and verified via `dvc repro` on 2026-12-19 (see [deploy/security/TRIVY_SCAN_REPORT.md](deploy/security/TRIVY_SCAN_REPORT.md) for Trivy, now run against every locally-buildable image: 0 CRITICAL). Prometheus/Grafana, FiftyOne, CVAT, OpenVINO, vLLM, and Grounding DINO remain unimplemented. | [data/dvc.yaml](data/dvc.yaml), [docs/licenses.md](docs/licenses.md) |
 | **Low** | Container `review` Live Runner & Sandbox Loopback | Container `review` lacks child/camera packages for `Live Swarm Runner`; host sandbox blocks outbound `127.0.0.1` `socket.connect` in tests | [app.py](review/app.py), [test_mother.py](mother/tests/test_mother.py#L72-L120) |
 
 ---
 
 ## 2. Detailed Deployment Blockers (From Step 5 Audit)
 
-1. **`orchestrator` Container Startup Failure (`ModuleNotFoundError`):**
+1. **`orchestrator` Container Startup Failure (`ModuleNotFoundError`) — FIXED 2026-12-19:**
    - [orchestrator/pipeline.py](orchestrator/pipeline.py#L14-L19) imports `RuleViolationError`, `SwarmTools`, `execute_tool_call`, and `validate_tool_call` from `child3_action.tools`.
-   - [deploy/docker/Dockerfile.python](deploy/docker/Dockerfile.python#L14-L16) copies only `contracts`, `swarm_common`, and `${SERVICE_DIR}` (`orchestrator`), so any container image built for `orchestrator` lacks `child3_action`.
+   - [deploy/docker/Dockerfile.python](deploy/docker/Dockerfile.python#L14-L18) previously copied only `contracts`, `swarm_common`, and `${SERVICE_DIR}` (`orchestrator`), so the `orchestrator` image lacked `child3_action`. It now always runs `COPY child3_action /app/child3_action` before the `${SERVICE_DIR}` copy, regardless of which service is being built. Verified with `docker build -f deploy/docker/Dockerfile.python --build-arg SERVICE_DIR=orchestrator .` followed by `python -c "from orchestrator.pipeline import SwarmOrchestrator"` inside the resulting image — import succeeds.
 2. **Non-Root Container vs. `0600` Key File Permission Conflict:**
    - [deploy/make_certs.sh](deploy/make_certs.sh#L5-L60) locks `deploy/certs/` (`chmod 700`) and private keys (`chmod 600`) to the host user executing the script.
    - Containers execute as `USER swarm` (`UID 10001`) or `mosquitto` (`UID 1883`), causing `EACCES` when reading `:ro` mounted `.key` files on Linux hosts unless UID/GID ownership or secrets permissions are adapted.

@@ -13,6 +13,9 @@ RUN pip install --no-cache-dir -r /tmp/requirements.txt && rm -f /tmp/requiremen
 
 COPY contracts /app/contracts
 COPY swarm_common /app/swarm_common
+# orchestrator imports RuleViolationError/SwarmTools/validate_tool_call from child3_action.tools,
+# so every Dockerfile.python image carries child3_action regardless of SERVICE_DIR.
+COPY child3_action /app/child3_action
 COPY ${SERVICE_DIR} /app/${SERVICE_DIR}
 
 USER swarm

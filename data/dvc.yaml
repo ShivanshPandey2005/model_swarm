@@ -1,31 +1,38 @@
+# NOTE: paths below are relative to this file's own directory (data/), per DVC's
+# convention for a dvc.yaml that is not at the repo root. Run with:
+#   dvc repro data/dvc.yaml:<stage>   (from the repo root)
 stages:
   prepare_splits:
-    cmd: python data/prepare_dataset.py --raw-dir data/raw --out-dir data/splits
+    # prepare_dataset.py --synthesize-bench deterministically (seed=100) regenerates
+    # raw/ + splits/ under its own default --out-dir (REPO_ROOT/"data", an absolute
+    # path), which is required so its image_path fields come out "data/raw/..." as the
+    # rest of the codebase expects; it does not take --raw-dir (that flag never existed).
+    cmd: python prepare_dataset.py --synthesize-bench
     deps:
-      - data/prepare_dataset.py
-      - data/catalog/parts_catalog.json
+      - prepare_dataset.py
+      - catalog/parts_catalog.json
     outs:
-      - data/splits/train.json
-      - data/splits/val.json
-      - data/splits/test.json
+      - splits/train.json
+      - splits/val.json
+      - splits/test.json
   train_child1:
-    cmd: python child1_perception/train.py --splits-dir data/splits --out-dir models/child1/latest
+    cmd: python ../child1_perception/train.py --splits-dir splits --out-dir ../models/child1/latest
     deps:
-      - child1_perception/train.py
-      - data/splits/train.json
-      - data/splits/val.json
+      - ../child1_perception/train.py
+      - splits/train.json
+      - splits/val.json
   train_child2:
-    cmd: python child2_matching/train.py --splits-dir data/splits --out-dir models/child2/latest
+    cmd: python ../child2_matching/train.py --splits-dir splits --out-dir ../models/child2/latest
     deps:
-      - child2_matching/train.py
-      - data/splits/train.json
-      - data/splits/val.json
+      - ../child2_matching/train.py
+      - splits/train.json
+      - splits/val.json
   gen_child3_data:
-    cmd: python child3_action/gen_data.py --out-dir data/child3
+    cmd: python ../child3_action/gen_data.py --out-dir child3
     deps:
-      - child3_action/gen_data.py
-      - orchestrator/rules.yaml
+      - ../child3_action/gen_data.py
+      - ../orchestrator/rules.yaml
     outs:
-      - data/child3/train.jsonl
-      - data/child3/val.jsonl
-      - data/child3/test.jsonl
+      - child3/train.jsonl
+      - child3/val.jsonl
+      - child3/test.jsonl

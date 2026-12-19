@@ -1,0 +1,26 @@
+schema: '2.0'
+stages:
+  prepare_splits:
+    cmd: python prepare_dataset.py --synthesize-bench
+    deps:
+    - path: catalog/parts_catalog.json
+      hash: md5
+      md5: ccc8d33ea63ba4fd02484a16f24738aa
+      size: 4998
+    - path: prepare_dataset.py
+      hash: md5
+      md5: c0dca100d63695157d00ab692612c775
+      size: 16088
+    outs:
+    - path: splits/test.json
+      hash: md5
+      md5: cd03f337b9a5248a18e8a90ad6f19e53
+      size: 17375
+    - path: splits/train.json
+      hash: md5
+      md5: 23d000e65a37517c495c4cae687ce655
+      size: 59489
+    - path: splits/val.json
+      hash: md5
+      md5: 275ce8d649cee6fd66e4e5209ff53d92
+      size: 16561

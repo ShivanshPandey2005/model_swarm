@@ -1,0 +1,5 @@
+[core]
+    analytics = false
+    remote = localstorage
+['remote "localstorage"']
+    url = /Users/shivanshpandey/dvc-storage/model_swarm

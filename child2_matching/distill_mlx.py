@@ -1378,6 +1378,47 @@ def main() -> None:  # pragma: no cover
             readiness_report_path=DEFAULT_READINESS_REPORT,
             seed=args.seed,
         )
+
+    try:
+        import mlflow
+    except ImportError:
+        mlflow = None
+
+    if mlflow is not None:
+        with mlflow.start_run(run_name=f"child2-distill-mlx-{manifest_source}"):
+            mlflow.log_params(
+                {
+                    "mode": args.mode,
+                    "epochs": args.epochs,
+                    "seed": args.seed,
+                    "manifest_source": manifest_source,
+                }
+            )
+            dinov2s = out.get("dinov2s_student")
+            if dinov2s is not None:
+                val_summary = dinov2s["val_summary"]
+                mlflow.log_metrics(
+                    {
+                        "dinov2s_raw_known_top1": val_summary["raw_known_top1"],
+                        "dinov2s_val_known_acc_at_thr": val_summary["val_known_acc_at_thr"],
+                        "dinov2s_val_unknown_reject_at_thr": val_summary["val_unknown_reject_at_thr"],
+                        "dinov2s_val_balanced_acc": val_summary["val_balanced_acc"],
+                        "dinov2s_calibrated_threshold": val_summary["calibrated_threshold"],
+                        "dinov2s_zero_shot_val_1nn_top1": dinov2s["zero_shot_val_1nn_top1"],
+                        "dinov2s_weight_delta_l2": dinov2s["weight_delta_l2"],
+                        "dinov2s_best_epoch": dinov2s["best_epoch"],
+                    }
+                )
+            scratch = out.get("scratch_cnn_student")
+            if scratch is not None:
+                mlflow.log_metrics(
+                    {
+                        f"scratch_{k}": v
+                        for k, v in scratch.items()
+                        if isinstance(v, (int, float)) and not isinstance(v, bool)
+                    }
+                )
+
     print(json.dumps(out, indent=2), flush=True)
 
 
