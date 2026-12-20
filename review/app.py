@@ -17,6 +17,7 @@ NAV_OPTIONS = [
     "Resolved & Trace Inspector",
     "Events, Alerts & Orders",
     "Live Swarm Runner",
+    "Model Demo",
 ]
 
 
@@ -296,6 +297,10 @@ def render_dashboard(
 
         elif active_view == "Live Swarm Runner":
             st.subheader("Run a Test Frame Through the Swarm")
+            st.caption(
+                "Uses the unit-test fixture models on synthetic bench frames. "
+                "For the trained models on real held-out photos, open the Model Demo tab."
+            )
             test_split = REPO_ROOT / "data" / "splits" / "test.json"
             if test_split.exists():
                 samples = json.loads(test_split.read_text(encoding="utf-8"))
@@ -331,6 +336,11 @@ def render_dashboard(
                     st.json(last_trace)
             else:
                 st.info("No test split found at data/splits/test.json.")
+
+        elif active_view == "Model Demo":
+            from review.model_demo import render_model_demo
+
+            render_model_demo(st, work_dir=REPO_ROOT / "runtime" / "model_demo")
     finally:
         if own_db:
             active_db.close()

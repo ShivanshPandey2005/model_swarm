@@ -55,6 +55,8 @@ HF_HUB_OFFLINE=1 YOLO_OFFLINE=1 .venv/bin/python scripts/demo_distill.py
 # Human-in-the-loop dataset verification UI (:8502) & runtime escalation queue (:8501):
 PYTHONPATH=. .venv/bin/streamlit run review/distill_app.py --server.port 8502
 PYTHONPATH=. .venv/bin/streamlit run review/app.py --server.port 8501
+#   -> "Model Demo" tab: pick one of the 30 held-out photos and run it through the trained
+#      Child 1 / Child 2 and the policy or LoRA Child 3; shows boxes, similarity, decision, DB changes.
 
 # Interactive Mac webcam dataset capture (when physical camera is attached):
 .venv/bin/python -m camera.capture_dataset --help

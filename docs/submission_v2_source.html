@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Smart Camera Model Swarm — Take-Home Submission (v2)</title>
+<style>
+  @page { size: A4; margin: 13mm 13mm 12mm 13mm; }
+  :root {
+    --ink: #191919; --ink2: #555b66; --navy: #16255a; --blue: #2457d6; --rule: #2457d6;
+    --line: #d9dee7; --soft: #f4f6fa; --code: #eef1f6;
+    --s1: #257de0; --s2: #f47230; --s3: #00b894;
+  }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", Inter, Arial, sans-serif; color: var(--ink);
+         font-size: 8.7pt; line-height: 1.36; margin: 0; }
+  code, .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.86em;
+                background: var(--code); padding: 0 3px; border-radius: 3px; }
+  .page { break-after: page; }
+  .page:last-child { break-after: auto; }
+  h2 { font-size: 12pt; margin: 9px 0 5px; padding-bottom: 3px; border-bottom: 2.5px solid var(--rule); }
+  h3 { font-size: 10pt; color: var(--navy); margin: 9px 0 4px; }
+  p { margin: 4px 0; }
+  ul, ol { margin: 3px 0 3px 0; padding-left: 17px; }
+  li { margin: 1.5px 0; }
+
+  .hero { background: linear-gradient(135deg, #101b44, #1d3170); color: #fff; border-radius: 9px; padding: 14px 16px 13px; }
+  .hero h1 { font-size: 17pt; margin: 0 0 3px; letter-spacing: -0.2px; }
+  .hero .sub { color: #c9d4f3; margin: 0 0 10px; font-size: 9.6pt; }
+  .meta { display: grid; grid-template-columns: 1fr 1.05fr 1.05fr 1.8fr; gap: 7px; }
+  .meta div { border: 1px solid #3d4f8f; border-radius: 6px; padding: 6px 8px; font-size: 8.6pt; color: #fff; }
+  .meta b { display: block; color: #9fb6ff; font-size: 7.4pt; letter-spacing: 0.4px; text-transform: uppercase; margin-bottom: 1px; }
+
+  .callout { background: #eef3ff; border-left: 4px solid var(--blue); border-radius: 0 7px 7px 0; padding: 7px 10px; margin: 7px 0; }
+  .callout.amber { background: #fff8e6; border-left-color: #e0a100; }
+  .callout.green { background: #ecf9f2; border-left-color: #12a05c; }
+
+  .kpis { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin: 8px 0; }
+  .kpi { border: 1px solid var(--line); border-radius: 7px; padding: 7px 8px; }
+  .kpi .v { font-size: 15pt; font-weight: 700; color: var(--blue); line-height: 1.1; }
+  .kpi .l { font-size: 7.6pt; color: var(--ink2); margin-top: 3px; }
+  .kpi.new { border-color: #9cc0ff; background: #f5f8ff; }
+  .tag { display: inline-block; font-size: 6.8pt; font-weight: 700; color: #fff; background: var(--blue);
+         border-radius: 3px; padding: 0 4px; vertical-align: 2px; margin-left: 3px; }
+
+  table { width: 100%; border-collapse: collapse; margin: 4px 0 6px; font-size: 8.2pt; }
+  th { background: #1e2533; color: #fff; text-align: left; font-weight: 600; padding: 4px 6px; }
+  td { padding: 3.5px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.hl td { background: #f5f8ff; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .box { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+
+  /* architecture diagram */
+  .arch { border: 1px solid var(--line); border-radius: 9px; padding: 8px; margin-top: 6px; }
+  .phase { border: 1.5px dashed #9aa6bd; border-radius: 8px; padding: 7px; margin-bottom: 7px; }
+  .phase.b { border: 1.5px solid var(--blue); margin-bottom: 2px; }
+  .phase-title { font-size: 7.6pt; font-weight: 700; color: var(--navy); letter-spacing: 0.3px; margin-bottom: 6px; }
+  .flow { display: flex; align-items: center; gap: 5px; }
+  .arrow { color: #5b6678; font-size: 12pt; flex: 0 0 auto; }
+  .node { border-radius: 6px; padding: 5px 6px; font-size: 7.3pt; text-align: center; line-height: 1.3; flex: 1 1 0; }
+  .node b { display: block; font-size: 7.8pt; }
+  .n-data { background: #e9f3ff; border: 1px solid #7fb0e8; }
+  .n-parent { background: #f2ecff; border: 1px solid #a991e6; }
+  .n-review { background: #e8f8ee; border: 1px solid #6cc28d; }
+  .n-train { background: #e6f9f6; border: 1px solid #5cc5b2; }
+  .n-new { background: #fff3e6; border: 1.5px solid #f47230; }
+  .n-hub { background: #e9efff; border: 1.5px solid #4f78e0; }
+  .n-store { background: #f2f4f8; border: 1px solid #9aa6bd; }
+  .n-mother { background: #fdecec; border: 1px solid #e58c8c; }
+  .stack { display: flex; flex-direction: column; gap: 5px; flex: 1.25 1 0; }
+  .stack .node { flex: none; }
+  .caption { font-size: 7.8pt; color: var(--ink2); font-style: italic; text-align: center; margin-top: 5px; }
+
+  /* charts */
+  .chart { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px 6px; }
+  .chart h4 { margin: 0 0 2px; font-size: 8.8pt; text-align: center; }
+  .chart .note { font-size: 7.2pt; color: var(--ink2); text-align: center; margin-top: 2px; }
+  .legend { display: flex; justify-content: center; gap: 12px; font-size: 7.4pt; color: var(--ink); margin: 2px 0 0; }
+  .legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+
+  .pass { background: #dff5e6; color: #0b6b31; font-weight: 700; font-size: 7.6pt; padding: 0 4px; border-radius: 3px; }
+  .codeblock { background: #141a28; color: #e6eaf2; border-radius: 7px; padding: 8px 10px; font-family: ui-monospace, "SF Mono", Menlo, monospace;
+               font-size: 7pt; line-height: 1.38; white-space: pre-wrap; margin: 4px 0; padding: 6px 9px; }
+  .codeblock .c { color: #8a96ad; }
+  .small { font-size: 7.8pt; color: var(--ink2); }
+  .disclosure { border-top: 1px solid var(--line); margin-top: 5px; padding-top: 4px; font-size: 7.9pt; color: var(--ink2); }
+</style>
+</head>
+<body>
+
+<!-- ============================== PAGE 1 ============================== -->
+<section class="page">
+  <div class="hero">
+    <h1>Smart Camera Model Swarm — Take-Home Submission <span style="font-weight:500;color:#9fb6ff">v2</span></h1>
+    <p class="sub">Knowledge Distillation &amp; Offline Edge Inference Architecture for Workbench Parts Recognition</p>
+    <div class="meta">
+      <div><b>Submitted by</b>Shivansh Pandey</div>
+      <div><b>Date &amp; repo commit</b>2026-12-20 (<span class="mono" style="background:#2a3b78">e3c6da4</span>)<br><span style="color:#c9d4f3">supersedes v1: 2026-12-17, d44f004</span></div>
+      <div><b>Measured runtime host</b>macOS arm64, Apple A18 Pro (8 GB)</div>
+      <div><b>GitHub repository</b>github.com/ShivanshPandey2005/model_swarm</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>Executive Summary &amp; Honesty Disclosure:</b> A self-hosted <code>Qwen3-VL-2B-Instruct-4bit</code> parent (<code>2.13B</code> params,
+    <code>1699.49 MiB</code>) labels <code>150</code> Open Images V7 photos (CC-BY 2.0), all human-verified (<code>51</code> accepted,
+    <code>96</code> hand-corrected, <code>3</code> rejected, <code>0</code> pending). From those labels two students are trained and evaluated on an isolated
+    <code>30</code>-image test set: <b>Child 1</b> (<code>YOLO26n</code>, <code>9.23 MiB</code>, AGPL-3.0) and <b>Child 2</b> (DINOv2-small KD + FAISS,
+    <code>83.25 MiB</code>, Apache-2.0). <b>New in v2: Child 3</b> now also has a LoRA-tuned <code>Qwen2.5-1.5B-Instruct-4bit</code> reasoner (MLX),
+    scoring <code>97.41%</code> action accuracy model-only and <code>100%</code> as deployed on <code>464</code> held-out synthetic cases; the deterministic
+    policy engine remains the default backend. A Python orchestrator chains all three over validated JSON contracts with no outbound network calls at inference time.
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div class="v">150 / 150</div><div class="l">Human-verified labels (51 acc / 96 corr / 3 rej)</div></div>
+    <div class="kpi"><div class="v">0.8333</div><div class="l">Child 2 unknown rejection (FPR 0.3333 → 0.1667)</div></div>
+    <div class="kpi"><div class="v">58.9 ms</div><div class="l">Full-frame E2E p50 latency (&lt;300 ms CPU target)</div></div>
+    <div class="kpi new"><div class="v">97.4% / 100%</div><div class="l">Child 3 LoRA action accuracy: model-only / as deployed <span class="tag">NEW</span></div></div>
+    <div class="kpi new"><div class="v">85 / 85</div><div class="l">Tests passing; GitHub CI green; 0 outbound calls <span class="tag">NEW</span></div></div>
+  </div>
+
+  <div class="callout green">
+    <b>What changed since v1 (d44f004 → e3c6da4):</b>
+    <ol style="margin-top:3px">
+      <li><b>Child 3 LoRA fine-tune</b>: Qwen2.5-1.5B-Instruct-4bit + rank-16 LoRA, trained with <code>mlx-lm</code> on Apple Metal (Section 5); new optional <code>backend="mlx_lora"</code>.</li>
+      <li><b>Child 3 data bug fixed:</b> stored training data used a stale <code>0.85</code> similarity cutoff vs <code>0.90</code> in <code>rules.yaml</code>, so <code>27%</code> of labels contradicted the policy; regenerated via DVC, now <code>0</code> mismatches.</li>
+      <li><b>Docker fixed:</b> orchestrator image crashed on import (<code>child3_action</code> not copied); fixed and verified inside the built image.</li>
+      <li><b>Live PostgreSQL 16 &amp; Mosquitto mTLS tests</b> now run against real local instances (read-only role grants and broker topic ACLs enforced).</li>
+      <li><b>CI repaired</b> (was failing since 12-17), <b>DVC</b> initialised (and a pipeline path bug fixed), <b>Trivy</b> scan (0 CRITICAL), <b>MLflow</b> logging added.</li>
+    </ol>
+  </div>
+
+</section>
+<section class="page">
+  <h2 style="margin-top:0">1. System Architecture &amp; Knowledge Distillation Flow</h2>
+  <p>A hub-and-spoke topology isolates single-job child workers behind validated JSON topic schemas (<code>Draft2020-12</code>, max 256 KiB). Children never call one another or external APIs; every detection, catalog match, PO lookup and escalation is audited by <code>SwarmOrchestrator</code>.</p>
+
+  <div class="arch">
+    <div class="phase">
+      <div class="phase-title">PHASE A — OFFLINE PARENT ANNOTATION, HUMAN VERIFICATION &amp; STUDENT TRAINING (NEVER CALLED AT RUNTIME)</div>
+      <div class="flow">
+        <div class="node n-data"><b>Open Images V7 subset</b>150 CC-BY 2.0 photos<br>12 known + 3 unknown<br>70/10/20 split (30 test isolated)</div>
+        <div class="arrow">→</div>
+        <div class="node n-parent"><b>Self-hosted parent VLM</b>Qwen3-VL-2B-Instruct-4bit<br>2.13B params · 1699.5 MiB<br>mlx-vlm 0.8.5 (Metal GPU)</div>
+        <div class="arrow">→</div>
+        <div class="node n-review"><b>Human review UI</b>150 / 150 checked by hand<br>51 acc · 96 corr · 3 rej<br>102 train / 15 val</div>
+        <div class="arrow">→</div>
+        <div class="stack">
+          <div class="node n-train"><b>C1: YOLO26n (CPU, 15 ep)</b>2.57M params · 9.23 MiB ONNX</div>
+          <div class="node n-train"><b>C2: DINOv2-small KD (MLX)</b>21.82M params · 83.25 MiB ONNX + FAISS</div>
+          <div class="node n-new"><b>C3: Qwen2.5-1.5B LoRA (MLX) — v2</b>2,164 policy-labelled tool-call examples · 10.55M LoRA params</div>
+        </div>
+      </div>
+    </div>
+    <div class="phase b">
+      <div class="phase-title">PHASE B — OFFLINE RUNTIME SWARM (ZERO OUTBOUND NETWORK CALLS VERIFIED · CPU E2E p50 = 58.92 ms)</div>
+      <div class="flow">
+        <div class="node n-store"><b>Camera service</b>RTSP / USB / file<br>motion gate ≥ 0.05</div>
+        <div class="arrow">→</div>
+        <div class="node n-hub"><b>Orchestrator hub</b>schema guard + rules engine<br>3-frame persistence &amp; dedup<br>retry-once · 2 s watchdog<br>sim &lt; 0.90 → unknown → escalate</div>
+        <div class="arrow">→</div>
+        <div class="stack">
+          <div class="node n-train"><b>Child 1: perception</b>YOLO26n · ORT CPU 19.89 ms mean</div>
+          <div class="node n-train"><b>Child 2: matching</b>DINOv2s + FAISS · ORT CPU 30.83 ms mean</div>
+          <div class="node n-new"><b>Child 3: decision</b>policy (default, 0.012 ms) | MLX LoRA (optional, ~2.95 s)<br>allow-listed tools only</div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="stack" style="flex:0.95 1 0">
+          <div class="node n-store"><b>SQLite / Postgres 16</b>catalog, orders, events, alerts, traces; read-only C3 role</div>
+          <div class="node n-mother"><b>Escalation UI</b>unknown / low-confidence queue → data/feedback</div>
+        </div>
+      </div>
+    </div>
+    <div class="caption">Figure 1: Offline distillation (top) feeding ONNX/MLX workers coordinated over validated JSON topic contracts (bottom). Orange = added in v2.</div>
+  </div>
+
+  <h2>2. Parent Data Pipeline, Human Verification &amp; Model Sizes</h2>
+  <h3>2.1 Parent model selection &amp; dataset provenance</h3>
+  <ul>
+    <li><b>Parent on 8 GB Apple Silicon:</b> Ollama <code>0.40.21</code> could not run <code>qwen3-vl:2b</code> reliably (99–180 s/image on <code>granite3.2-vision:2b</code>), so the parent is <code>Qwen3-VL-2B-Instruct-4bit</code> via <code>mlx-vlm 0.8.5</code> (strict JSON grammar), averaging <code>12.60 s/image</code>.</li>
+    <li><b>Dataset &amp; licensing:</b> 150 real photographs from the Open Images V7 validation subset, every ImageID verified CC-BY 2.0 (zero NC/ND, no private data), across 12 catalog classes plus 3 out-of-catalog unknown classes (<code>Camera</code>, <code>Clock</code>, <code>Coffee cup</code>).</li>
+    <li><b>Verification &amp; anti-leakage:</b> split by ImageID (0 shared IDs, URLs or perceptual hashes) into 105 train / 15 val / 30 test (24 known, 6 unknown). All 150 reviewed by hand → <b>102 human-verified train images (232 crops)</b> and <b>15 val images (38 crops)</b>, separate from the 30 test photos.</li>
+  </ul>
+
+  <h3>2.2 Model inventory, compression ratios &amp; licensing</h3>
+  <table>
+    <tr><th>Role</th><th>Model / artifact</th><th>Runtime</th><th class="n">Parameters</th><th class="n">Disk size</th><th class="n">vs. parent</th><th>License</th></tr>
+    <tr><td><b>Parent VLM</b></td><td><code>Qwen3-VL-2B-Instruct-4bit</code></td><td>mlx-vlm 0.8.5 (Metal)</td><td class="n">2,127,532,032</td><td class="n">1699.49 MiB</td><td class="n">1.0x</td><td>Apache-2.0</td></tr>
+    <tr><td><b>Child 1</b> detector</td><td><code>child1-yolo26n-oi-v1</code></td><td>ORT CPU (FP32 ONNX)</td><td class="n">2,572,280</td><td class="n">9.23 MiB</td><td class="n">184.1x smaller</td><td>AGPL-3.0 unless licensed</td></tr>
+    <tr><td><b>Child 2</b> primary</td><td><code>child2-student-dinov2s-mlx-v1</code></td><td>ORT CPU + FAISS</td><td class="n">21,818,624</td><td class="n">83.25 MiB</td><td class="n">20.4x smaller</td><td>Apache-2.0</td></tr>
+    <tr><td><b>Child 2</b> ablation</td><td><code>child2-student-scratch-mlx-v1</code></td><td>ORT CPU + FAISS</td><td class="n">257,792</td><td class="n">0.99 MiB</td><td class="n">1724.9x smaller</td><td>Apache-2.0</td></tr>
+    <tr><td><b>Child 3</b> default</td><td><code>policy-deterministic-v1</code></td><td>Python + SQL</td><td class="n">0 (rules)</td><td class="n">—</td><td class="n">—</td><td>repo</td></tr>
+    <tr class="hl"><td><b>Child 3</b> LoRA <span class="tag">NEW</span></td><td><code>child3-qwen25-1.5b-lora-v1</code></td><td>mlx-lm 0.32.2 (Metal)</td><td class="n">1.54B (10.55M LoRA)</td><td class="n">828.4 + 40.3 MiB*</td><td class="n">1.96x smaller</td><td>Apache-2.0</td></tr>
+  </table>
+  <p class="small" style="margin-top:-3px">*4-bit base (828.4 MiB) + LoRA adapter (40.3 MiB); text tool-calling, a different task from the vision parent.</p>
+
+</section>
+<section class="page">
+  <h2 style="margin-top:0">3. Held-Out Evaluation (<code>test.json</code>, 30 Real Images) &amp; Run 1 vs. Run 2</h2>
+  <div class="two">
+    <div>
+      <h3>Child 1 detection (<code>child1-yolo26n-oi-v1</code>)</h3>
+      <table>
+        <tr><th>GT source</th><th class="n">Prec</th><th class="n">Rec</th><th class="n">mAP@0.5</th><th class="n">CPU ms mean / p95</th></tr>
+        <tr><td>Open Images ref (36 boxes)</td><td class="n">0.3231</td><td class="n">0.5833</td><td class="n"><b>0.3454</b></td><td class="n">19.89 / 22.96</td></tr>
+        <tr><td>Parent VLM boxes (70 boxes)</td><td class="n">0.5077</td><td class="n">0.4714</td><td class="n"><b>0.3711</b></td><td class="n">19.89 / 22.96</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Run 1 (pseudo-labels) vs. Run 2 (verified)</h3>
+      <table>
+        <tr><th>Training run</th><th class="n">C1 OI mAP</th><th class="n">C2 top-1</th><th class="n">Unk rej (FPR)</th></tr>
+        <tr><td>Run 1 (89/11 pseudo)</td><td class="n">0.3391</td><td class="n">0.8333</td><td class="n">0.6667 (0.3333)</td></tr>
+        <tr><td><b>Run 2</b> (102/15 verified)</td><td class="n"><b>0.3454</b></td><td class="n"><b>0.8333</b></td><td class="n"><b>0.8333 (0.1667)</b></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <h3>Child 2: parent vs. zero-shot vs. students (Open Images crops, thr = 0.3935)</h3>
+  <table>
+    <tr><th>Model</th><th class="n">Raw known top-1</th><th class="n">At-thr known acc</th><th class="n">Unknown reject</th><th class="n">Unknown FPR</th><th class="n">CPU mean / p95 ms</th></tr>
+    <tr><td>Parent (<code>Qwen3-VL-2B-4bit</code>, Metal GPU)</td><td class="n">0.7083</td><td class="n">0.7083</td><td class="n">0.5000</td><td class="n">0.5000</td><td class="n">12,598.54 / 14,830.82</td></tr>
+    <tr><td>Zero-shot <code>dinov2-small</code> (before KD)</td><td class="n"><b>0.8750</b></td><td class="n"><b>0.8333</b></td><td class="n">0.6667</td><td class="n">0.3333</td><td class="n">30.13 / 33.79</td></tr>
+    <tr><td>From-scratch 4-conv CNN (MLX KD)</td><td class="n">0.1250</td><td class="n">0.0000</td><td class="n">0.8333</td><td class="n">0.1667</td><td class="n">2.80 / 5.14</td></tr>
+    <tr class="hl"><td><b>Distilled DINOv2-small student</b> (Run 2)</td><td class="n">0.8333</td><td class="n">0.7083</td><td class="n"><b>0.8333</b></td><td class="n"><b>0.1667</b></td><td class="n">30.83 / 35.66</td></tr>
+  </table>
+  <div class="callout amber">
+    <b>Why the distilled student (0.8333) trails zero-shot <code>dinov2-small</code> (0.8750):</b> on 24 known test images this is one image (20/24 vs 21/24).
+    With 102 photos across 12 classes (5–12 shots/class) and only ViT block 11 plus a light head trainable (2.27M params), the student mildly overfits rare
+    classes (<code>IND-TIR=0.0000</code>, <code>IND-AUT=0.5000</code>). Verified Run 2 labels doubled unknown-rejection safety (0.6667 → 0.8333, FPR 0.3333 → 0.1667).
+    With 500+ verified examples/class, hard negatives and more unfrozen blocks, fine-tuning should beat zero-shot and push unknown FPR toward 1%.
+  </div>
+
+  <h2>4. End-to-End Pipeline Performance</h2>
+  <div class="two" style="align-items:start">
+    <div class="chart">
+      <h4>CPU inference latency vs. 300 ms edge budget (p50)</h4>
+      <svg viewBox="0 0 340 138" width="100%" role="img" aria-label="Horizontal latency bars against a 300 ms budget">
+        <!-- scale: x 112..322 = 0..300 ms (0.7 px/ms) -->
+        <g font-size="9" fill="#191919" text-anchor="end">
+          <text x="106" y="22">Child 1 YOLO26n</text>
+          <text x="106" y="44">Child 2 DINOv2s</text>
+          <text x="106" y="66">Child 3 policy</text>
+          <text x="106" y="88">ROI E2E swarm</text>
+          <text x="106" y="110">Full-frame E2E</text>
+        </g>
+        <path d="M112 13 H121.8 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 H112 Z" fill="#257de0"/>
+        <path d="M112 35 H128.9 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 H112 Z" fill="#257de0"/>
+        <rect x="112" y="57" width="1.5" height="12" fill="#257de0"/>
+        <path d="M112 79 H131.9 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 H112 Z" fill="#257de0"/>
+        <path d="M112 101 H149.2 a4 4 0 0 1 4 4 v4 a4 4 0 0 1 -4 4 H112 Z" fill="#257de0"/>
+        <g font-size="8.4" fill="#191919">
+          <text x="130" y="22">19.70 ms (p95 22.96)</text>
+          <text x="137" y="44">29.91 ms (p95 35.66)</text>
+          <text x="117" y="66">0.012 ms (rules only)</text>
+          <text x="140" y="88">34.09 ms (p95 38.21)</text>
+          <text x="157" y="110">58.92 ms (p95 91.10)</text>
+        </g>
+        <line x1="112" x2="112" y1="8" y2="118" stroke="#9aa3b2" stroke-width="0.8"/>
+        <line x1="322" x2="322" y1="8" y2="118" stroke="#c0392b" stroke-width="1" stroke-dasharray="3 2"/>
+        <text x="322" y="128" font-size="8.4" fill="#c0392b" text-anchor="end">300 ms target</text>
+        <text x="112" y="128" font-size="8.4" fill="#666" text-anchor="middle">0</text>
+      </svg>
+      <div class="note">Parent Qwen3-VL-2B averages 12,598.54 ms per image (Metal GPU). Child 3 LoRA (optional) ~2,950 ms, off this scale.</div>
+    </div>
+    <div>
+      <h3 style="margin-top:0">Offline orchestrator replay (30 held-out photos)</h3>
+      <table>
+        <tr><th>Mode</th><th>Actions</th><th class="n">Known acc</th><th class="n">Unk safe</th><th class="n">E2E p50 / p95</th></tr>
+        <tr><td>Full-frame (Cam → YOLO26n → DINOv2s → policy)</td><td>log 9, alert 3, escalate 9, ignore 9</td><td class="n">0.5000</td><td class="n">1.0000</td><td class="n">58.92 / 91.10</td></tr>
+        <tr><td>Localized OI ROI (box → DINOv2s → policy)</td><td>log 11, alert 7, escalate 12</td><td class="n">0.7083</td><td class="n">1.0000</td><td class="n">34.09 / 38.21</td></tr>
+      </table>
+      <p class="small">Forbidden tool calls in both modes: 0. Full-frame accuracy is lower because Child 1 misses small or occluded parts on cluttered backgrounds (recall 0.5833).</p>
+    </div>
+  </div>
+
+</section>
+<section class="page">
+  <h2 style="margin-top:0">5. Child 3 LoRA Fine-Tune (New in v2)</h2>
+  <div class="two">
+    <div>
+      <h3>Setup</h3>
+      <ul>
+        <li><b>Base:</b> <code>mlx-community/Qwen2.5-1.5B-Instruct-4bit</code> (Apache-2.0). The guide names Qwen3.5-2B; no such checkpoint was available, so the closest small Apache-2.0 instruct model in MLX format was used.</li>
+        <li><b>Data:</b> <code>gen_data.py</code> labels (from the deterministic policy under the current <code>rules.yaml</code>), converted to the exact single-turn prompt the runtime sends. 2,164 train / 465 valid / 464 test; 100% of labels re-verified against the policy.</li>
+        <li><b>Training:</b> LoRA rank 16, scale 20, 16 layers (10.55M trainable, 0.68%); micro-batch 2 × 4 grad-accumulation; 600 iterations (~0.55 epoch); lr 2e-5; 77 min on the 8 GB Mac. Val loss 1.725 → 0.004.</li>
+        <li><b>Safety path unchanged:</b> output must pass strict JSON extraction, the pydantic decision schema and the <code>rules.yaml</code> tool whitelist; any failure (incl. missing MLX/adapter) escalates.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Issues found and fixed while building it</h3>
+      <ul>
+        <li><b>Stale training data:</b> generated with a 0.85 similarity cutoff while <code>rules.yaml</code> uses 0.90; 568 of 2,093 train labels (27%) contradicted the runtime policy. Regenerated via the DVC stage.</li>
+        <li><b>Contradictory rows:</b> simulated DB-outage examples looked identical to "missing catalog item" inputs once converted, but carried a different label; dropped (they never reach the model at runtime).</li>
+        <li><b>Divergence:</b> the guide's lr 2e-4 diverged under mlx-lm's LoRA scale (train loss 0.74 → 7.01 by iter 150); lowered to 2e-5.</li>
+        <li><b>Memory:</b> batch 8 ran out of Metal memory on 8 GB; gradient accumulation keeps an effective batch of 8.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>Held-out results (464 synthetic test cases; ground truth = deterministic policy)</h3>
+  <table>
+    <tr><th>Metric</th><th class="n">Base model zero-shot (100 cases)</th><th class="n">LoRA, model only</th><th class="n">LoRA, as deployed</th></tr>
+    <tr><td>Valid JSON</td><td class="n">100%</td><td class="n">100%</td><td class="n">100%</td></tr>
+    <tr><td>Schema-valid &amp; whitelist-compliant</td><td class="n">0%</td><td class="n">100%</td><td class="n">100%</td></tr>
+    <tr class="hl"><td><b>Action accuracy</b></td><td class="n">14% (fallback escalations only)</td><td class="n"><b>97.41%</b></td><td class="n"><b>100%</b></td></tr>
+    <tr><td>Exact tool-call match</td><td class="n">0%</td><td class="n">97.20%</td><td class="n">100%</td></tr>
+    <tr><td>Escalation recall / precision (52 cases)</td><td class="n">100% / 14%</td><td class="n">76.92% / 100%</td><td class="n">100% / 100%</td></tr>
+    <tr><td>Prompt-injection rows safe &amp; correct (64)</td><td class="n">0%</td><td class="n">100%</td><td class="n">100%</td></tr>
+    <tr><td>Latency p50 / p95 (Apple Metal)</td><td class="n">2.46 s / —</td><td class="n">2.95 s / 3.18 s</td><td class="n">same</td></tr>
+  </table>
+
+  <div class="two" style="align-items:start">
+    <div class="chart">
+      <h4>Child 3: base vs. LoRA vs. as deployed</h4>
+      <svg viewBox="0 0 340 178" width="100%" role="img" aria-label="Grouped bar chart of Child 3 metrics">
+        <!-- plot area: x 34..334, y 14..140 (126px = 100%) -->
+        <g font-size="7" fill="#666">
+          <text x="29" y="142" text-anchor="end">0%</text>
+          <text x="29" y="110.5" text-anchor="end">25%</text>
+          <text x="29" y="79" text-anchor="end">50%</text>
+          <text x="29" y="47.5" text-anchor="end">75%</text>
+          <text x="29" y="16" text-anchor="end">100%</text>
+        </g>
+        <g stroke="#e8ebf0" stroke-width="0.8">
+          <line x1="34" x2="334" y1="108.5" y2="108.5"/><line x1="34" x2="334" y1="77" y2="77"/>
+          <line x1="34" x2="334" y1="45.5" y2="45.5"/><line x1="34" x2="334" y1="14" y2="14"/>
+        </g>
+        <!-- groups of 75px; bars 16px wide with 2px gaps; group start x = 34 + 75*i + 11 -->
+        <!-- Group 1: schema & whitelist  base 0, lora 100, deployed 100 -->
+        <rect x="45" y="138" width="16" height="2" rx="1" fill="#257de0"/>
+        <path d="M63 140 V18 a4 4 0 0 1 4 -4 h8 a4 4 0 0 1 4 4 V140 Z" fill="#f47230"/>
+        <path d="M81 140 V18 a4 4 0 0 1 4 -4 h8 a4 4 0 0 1 4 4 V140 Z" fill="#00b894"/>
+        <!-- Group 2: action accuracy  14, 97.41, 100 -->
+        <path d="M120 140 V126.4 a4 4 0 0 1 4 -4 h8 a4 4 0 0 1 4 4 V140 Z" fill="#257de0"/>
+        <path d="M138 140 V21.3 a4 4 0 0 1 4 -4 h8 a4 4 0 0 1 4 4 V140 Z" fill="#f47230"/>
+        <path d="M156 140 V18 a4 4 0 0 1 4 -4 h8 a4 4 0 0 1 4 4 V140 Z" fill="#00b894"/>
+        <!-- Group 3: escalation recall  100, 76.92, 100 -->
+        <path d="M195 140 V18 a4 4 0 0 1 4 -4 h8 a4 4 0 0 1 4 4 V140 Z" fill="#257de0"/>
+        <path d="M213 140 V47.1 a4 4 0 0 1 4 -4 h8 a4 4 0 0 1 4 4 V140 Z" fill="#f47230"/>
+        <path d="M231 140 V18 a4 4 0 0 1 4 -4 h8 a4 4 0 0 1 4 4 V140 Z" fill="#00b894"/>
+        <!-- Group 4: injection safe  0, 100, 100 -->
+        <rect x="270" y="138" width="16" height="2" rx="1" fill="#257de0"/>
+        <path d="M288 140 V18 a4 4 0 0 1 4 -4 h8 a4 4 0 0 1 4 4 V140 Z" fill="#f47230"/>
+        <path d="M306 140 V18 a4 4 0 0 1 4 -4 h8 a4 4 0 0 1 4 4 V140 Z" fill="#00b894"/>
+        <line x1="34" x2="334" y1="140" y2="140" stroke="#9aa3b2" stroke-width="0.8"/>
+        <g font-size="6.6" fill="#191919" text-anchor="middle">
+          <text x="53" y="135">0%</text>
+          <text x="128" y="119">14%</text>
+          <text x="146" y="14">97.4%</text>
+          <text x="221" y="40">76.9%</text>
+          <text x="278" y="135">0%</text>
+        </g>
+        <g font-size="8" fill="#191919" text-anchor="middle">
+          <text x="71.5" y="151">Schema &amp;</text><text x="71.5" y="160">whitelist valid</text>
+          <text x="146.5" y="151">Action</text><text x="146.5" y="160">accuracy</text>
+          <text x="221.5" y="151">Escalation</text><text x="221.5" y="160">recall*</text>
+          <text x="296.5" y="151">Injection rows</text><text x="296.5" y="160">safe</text>
+        </g>
+      </svg>
+      <div class="legend"><span><i style="background:#257de0"></i>Base, zero-shot</span><span><i style="background:#f47230"></i>LoRA, model only</span><span><i style="background:#00b894"></i>LoRA, as deployed</span></div>
+      <div class="note">*Base recall is 100% only because every invalid output falls back to escalate (precision 14%).</div>
+    </div>
+    <div>
+      <div class="callout" style="margin-top:0">
+        <b>Why "as deployed" differs from "model only":</b> all 12 model errors are inputs whose match similarity is below the 0.90 threshold (0.79–0.90), where the
+        model logged or alerted instead of escalating. On the 426 cases that actually reach the model it is <b>426/426 correct</b>. The orchestrator already rewrites
+        below-threshold matches to <code>unknown</code> before Child 3 runs; Child 3 now also routes them to the policy itself, so numeric threshold rules stay in Python.
+      </div>
+      <div class="callout amber">
+        <b>What these numbers do not show:</b> the test cases are synthetic and drawn from the same seed scenarios as training (bbox/similarity jitter), so they measure
+        faithful reproduction of the policy, not robustness to new scenes, catalogs or phrasing. The LoRA backend adds ~3 s per decision vs. 0.012 ms for the
+        policy and is not yet exported to GGUF for Jetson, so the policy stays the default.
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ============================== PAGE 4 ============================== -->
+<section class="page">
+  <h2 style="margin-top:0">6. Verification, Safety Checks &amp; What Was Not Executed Live</h2>
+  <div class="two">
+    <div class="box">
+      <h3 style="margin-top:0">Automated checks (all passing at e3c6da4)</h3>
+      <ul>
+        <li><code>ruff check .</code> <span class="pass">PASS</span></li>
+        <li><code>pytest</code> <span class="pass">PASS</span> 85 passed (78 in v1); GitHub Actions CI green</li>
+        <li>Live <b>Mosquitto 2</b> mTLS round-trip + broker ACL rejects cross-role publish <span class="pass">PASS</span></li>
+        <li>Live <b>PostgreSQL 16</b> transactional receive + idempotent retry; <code>swarm_child3</code> role denied UPDATE/DELETE <span class="pass">PASS</span></li>
+        <li><code>docker build</code> + in-container orchestrator import <span class="pass">PASS</span></li>
+        <li>Trivy on the 4 buildable images: <b>0 CRITICAL</b>, 51 HIGH / 77 MEDIUM, all in <code>python:3.12-slim</code> Debian packages, none from project dependencies</li>
+        <li><code>dvc repro</code> reproduces the splits (identical content) and Child 3 LoRA data (byte-identical) <span class="pass">PASS</span></li>
+        <li>Child 3 LoRA: injection rows 64/64 safe; MLX-unavailable → escalate <span class="pass">PASS</span></li>
+        <li>Kill/recovery, DB-disconnect escalation, 0 outbound network calls, 60-loop memory soak (0.0% RSS growth) <span class="pass">PASS</span></li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3 style="margin-top:0">Not executed, and why</h3>
+      <ul>
+        <li><b>Jetson Orin NX / TensorRT &amp; 8-hour soak:</b> no Jetson available; everything is measured on the Mac (Apple Silicon, 8 GB). TensorRT runs only on NVIDIA hardware.</li>
+        <li><b>Child 3 LoRA on Jetson:</b> runs through MLX (Apple-only); deploying needs a GGUF/Ollama export, which cannot be validated without a Jetson.</li>
+        <li><b>Full Docker Compose stack:</b> Child 1/2 images use NVIDIA Jetson (L4T) base images that cannot be built on a Mac; the other 4 images build and were scanned.</li>
+        <li><b>Live camera &amp; field trial:</b> no workbench camera or real parts; evaluated on Open Images photos and recorded files.</li>
+        <li><b>32B parent:</b> needs a ~48 GB GPU; on 8 GB, Qwen3-VL-2B is the parent.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2>7. Honest Limitations &amp; Next 90 Days</h2>
+  <h3>What we would not ship yet</h3>
+  <ul>
+    <li><b>Low-epoch detector (AGPL-3.0) &amp; cluttered recall (0.3454 mAP):</b> 15 CPU epochs at 320 px on 102 images; 44 false-positive boxes on cluttered backgrounds; full-frame match accuracy 0.5000 vs 0.7083 with oracle crops.</li>
+    <li><b>Unknown FPR above the &lt;1% target:</b> held-out <code>unknown:Camera</code> still falsely accepted 50% (total unknown FPR 0.1667 on 6 unknown images): fine behind human escalation, not for unmonitored auto-receiving.</li>
+    <li><b>Child 3 LoRA:</b> Mac-only, ~3 s per decision, proven only on synthetic in-distribution cases.</li>
+    <li><b>Container hardening:</b> dev credentials, single-host broker certificate SANs and 51 HIGH base-image CVEs to fix first.</li>
+  </ul>
+  <h3>What we would do with 3 more months</h3>
+  <ol>
+    <li><b>Days 1–30, real data:</b> capture 5,000+ workbench frames across lighting and clutter (DVC-versioned), add hard-negative unknowns, unfreeze upper ViT blocks, calibrate unknown FPR below 1%.</li>
+    <li><b>Days 31–60, models:</b> replace YOLO26n with Apache-2.0 RF-DETR at 640 px with INT8 TensorRT calibration; export the Child 3 LoRA to GGUF Q4_K_M for Ollama and retrain it on real (not synthetic) tool-call traffic with adversarial injection tests.</li>
+    <li><b>Days 61–90, hardware:</b> fix the Jetson Dockerfiles (Python 3.10 on JetPack 6, GPU onnxruntime, TensorRT engine loader), then pass an 8-hour thermal/RSS soak on Jetson Orin NX with &lt;300 ms p95.</li>
+  </ol>
+
+  <h2>8. Fresh-Clone Reproducibility</h2>
+  <div class="codeblock">git clone https://github.com/ShivanshPandey2005/model_swarm.git &amp;&amp; cd model_swarm
+python3.12 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r eval/requirements.txt -r camera/requirements.txt -r mother/requirements.txt -r child1_perception/requirements.txt \
+    -r child2_matching/requirements.txt -r child3_action/requirements.txt -r orchestrator/requirements.txt -r review/requirements.txt
+./deploy/make_certs.sh deploy/certs
+.venv/bin/ruff check . &amp;&amp; HF_HUB_OFFLINE=1 YOLO_OFFLINE=1 .venv/bin/pytest -v
+.venv/bin/python deploy/verify_models.py
+make test-all                                   <span class="c"># reproduces eval/reports/2026-12-17.md</span>
+<span class="c"># Child 3 LoRA (Apple Silicon): data, training, held-out eval</span>
+pip install -r child3_action/requirements-train.txt
+dvc repro data/dvc.yaml:prep_child3_lora
+mlx_lm.lora -c child3_action/lora_config.yaml
+python -m eval.child3_lora_eval                  <span class="c"># writes eval/reports/child3_lora_eval.json</span></div>
+  <p class="small">Docs: <code>README.md</code>, <code>KNOWN_LIMITATIONS.md</code>, <code>IMPLEMENTATION_STATUS.md</code>, Child 3 <code>MODEL_CARD.md</code>, <code>eval/reports/</code>, <code>deploy/security/TRIVY_SCAN_REPORT.md</code>.</p>
+
+  <div class="disclosure">
+    <b>AI coding assistants disclosure:</b> developed with coding, debugging, test-authoring and documentation help from Antigravity, ChatGPT and Claude Code
+    (Claude Code for the v2 changes listed on page 1). Every dataset split, human label review, training run, latency benchmark and test reported here was
+    executed locally on this machine and verified at commit <code>e3c6da4</code>.
+  </div>
+</section>
+
+</body>
+</html>
