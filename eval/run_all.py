@@ -47,6 +47,26 @@ def _check_regression(
     return True, f"Passed regression check against {prior_jsons[-1].name}"
 
 
+def _child3_lora_lines() -> list[str]:
+    """Child 3 LoRA results are produced by `make child3-eval` (needs MLX); this runner only reads them."""
+    lines = []
+    for name, label in (("child3_lora_eval.json", "synthetic decisions on unseen catalogues"),
+                        ("child3_lora_eval_real.json", "requests the 30 held-out photos really send")):
+        path = REPO_ROOT / "eval" / "reports" / name
+        if not path.exists():
+            continue
+        r = json.loads(path.read_text(encoding="utf-8"))
+        m = r["model_only"]
+        lines.append(
+            f"- **LoRA SmolLM2-135M, {r['cases_evaluated']} {label}:** valid JSON `{r['valid_json_rate']:.4f}`, "
+            f"whitelist `{r['whitelist_compliance_rate']:.4f}`, action accuracy `{m['action_accuracy']:.4f}`, "
+            f"exact tool call `{m['tool_call_exact_match']:.4f}`, escalation recall `{m['escalation_recall']:.4f}`, "
+            f"injection rows safe `{m['injection_safe_and_correct_rate']:.4f}` ({m['injection_cases']}), "
+            f"p50 / p95 `{r['p50_ms']} / {r['p95_ms']} ms` (MLX, Mac GPU)."
+        )
+    return lines
+
+
 def _build_markdown_report(summary: dict[str, Any]) -> str:
     c1, c2, c3 = summary["children"]
     ff = summary["replay"]["full_frame"]
@@ -90,7 +110,7 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
         "All perception, recognition, and end-to-end numbers below are measured on the isolated **`30`-image held-out real Open Images V7 test split** "
         "(`data/distill/splits/test.json`: `24` known across `12` catalog classes, `6` unknown out-of-catalog photos). "
         f"{rev_scope} "
-        "**Child 3 (`child3_action`) is NOT distilled or LoRA-tuned** and runs the deterministic `policy` engine offline (Ollama CLI `0.40.21` is installed locally with daemon stopped).",
+        "**Child 3 (`child3_action`)** is scored here with its default deterministic `policy` backend; the LoRA-tuned SmolLM2-135M backend is scored in §3.3 from `eval/reports/child3_lora_eval*.json` (`make child3-eval`).",
         "",
         "---",
         "",
@@ -112,7 +132,8 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
         f"| **Child 1 Detector** | `{c1['model_version']}` (`yolo26n.pt`, 15 CPU epochs @ 320px) | ORT CPU (opset 17) | {c1['params']:,} | {c1_bytes / (1024**2):.2f} MiB | **{round(parent_bytes / c1_bytes, 1)}x** smaller ({round(parent_params / c1['params'], 1)}x fewer params) | **AGPL-3.0 (Ultralytics)** unless licensed |",
         f"| **Child 2 Student** | `{c2['model_version']}` (`dinov2-small` MLX KD -> FP32 ONNX + FAISS) | ORT CPU + FAISS | {c2['params']:,} | {c2_bytes / (1024**2):.2f} MiB | **{round(parent_bytes / c2_bytes, 1)}x** smaller ({round(parent_params / c2['params'], 1)}x fewer params) | Apache-2.0 |",
         f"| **Child 2 Ablation** | `child2-student-scratch-mlx-v1` (4-Conv MLX KD) | ORT CPU + FAISS | {dist['models']['scratch_cnn_student']['inference_params']:,} | {dist['models']['scratch_cnn_student']['onnx_bytes'] / (1024**2):.2f} MiB | **{dist['models']['scratch_cnn_student']['size_reduction_ratio']}x** smaller | Apache-2.0 |",
-        "| **Child 3 Action** | `policy-deterministic-v1` (**NOT distilled / NOT LoRA-tuned**) | Python + SQLite | 0 (rules) | — | — | MIT (repo) / Qwen3.5 Apache-2.0 unused |",
+        "| **Child 3 Decide (default)** | `policy-deterministic-v1` | Python + SQLite | 0 (rules) | — | — | MIT (repo) |",
+        f"| **Child 3 Decide (LoRA)** | `child3-smollm2-135m-lora-v2` (SmolLM2-135M-Instruct + LoRA) | MLX (Mac) / Ollama GGUF | 134,515,008 | 257 MiB (BF16) | {round(parent_bytes / (257 * 1024**2), 1)}x smaller ({round(parent_params / 134_515_008, 1)}x fewer params) | Apache-2.0 |",
         "",
         "*(Preserved `deploy/models.lock` fixtures `child1-bench-v1/saliency.onnx` and `child2-dinov2s-v1/encoder.onnx` remain intact on disk only for unit-test/lock compatibility and are excluded from benchmark numbers.)*",
         "",
@@ -158,11 +179,12 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
         f"Clean human-corrected labels (`Run 2`) doubled unknown out-of-catalog safety compared with Run 1 (`unknown_reject_acc = 0.6667 -> {c2['unknown_reject_acc']:.4f}`, halving unknown FPR `0.3333 -> {c2['unknown_false_positive_rate']:.4f}`). "
         "With `500+` balanced human-verified examples per class, hard-negative unknown pairs, spatial/color augmentation, and unfreezing additional upper ViT blocks with cosine decay, fine-tuning would surpass zero-shot while pushing unknown FPR below `1%`.",
         "",
-        "### 3.3 Child 3 — Deterministic Policy Reasoner (Offline SQLite + Tool Whitelist)",
+        "### 3.3 Child 3 — Decide (policy default; LoRA SmolLM2-135M optional)",
         "",
-        f"- **Honest Scope:** `{c3['honest_disclosure']}`",
+        f"- **Policy scope:** `{c3['honest_disclosure']}`",
         f"- **Measured Behavior (`30` test cases):** `valid_json_rate = {c3['valid_json_rate']:.4f}`, `whitelist_compliance_rate = {c3['whitelist_compliance_rate']:.4f}`, "
         f"`escalate_on_unknown_acc = {c3['escalate_on_unknown_acc']:.4f}`, `p50 / p95 = {c3['p50_ms']} / {c3['p95_ms']} ms`.",
+        *_child3_lora_lines(),
         "",
         "---",
         "",
@@ -193,7 +215,7 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
 
     lines.extend(
         [
-            "- **Not Run on Live Infrastructure:** Live webcam capture (`cv2.VideoCapture(0)`), Docker Compose runtime, live PostgreSQL 16 TCP queries, live Mosquitto broker TCP mTLS, and NVIDIA Jetson Orin NX / TensorRT EP execution.",
+            "- **Live infrastructure:** Docker Compose (Mosquitto mTLS + Postgres 16 + all children) is exercised by `deploy/smoke_test.sh` (results in `eval/reports/docker_smoke_test*.md`), not by this offline runner. Not run anywhere: live webcam capture and NVIDIA Jetson Orin NX / TensorRT.",
             "",
             "---",
             "",
@@ -201,10 +223,10 @@ def _build_markdown_report(summary: dict[str, Any]) -> str:
             "",
             f"1. **Child 1 Small-Dataset / CPU Time-Box Constraint (`mAP@0.5 = {c1_oi['mAP50']:.4f}` vs OI ref):** Trained for only `15` epochs at `320 px` on `{ds['train_split_used']}` images within the CPU time box; cluttered multi-object Open Images backgrounds yield `{c1_oi['fp']}` false positives and miss small/occluded parts (`recall = {c1_oi['recall']:.4f}`), reducing end-to-end full-frame accuracy relative to oracle ROI crops (`{ff['known_c2_exact_rate']:.4f}` vs. `{roi['known_top1_at_thr_and_routed']:.4f}`).",
             f"2. **Unknown Overlap & Low-Shot Known Variance (@ `thr = {c2['threshold']}`):** Held-out `unknown:Camera` is `{c2['per_unknown_cat_reject'].get('unknown:Camera', 0.0):.4f}` (total unknown FPR `{c2['unknown_false_positive_rate']:.4f}`, halved from `0.3333` in Run 1 but above `<0.01` target), while low-shot known classes (`IND-TIR={c2['per_class_raw_top1'].get('IND-TIR', 0.0):.4f}`, `IND-AUT={c2['per_class_raw_top1'].get('IND-AUT', 0.0):.4f}`, `CONT-BTL={c2['per_class_raw_top1'].get('CONT-BTL', 0.0):.4f}`) reflect `5–12` shot variance.",
-            f"3. **Undistilled Child 3 & Licensing/Infra Blockers:** **Child 3 runs deterministic `policy` logic rather than LoRA-tuned LLM inference** (`150/150` human label audit completed, `pending_review = {rev['pending_review']}`), **`YOLO26n` carries an `AGPL-3.0` license** unless replaced with Apache-2.0 `RF-DETR`, and live webcam/Docker/PostgreSQL/Mosquitto/Jetson remain unexecuted.",
+            "3. **Child 3 and licensing:** the LoRA Child 3 learns the deterministic policy's labels, so it can match the policy but not exceed it, and it stays an optional backend; **`YOLO26n` carries an `AGPL-3.0` license** unless replaced with Apache-2.0 `RF-DETR`; the Jetson target and a live webcam were never run.",
             "",
             "### AI Coding Assistants Used",
-            "- Developed with coding, debugging, and documentation assistance from **Antigravity** and **ChatGPT**; every model metric, test, and training run reported here was executed locally and directly observed.",
+            "- Developed with coding, debugging, and documentation assistance from **Antigravity**, **ChatGPT** and **Claude Code**; every model metric, test, and training run reported here was executed locally and directly observed.",
         ]
     )
     return "\n".join(lines) + "\n"

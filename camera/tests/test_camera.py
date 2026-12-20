@@ -159,3 +159,26 @@ def test_capture_session_frames_dedup_and_session_split(tmp_path: Path) -> None:
     manifest = build_session_splits(all_recs, tmp_path / "cap" / "splits")
     assert set(manifest["counts"]) == {"train", "val", "test"}
     assert sum(manifest["counts"].values()) == len(all_recs)
+
+
+def test_replay_image_dir_streams_each_still_as_its_own_session(tmp_path: Path) -> None:
+    from camera.capture import replay_image_dir
+
+    img_dir = tmp_path / "replay"
+    img_dir.mkdir()
+    for i, val in enumerate((40, 200)):
+        cv2.imwrite(str(img_dir / f"img{i}.jpg"), np.full((64, 64, 3), val, dtype=np.uint8))
+    (img_dir / "notes.txt").write_text("not an image")
+
+    bus = InMemorySwarmBus()
+    frames = []
+    bus.subscribe("swarm/frames", lambda _t, m: frames.append(m), role="orchestrator")
+    cam = CameraService(bus, frames_dir=tmp_path / "frames")
+    stats = replay_image_dir(cam, img_dir, session_prefix="r", repeat=3, sleep_fn=lambda _s: None)
+
+    assert stats == {"frames_read": 6, "frames_published": 6, "images": 2}
+    sessions = [f["payload"]["session_id"] for f in frames]
+    assert sessions == ["r-img0"] * 3 + ["r-img1"] * 3
+    # Motion state resets per still: the first frame of each placement registers as motion.
+    assert [f["payload"]["motion_score"] for f in frames[::3]] == [1.0, 1.0]
+    assert all(Path(f["payload"]["frame_ref"]).is_file() for f in frames)

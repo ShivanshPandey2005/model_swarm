@@ -169,6 +169,7 @@ def train_detector(
     device: str = "cpu",
     seed: int = 42,
     laptop_baseline: bool = False,
+    model_version: str | None = None,
 ) -> dict[str, Any]:
     """Train YOLO26 (or RF-DETR) on parent-labeled splits, or export CPU baseline ONNX."""
     yolo_dir = out_dir / "yolo_dataset"
@@ -238,7 +239,7 @@ def train_detector(
     shutil.copy2(exported_onnx, onnx_dest)
     onnx_bytes = onnx_dest.stat().st_size
 
-    model_ver = f"child1-{Path(model_weights).stem}-oi-v1"
+    model_ver = model_version or f"child1-{Path(model_weights).stem}-oi-v1"
     write_detector_metadata(
         out_dir,
         model_version=model_ver,
@@ -304,6 +305,8 @@ def main() -> None:
     parser.add_argument("--imgsz", type=int, default=320)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--patience", type=int, default=20)
+    parser.add_argument("--model-version", default=None, help="Defaults to child1-<weights stem>-oi-v1")
     parser.add_argument("--laptop-baseline", action="store_true")
     args = parser.parse_args()
 
@@ -317,7 +320,9 @@ def main() -> None:
         imgsz=args.imgsz,
         device=args.device,
         seed=args.seed,
+        patience=args.patience,
         laptop_baseline=args.laptop_baseline,
+        model_version=args.model_version,
     )
     print(json.dumps(res, indent=2))
 

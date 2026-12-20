@@ -222,6 +222,49 @@ def capture_video_stream(
     }
 
 
+IMAGE_SUFFIXES = (".jpg", ".jpeg", ".png")
+
+
+def replay_image_dir(
+    svc: CameraService,
+    image_dir: Path,
+    *,
+    session_prefix: str,
+    repeat: int = 3,
+    interval_s: float = 1.0,
+    loop: bool = False,
+    max_images: int | None = None,
+    sleep_fn: Callable[[float], None] = time.sleep,
+) -> dict[str, int]:
+    """Stream still photos as if each part were placed on the bench for `repeat` frames.
+
+    Used where no camera device exists (Docker on macOS, CI, demos). Each image gets its own
+    session so the scene tracker treats it as a new placement, and is published `repeat` times so
+    Child 1's persistence rule sees a part resting on the bench.
+    """
+    images = sorted(p for p in image_dir.iterdir() if p.suffix.lower() in IMAGE_SUFFIXES)
+    if max_images is not None:
+        images = images[:max_images]
+    if not images:
+        svc.publish_health(status="error", detail=f"No images in {image_dir}")
+        raise RuntimeError(f"No images in {image_dir}")
+    published = 0
+    while True:
+        for path in images:
+            frame = cv2.imread(str(path))
+            if frame is None:
+                continue
+            svc.reset_motion_state()
+            for _ in range(max(1, repeat)):
+                svc.publish_frame(frame, session_id=f"{session_prefix}-{path.stem}")
+                published += 1
+                svc.publish_health(status="ok")
+                sleep_fn(interval_s)
+        if not loop:
+            break
+    return {"frames_read": published, "frames_published": published, "images": len(images)}
+
+
 def build_arg_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Capture camera frames and publish swarm/frames")
     parser.add_argument("--source", default=None, help="Webcam index, RTSP URL, or video path")
@@ -230,6 +273,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     parser.add_argument("--max-frames", type=int, default=None, help="Stop after reading N frames")
     parser.add_argument("--loop", action="store_true", help="Loop local video files on EOF")
     parser.add_argument("--drop-static", action="store_true", help="Skip emitting zero-motion frames")
+    parser.add_argument("--repeat", type=int, default=3, help="Frames per still image (directory source)")
+    parser.add_argument("--interval", type=float, default=1.0, help="Seconds between frames (directory source)")
     parser.add_argument(
         "--max-stored-frames",
         type=int,
@@ -248,9 +293,12 @@ def run_live_capture(
     loop: bool = False,
     drop_static: bool = False,
     max_stored_frames: int | None = None,
+    repeat: int = 3,
+    interval_s: float = 1.0,
 ) -> dict[str, int]:  # pragma: no cover
     rules = load_rules()
     cam_src = rules.get("camera_source", 0) if source is None else source
+    cam_src = os.environ.get("SWARM_CAMERA_SOURCE", cam_src) if source is None else cam_src
     sid = session_id or f"live-{int(time.time())}"
 
     bus = PahoSwarmBus(MqttConfig.from_env("camera-capture", "camera"))
@@ -259,6 +307,14 @@ def run_live_capture(
     start_health_server(port, svc.health_status)
 
     try:
+        if isinstance(cam_src, str) and Path(cam_src).is_dir():
+            stats = replay_image_dir(
+                svc, Path(cam_src), session_prefix=sid, repeat=repeat, interval_s=interval_s, loop=loop
+            )
+            print(f"camera: replay finished {stats}", flush=True)
+            while True:  # stay up (and healthy) so `restart: always` does not replay forever
+                svc.publish_health(status="ok")
+                time.sleep(1.0)
         return capture_video_stream(
             svc,
             cam_src,
@@ -284,6 +340,8 @@ def main() -> None:  # pragma: no cover
         loop=args.loop,
         drop_static=args.drop_static,
         max_stored_frames=args.max_stored_frames,
+        repeat=args.repeat,
+        interval_s=args.interval,
     )
 
 

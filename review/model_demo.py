@@ -14,7 +14,7 @@ from typing import Any
 
 from swarm_common.config import REPO_ROOT
 
-CHILD3_BACKENDS = {"policy": "Policy (default)", "mlx_lora": "LoRA (Qwen2.5-1.5B)"}
+CHILD3_BACKENDS = {"policy": "Policy (default)", "mlx_lora": "LoRA (SmolLM2-135M)"}
 
 _STOP_REASONS = {
     "no_detection": "Child 1 found nothing at or above the minimum confidence, so the frame is ignored.",
@@ -78,7 +78,37 @@ def load_demo_records() -> list[dict[str, Any]]:
     return _load_real_test_records()
 
 
+def webcam_record(image_bytes: bytes, work_dir: Path) -> dict[str, Any]:
+    """Save one webcam snapshot (JPEG/PNG bytes from st.camera_input) and describe it like a test record.
+
+    A webcam frame has no ground truth, so `gt_catalog_id` is None and the UI shows it as not labelled.
+    """
+    import cv2
+    import numpy as np
+
+    img = cv2.imdecode(np.frombuffer(image_bytes, dtype=np.uint8), cv2.IMREAD_COLOR)
+    if img is None:
+        raise ValueError("webcam snapshot could not be decoded as an image")
+    frame_id = f"webcam-{uuid.uuid4().hex[:12]}"
+    out_dir = work_dir / "webcam"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    path = out_dir / f"{frame_id}.jpg"
+    cv2.imwrite(str(path), img)
+    return {
+        "frame_id": frame_id,
+        "image_path": str(path.resolve()),
+        "width": int(img.shape[1]),
+        "height": int(img.shape[0]),
+        "is_unknown": False,
+        "gt_catalog_id": None,
+        "category_key": "webcam",
+        "source": "webcam",
+    }
+
+
 def record_label(rec: dict[str, Any]) -> str:
+    if rec.get("source") == "webcam":
+        return f"{rec['frame_id']} · webcam snapshot, no ground truth"
     truth = (
         f"unknown ({rec['category_key'].split(':', 1)[-1]})"
         if rec["is_unknown"]
@@ -306,15 +336,34 @@ def render_model_demo(st: Any, work_dir: Path) -> None:
         "Each run starts from a fresh in-memory database."
     )
 
-    records = load_demo_records()
-    idx = st.selectbox(
-        "Held-out test photo",
-        range(len(records)),
-        index=next((i for i, r in enumerate(records) if r["frame_id"] == DEFAULT_FRAME_ID), 0),
-        format_func=lambda i: record_label(records[i]),
-        key="demo_idx",
+    source = st.radio(
+        "Input", ["Held-out test photo", "Webcam snapshot"], horizontal=True, key="demo_source"
     )
-    rec = records[idx]
+    if source == "Webcam snapshot":
+        st.caption(
+            "The browser asks for camera permission. The models were trained on 102 Open Images photos, not on "
+            "webcam images, so expect more unknowns and wrong boxes than on the test photos. There is no ground "
+            "truth for a snapshot."
+        )
+        snap = st.camera_input("Hold a part in front of the camera and take a snapshot", key="demo_cam")
+        if snap is None:
+            return
+        snap_bytes = snap.getvalue()
+        digest = hash(snap_bytes)
+        if st.session_state.get("demo_cam_digest") != digest:
+            st.session_state["demo_cam_digest"] = digest
+            st.session_state["demo_cam_rec"] = webcam_record(snap_bytes, work_dir)
+        rec = st.session_state["demo_cam_rec"]
+    else:
+        records = load_demo_records()
+        idx = st.selectbox(
+            "Held-out test photo",
+            range(len(records)),
+            index=next((i for i, r in enumerate(records) if r["frame_id"] == DEFAULT_FRAME_ID), 0),
+            format_func=lambda i: record_label(records[i]),
+            key="demo_idx",
+        )
+        rec = records[idx]
 
     has_lora = lora_available()
     options = ["policy", "mlx_lora", "compare"] if has_lora else ["policy"]
@@ -356,7 +405,11 @@ def _render_result(st: Any, results: list[dict[str, Any]]) -> None:
     rec, rules = first["record"], first["rules"]
 
     cols = st.columns(len(results) + 2)
-    cols[0].metric("Ground truth", "unknown" if rec["is_unknown"] else rec["gt_catalog_id"])
+    if rec.get("source") == "webcam":
+        truth = "not labelled (webcam)"
+    else:
+        truth = "unknown" if rec["is_unknown"] else rec["gt_catalog_id"]
+    cols[0].metric("Ground truth", truth)
     cols[1].metric(
         "Frames used",
         f"{first['frames_used']} of {first['frames_needed']}",

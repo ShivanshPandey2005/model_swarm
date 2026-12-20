@@ -1,0 +1,15 @@
+# Images COPY only code folders (see deploy/docker/Dockerfile.*); models, data and certs are mounted at run time.
+.venv/
+.git/
+data/
+models/
+runs/
+mlruns/
+runtime/
+eval/reports/
+docs/
+deploy/certs/
+**/__pycache__/
+**/*.pyc
+*.pt
+*.gguf

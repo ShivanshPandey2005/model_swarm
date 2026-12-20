@@ -755,6 +755,10 @@ def _run_demo_failure_checks(student_dir: Path, work_dir: Path) -> list[dict[str
     return checks
 
 
+def _load_optional_json(path: Path) -> dict[str, Any] | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+
 def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = None) -> dict[str, Any]:
     rss_start = _rss_mb()
     test_recs_30, oi_primary_crops, clean_cand_crops = _load_heldout_benchmark_sets()
@@ -902,6 +906,41 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
     fp32_val = student_log.get("fp32_val_summary", {})
     st_counts = readiness_rep.get("overall_status_counts", {})
 
+    c3_syn = _load_optional_json(REPO_ROOT / "eval" / "reports" / "child3_lora_eval.json")
+    c3_real = _load_optional_json(REPO_ROOT / "eval" / "reports" / "child3_lora_eval_real.json")
+    c1_q = _load_optional_json(REPO_ROOT / "eval" / "reports" / "child1_eval.json")
+    if c3_syn:
+        c3_row = (
+            f"| **Child 3 Decide (LoRA)** | `child3-smollm2-135m-lora-v2` (SmolLM2-135M-Instruct + LoRA, `Apache-2.0`; "
+            "default backend stays `policy`) | MLX (Mac) / Ollama GGUF | 134,515,008 | 257 MiB (BF16) | "
+            f"**{PARENT_LOGICAL_PARAMS / 134_515_008:.1f}x** | **{PARENT_WEIGHT_BYTES / (257 * 1024**2):.1f}x** |"
+        )
+        c3_fail = (
+            f"3. **Child 3 LoRA:** {c3_syn['model_only']['action_accuracy']:.4f} action accuracy on "
+            f"{c3_syn['cases_evaluated']} unseen-catalogue synthetic decisions"
+            + (
+                f", {c3_real['model_only']['action_accuracy']:.4f} on the {c3_real['cases_evaluated']} decisions the held-out "
+                "photos really send"
+                if c3_real
+                else ""
+            )
+            + f"; p50 {c3_syn['p50_ms']:.0f} ms on the Mac GPU. Labels come from the deterministic policy, so the LoRA can only "
+            "match it, not beat it."
+        )
+    else:
+        c3_row = "| **Child 3 Action Engine** | `policy` deterministic (`child3_action/reasoner.py`) | Offline Python + SQLite | 0 (rule engine) | — | — | — |"
+        c3_fail = "3. **Child 3:** deterministic `policy` only (run `make child3-eval` for the LoRA backend)."
+    if c1_q:
+        q = c1_q["models"]
+        fp, hq = q["v1_fp32_320px (deployed)"], q["v1_int8_head_fp32"]
+        c1_int8_note = (
+            f"*(Child 1 static INT8 (QDQ, detection head kept FP32): mAP@0.5 {fp['mAP50_oi_ref']:.4f} -> {hq['mAP50_oi_ref']:.4f} vs. "
+            f"OI boxes, {fp['mAP50_parent']:.4f} -> {hq['mAP50_parent']:.4f} vs. parent boxes, {fp['onnx_bytes'] / 1e6:.2f} -> "
+            f"{hq['onnx_bytes'] / 1e6:.2f} MB; full INT8 including the head finds nothing. See `eval/reports/child1_eval.json`.)*"
+        )
+    else:
+        c1_int8_note = "*(Child 1 is exported as FP32 ONNX; run `python -m eval.child1_int8` for the INT8 comparison.)*"
+
     md_lines = [
         "# Knowledge Distillation Held-Out Test & Comparison Report",
         "",
@@ -934,10 +973,10 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
         f"| **Child 1 Student (`YOLO26n`)** | `{child1_eval['model_version']}` (`{child1_eval['backend']}`, `AGPL-3.0`) | Offline ORT CPU | {child1_eval['inference_params']:,} | {child1_eval['onnx_bytes'] / (1024**2):.2f} MiB | **{child1_eval['param_reduction_ratio']}x** | **{child1_eval['size_reduction_ratio']}x** |",
         f"| **Child 2 Primary Student** | `child2-student-dinov2s-mlx-v1` (`dinov2-small` KD in MLX, `Apache-2.0`) | Offline ORT CPU + FAISS | {student_meta['student_inference_params']:,} | {student_meta['onnx_bytes'] / (1024**2):.2f} MiB | **{student_meta['param_reduction_ratio']}x** | **{student_meta['size_reduction_ratio']}x** |",
         f"| **Child 2 From-Scratch Ablation** | `child2-student-scratch-mlx-v1` (4-Conv GELU in MLX, `Apache-2.0`) | Offline ORT CPU + FAISS | {scratch_meta['student_inference_params']:,} | {scratch_meta['onnx_bytes'] / (1024**2):.2f} MiB | **{scratch_meta['param_reduction_ratio']}x** | **{scratch_meta['size_reduction_ratio']}x** |",
-        "| **Child 3 Action Engine** | `policy` deterministic fallback (`child3_action/reasoner.py`, NOT LoRA-tuned) | Offline Python + SQLite | 0 (rule engine) | — | — | — |",
+        c3_row,
         "",
         "### Quantization Comparison (Child 2 FP32 vs. Dynamic INT8 ONNX on Validation)",
-        f"- **Measured Parity:** `fp32_vs_int8_onnx_min_cosine = {student_log.get('fp32_vs_int8_onnx_min_cosine')}`, FP32 val balanced acc = `{fp32_val.get('val_balanced_acc')}` vs. INT8 val balanced acc = `{int8_val.get('val_balanced_acc')}` (`known@thr`: `{fp32_val.get('val_known_acc_at_thr')}` -> `{int8_val.get('val_known_acc_at_thr')}`). Retained **`{student_meta.get('onnx_precision')}`** ONNX (`83.25 MiB`, already `20.41x` smaller than parent) rather than INT8. *(Child 1 `yolo26n` is exported as FP32 ONNX opset 17 without INT8 calibration on this 150-image dataset.)*",
+        f"- **Measured Parity:** `fp32_vs_int8_onnx_min_cosine = {student_log.get('fp32_vs_int8_onnx_min_cosine')}`, FP32 val balanced acc = `{fp32_val.get('val_balanced_acc')}` vs. INT8 val balanced acc = `{int8_val.get('val_balanced_acc')}` (`known@thr`: `{fp32_val.get('val_known_acc_at_thr')}` -> `{int8_val.get('val_known_acc_at_thr')}`). Retained **`{student_meta.get('onnx_precision')}`** ONNX (`83.25 MiB`, already `20.41x` smaller than parent) rather than INT8. " + c1_int8_note,
         "",
         "---",
         "",
@@ -1009,19 +1048,19 @@ def run_heldout_evaluation(out_json: Path | None = None, out_md: Path | None = N
             "### Where It Fails Today",
             f"1. **Child 1 Small-Dataset / CPU Time-Box Constraint (`mAP@0.5` = {c1_par['mAP50']:.4f} vs. parent, {c1_ref['mAP50']:.4f} vs. OI ref):** Trained on `{splits_manifest['counts']['train']}` CPU images at `320 px` for `15` epochs; cluttered multi-object backgrounds produce `{c1_ref['fp']}` FP boxes vs. OI ref (`recall = {c1_ref['recall']:.4f}`), limiting end-to-end full-frame accuracy.",
             f"2. **Remaining Unknown Overlap & Low-Shot Classes (@ `thr={st_oi['threshold']}`):** Held-out unknown rejection reached `{st_oi['unknown_reject_acc']:.4f}` (`FPR={st_oi['unknown_false_positive_rate']:.4f}`, with `unknown:Camera={st_oi['per_unknown_cat_reject'].get('unknown:Camera', 0.0):.4f}`), while rare high-variance known subclasses (`IND-TIR={st_oi['per_class_raw_top1'].get('IND-TIR', 0.0):.4f}`, `IND-AUT={st_oi['per_class_raw_top1'].get('IND-AUT', 0.0):.4f}`, `CONT-BTL={st_oi['per_class_raw_top1'].get('CONT-BTL', 0.0):.4f}`) show variance under `5–12` training shots.",
-            "3. **Un-distilled Child 3 LLM:** Child 3 runs deterministic `policy` logic (NOT LoRA-tuned; local Ollama `0.40.21` is stopped).",
+            c3_fail,
             "",
             "### What We Would Not Ship Yet",
             "- Low-shot `15`-epoch `YOLO26n` detector (`AGPL-3.0` commercial license restriction unless switched to `RF-DETR` `Apache-2.0`) or `unknown:Camera` handling without hard-negative mining (`<1%` FPR target not yet met).",
-            "- Undistilled `policy` Child 3 where natural-language multi-order arbitration is needed, plus development Postgres credentials (`change_me_local_only`) and unverified Docker/Jetson manifests documented in `KNOWN_LIMITATIONS.md`.",
+            "- The LoRA Child 3 as the default backend (it only reproduces the policy, more slowly), development Postgres credentials (`change_me_local_only`), and anything on the Jetson target, which was never run. See `docs/known-limitations.md`.",
             "",
             "### What We Would Do With 3 More Months",
             "1. Collect `5,000+` real workbench camera frames across varied lighting/occlusion via `camera/capture_dataset.py` with DVC versioning to move beyond `102` train images per dataset.",
-            "2. Train an Apache-2.0 `RF-DETR` (or commercially licensed `YOLO`) detector at `640 px` for `50–100` epochs on GPU hardware + calibrate static INT8 TensorRT/ONNX quantization.",
-            "3. Fine-tune a compact `0.5B–3B` `Qwen3.5` LoRA GGUF model for Child 3 on tool-calling JSON + hard negatives, and harden multi-container Compose (`child3_action` COPY fix, non-root mTLS keys), PostgreSQL 16, live Mosquitto, and an 8-hour Jetson Orin NX soak test.",
+            "2. Train an Apache-2.0 `RF-DETR` (or commercially licensed `YOLO`) detector on that data; a 640 px / 58-epoch retrain on the current 102 photos scored worse (0.236 vs 0.345), so more data, not more epochs, is the lever.",
+            "3. Give Child 3 decisions the policy cannot express (free-text order notes, multi-part trays) labelled by a larger teacher, and run the Compose stack on the Jetson Orin NX for an 8-hour soak test.",
             "",
             "### AI Coding Assistants Used",
-            "- Developed with coding and documentation assistance from **Antigravity** and **ChatGPT**; all training, evaluation, and verification commands were executed and verified locally.",
+            "- Developed with coding and documentation assistance from **Antigravity**, **ChatGPT** and **Claude Code**; all training, evaluation, and verification commands were executed and verified locally.",
         ]
     )
 

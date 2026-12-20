@@ -11,7 +11,7 @@
 | `swarm-mother:scan` | `python:3.12-slim` | `deploy/docker/Dockerfile.python` (`SERVICE_DIR=mother`) |
 | `swarm-review:scan` | `python:3.12-slim` | `deploy/docker/Dockerfile.python` (`SERVICE_DIR=review`) |
 
-`deploy/docker/Dockerfile.child1` and `Dockerfile.child2` target `nvcr.io/nvidia/l4t-*:r36.3.0` (Jetson JetPack 6, linux/arm64 L4T) and cannot be built or pulled on this host — this is the same Jetson-hardware limitation already recorded in `KNOWN_LIMITATIONS.md` and is unchanged by this scan.
+`deploy/docker/Dockerfile.child1` and `Dockerfile.child2` target `nvcr.io/nvidia/l4t-*:r36.3.0` (Jetson JetPack 6, linux/arm64 L4T) and cannot be built or pulled on this host — this is the same Jetson-hardware limitation already recorded in `docs/known-limitations.md` and is unchanged by this scan.
 
 ## Result summary
 

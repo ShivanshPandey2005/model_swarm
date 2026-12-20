@@ -14,6 +14,7 @@ import cv2
 import numpy as np
 import onnxruntime as ort
 from swarm_common.config import REPO_ROOT
+from swarm_common.ort_options import session_options
 
 PREFERRED_ONNX_PROVIDERS: tuple[str, ...] = (
     "TensorrtExecutionProvider",
@@ -47,6 +48,8 @@ def create_onnx_session(
     for idx in range(len(candidates)):
         attempt = candidates[idx:]
         try:
+            if session_factory is ort.InferenceSession:
+                return session_factory(str(onnx_path), sess_options=session_options(), providers=attempt)
             return session_factory(str(onnx_path), providers=attempt)
         except Exception as exc:
             last_exc = exc
@@ -220,24 +223,33 @@ class Child1Detector:
         detections.sort(key=lambda d: d["bbox"][0])
         return detections
 
+    def letterbox_input(self, img: np.ndarray) -> tuple[np.ndarray, float, int, int]:
+        """Letterbox a BGR frame to the model's square input; returns (NCHW float input, scale, left, top).
+
+        Shared by inference and by INT8 calibration (eval/child1_int8.py) so both see identical inputs.
+        """
+        h, w = img.shape[:2]
+        sz = self.input_size
+        scale = min(sz / max(h, 1), sz / max(w, 1))
+        nw = max(1, int(round(w * scale)))
+        nh = max(1, int(round(h * scale)))
+        resized = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_LINEAR)
+        dw, dh = (sz - nw) / 2.0, (sz - nh) / 2.0
+        top, bottom = int(round(dh - 0.1)), int(round(dh + 0.1))
+        left, right = int(round(dw - 0.1)), int(round(dw + 0.1))
+        canvas = cv2.copyMakeBorder(
+            resized, top, bottom, left, right, cv2.BORDER_CONSTANT, value=(114, 114, 114)
+        )
+        if canvas.shape[0] != sz or canvas.shape[1] != sz:
+            canvas = cv2.resize(canvas, (sz, sz), interpolation=cv2.INTER_LINEAR)
+        rgb = cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
+        return np.transpose(rgb, (2, 0, 1))[None, ...], scale, left, top
+
     def _detect_yolo_onnx(self, img: np.ndarray) -> list[dict[str, Any]]:
         h, w = img.shape[:2]
         sz = self.input_size
         if self.preprocess == "letterbox":
-            scale = min(sz / max(h, 1), sz / max(w, 1))
-            nw = max(1, int(round(w * scale)))
-            nh = max(1, int(round(h * scale)))
-            resized = cv2.resize(img, (nw, nh), interpolation=cv2.INTER_LINEAR)
-            dw, dh = (sz - nw) / 2.0, (sz - nh) / 2.0
-            top, bottom = int(round(dh - 0.1)), int(round(dh + 0.1))
-            left, right = int(round(dw - 0.1)), int(round(dw + 0.1))
-            canvas = cv2.copyMakeBorder(
-                resized, top, bottom, left, right, cv2.BORDER_CONSTANT, value=(114, 114, 114)
-            )
-            if canvas.shape[0] != sz or canvas.shape[1] != sz:
-                canvas = cv2.resize(canvas, (sz, sz), interpolation=cv2.INTER_LINEAR)
-            rgb = cv2.cvtColor(canvas, cv2.COLOR_BGR2RGB).astype(np.float32) / 255.0
-            inp = np.transpose(rgb, (2, 0, 1))[None, ...]
+            inp, scale, left, top = self.letterbox_input(img)
             in_name = self.session.get_inputs()[0].name
             outputs = np.asarray(self.session.run(None, {in_name: inp})[0], dtype=np.float32)
             dets = self._decode_yolo_outputs(outputs, orig_w=sz, orig_h=sz)

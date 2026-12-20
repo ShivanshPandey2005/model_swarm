@@ -1,10 +1,23 @@
-# Laptop CPU development override (page 5 of build guide).
-# On macOS/Windows, run camera capture outside Docker (`python -m camera.capture`).
+# Laptop CPU override: `make up-laptop` (= docker compose -f docker-compose.yml -f docker-compose.laptop.yml up).
+#
+# - Children 1 and 2 use the generic python:3.12-slim image (ONNX Runtime CPU) and the trained models
+#   from ./models instead of the Jetson L4T images and /opt/swarm/models.
+# - The camera replays the 30 held-out Open Images test photos (copied to runtime/replay by
+#   `make replay-set`) as still frames, because Docker on macOS cannot open a webcam. On a Linux host
+#   with a webcam: SWARM_CAMERA_SOURCE=0 plus a `devices: ["/dev/video0:/dev/video0"]` override.
+# - All services use rules_distill.yaml, the thresholds calibrated for the distilled Open Images catalog.
+
+x-distill-rules: &distill-rules ../orchestrator/rules_distill.yaml:/app/orchestrator/rules_distill.yaml:ro
+
 services:
   camera:
-    profiles: ["linux-webcam"]
-    devices:
-      - "/dev/video0:/dev/video0"
+    command: ["python", "-m", "camera.capture", "--repeat", "3", "--interval", "1.0"]
+    environment:
+      SWARM_RULES_PATH: /app/orchestrator/rules_distill.yaml
+      SWARM_CAMERA_SOURCE: ${SWARM_CAMERA_SOURCE:-/replay}
+    volumes:
+      - *distill-rules
+      - ../runtime/replay:/replay:ro
 
   child1:
     build:
@@ -13,8 +26,11 @@ services:
       args:
         SERVICE_DIR: child1_perception
     command: ["python", "-m", "child1_perception.service"]
+    environment:
+      SWARM_RULES_PATH: /app/orchestrator/rules_distill.yaml
     volumes:
-      - ../models/child1/${CHILD1_VERSION:-child1-bench-v1}:/models:ro
+      - *distill-rules
+      - ../models/child1/${CHILD1_VERSION:-child1-yolo26n-oi-v1}:/models:ro
 
   child2:
     build:
@@ -23,13 +39,24 @@ services:
       args:
         SERVICE_DIR: child2_matching
     command: ["python", "-m", "child2_matching.service"]
+    environment:
+      SWARM_RULES_PATH: /app/orchestrator/rules_distill.yaml
     volumes:
-      - ../models/child2/${CHILD2_VERSION:-child2-dinov2s-v1}:/models:ro
+      - *distill-rules
+      - ../models/child2/${CHILD2_VERSION:-child2-student-dinov2s-mlx-v1}:/models:ro
 
   ollama-child3:
-    profiles: ["local-ollama"]
+    volumes:
+      - ../models/child3/${CHILD3_VERSION:-child3-smollm2-135m-lora-v2}:/models:ro
 
   child3:
     environment:
-      SWARM_C3_BACKEND: ${SWARM_C3_BACKEND:-policy}
-      SWARM_C3_OLLAMA_URL: http://host.docker.internal:11434
+      SWARM_RULES_PATH: /app/orchestrator/rules_distill.yaml
+    volumes:
+      - *distill-rules
+
+  orchestrator:
+    environment:
+      SWARM_RULES_PATH: /app/orchestrator/rules_distill.yaml
+    volumes:
+      - *distill-rules

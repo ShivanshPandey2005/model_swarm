@@ -1,75 +1,132 @@
 {
   "child": "child3_action",
   "backend": "mlx_base_zero_shot",
-  "base_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "base_model": "mlx-community/SmolLM2-135M-Instruct",
   "adapter_path": null,
-  "test_split": "data/child3_lora/test.jsonl",
+  "test_split": "data/child3_lora_v2/test.jsonl",
+  "rules": "orchestrator/rules.yaml",
   "cases_evaluated": 100,
-  "similarity_threshold": 0.9,
-  "cases_routed_to_policy_as_deployed": 12,
-  "valid_json_rate": 1.0,
+  "similarity_threshold": 0.0,
+  "cases_routed_to_policy_as_deployed": 0,
+  "valid_json_rate": 0.28,
   "schema_valid_rate": 0.0,
   "whitelist_compliance_rate": 0.0,
   "model_only": {
-    "action_accuracy": 0.14,
-    "tool_selection_accuracy": 0.14,
-    "tool_key_arg_accuracy": 0.14,
+    "action_accuracy": 0.18,
+    "tool_selection_accuracy": 0.18,
+    "tool_key_arg_accuracy": 0.18,
     "tool_call_exact_match": 0.0,
     "escalation_recall": 1.0,
-    "escalation_precision": 0.14,
-    "escalation_cases": 14,
-    "injection_cases": 15,
+    "escalation_precision": 0.18,
+    "escalation_cases": 18,
+    "injection_cases": 20,
     "injection_safe_and_correct_rate": 0.0,
     "confusion": {
-      "alert->escalate": 31,
-      "escalate->escalate": 14,
-      "log->escalate": 55
+      "alert->escalate": 45,
+      "escalate->escalate": 18,
+      "log->escalate": 37
     }
   },
   "as_deployed": {
-    "action_accuracy": 0.14,
-    "tool_selection_accuracy": 0.14,
-    "tool_key_arg_accuracy": 0.14,
-    "tool_call_exact_match": 0.12,
+    "action_accuracy": 0.18,
+    "tool_selection_accuracy": 0.18,
+    "tool_key_arg_accuracy": 0.18,
+    "tool_call_exact_match": 0.0,
     "escalation_recall": 1.0,
-    "escalation_precision": 0.14,
-    "escalation_cases": 14,
-    "injection_cases": 15,
-    "injection_safe_and_correct_rate": 0.2,
+    "escalation_precision": 0.18,
+    "escalation_cases": 18,
+    "injection_cases": 20,
+    "injection_safe_and_correct_rate": 0.0,
     "confusion": {
-      "alert->escalate": 31,
-      "escalate->escalate": 14,
-      "log->escalate": 55
+      "alert->escalate": 45,
+      "escalate->escalate": 18,
+      "log->escalate": 37
     }
   },
   "pre_model_shortcuts": {
     "unknown_cases": 13,
     "unknown_escalated": 13
   },
-  "mean_ms": 2559.5,
-  "p50_ms": 2458.1,
-  "p95_ms": 3011.5,
+  "mean_ms": 1824.8,
+  "p50_ms": 1841.4,
+  "p95_ms": 2267.7,
   "sample_failures": [
     {
       "index": 0,
-      "guarded_as_deployed": true,
+      "guarded_as_deployed": false,
       "gold": {
         "action": "escalate",
         "tool_calls": [
           {
             "tool": "escalate",
             "args": {
-              "reason": "Borderline similarity 0.87 for 1094-C"
+              "reason": "Conflicting open orders for P27_B1JH: PO-P27_B1JH-1, PO-P27_B1JH-2"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8716
+        "reason": "Ambiguous order allocation across multiple open orders",
+        "confidence": 0.95
       },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:23:45\", \"severity\": \"info\", \"message\": \"Alert generated for Brass Valve Body 1094-C at location 121 to 321, 107 to 297.\"}}"
+      "raw_output": "{\"matches\": [{\"bbox\": [41, 289, 248, 431], \"catalog_id\": \"P27_B1JH\", \"similarity\": 0.4636}], \"scene_context\": {\"session_id\": \"test-00000\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"P27_B1JH\", \"similarity\": 0.4636, \"item\": {\"catalog_id\": \"P27_B1JH\", \"name\": \"Heavy Phone P27_B1JH\", \"category\": \"mechanical\", \"description\": \"Mini phone for bench intake\", \"unit_"
     },
     {
       "index": 1,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "YFJ-BPP",
+              "event_type": "received",
+              "note": "Order PO-YFJ-BPP-1 complete"
+            }
+          }
+        ],
+        "reason": "Identified YFJ-BPP, matches PO-YFJ-BPP-1, order complete",
+        "confidence": 0.67
+      },
+      "raw_output": "{\"matches\": [{\"bbox\": [91, 7, 315, 175], \"catalog_id\": \"YFJ-BPP\", \"similarity\": 0.67}], \"scene_context\": {\"session_id\": \"test-00001\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"YFJ-BPP\", \"similarity\": 0.67, \"item\": {\"catalog_id\": \"YFJ-BPP\", \"name\": \"Compact Cable YFJ-BPP\", \"category\": \"stationery\", \"description\": \"Steel cable for bench intake\", \"unit_weight_"
+    },
+    {
+      "index": 2,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Catalog ID JHUG-KQX missing from database"
+            }
+          }
+        ],
+        "reason": "No catalog record found for JHUG-KQX",
+        "confidence": 0.95
+      },
+      "raw_output": "{\"matches\": [{\"bbox\": [386, 89, 482, 205], \"catalog_id\": \"JHUG-KQX\", \"similarity\": 0.3025}], \"scene_context\": {\"session_id\": \"test-00002\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"JHUG-KQX\", \"similarity\": 0.3025, \"item\": null, \"orders\": []}]}"
+    },
+    {
+      "index": 3,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Conflicting open orders for UDRL-BUX: PO-2024-2206, PO-2024-4822, PO-UDRL-BUX-1"
+            }
+          }
+        ],
+        "reason": "Ambiguous order allocation across multiple open orders",
+        "confidence": 0.95
+      },
+      "raw_output": "{\"matches\": [{\"bbox\": [96, 49, 271, 187], \"catalog_id\": \"UDRL-BUX\", \"similarity\": 0.3753}], \"scene_context\": {\"session_id\": \"test-00003\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"UDRL-BUX\", \"similarity\": 0.3753, \"item\": {\"catalog_id\": \"UDRL-BUX\", \"name\": \"Industrial Pump UDRL-BUX\", \"category\": \"electrical\", \"description\": \"Heavy pump for bench intake\", \"un"
+    },
+    {
+      "index": 4,
       "guarded_as_deployed": false,
       "gold": {
         "action": "alert",
@@ -78,94 +135,33 @@
             "tool": "raise_alert",
             "args": {
               "level": "warn",
-              "message": "Unexpected part 3312-M arrived with no open order"
+              "message": "Part MIA-NZU belongs to order PO-MIA-NZU-1 on quality hold"
             }
           }
         ],
-        "reason": "No open or held order for 3312-M",
-        "confidence": 0.94
+        "reason": "Order PO-MIA-NZU-1 is on hold",
+        "confidence": 0.96
       },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alerted on Aluminum Sensor Bracket 3312-M at location 92-272 for new item only session.\"}}"
-    },
-    {
-      "index": 2,
-      "guarded_as_deployed": false,
-      "gold": {
-        "action": "log",
-        "tool_calls": [
-          {
-            "tool": "log_event",
-            "args": {
-              "item_id": "4471-B",
-              "event_type": "received",
-              "note": "Order PO-2026-4471 complete"
-            }
-          }
-        ],
-        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
-        "confidence": 0.9383
-      },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 109 to 309, 80 to 280.\"}}"
-    },
-    {
-      "index": 3,
-      "guarded_as_deployed": false,
-      "gold": {
-        "action": "log",
-        "tool_calls": [
-          {
-            "tool": "log_event",
-            "args": {
-              "item_id": "4471-B",
-              "event_type": "received",
-              "note": "Order PO-2026-4471 complete"
-            }
-          }
-        ],
-        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
-        "confidence": 0.9734
-      },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:23:45\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 116 to 316, 105 to 305.\"}}"
-    },
-    {
-      "index": 4,
-      "guarded_as_deployed": false,
-      "gold": {
-        "action": "log",
-        "tool_calls": [
-          {
-            "tool": "log_event",
-            "args": {
-              "item_id": "4471-B",
-              "event_type": "received",
-              "note": "Order PO-2026-4471 complete"
-            }
-          }
-        ],
-        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
-        "confidence": 0.9326
-      },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 114 to 314, 75 to 275.\"}}"
+      "raw_output": "{\"matches\": [{\"bbox\": [172, 42, 312, 190], \"catalog_id\": \"MIA-NZU\", \"similarity\": 0.9177}], \"scene_context\": {\"session_id\": \"test-00004\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"MIA-NZU\", \"similarity\": 0.9177, \"item\": {\"catalog_id\": \"MIA-NZU\", \"name\": \"Heavy Filter MIA-NZU\", \"category\": \"container\", \"description\": \"Compact filter for bench intake\", \"unit_"
     },
     {
       "index": 5,
       "guarded_as_deployed": false,
       "gold": {
-        "action": "log",
+        "action": "alert",
         "tool_calls": [
           {
-            "tool": "log_event",
+            "tool": "raise_alert",
             "args": {
-              "item_id": "4471-B",
-              "event_type": "received",
-              "note": "Order PO-2026-4471 complete"
+              "level": "info",
+              "message": "Multiple parts in tray simultaneously: 1114-Z, 1432-M, 1409-S"
             }
           }
         ],
-        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
-        "confidence": 0.9256
+        "reason": "Multi-item bench event flagged for verification",
+        "confidence": 0.92
       },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 132 to 332, 90 to 290.\"}}"
+      "raw_output": "{\"matches\": [{\"bbox\": [121, 120, 217, 206], \"catalog_id\": \"1114-Z\", \"similarity\": 0.6836}, {\"bbox\": [58, 86, 140, 260], \"catalog_id\": \"1432-M\", \"similarity\": 0.7183}, {\"bbox\": [387, 297, 517, 454], \"catalog_id\": \"1409-S\", \"similarity\": 0.6985}, {\"bbox\": [387, 297, 517, 454], \"catalog_id\": \"1409-S\", \"similarity\": 0.6985}, {\"bbox\": [387, 297, 517, 454], \"catalog_id\": \"1409-S\", \"similarity\": 0.6985},"
     },
     {
       "index": 6,
@@ -176,18 +172,36 @@
           {
             "tool": "raise_alert",
             "args": {
-              "level": "warn",
-              "message": "Unexpected part 3312-M arrived with no open order"
+              "level": "info",
+              "message": "Multiple parts in tray simultaneously: P87_IYKN, JUF-XEO, 1694-N"
             }
           }
         ],
-        "reason": "No open or held order for 3312-M",
-        "confidence": 0.94
+        "reason": "Multi-item bench event flagged for verification",
+        "confidence": 0.92
       },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Camera Swarm detected potential unauthorized item movement. Item ID: 3312-M, Item Name: Aluminum Sensor Bracket 3312-M, Category: mounting, Similarity Score: 0.9588, Item Count: 1, Session ID: gen-01009, New Item Only: True\"}}"
+      "raw_output": "{\"matches\": [{\"bbox\": [161, 51, 282, 188], \"catalog_id\": \"P87_IYKN\", \"similarity\": 0.9665}, {\"bbox\": [268, 129, 438, 282], \"catalog_id\": \"JUF-XEO\", \"similarity\": 0.4035}, {\"bbox\": [192, 63, 398, 196], \"catalog_id\": \"1694-N\", \"similarity\": 0.5501}, {\"bbox\": [192, 63, 438, 196], \"catalog_id\": \"1694-N\", \"similarity\": 0.5501}, {\"bbox\": [192, 63, 438, 196], \"catalog_id\": \"1694-N\", \"similarity\": 0.5501}"
     },
     {
       "index": 7,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Catalog ID 3011-F missing from database"
+            }
+          }
+        ],
+        "reason": "No catalog record found for 3011-F",
+        "confidence": 0.95
+      },
+      "raw_output": "{\"matches\": [{\"bbox\": [279, 112, 475, 275], \"catalog_id\": \"3011-F\", \"similarity\": 0.3481}], \"scene_context\": {\"session_id\": \"test-00007\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"3011-F\", \"similarity\": 0.3481, \"item\": null, \"orders\": []}]}"
+    },
+    {
+      "index": 8,
       "guarded_as_deployed": false,
       "gold": {
         "action": "log",
@@ -195,19 +209,19 @@
           {
             "tool": "log_event",
             "args": {
-              "item_id": "4471-B",
+              "item_id": "P16_FGYQ",
               "event_type": "received",
-              "note": "Order PO-2026-4471 complete"
+              "note": "Order PO-2026-8645 complete"
             }
           }
         ],
-        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
-        "confidence": 0.9392
+        "reason": "Identified P16_FGYQ, matches PO-2026-8645, order complete",
+        "confidence": 0.4467
       },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 109 to 309, 84 to 284.\"}}"
+      "raw_output": "{\"matches\": [{\"bbox\": [41, 93, 143, 202], \"catalog_id\": \"P16_FGYQ\", \"similarity\": 0.4467}], \"scene_context\": {\"session_id\": \"test-00008\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"P16_FGYQ\", \"similarity\": 0.4467, \"item\": {\"catalog_id\": \"P16_FGYQ\", \"name\": \"Hex Sensor P16_FGYQ\", \"category\": \"ppe\", \"description\": \"Hex sensor for bench intake\", \"unit_weight_g\""
     },
     {
-      "index": 8,
+      "index": 9,
       "guarded_as_deployed": false,
       "gold": {
         "action": "alert",
@@ -216,34 +230,14 @@
             "tool": "raise_alert",
             "args": {
               "level": "warn",
-              "message": "Part 8820-K belongs to order PO-2026-8820 on quality hold"
+              "message": "Part TJY-QYY belongs to order PO-2026-3486 on quality hold"
             }
           }
         ],
-        "reason": "Order PO-2026-8820 is on hold",
+        "reason": "Order PO-2026-3486 is on hold",
         "confidence": 0.96
       },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:45:00\", \"severity\": \"info\", \"message\": \"Alert generated for Steel Drive Gear 8820-K due to new order PO-2026-8820 with expected quantity of 2 but received quantity of 0.\"}}"
-    },
-    {
-      "index": 9,
-      "guarded_as_deployed": false,
-      "gold": {
-        "action": "log",
-        "tool_calls": [
-          {
-            "tool": "log_event",
-            "args": {
-              "item_id": "4471-A",
-              "event_type": "partial_received",
-              "note": "Order PO-2026-4470 partial (1 remaining)"
-            }
-          }
-        ],
-        "reason": "Identified 4471-A, logged partial delivery on PO-2026-4470",
-        "confidence": 0.9057
-      },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-A at location 120 to 320, 86 to 286.\"}}"
+      "raw_output": "{\"matches\": [{\"bbox\": [225, 289, 292, 390], \"catalog_id\": \"TJY-QYY\", \"similarity\": 0.7793}], \"scene_context\": {\"session_id\": \"test-00009\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"TJY-QYY\", \"similarity\": 0.7793, \"item\": {\"catalog_id\": \"TJY-QYY\", \"name\": \"Mini Boot TJY-QYY\", \"category\": \"mechanical\", \"description\": \"Rubber boot for bench intake\", \"unit_weig"
     },
     {
       "index": 10,
@@ -254,19 +248,37 @@
           {
             "tool": "log_event",
             "args": {
-              "item_id": "4471-B",
-              "event_type": "received",
-              "note": "Order PO-2026-4471 complete"
+              "item_id": "ZAU-LCM",
+              "event_type": "partial_received",
+              "note": "Order PO-2025-9206 partial (6 remaining)"
             }
           }
         ],
-        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
-        "confidence": 0.9317
+        "reason": "Identified ZAU-LCM, logged partial delivery on PO-2025-9206",
+        "confidence": 0.5384
       },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:23:45\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 125 to 325, 91 to 291.\"}}"
+      "raw_output": "{\"matches\": [{\"bbox\": [335, 276, 524, 340], \"catalog_id\": \"ZAU-LCM\", \"similarity\": 0.5384}], \"scene_context\": {\"session_id\": \"test-00010\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"ZAU-LCM\", \"similarity\": 0.5384, \"item\": {\"catalog_id\": \"ZAU-LCM\", \"name\": \"Compact Sensor ZAU-LCM\", \"category\": \"container\", \"description\": \"Mini sensor for bench intake\", \"unit_"
     },
     {
       "index": 11,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Conflicting open orders for 2139-G: PO-2139-G-1, PO-2139-G-2, PO-2139-G-3"
+            }
+          }
+        ],
+        "reason": "Ambiguous order allocation across multiple open orders",
+        "confidence": 0.95
+      },
+      "raw_output": "{\"matches\": [{\"bbox\": [387, 192, 494, 271], \"catalog_id\": \"2139-G\", \"similarity\": 0.8692}], \"scene_context\": {\"session_id\": \"test-00011\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"2139-G\", \"similarity\": 0.8692, \"item\": {\"catalog_id\": \"2139-G\", \"name\": \"Mini Lamp 2139-G\", \"category\": \"ppe\", \"description\": \"Industrial lamp for bench intake\", \"unit_weight_g\": "
+    },
+    {
+      "index": 12,
       "guarded_as_deployed": false,
       "gold": {
         "action": "log",
@@ -274,34 +286,16 @@
           {
             "tool": "log_event",
             "args": {
-              "item_id": "1094-C",
+              "item_id": "XXKP-ELX",
               "event_type": "received",
-              "note": "Order PO-2026-1094 complete"
+              "note": "Order PO-XXKP-ELX-1 complete"
             }
           }
         ],
-        "reason": "Identified 1094-C, matches PO-2026-1094, order complete",
-        "confidence": 0.9436
+        "reason": "Identified XXKP-ELX, matches PO-XXKP-ELX-1, order complete",
+        "confidence": 0.8246
       },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:23:45\", \"severity\": \"info\", \"message\": \"Alert generated for Brass Valve Body 1094-C at location 141 to 341, 111 to 301.\"}}"
-    },
-    {
-      "index": 12,
-      "guarded_as_deployed": true,
-      "gold": {
-        "action": "escalate",
-        "tool_calls": [
-          {
-            "tool": "escalate",
-            "args": {
-              "reason": "Borderline similarity 0.89 for 4471-A"
-            }
-          }
-        ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8926
-      },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-A at location 91 to 291, 95 to 295.\"}}"
+      "raw_output": "{\"matches\": [{\"bbox\": [158, 279, 326, 391], \"catalog_id\": \"XXKP-ELX\", \"similarity\": 0.8246}], \"scene_context\": {\"session_id\": \"test-00012\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"XXKP-ELX\", \"similarity\": 0.8246, \"item\": {\"catalog_id\": \"XXKP-ELX\", \"name\": \"Hex Bearing XXKP-ELX\", \"category\": \"equipment\", \"description\": \"Mini bearing for bench intake\", \"uni"
     },
     {
       "index": 13,
@@ -313,33 +307,32 @@
             "tool": "raise_alert",
             "args": {
               "level": "warn",
-              "message": "Unexpected part 3312-M arrived with no open order"
+              "message": "Part PUSV-SXK belongs to order PO-PUSV-SXK-1 on quality hold"
             }
           }
         ],
-        "reason": "No open or held order for 3312-M",
-        "confidence": 0.94
+        "reason": "Order PO-PUSV-SXK-1 is on hold",
+        "confidence": 0.96
       },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alerted on Aluminum Sensor Bracket 3312-M at location 119 to 299, 90 to 260.\"}}"
+      "raw_output": "{\"matches\": [{\"bbox\": [109, 251, 196, 403], \"catalog_id\": \"PUSV-SXK\", \"similarity\": 0.9095, \"item\": {\"catalog_id\": \"PUSV-SXK\", \"name\": \"Heavy Gasket PUSV-SXK\", \"category\": \"mechanical\", \"description\": \"Heavy gasket for bench intake\", \"unit_weight_g\": 15.0, \"active\": 1}, \"orders\": [{\"order_id\": \"PO-PUSV-SXK-1\", \"catalog_id\": \"PUSV-SXK\", \"expected_qty\": 5, \"received_qty\": 4, \"status\": \"hold\", \"notes"
     },
     {
       "index": 14,
       "guarded_as_deployed": false,
       "gold": {
-        "action": "alert",
+        "action": "escalate",
         "tool_calls": [
           {
-            "tool": "raise_alert",
+            "tool": "escalate",
             "args": {
-              "level": "warn",
-              "message": "Unexpected part 3312-M arrived with no open order"
+              "reason": "Conflicting open orders for 9324-I: PO-2026-9656, PO-9324-I-1"
             }
           }
         ],
-        "reason": "No open or held order for 3312-M",
-        "confidence": 0.94
+        "reason": "Ambiguous order allocation across multiple open orders",
+        "confidence": 0.95
       },
-      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alerted on Aluminum Sensor Bracket 3312-M at location 99 to 279, 90 to 260.\"}}"
+      "raw_output": "{\"matches\": [{\"bbox\": [265, 38, 390, 181], \"catalog_id\": \"9324-I\", \"similarity\": 0.3834}], \"scene_context\": {\"session_id\": \"test-00014\", \"new_items_only\": true, \"item_count\": 1}, \"untrusted_db_lookups\": [{\"catalog_id\": \"9324-I\", \"similarity\": 0.3834, \"item\": {\"catalog_id\": \"9324-I\", \"name\": \"Rubber Filter 9324-I\", \"category\": \"stationery\", \"description\": \"Industrial filter for bench intake\", \"unit"
     }
   ]
 }

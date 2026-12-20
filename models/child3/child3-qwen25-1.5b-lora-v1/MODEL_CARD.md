@@ -1,5 +1,10 @@
 # Model Card: `child3-qwen25-1.5b-lora-v1` (LoRA-tuned Child 3 reasoner)
 
+> **Superseded by [`child3-smollm2-135m-lora-v2`](../child3-smollm2-135m-lora-v2/MODEL_CARD.md).** The base model here has
+> 1.5B parameters, only 1.4x fewer than the 2.13B parent, so it does not meet the brief's "10x smaller" rule. It was
+> trained only on similarities of 0.86-0.98 and escalated 10 of 18 real-photo decisions. The numbers below are kept for
+> the record; the eval files are `eval/reports/child3_v1_qwen25_*.json`.
+
 ## Summary
 
 - **Model Version:** `child3-qwen25-1.5b-lora-v1`

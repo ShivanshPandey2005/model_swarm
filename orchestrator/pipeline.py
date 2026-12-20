@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import contextlib
 import os
+import queue
 import threading
 import time
 import uuid
@@ -62,7 +63,13 @@ class SwarmOrchestrator:
         shadow_mode: bool = False,
         model_version: str = "orchestrator-1.0",
         max_degraded_frames: int | None = None,
+        async_frames: bool = False,
     ) -> None:
+        """`async_frames=True` is required on a real MQTT bus (PahoSwarmBus): its single dispatch
+        thread delivers swarm/frames to this handler, and process_frame then blocks waiting for
+        swarm/c1/result, which that same thread would have to deliver. Frames are therefore handed
+        to a dedicated worker thread so the bus thread stays free. InMemorySwarmBus delivers
+        synchronously, so tests and the offline replay keep the default (inline processing)."""
         self.bus = bus
         self.db = db
         self.tools = SwarmTools(db)
@@ -88,6 +95,11 @@ class SwarmOrchestrator:
         )
         self.max_degraded_frames = max(1, int(cap))
         self.recorded_frames_while_degraded: deque[str] = deque(maxlen=self.max_degraded_frames)
+
+        self._frame_queue: queue.Queue[dict[str, Any]] | None = None
+        if async_frames:
+            self._frame_queue = queue.Queue(maxsize=self.max_degraded_frames)
+            threading.Thread(target=self._frame_worker, name="orchestrator-frames", daemon=True).start()
 
         self.bus.subscribe("swarm/frames", self._on_frame, role="orchestrator")
         self.bus.subscribe("swarm/c1/result", self._on_child_result, role="orchestrator")
@@ -176,7 +188,26 @@ class SwarmOrchestrator:
                 self._waiters.pop(key, None)
 
     def _on_frame(self, _topic: str, msg: dict[str, Any]) -> None:
-        self.process_frame(msg)
+        if self._frame_queue is None:
+            self.process_frame(msg)
+            return
+        # Backpressure: drop the frame rather than stall the bus; the camera keeps streaming.
+        with contextlib.suppress(queue.Full):
+            self._frame_queue.put_nowait(msg)
+
+    def _frame_worker(self) -> None:
+        assert self._frame_queue is not None
+        while True:
+            msg = self._frame_queue.get()
+            try:
+                res = self.process_frame(msg)
+                print(
+                    f"orchestrator: session={msg['payload']['session_id']} trace={res.get('trace_id')} "
+                    f"action={res.get('action')} reason={res.get('reason', '')}",
+                    flush=True,
+                )
+            except Exception as exc:  # one bad frame must not kill the worker
+                print(f"orchestrator: frame processing failed: {type(exc).__name__}: {exc}", flush=True)
 
     def _emit_escalation(
         self,
@@ -625,7 +656,7 @@ def main() -> None:  # pragma: no cover
 
     db = SwarmDatabase()
     bus = PahoSwarmBus(MqttConfig.from_env("orchestrator", "orchestrator"))
-    orch = SwarmOrchestrator(bus, db, shadow_mode=args.shadow)
+    orch = SwarmOrchestrator(bus, db, shadow_mode=args.shadow, async_frames=True)
     port = int(os.environ.get("SWARM_HEALTH_PORT", "8080"))
     start_health_server(port, orch.health_status)
 

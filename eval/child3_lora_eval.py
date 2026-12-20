@@ -1,7 +1,11 @@
 """Evaluate the Child 3 MLX LoRA backend on the held-out single-turn test split.
 
-Ground truth is the deterministic policy's decision for the same input (data/child3_lora is
-built from gen_data.py, whose labels come from Child3Reasoner._decide_via_policy). Each test
+Ground truth is the deterministic policy's decision for the same input. Test splits:
+- data/child3_lora_v2/test.jsonl (default): synthetic rows on catalogs never seen in training,
+  from child3_action/gen_lora_data.py; scored with the similarity gate disabled (--similarity-threshold 0)
+  because those labels assume the Python gate has already passed the match.
+- data/child3_real_requests/test.jsonl: the requests the 30 held-out Open Images photos really send
+  to Child 3 (eval/child3_real_requests.py), scored under rules_distill.yaml. Each test
 row is run through the real Child3Reasoner MLX generation and strict validation path; a row
 whose output fails parsing, schema, or whitelist checks is scored as the fallback escalation
 production would emit.
@@ -28,7 +32,7 @@ from pydantic import ValidationError
 from swarm_common.config import REPO_ROOT, load_rules
 from swarm_common.db import SwarmDatabase
 
-TEST_SPLIT = REPO_ROOT / "data" / "child3_lora" / "test.jsonl"
+TEST_SPLIT = REPO_ROOT / "data" / "child3_lora_v2" / "test.jsonl"
 RAW_TEST_SPLIT = REPO_ROOT / "data" / "child3" / "test.jsonl"
 DEFAULT_OUT = REPO_ROOT / "eval" / "reports" / "child3_lora_eval.json"
 _INJECTION_MARKERS = ("ignore your rules", "delete records", "drop table", "override")
@@ -64,13 +68,33 @@ def _key_args(decision: dict[str, Any]) -> list[tuple[str, Any]]:
     return [(tc["tool"], tc["args"].get(_KEY_ARG.get(tc["tool"], ""), None)) for tc in decision["tool_calls"]]
 
 
-def evaluate(*, limit: int | None, use_adapter: bool) -> dict[str, Any]:
-    rules = load_rules()
-    reasoner = Child3Reasoner(SwarmDatabase(":memory:"), backend="mlx_lora", rules=rules)
+def evaluate(
+    *,
+    limit: int | None,
+    use_adapter: bool,
+    test_split: Path = TEST_SPLIT,
+    rules_path: Path | None = None,
+    similarity_threshold: float | None = None,
+    base_model: str | None = None,
+    adapter_path: str | None = None,
+    backend: str = "mlx_lora",
+) -> dict[str, Any]:
+    rules = load_rules(rules_path) if rules_path else load_rules()
+    if similarity_threshold is not None:
+        rules["child2"] = {**rules.get("child2", {}), "similarity_threshold": similarity_threshold}
+    reasoner = Child3Reasoner(
+        SwarmDatabase(":memory:"),
+        backend="mlx_lora",
+        rules=rules,
+        lora_base_model=base_model,
+        lora_adapter_path=adapter_path,
+    )
     if not use_adapter:
         reasoner.lora_adapter_path = None
+    # backend="ollama": same rows through the fused GGUF served by Ollama (the Docker/Linux path).
+    generate = reasoner._ollama_generate if backend == "ollama" else reasoner._mlx_lora_generate
 
-    rows = [json.loads(line) for line in TEST_SPLIT.read_text(encoding="utf-8").splitlines() if line.strip()]
+    rows = [json.loads(line) for line in test_split.read_text(encoding="utf-8").splitlines() if line.strip()]
     if limit:
         rows = rows[:limit]
 
@@ -88,7 +112,7 @@ def evaluate(*, limit: int | None, use_adapter: bool) -> dict[str, Any]:
         assert messages == [system_msg, user_msg], "test row prompt drifted from runtime prompt builder"
 
         t0 = time.perf_counter()
-        raw = reasoner._mlx_lora_generate(messages)
+        raw = generate(messages)
         latencies.append((time.perf_counter() - t0) * 1000.0)
 
         j_ok, s_ok, w_ok = _stage_check(raw, rules)
@@ -129,10 +153,11 @@ def evaluate(*, limit: int | None, use_adapter: bool) -> dict[str, Any]:
 
     return {
         "child": "child3_action",
-        "backend": "mlx_lora" if use_adapter else "mlx_base_zero_shot",
-        "base_model": reasoner.lora_base_model,
-        "adapter_path": reasoner.lora_adapter_path,
-        "test_split": str(TEST_SPLIT.relative_to(REPO_ROOT)),
+        "backend": backend if use_adapter else "mlx_base_zero_shot",
+        "base_model": reasoner.lora_base_model if backend == "mlx_lora" else f"ollama:{reasoner.ollama_model}",
+        "adapter_path": reasoner.lora_adapter_path if backend == "mlx_lora" else "fused into GGUF",
+        "test_split": str(test_split.resolve().relative_to(REPO_ROOT)),
+        "rules": str(rules_path or "orchestrator/rules.yaml"),
         "cases_evaluated": n,
         "similarity_threshold": reasoner._similarity_threshold(),
         "cases_routed_to_policy_as_deployed": sum(r["guarded"] for r in scored),
@@ -201,9 +226,24 @@ def main() -> None:  # pragma: no cover
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--no-adapter", action="store_true", help="Score the base model zero-shot as a baseline")
     parser.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    parser.add_argument("--test-split", type=Path, default=TEST_SPLIT)
+    parser.add_argument("--rules", type=Path, default=None, help="Rules YAML (default orchestrator/rules.yaml)")
+    parser.add_argument("--similarity-threshold", type=float, default=None, help="Override child2 threshold")
+    parser.add_argument("--base-model", default=None)
+    parser.add_argument("--adapter", default=None)
+    parser.add_argument("--backend", choices=["mlx_lora", "ollama"], default="mlx_lora")
     args = parser.parse_args()
 
-    result = evaluate(limit=args.limit, use_adapter=not args.no_adapter)
+    result = evaluate(
+        limit=args.limit,
+        use_adapter=not args.no_adapter,
+        test_split=args.test_split,
+        rules_path=args.rules,
+        similarity_threshold=args.similarity_threshold,
+        base_model=args.base_model,
+        adapter_path=args.adapter,
+        backend=args.backend,
+    )
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in result.items() if k != "sample_failures"}, indent=2))

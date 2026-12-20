@@ -126,11 +126,12 @@ def _load_real_test_records() -> list[dict[str, Any]]:
     return records
 
 
-def eval_child1() -> dict[str, Any]:
+def eval_child1(model_dir: Path | None = None) -> dict[str, Any]:
     """Evaluate trained YOLO26n ONNX detector offline on the 30-image held-out real test split."""
+    model_dir = model_dir or CHILD1_MODEL_DIR
     records = _load_real_test_records()
-    log = json.loads((CHILD1_MODEL_DIR / "training_log.json").read_text(encoding="utf-8"))
-    onnx_bytes = (CHILD1_MODEL_DIR / "model.onnx").stat().st_size
+    log = json.loads((model_dir / "training_log.json").read_text(encoding="utf-8"))
+    onnx_bytes = (model_dir / "model.onnx").stat().st_size
 
     preds_by_img: dict[str, list[dict[str, Any]]] = {}
     gt_oi_by_img: dict[str, list[list[float]]] = {}
@@ -138,7 +139,7 @@ def eval_child1() -> dict[str, Any]:
     latencies: list[float] = []
 
     with tempfile.TemporaryDirectory() as td:
-        detector = Child1Detector(model_dir=CHILD1_MODEL_DIR, crops_dir=Path(td) / "c1_crops")
+        detector = Child1Detector(model_dir=model_dir, crops_dir=Path(td) / "c1_crops")
         for rec in records:
             fid = str(rec["frame_id"])
             dets, ms = detector.detect_and_crop(str(REPO_ROOT / rec["image_path"]), fid)
@@ -180,7 +181,9 @@ def eval_child1() -> dict[str, Any]:
         "mean_ms": mean_ms,
         "p50_ms": p50_ms,
         "p95_ms": p95_ms,
-        "targets_met": False,  # 15 CPU epochs at 320px on 104 train photos is below production target
+        "train_imgsz": log.get("imgsz"),
+        "train_epochs": log.get("epochs"),
+        "targets_met": False,  # ~100 training photos is below what a production detector needs
         "passed": len(records) == 30 and p95_ms <= 200.0 and vs_oi["mAP50"] > 0.0,
     }
 
@@ -273,7 +276,7 @@ def eval_child2() -> dict[str, Any]:
 
 
 def eval_child3() -> dict[str, Any]:
-    """Evaluate deterministic offline Child 3 policy reasoner (honestly disclosed as NOT distilled)."""
+    """Evaluate the default (deterministic policy) Child 3 backend on the 30 held-out photos' ground truth."""
     records = _load_real_test_records()
     rules = load_rules(DISTILL_RULES)
     dist_cat = json.loads(DISTILL_CATALOG.read_text(encoding="utf-8"))
@@ -321,11 +324,11 @@ def eval_child3() -> dict[str, Any]:
         "model_version": "policy-deterministic-v1",
         "backend": "policy",
         "distilled": False,
-        "lora_tuned": False,
+        "lora_tuned": False,  # this row scores the policy backend; see child3_lora_eval*.json for the LoRA
         "synthetic_bench": False,
         "honest_disclosure": (
-            "NOT distilled or LoRA-tuned; deterministic Python rule engine + SQLite lookup only. "
-            "Ollama CLI v0.40.21 is installed locally but daemon is stopped."
+            "Default backend: deterministic Python rules + SQLite lookup (0 learned weights). "
+            "The LoRA backend (SmolLM2-135M) is evaluated separately by eval/child3_lora_eval.py."
         ),
         "cases_evaluated": n,
         "valid_json_rate": round(valid_json / n, 4) if n else 0.0,

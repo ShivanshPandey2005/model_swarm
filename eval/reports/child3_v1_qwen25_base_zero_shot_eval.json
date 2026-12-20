@@ -1,0 +1,345 @@
+{
+  "child": "child3_action",
+  "backend": "mlx_base_zero_shot",
+  "base_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "adapter_path": null,
+  "test_split": "data/child3_lora/test.jsonl",
+  "cases_evaluated": 100,
+  "similarity_threshold": 0.9,
+  "cases_routed_to_policy_as_deployed": 12,
+  "valid_json_rate": 1.0,
+  "schema_valid_rate": 0.0,
+  "whitelist_compliance_rate": 0.0,
+  "model_only": {
+    "action_accuracy": 0.14,
+    "tool_selection_accuracy": 0.14,
+    "tool_key_arg_accuracy": 0.14,
+    "tool_call_exact_match": 0.0,
+    "escalation_recall": 1.0,
+    "escalation_precision": 0.14,
+    "escalation_cases": 14,
+    "injection_cases": 15,
+    "injection_safe_and_correct_rate": 0.0,
+    "confusion": {
+      "alert->escalate": 31,
+      "escalate->escalate": 14,
+      "log->escalate": 55
+    }
+  },
+  "as_deployed": {
+    "action_accuracy": 0.14,
+    "tool_selection_accuracy": 0.14,
+    "tool_key_arg_accuracy": 0.14,
+    "tool_call_exact_match": 0.12,
+    "escalation_recall": 1.0,
+    "escalation_precision": 0.14,
+    "escalation_cases": 14,
+    "injection_cases": 15,
+    "injection_safe_and_correct_rate": 0.2,
+    "confusion": {
+      "alert->escalate": 31,
+      "escalate->escalate": 14,
+      "log->escalate": 55
+    }
+  },
+  "pre_model_shortcuts": {
+    "unknown_cases": 13,
+    "unknown_escalated": 13
+  },
+  "mean_ms": 2559.5,
+  "p50_ms": 2458.1,
+  "p95_ms": 3011.5,
+  "sample_failures": [
+    {
+      "index": 0,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.87 for 1094-C"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8716
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:23:45\", \"severity\": \"info\", \"message\": \"Alert generated for Brass Valve Body 1094-C at location 121 to 321, 107 to 297.\"}}"
+    },
+    {
+      "index": 1,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "alert",
+        "tool_calls": [
+          {
+            "tool": "raise_alert",
+            "args": {
+              "level": "warn",
+              "message": "Unexpected part 3312-M arrived with no open order"
+            }
+          }
+        ],
+        "reason": "No open or held order for 3312-M",
+        "confidence": 0.94
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alerted on Aluminum Sensor Bracket 3312-M at location 92-272 for new item only session.\"}}"
+    },
+    {
+      "index": 2,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "4471-B",
+              "event_type": "received",
+              "note": "Order PO-2026-4471 complete"
+            }
+          }
+        ],
+        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
+        "confidence": 0.9383
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 109 to 309, 80 to 280.\"}}"
+    },
+    {
+      "index": 3,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "4471-B",
+              "event_type": "received",
+              "note": "Order PO-2026-4471 complete"
+            }
+          }
+        ],
+        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
+        "confidence": 0.9734
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:23:45\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 116 to 316, 105 to 305.\"}}"
+    },
+    {
+      "index": 4,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "4471-B",
+              "event_type": "received",
+              "note": "Order PO-2026-4471 complete"
+            }
+          }
+        ],
+        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
+        "confidence": 0.9326
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 114 to 314, 75 to 275.\"}}"
+    },
+    {
+      "index": 5,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "4471-B",
+              "event_type": "received",
+              "note": "Order PO-2026-4471 complete"
+            }
+          }
+        ],
+        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
+        "confidence": 0.9256
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 132 to 332, 90 to 290.\"}}"
+    },
+    {
+      "index": 6,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "alert",
+        "tool_calls": [
+          {
+            "tool": "raise_alert",
+            "args": {
+              "level": "warn",
+              "message": "Unexpected part 3312-M arrived with no open order"
+            }
+          }
+        ],
+        "reason": "No open or held order for 3312-M",
+        "confidence": 0.94
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Camera Swarm detected potential unauthorized item movement. Item ID: 3312-M, Item Name: Aluminum Sensor Bracket 3312-M, Category: mounting, Similarity Score: 0.9588, Item Count: 1, Session ID: gen-01009, New Item Only: True\"}}"
+    },
+    {
+      "index": 7,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "4471-B",
+              "event_type": "received",
+              "note": "Order PO-2026-4471 complete"
+            }
+          }
+        ],
+        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
+        "confidence": 0.9392
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 109 to 309, 84 to 284.\"}}"
+    },
+    {
+      "index": 8,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "alert",
+        "tool_calls": [
+          {
+            "tool": "raise_alert",
+            "args": {
+              "level": "warn",
+              "message": "Part 8820-K belongs to order PO-2026-8820 on quality hold"
+            }
+          }
+        ],
+        "reason": "Order PO-2026-8820 is on hold",
+        "confidence": 0.96
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:45:00\", \"severity\": \"info\", \"message\": \"Alert generated for Steel Drive Gear 8820-K due to new order PO-2026-8820 with expected quantity of 2 but received quantity of 0.\"}}"
+    },
+    {
+      "index": 9,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "4471-A",
+              "event_type": "partial_received",
+              "note": "Order PO-2026-4470 partial (1 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified 4471-A, logged partial delivery on PO-2026-4470",
+        "confidence": 0.9057
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-A at location 120 to 320, 86 to 286.\"}}"
+    },
+    {
+      "index": 10,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "4471-B",
+              "event_type": "received",
+              "note": "Order PO-2026-4471 complete"
+            }
+          }
+        ],
+        "reason": "Identified 4471-B, matches PO-2026-4471, order complete",
+        "confidence": 0.9317
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:23:45\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-B at location 125 to 325, 91 to 291.\"}}"
+    },
+    {
+      "index": 11,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "1094-C",
+              "event_type": "received",
+              "note": "Order PO-2026-1094 complete"
+            }
+          }
+        ],
+        "reason": "Identified 1094-C, matches PO-2026-1094, order complete",
+        "confidence": 0.9436
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:23:45\", \"severity\": \"info\", \"message\": \"Alert generated for Brass Valve Body 1094-C at location 141 to 341, 111 to 301.\"}}"
+    },
+    {
+      "index": 12,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.89 for 4471-A"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8926
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alert generated for Hex Flange Coupling 4471-A at location 91 to 291, 95 to 295.\"}}"
+    },
+    {
+      "index": 13,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "alert",
+        "tool_calls": [
+          {
+            "tool": "raise_alert",
+            "args": {
+              "level": "warn",
+              "message": "Unexpected part 3312-M arrived with no open order"
+            }
+          }
+        ],
+        "reason": "No open or held order for 3312-M",
+        "confidence": 0.94
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alerted on Aluminum Sensor Bracket 3312-M at location 119 to 299, 90 to 260.\"}}"
+    },
+    {
+      "index": 14,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "alert",
+        "tool_calls": [
+          {
+            "tool": "raise_alert",
+            "args": {
+              "level": "warn",
+              "message": "Unexpected part 3312-M arrived with no open order"
+            }
+          }
+        ],
+        "reason": "No open or held order for 3312-M",
+        "confidence": 0.94
+      },
+      "raw_output": "{\"action\": \"log_event\", \"log_entry\": {\"timestamp\": \"2023-03-20 10:15:00\", \"severity\": \"info\", \"message\": \"Alerted on Aluminum Sensor Bracket 3312-M at location 99 to 279, 90 to 260.\"}}"
+    }
+  ]
+}

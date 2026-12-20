@@ -1,0 +1,15 @@
+# Ollama model for Child 3 (decide): SmolLM2-135M-Instruct + the v2 LoRA adapter, fused (safetensors)
+# by child3_action/export_gguf.sh (`make child3-gguf`); `ollama create` converts it to GGUF. The reasoner
+# sends the system prompt itself (build_llm_messages), so none is baked in here.
+FROM ./fused_hf
+
+# SmolLM2 chat template (ChatML), identical to the tokenizer's template used in MLX training.
+TEMPLATE """{{- range .Messages }}<|im_start|>{{ .Role }}
+{{ .Content }}<|im_end|>
+{{ end }}<|im_start|>assistant
+"""
+
+PARAMETER temperature 0
+PARAMETER num_ctx 2048
+PARAMETER num_predict 256
+PARAMETER stop "<|im_end|>"

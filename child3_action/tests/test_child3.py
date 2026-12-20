@@ -441,3 +441,31 @@ def test_mlx_lora_backend_escalates_when_mlx_is_unavailable(monkeypatch) -> None
     assert decision["action"] == "escalate"
     assert decision["confidence"] == 0.0
     validate_tool_call(decision["tool_calls"][0], rules)
+
+
+def test_gen_lora_data_v2_labels_match_policy_and_splits_use_unseen_catalogs(tmp_path: Path) -> None:
+    import json
+
+    from child3_action.gen_lora_data import generate
+    from child3_action.reasoner import build_llm_messages
+
+    summary = generate(tmp_path, {"train": 120, "valid": 20, "test": 40}, seed=3)
+    assert summary["splits"]["test"]["catalog_ids_also_in_train"] <= 1
+
+    rules = load_rules()
+    rules["child2"]["similarity_threshold"] = 0.0
+    sims = []
+    for line in (tmp_path / "test.jsonl").read_text(encoding="utf-8").splitlines():
+        system, user, assistant = json.loads(line)["messages"]
+        payload = json.loads(user["content"])
+        # Prompt is byte-identical to what the runtime reasoner sends.
+        assert build_llm_messages(
+            payload["matches"], payload["scene_context"], payload["untrusted_db_lookups"]
+        ) == [system, user]
+        # Gold label is the deterministic policy's decision on the same DB view.
+        gold = json.loads(assistant["content"])
+        policy = Child3Reasoner(SwarmDatabase(":memory:", seed=False), backend="policy", rules=rules)
+        assert policy._decide_via_policy(payload["untrusted_db_lookups"]) == gold
+        sims.extend(m["similarity"] for m in payload["matches"])
+    # Similarity spans the range the distilled matcher really produces, not only 0.86-0.98.
+    assert min(sims) < 0.5 and max(sims) > 0.9

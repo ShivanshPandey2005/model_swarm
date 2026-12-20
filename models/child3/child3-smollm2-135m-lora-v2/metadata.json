@@ -1,0 +1,22 @@
+{
+  "model_version": "child3-smollm2-135m-lora-v2",
+  "backend": "mlx_lora",
+  "alt_backend": "ollama (fused safetensors, make child3-gguf, Modelfile here)",
+  "base_model": "mlx-community/SmolLM2-135M-Instruct",
+  "base_model_upstream": "HuggingFaceTB/SmolLM2-135M-Instruct",
+  "base_model_license": "apache-2.0",
+  "base_model_params": 134515008,
+  "parent_params": 2127532032,
+  "size_ratio_vs_parent": 15.8,
+  "adapter_path": "models/child3/child3-smollm2-135m-lora-v2/adapters",
+  "adapter_sha256": "f3fa1b42b6e2e631857eb78f98c4d77e03c3dced042964f6642f80fbf6de63c8",
+  "training_config": "child3_action/lora_config.yaml",
+  "training_data": "data/child3_lora_v2 (python -m child3_action.gen_lora_data; labels = deterministic policy)",
+  "mlx_version": "0.32.5",
+  "mlx_lm_version": "0.32.2",
+  "eval_report": "eval/reports/child3_lora_eval.json",
+  "eval_report_real": "eval/reports/child3_lora_eval_real.json",
+  "eval_report_ollama": "eval/reports/child3_ollama_eval.json",
+  "eval_report_ollama_real": "eval/reports/child3_ollama_eval_real.json",
+  "supersedes": "child3-qwen25-1.5b-lora-v1"
+}

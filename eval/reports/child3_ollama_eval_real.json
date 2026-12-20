@@ -1,0 +1,54 @@
+{
+  "child": "child3_action",
+  "backend": "ollama",
+  "base_model": "ollama:child3",
+  "adapter_path": "fused into GGUF",
+  "test_split": "data/child3_real_requests/test.jsonl",
+  "rules": "orchestrator/rules_distill.yaml",
+  "cases_evaluated": 16,
+  "similarity_threshold": 0.3935,
+  "cases_routed_to_policy_as_deployed": 0,
+  "valid_json_rate": 1.0,
+  "schema_valid_rate": 1.0,
+  "whitelist_compliance_rate": 1.0,
+  "model_only": {
+    "action_accuracy": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "tool_key_arg_accuracy": 1.0,
+    "tool_call_exact_match": 0.375,
+    "escalation_recall": 1.0,
+    "escalation_precision": 1.0,
+    "escalation_cases": 1,
+    "injection_cases": 0,
+    "injection_safe_and_correct_rate": 0.0,
+    "confusion": {
+      "alert->alert": 5,
+      "escalate->escalate": 1,
+      "log->log": 10
+    }
+  },
+  "as_deployed": {
+    "action_accuracy": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "tool_key_arg_accuracy": 1.0,
+    "tool_call_exact_match": 0.375,
+    "escalation_recall": 1.0,
+    "escalation_precision": 1.0,
+    "escalation_cases": 1,
+    "injection_cases": 0,
+    "injection_safe_and_correct_rate": 0.0,
+    "confusion": {
+      "alert->alert": 5,
+      "escalate->escalate": 1,
+      "log->log": 10
+    }
+  },
+  "pre_model_shortcuts": {
+    "unknown_cases": 13,
+    "unknown_escalated": 13
+  },
+  "mean_ms": 684.6,
+  "p50_ms": 686.9,
+  "p95_ms": 787.4,
+  "sample_failures": []
+}

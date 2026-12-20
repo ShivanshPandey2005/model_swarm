@@ -1,71 +1,38 @@
-# 5-Minute Live Demonstration Shot List
+# Demo (5 minutes or less)
 
-> **Disclosure Note:** Live demonstration uses the offline Apple Silicon CPU runtime with `child1-yolo26n-oi-v1` (trained 15 CPU epochs on `102` human-verified train Open Images photos) and `child2-student-dinov2s-mlx-v1` (Run 2 re-trained on `150/150` human-verified labels: `51` accepted, `96` corrected, `3` rejected, `0` pending). Child 3 uses the deterministic offline `policy` engine (`NOT` LoRA-tuned; Ollama `0.40.21` stopped).
+## The generated video
 
----
+[`docs/demo/demo.mp4`](demo/demo.mp4) runs 79 s at 1280×720 and is rebuilt with `python scripts/make_demo_video.py`.
+Every scene comes from a real run of a held-out photo through the trained swarm:
+- Child 1 YOLO26n, then Child 2 distilled DINOv2-small with FAISS, then the orchestrator, then Child 3 policy.
+- It uses `review.model_demo.run_demo_frame`, the same code as the dashboard's Model Demo tab.
 
-## Shot 1 (0:00 – 0:45) — Environment, Offline Lock & Model Sizes
+The cases are picked by outcome, not edited. Still frames are in `docs/demo/scene_*.jpg`.
 
-**Terminal 1 (`~/Downloads/model_swarm`):**
-```bash
-export HF_HUB_OFFLINE=1 YOLO_OFFLINE=1
-.venv/bin/python deploy/verify_models.py
-ls -lh models/child1/child1-yolo26n-oi-v1/model.onnx models/child2/child2-student-dinov2s-mlx-v1/encoder.onnx
-```
-- **What to point out:**
-  - `verify_models.py` verifies `models.lock` SHA-256 integrity (`0` mismatches).
-  - Child 1 `YOLO26n` (`9.23 MiB`, `2.57M` params -> `827.1x` smaller than parent parameters; `AGPL-3.0`) and Child 2 `DINOv2-small` student (`83.25 MiB`, `21.82M` params -> `20.41x` smaller disk footprint than the `1699.49 MiB` `Qwen3-VL-2B` parent).
-  - Offline environment variables (`HF_HUB_OFFLINE=1 YOLO_OFFLINE=1`) enforce zero cloud calls.
+| Scene | Photo | What happens |
+|---|---|---|
+| Normal | `8f9d070358325f77` (boot) | Matched `PPE-BOT` at similarity 0.576. Child 3 logs a partial receipt; order `PO-DISTILL-BOT-1` goes from 0 to 1 received |
+| Low confidence | `19c9b309c8709868` (lamp) | Best similarity 0.315 < 0.3935. Treated as unknown; Child 3 is not called; escalated to a human |
+| Unknown | `a3f411c71003a34a` | Object not in the catalogue, below threshold, escalated |
+| Failure | `afd7b94fad92003a` (astronaut helmet) | Matched `IND-AUT` at 0.566, above threshold. The policy logs a receipt against the wrong order |
+| Robustness | — | Zero-byte frame (Child 1 raises), `exec_sql` tool rejected, an injected order note ignored, database down → escalate |
+| Summary | all 30 | Actions log 10 / alert 5 / escalate 12 / ignore 3; unknowns escalated 6/6; known parts acted on 15/24 |
 
----
+The video has captions, not a voice-over.
 
-## Shot 2 (0:45 – 2:15) — Normal Known Part, Unknown Part & Low-Confidence Escalation (`scripts/demo_distill.py`)
+## Live recording shot list (recommended for submission)
 
-**Terminal 1:**
-```bash
-HF_HUB_OFFLINE=1 YOLO_OFFLINE=1 .venv/bin/python scripts/demo_distill.py
-```
-- **What to point out in JSON stdout:**
-  1. **`1_normal_known_part` (`1b6dc7e27f160fc5`, `PPE-HLM`):** Distilled student matches `PPE-HLM` with similarity `0.4607 >= 0.3935` (`protos` cutoff), Child 3 issues whitelisted `log_event`, and Orchestrator updates SQLite order `PO-DISTILL-HLM-1` transactionally to `status="complete"`, `received_qty=1`.
-  2. **`2_unknown_part` (`7049936bc7534a2c`, Coffee cup):** Held-out out-of-catalog object falls below `0.3935`, maps to `catalog_id="unknown"`, routes to `escalate_to_mother`, and increments `open_escalations=1` in SQLite.
-  3. **`3_low_confidence_fallback`:** Blank 64x64 uniform grey image scores `0.2628 < 0.3935`, forcing safe `"escalate"` instead of a hallucinated match (`escalations_total=2`).
-
----
-
-## Shot 3 (2:15 – 3:15) — Failure Modes & Offline Network Guard
-
-- **Already shown in `4_failure_cases` of `demo_distill.py`, plus run live failure & security checks:**
-```bash
-HF_HUB_OFFLINE=1 YOLO_OFFLINE=1 .venv/bin/python -m eval.failure_tests
-```
-- **What to point out:**
-  - `corrupted_zero_byte_image`: `Child1Detector(child1-yolo26n-oi-v1)` raises `FileNotFoundError` cleanly without writing partial database rows.
-  - `invalid_tool_prediction_rejected`: `validate_tool_call({"tool": "exec_sql", ...})` raises `RuleViolationError` (strict Pydantic + allowlist enforcement, SQL injection immune).
-  - `child_kill_and_recovery` & `db_disconnect_escalates`: Orchestrator enters degraded mode within 2 s on silent child heartbeats and forces escalation when SQLite disconnects.
-  - `offline_runtime_no_network_calls`: Socket connect interception verifies `outbound_attempts = 0` during a full real-model inference frame.
-
----
-
-## Shot 4 (3:15 – 4:15) — Human-in-the-Loop Dataset & Escalation UIs (`review/`)
-
-**Terminal 2:**
-```bash
-.venv/bin/streamlit run review/app.py --server.port 8501
-```
-**Terminal 3:**
-```bash
-.venv/bin/streamlit run review/distill_app.py --server.port 8502
-```
-- **Browser (`http://127.0.0.1:8501` & `http://127.0.0.1:8502`):**
-  - Show `review/app.py` (`:8501`): Escalation Queue -> inspect `crop_ref` + full `c1`/`c2`/`c3` Trace JSON -> resolve into `data/feedback/*.json`.
-  - Show `review/distill_app.py` (`:8502` or `:8503`): All `150` items completed (`51` accepted, `96` corrected by hand, `3` rejected, `0` pending; `ready_for_student_training: true`) with `30` held-out test images isolated.
-
----
-
-## Shot 5 (4:15 – 5:00) — Honest Evaluation Summary (`eval/reports/2026-12-17.md`)
-
-**Terminal 1:**
-```bash
-cat eval/reports/2026-12-17.md
-```
-- **Close honestly:** Highlight Run 1 vs. Run 2 held-out numbers (`Child 1 YOLO26n mAP@0.5 = 0.3454` vs OI ref @ `19.89 ms` mean; `Child 2 DINOv2-small` `0.8333` raw top-1 / `0.7083` @ `0.3935` / `0.8333` unknown reject @ `30.83 ms` mean; full-frame E2E `58.92 ms` p50 / `91.10 ms` p95 with `1.0000` unknown safe escalation), explicitly note remaining failure modes (`unknown:Camera=0.5000`, `IND-TIR=0.0000`, cluttered Child 1 scenes, un-distilled Child 3 policy), and summarize the 90-day path in `docs/next-90-days.md`.
+1. **0:00-0:40 Setup.** Show `make up-laptop`, `docker compose ps` and `deploy/verify_models.py`. Point out the model
+   sizes: parent 2.13B params; children 2.6M, 21.8M and 134.5M params.
+2. **0:40-2:00 Normal and low-confidence cases.** In `review/app.py`, open the Model Demo tab and run the boot photo,
+   then the lamp photo. Show the boxes, the similarity against the threshold, the Child 3 JSON and the order row
+   changing.
+3. **2:00-2:45 Unknown and failure cases.** Run the unknown photo, then the astronaut photo, and say plainly that the
+   astronaut is a wrong acceptance.
+4. **2:45-3:30 Child 3 LoRA.** Switch the Child 3 backend to "LoRA (SmolLM2-135M)" and run the boot photo again: the
+   same decision, about 1.1 s slower. Then run `pytest child3_action -k injection` or
+   `python -m eval.failure_tests`.
+5. **3:30-4:15 Live Docker.** Show `make logs` streaming decisions, then
+   `docker exec deploy-postgres-1 psql -U swarm_admin swarm -c "select * from orders"`.
+6. **4:15-5:00 Numbers and plan.** Show [EVALUATION_REPORT.md](EVALUATION_REPORT.md) and
+   [next-90-days.md](next-90-days.md).

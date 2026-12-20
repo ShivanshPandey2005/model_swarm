@@ -13,6 +13,7 @@ import faiss
 import numpy as np
 import onnxruntime as ort
 from swarm_common.config import REPO_ROOT
+from swarm_common.ort_options import session_options
 
 
 def l2_normalize(vectors: np.ndarray) -> np.ndarray:
@@ -114,6 +115,7 @@ class Child2Matcher:
 
         self.session = ort.InferenceSession(
             str(self.model_dir / "encoder.onnx"),
+            sess_options=session_options(),
             providers=["CPUExecutionProvider"],
         )
         self.index = faiss.read_index(str(self.model_dir / "index.faiss"))

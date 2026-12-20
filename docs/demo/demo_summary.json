@@ -1,0 +1,27 @@
+{
+  "duration_s": 79.0,
+  "backend": "policy",
+  "scenes": [
+    "normal",
+    "low_confidence",
+    "unknown",
+    "failure"
+  ],
+  "summary": {
+    "photos": 30,
+    "actions": {
+      "log": 10,
+      "alert": 5,
+      "escalate": 12,
+      "ignore": 3
+    },
+    "unknown_escalated": "6/6",
+    "known_logged_or_alerted": "15/24"
+  },
+  "picked_frames": {
+    "normal": "8f9d070358325f77",
+    "low_confidence": "19c9b309c8709868",
+    "unknown": "a3f411c71003a34a",
+    "failure": "afd7b94fad92003a"
+  }
+}

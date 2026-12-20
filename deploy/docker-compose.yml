@@ -1,9 +1,31 @@
+# Edge-box (Jetson) stack. On a laptop, layer deploy/docker-compose.laptop.yml on top (`make up-laptop`).
+#
+# Every service is on an `internal: true` network: no container can reach the internet at run time.
+# Docker does not publish ports of containers that sit only on an internal network (checked on Docker 29.8:
+# `docker port` is empty), so the `ports:` entries below are inert. Reach the broker and the dashboard from
+# inside the network, or run review/app.py on the host against the database (docs/known-limitations.md).
+#
+# mTLS keys: `volume-init` copies each role's cert + key into its own sub-directory of `certs_vol`,
+# owned by the UID that role runs as; each service mounts only its own sub-directory (volume
+# `subpath`, Docker Engine >= 26 / Compose >= 2.24).
+
+x-certs: &certs
+  type: volume
+  source: certs_vol
+  target: /certs
+  read_only: true
+
+x-after-init: &after-init
+  volume-init:
+    condition: service_completed_successfully
+
 networks:
   swarm_isolated:
     driver: bridge
     internal: true
 
 volumes:
+  certs_vol:
   mosquitto_data:
   pg_data:
   crops_vol:
@@ -11,6 +33,19 @@ volumes:
   logs_vol:
 
 services:
+  volume-init:
+    image: alpine:3.20
+    network_mode: none
+    user: "0:0"
+    command: ["sh", "/init/init_volumes.sh"]
+    volumes:
+      - ./certs:/src-certs:ro
+      - ./init_volumes.sh:/init/init_volumes.sh:ro
+      - certs_vol:/certs
+      - frames_vol:/var/swarm/frames
+      - crops_vol:/var/swarm/crops
+      - logs_vol:/var/log/swarm
+
   broker:
     image: eclipse-mosquitto:2.0
     restart: always
@@ -20,10 +55,11 @@ services:
     volumes:
       - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
       - ./mosquitto/acl:/mosquitto/config/acl:ro
-      - ./certs:/mosquitto/certs:ro
+      - {<<: *certs, target: /mosquitto/certs, volume: {subpath: broker}}
       - mosquitto_data:/mosquitto/data
+    depends_on: *after-init
     healthcheck:
-      test: ["CMD-SHELL", "pgrep -x mosquitto >/dev/null"]
+      test: ["CMD-SHELL", "pgrep mosquitto >/dev/null"]  # busybox pgrep -x never matches here
       interval: 5s
       timeout: 3s
       retries: 5
@@ -37,7 +73,8 @@ services:
       POSTGRES_USER: swarm_admin
       POSTGRES_PASSWORD: ${POSTGRES_ADMIN_PASSWORD:-change_me_local_only}
     volumes:
-      - ./postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+      - ./postgres/init.sql:/docker-entrypoint-initdb.d/01_init.sql:ro
+      - ./postgres/02_distill_catalog.sql:/docker-entrypoint-initdb.d/02_distill_catalog.sql:ro
       - pg_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U swarm_admin -d swarm"]
@@ -66,13 +103,12 @@ services:
       SWARM_HEALTH_PORT: "8085"
     volumes:
       - ../orchestrator/rules.yaml:/app/orchestrator/rules.yaml:ro
-      - ./certs/ca.crt:/certs/ca.crt:ro
-      - ./certs/camera.crt:/certs/camera.crt:ro
-      - ./certs/camera.key:/certs/camera.key:ro
+      - {<<: *certs, volume: {subpath: camera}}
       - frames_vol:/var/swarm/frames
       - logs_vol:/var/log/swarm
     tmpfs: [/tmp]
     depends_on:
+      <<: *after-init
       broker:
         condition: service_healthy
     healthcheck:
@@ -98,16 +134,16 @@ services:
       SWARM_C1_MODEL_DIR: /models
       SWARM_CROPS_DIR: /var/swarm/crops
       SWARM_HEALTH_PORT: "8081"
+      SWARM_ORT_THREADS: ${SWARM_ORT_THREADS:-2}  # cap + no spinning; see swarm_common/ort_options.py
     volumes:
-      - /opt/swarm/models/child1/${CHILD1_VERSION:-child1-bench-v1}:/models:ro
-      - ./certs/ca.crt:/certs/ca.crt:ro
-      - ./certs/child1.crt:/certs/child1.crt:ro
-      - ./certs/child1.key:/certs/child1.key:ro
+      - /opt/swarm/models/child1/${CHILD1_VERSION:-child1-yolo26n-oi-v1}:/models:ro
+      - {<<: *certs, volume: {subpath: child1}}
       - frames_vol:/var/swarm/frames:ro
       - crops_vol:/var/swarm/crops
       - logs_vol:/var/log/swarm
     tmpfs: [/tmp]
     depends_on:
+      <<: *after-init
       broker:
         condition: service_healthy
     healthcheck:
@@ -132,15 +168,15 @@ services:
       SWARM_TLS_KEY: /certs/child2.key
       SWARM_C2_MODEL_DIR: /models
       SWARM_HEALTH_PORT: "8082"
+      SWARM_ORT_THREADS: ${SWARM_ORT_THREADS:-2}  # cap + no spinning; see swarm_common/ort_options.py
     volumes:
-      - /opt/swarm/models/child2/${CHILD2_VERSION:-child2-dinov2s-v1}:/models:ro
-      - ./certs/ca.crt:/certs/ca.crt:ro
-      - ./certs/child2.crt:/certs/child2.crt:ro
-      - ./certs/child2.key:/certs/child2.key:ro
+      - /opt/swarm/models/child2/${CHILD2_VERSION:-child2-student-dinov2s-mlx-v1}:/models:ro
+      - {<<: *certs, volume: {subpath: child2}}
       - crops_vol:/var/swarm/crops:ro
       - logs_vol:/var/log/swarm
     tmpfs: [/tmp]
     depends_on:
+      <<: *after-init
       broker:
         condition: service_healthy
     healthcheck:
@@ -149,19 +185,26 @@ services:
       timeout: 3s
       retries: 10
 
+  # Optional LLM backend for Child 3 (profile `llm`): serves the LoRA-tuned SmolLM2-135M exported to
+  # GGUF (models/child3/<version>/child3.gguf + Modelfile). The default Child 3 backend is the
+  # deterministic policy, which needs no model server.
   ollama-child3:
-    image: ollama/ollama:latest
+    profiles: ["llm"]
+    image: ollama/ollama:0.40.21
     restart: always
     networks: [swarm_isolated]
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - "ollama serve & until ollama list >/dev/null 2>&1; do sleep 1; done; ollama create child3 -f /models/Modelfile && wait"
     environment:
       OLLAMA_HOST: 0.0.0.0:11434
     volumes:
-      - /opt/swarm/models/child3/${CHILD3_VERSION:-child3-qwen35-2b-q4km-v1}:/models:ro
+      - /opt/swarm/models/child3/${CHILD3_VERSION:-child3-smollm2-135m-lora-v2}:/models:ro
     healthcheck:
-      test: ["CMD-SHELL", "OLLAMA_HOST=127.0.0.1:11434 ollama list"]
+      test: ["CMD-SHELL", "OLLAMA_HOST=127.0.0.1:11434 ollama list | grep -q child3"]
       interval: 5s
       timeout: 5s
-      retries: 10
+      retries: 30
 
   child3:
     build:
@@ -181,17 +224,17 @@ services:
       SWARM_TLS_CERT: /certs/child3.crt
       SWARM_TLS_KEY: /certs/child3.key
       SWARM_DB_DSN: postgresql://swarm_child3:${POSTGRES_CHILD3_PASSWORD:-change_me_local_only}@postgres:5432/swarm
-      SWARM_C3_BACKEND: ollama
+      SWARM_C3_BACKEND: ${SWARM_C3_BACKEND:-policy}
       SWARM_C3_OLLAMA_URL: http://ollama-child3:11434
+      SWARM_C3_MODEL: child3
       SWARM_HEALTH_PORT: "8083"
     volumes:
       - ../orchestrator/rules.yaml:/app/orchestrator/rules.yaml:ro
-      - ./certs/ca.crt:/certs/ca.crt:ro
-      - ./certs/child3.crt:/certs/child3.crt:ro
-      - ./certs/child3.key:/certs/child3.key:ro
+      - {<<: *certs, volume: {subpath: child3}}
       - logs_vol:/var/log/swarm
     tmpfs: [/tmp]
     depends_on:
+      <<: *after-init
       broker:
         condition: service_healthy
       postgres:
@@ -223,12 +266,11 @@ services:
       SWARM_HEALTH_PORT: "8080"
     volumes:
       - ../orchestrator/rules.yaml:/app/orchestrator/rules.yaml:ro
-      - ./certs/ca.crt:/certs/ca.crt:ro
-      - ./certs/orchestrator.crt:/certs/orchestrator.crt:ro
-      - ./certs/orchestrator.key:/certs/orchestrator.key:ro
+      - {<<: *certs, volume: {subpath: orchestrator}}
       - logs_vol:/var/log/swarm
     tmpfs: [/tmp]
     depends_on:
+      <<: *after-init
       broker:
         condition: service_healthy
       postgres:
@@ -268,13 +310,12 @@ services:
       SWARM_MOTHER_URL: ${SWARM_MOTHER_URL:-http://host.docker.internal:11434}
       SWARM_HEALTH_PORT: "8084"
     volumes:
-      - ./certs/ca.crt:/certs/ca.crt:ro
-      - ./certs/mother.crt:/certs/mother.crt:ro
-      - ./certs/mother.key:/certs/mother.key:ro
+      - {<<: *certs, volume: {subpath: mother}}
       - crops_vol:/var/swarm/crops:ro
       - logs_vol:/var/log/swarm
     tmpfs: [/tmp]
     depends_on:
+      <<: *after-init
       broker:
         condition: service_healthy
       postgres:

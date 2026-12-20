@@ -1,0 +1,61 @@
+{
+  "seed": 7,
+  "splits": {
+    "train": {
+      "rows": 4000,
+      "scenarios": {
+        "log_received": 838,
+        "log_partial": 787,
+        "hold_only": 459,
+        "hold_and_open": 232,
+        "no_orders": 418,
+        "multi_open": 442,
+        "multi_item": 470,
+        "missing_item": 354
+      },
+      "actions": {
+        "log": 1857,
+        "alert": 1347,
+        "escalate": 796
+      }
+    },
+    "valid": {
+      "rows": 400,
+      "scenarios": {
+        "multi_open": 51,
+        "log_received": 92,
+        "missing_item": 30,
+        "log_partial": 54,
+        "no_orders": 47,
+        "hold_only": 58,
+        "multi_item": 40,
+        "hold_and_open": 28
+      },
+      "actions": {
+        "escalate": 81,
+        "log": 174,
+        "alert": 145
+      },
+      "catalog_ids_also_in_train": 1
+    },
+    "test": {
+      "rows": 600,
+      "scenarios": {
+        "multi_open": 62,
+        "log_received": 123,
+        "missing_item": 50,
+        "hold_only": 74,
+        "multi_item": 76,
+        "log_partial": 114,
+        "no_orders": 62,
+        "hold_and_open": 39
+      },
+      "actions": {
+        "escalate": 112,
+        "log": 276,
+        "alert": 212
+      },
+      "catalog_ids_also_in_train": 2
+    }
+  }
+}

@@ -512,3 +512,76 @@ def test_concurrent_bus_orchestrator_processing(tmp_path: Path) -> None:
     assert len(alerts) == 8
     bus.close()
     db.close()
+
+
+class _SingleThreadDispatchBus(InMemorySwarmBus):
+    """Delivers every message from one background thread, like PahoSwarmBus's dispatch worker."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        import queue
+        import threading
+
+        self._q: queue.Queue = queue.Queue()
+        threading.Thread(target=self._run, daemon=True).start()
+
+    def _dispatch(self, topic: str, msg: dict) -> None:  # type: ignore[override]
+        self._q.put((topic, msg))
+
+    def _run(self) -> None:
+        while True:
+            topic, msg = self._q.get()
+            super()._dispatch(topic, msg)
+
+
+def _single_thread_swarm(tmp_path: Path, *, async_frames: bool):
+    synthesize_bench_dataset(tmp_path / "data")
+    c1_dir = tmp_path / "m1"
+    export_laptop_saliency_onnx(c1_dir)
+    c2_dir = tmp_path / "m2"
+    build_index(
+        model_dir=c2_dir,
+        train_split=tmp_path / "data" / "splits" / "train.json",
+        val_split=tmp_path / "data" / "splits" / "val.json",
+    )
+    bus = _SingleThreadDispatchBus()
+    db = SwarmDatabase(":memory:")
+    rules = load_rules()
+    for child in ("child1", "child2", "child3"):
+        rules[child]["request_timeout_s"] = 0.5
+    rules["child3"]["max_retries"] = 0
+    Child1Service(bus, Child1Detector(model_dir=c1_dir, crops_dir=tmp_path / "crops"))
+    Child2Service(bus, Child2Matcher(model_dir=c2_dir))
+    Child3Service(bus, Child3Reasoner(db, backend="policy"))
+    SwarmOrchestrator(bus, db, rules=rules, async_frames=async_frames)
+    cam = CameraService(bus, frames_dir=tmp_path / "frames", rules=rules)
+    return db, cam
+
+
+def _wait_for_trace(db: SwarmDatabase, timeout_s: float = 10.0) -> dict:
+    deadline = time.monotonic() + timeout_s
+    while time.monotonic() < deadline:
+        traces = db.list_traces()
+        if traces:
+            return traces[0]
+        time.sleep(0.05)
+    raise AssertionError("no trace recorded")
+
+
+def test_single_dispatch_thread_bus_needs_async_frames(tmp_path: Path) -> None:
+    """Regression: on a bus with one dispatch thread (PahoSwarmBus), handling swarm/frames inline
+    blocks that thread while waiting for swarm/c1/result, so Child 1 always times out. With
+    async_frames=True the same frame is logged normally."""
+    cat = load_catalog()
+    img, _ = render_bench_frame([cat[0]], seed=55)
+    p = tmp_path / "part.jpg"
+    cv2.imwrite(str(p), img)
+
+    db_sync, cam_sync = _single_thread_swarm(tmp_path / "sync", async_frames=False)
+    cam_sync.publish_image_path(p, session_id="s-sync")
+    assert _wait_for_trace(db_sync)["final_action"] == "escalate"  # c1 timeout: the old deadlock
+
+    db_async, cam_async = _single_thread_swarm(tmp_path / "async", async_frames=True)
+    cam_async.publish_image_path(p, session_id="s-async")
+    assert _wait_for_trace(db_async)["final_action"] == "log"
+    assert db_async.list_events()[0]["item_id"] == "4471-B"

@@ -1,0 +1,11 @@
+{
+  "model_version": "child1-yolo26n-oi-v1-int8-full",
+  "backend": "yolo_onnx",
+  "input_size": 320,
+  "class_names": [
+    "part"
+  ],
+  "preprocess": "letterbox",
+  "min_confidence": 0.25,
+  "precision": "int8_qdq_static_full"
+}

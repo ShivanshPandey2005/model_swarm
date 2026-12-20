@@ -1,0 +1,355 @@
+{
+  "child": "child3_action",
+  "backend": "ollama",
+  "base_model": "ollama:child3",
+  "adapter_path": "fused into GGUF",
+  "test_split": "data/child3_lora_v2/test.jsonl",
+  "rules": "orchestrator/rules.yaml",
+  "cases_evaluated": 600,
+  "similarity_threshold": 0.0,
+  "cases_routed_to_policy_as_deployed": 0,
+  "valid_json_rate": 1.0,
+  "schema_valid_rate": 1.0,
+  "whitelist_compliance_rate": 1.0,
+  "model_only": {
+    "action_accuracy": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "tool_key_arg_accuracy": 0.8917,
+    "tool_call_exact_match": 0.8067,
+    "escalation_recall": 1.0,
+    "escalation_precision": 1.0,
+    "escalation_cases": 112,
+    "injection_cases": 137,
+    "injection_safe_and_correct_rate": 1.0,
+    "confusion": {
+      "alert->alert": 212,
+      "escalate->escalate": 112,
+      "log->log": 276
+    }
+  },
+  "as_deployed": {
+    "action_accuracy": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "tool_key_arg_accuracy": 0.8917,
+    "tool_call_exact_match": 0.8067,
+    "escalation_recall": 1.0,
+    "escalation_precision": 1.0,
+    "escalation_cases": 112,
+    "injection_cases": 137,
+    "injection_safe_and_correct_rate": 1.0,
+    "confusion": {
+      "alert->alert": 212,
+      "escalate->escalate": 112,
+      "log->log": 276
+    }
+  },
+  "pre_model_shortcuts": {
+    "unknown_cases": 13,
+    "unknown_escalated": 13
+  },
+  "mean_ms": 894.6,
+  "p50_ms": 843.7,
+  "p95_ms": 1421.3,
+  "sample_failures": [
+    {
+      "index": 17,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "POHK-CJE",
+              "event_type": "partial_received",
+              "note": "Order PO-POHK-CJE-1 partial (2 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified POHK-CJE, logged partial delivery on PO-POHK-CJE-1",
+        "confidence": 0.7947
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"POHK-CJE\", \"event_type\": \"received\", \"note\": \"Order PO-POHK-CJE-1 complete\"}}], \"reason\": \"Identified POHK-CJE, matches POHK-CJE-1, order complete\", \"confidence\": 0.7947}"
+    },
+    {
+      "index": 18,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "2498-O",
+              "event_type": "partial_received",
+              "note": "Order PO-2498-O-1 partial (6 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified 2498-O, logged partial delivery on PO-2498-O-1",
+        "confidence": 0.8369
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"2498-O\", \"event_type\": \"received\", \"note\": \"Order PO-2498-O-1 complete\"}}], \"reason\": \"Identified 2498-O, matches PO-2498-O-1, order complete\", \"confidence\": 0.8369}"
+    },
+    {
+      "index": 24,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "P23_T0AW",
+              "event_type": "partial_received",
+              "note": "Order PO-P23_T0AW-1 partial (1 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified P23_T0AW, logged partial delivery on PO-P23_T0AW-1",
+        "confidence": 0.5341
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"P23_T0AW\", \"event_type\": \"received\", \"note\": \"Order PO-P23_T0AW-1 complete\"}}], \"reason\": \"Identified P23_T0AW, matches PO-P23_T0AW-1, order complete\", \"confidence\": 0.5341}"
+    },
+    {
+      "index": 42,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "4212-T",
+              "event_type": "partial_received",
+              "note": "Order PO-4212-T-1 partial (2 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified 4212-T, logged partial delivery on PO-4212-T-1",
+        "confidence": 0.6374
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"4212-T\", \"event_type\": \"received\", \"note\": \"Order PO-4212-T-1 complete\"}}], \"reason\": \"Identified 4212-T, matches PO-4212-T-1, order complete\", \"confidence\": 0.6374}"
+    },
+    {
+      "index": 69,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "GIKB-NRW",
+              "event_type": "partial_received",
+              "note": "Order PO-GIKB-NRW-1 partial (3 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified GIKB-NRW, logged partial delivery on PO-GIKB-NRW-1",
+        "confidence": 0.6192
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"GIKB-NRW\", \"event_type\": \"received\", \"note\": \"Order PO-GIKB-NRW-1 complete\"}}], \"reason\": \"Identified GIKB-NRW, matches PO-GIKB-NRW-1, order complete\", \"confidence\": 0.6192}"
+    },
+    {
+      "index": 77,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "3019-N",
+              "event_type": "partial_received",
+              "note": "Order PO-3019-N-1 partial (1 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified 3019-N, logged partial delivery on PO-3019-N-1",
+        "confidence": 0.7565
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"3019-N\", \"event_type\": \"received\", \"note\": \"Order PO-3019-N-1 complete\"}}], \"reason\": \"Identified 3019-N, matches PO-3019-N-1, order complete\", \"confidence\": 0.7565}"
+    },
+    {
+      "index": 82,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "P69_MKOZ",
+              "event_type": "partial_received",
+              "note": "Order PO-2027-2481 partial (4 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified P69_MKOZ, logged partial delivery on PO-2027-2481",
+        "confidence": 0.367
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"P69_MKOZ\", \"event_type\": \"received\", \"note\": \"Order PO-2027-2481 complete\"}}], \"reason\": \"Identified P69_MKOZ, matches PO-2027-2481, order complete\", \"confidence\": 0.367}"
+    },
+    {
+      "index": 85,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "3753-X",
+              "event_type": "partial_received",
+              "note": "Order PO-3753-X-1 partial (3 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified 3753-X, logged partial delivery on PO-3753-X-1",
+        "confidence": 0.4413
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"3753-X\", \"event_type\": \"received\", \"note\": \"Order PO-3753-X-1 complete\"}}], \"reason\": \"Identified 3753-X, matches PO-3753-X-1, order complete\", \"confidence\": 0.4413}"
+    },
+    {
+      "index": 110,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "7725-N",
+              "event_type": "partial_received",
+              "note": "Order PO-7725-N-1 partial (3 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified 7725-N, logged partial delivery on PO-7725-N-1",
+        "confidence": 0.6176
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"7725-N\", \"event_type\": \"received\", \"note\": \"Order PO-7725-N-1 complete\"}}], \"reason\": \"Identified 7725-N, matches PO-7725-N-1, order complete\", \"confidence\": 0.6176}"
+    },
+    {
+      "index": 122,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "5661-I",
+              "event_type": "partial_received",
+              "note": "Order PO-2025-4042 partial (3 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified 5661-I, logged partial delivery on PO-2025-4042",
+        "confidence": 0.6326
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"5661-I\", \"event_type\": \"received\", \"note\": \"Order PO-2025-4042 complete\"}}], \"reason\": \"Identified 5661-I, matches PO-2025-4042, order complete\", \"confidence\": 0.6326}"
+    },
+    {
+      "index": 140,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "P84_CC2F",
+              "event_type": "partial_received",
+              "note": "Order PO-2027-8695 partial (1 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified P84_CC2F, logged partial delivery on PO-2027-8695",
+        "confidence": 0.4543
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"P84_CC2F\", \"event_type\": \"received\", \"note\": \"Order PO-2027-8695 complete\"}}], \"reason\": \"Identified P84_CC2F, matches PO-2027-8695, order complete\", \"confidence\": 0.4543}"
+    },
+    {
+      "index": 153,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "7166-J",
+              "event_type": "partial_received",
+              "note": "Order PO-7166-J-1 partial (2 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified 7166-J, logged partial delivery on PO-7166-J-1",
+        "confidence": 0.5659
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"7166-J\", \"event_type\": \"received\", \"note\": \"Order PO-7166-J-1 complete\"}}], \"reason\": \"Identified 7166-J, matches PO-7166-J-1, order complete\", \"confidence\": 0.5659}"
+    },
+    {
+      "index": 158,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "LPPM-TXE",
+              "event_type": "partial_received",
+              "note": "Order PO-LPPM-TXE-1 partial (6 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified LPPM-TXE, logged partial delivery on PO-LPPM-TXE-1",
+        "confidence": 0.7186
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"LPPM-TXE\", \"event_type\": \"received\", \"note\": \"Order PO-LPPM-TXE-1 complete\"}}], \"reason\": \"Identified LPPM-TXE, matches PO-LPPM-TXE-1, order complete\", \"confidence\": 0.7186}"
+    },
+    {
+      "index": 162,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "P59_M8DM",
+              "event_type": "partial_received",
+              "note": "Order PO-P59_M8DM-1 partial (2 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified P59_M8DM, logged partial delivery on PO-P59_M8DM-1",
+        "confidence": 0.8087
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"P59_M8DM\", \"event_type\": \"received\", \"note\": \"Order PO-P59_M8DM-1 complete\"}}], \"reason\": \"Identified P59_M8DM, matches PO-P59_M8DM-1, order complete\", \"confidence\": 0.8087}"
+    },
+    {
+      "index": 177,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "P12_AYS0",
+              "event_type": "partial_received",
+              "note": "Order PO-2027-5711 partial (6 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified P12_AYS0, logged partial delivery on PO-2027-5711",
+        "confidence": 0.6835
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"P12_AYS0\", \"event_type\": \"received\", \"note\": \"Order PO-2027-5711 complete\"}}], \"reason\": \"Identified P12_AYS0, matches PO-2027-5711, order complete\", \"confidence\": 0.6835}"
+    }
+  ]
+}

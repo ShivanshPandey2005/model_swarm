@@ -1,0 +1,26 @@
+{
+  "model_version": "child1-yolo26n-oi-v1-int8",
+  "weights_init": "yolo26n.pt",
+  "license": "AGPL-3.0 (Ultralytics YOLO)",
+  "device": "cpu",
+  "epochs": 15,
+  "batch": 8,
+  "imgsz": 320,
+  "seed": 42,
+  "params": 2572280,
+  "parent_logical_params": 2127532032,
+  "param_reduction_vs_parent": 827.1,
+  "onnx_bytes": 9680288,
+  "train_duration_s": 185.32,
+  "splits_dir": "data/distill/splits",
+  "val_precision": 0.629,
+  "val_recall": 0.4865,
+  "val_mAP50": 0.5512,
+  "quantization": {
+    "format": "QDQ",
+    "weights": "int8 per-channel",
+    "activations": "uint8",
+    "calibration": "MinMax over 102 train photos",
+    "fp32_nodes": "79 detection-head nodes (/model.23/*)"
+  }
+}

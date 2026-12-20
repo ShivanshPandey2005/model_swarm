@@ -9,5 +9,5 @@
   "training_data": "data/child3_lora (dvc stage prep_child3_lora)",
   "mlx_version": "0.32.5",
   "mlx_lm_version": "0.32.2",
-  "eval_report": "eval/reports/child3_lora_eval.json"
+  "eval_report": "eval/reports/child3_v1_qwen25_lora_eval.json"
 }

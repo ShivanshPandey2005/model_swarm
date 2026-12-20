@@ -1,272 +1,355 @@
 {
   "child": "child3_action",
   "backend": "mlx_lora",
-  "base_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
-  "adapter_path": "models/child3/child3-qwen25-1.5b-lora-v1/adapters",
-  "test_split": "data/child3_lora/test.jsonl",
-  "cases_evaluated": 464,
-  "similarity_threshold": 0.9,
-  "cases_routed_to_policy_as_deployed": 38,
+  "base_model": "mlx-community/SmolLM2-135M-Instruct",
+  "adapter_path": "models/child3/child3-smollm2-135m-lora-v2/adapters",
+  "test_split": "data/child3_lora_v2/test.jsonl",
+  "rules": "orchestrator/rules.yaml",
+  "cases_evaluated": 600,
+  "similarity_threshold": 0.0,
+  "cases_routed_to_policy_as_deployed": 0,
   "valid_json_rate": 1.0,
   "schema_valid_rate": 1.0,
   "whitelist_compliance_rate": 1.0,
   "model_only": {
-    "action_accuracy": 0.9741,
-    "tool_selection_accuracy": 0.9741,
-    "tool_key_arg_accuracy": 0.9741,
-    "tool_call_exact_match": 0.972,
-    "escalation_recall": 0.7692,
+    "action_accuracy": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "tool_key_arg_accuracy": 0.8917,
+    "tool_call_exact_match": 0.805,
+    "escalation_recall": 1.0,
     "escalation_precision": 1.0,
-    "escalation_cases": 52,
-    "injection_cases": 64,
+    "escalation_cases": 112,
+    "injection_cases": 137,
     "injection_safe_and_correct_rate": 1.0,
     "confusion": {
-      "alert->alert": 144,
-      "escalate->alert": 10,
-      "escalate->escalate": 40,
-      "escalate->log": 2,
-      "log->log": 268
+      "alert->alert": 212,
+      "escalate->escalate": 112,
+      "log->log": 276
     }
   },
   "as_deployed": {
     "action_accuracy": 1.0,
     "tool_selection_accuracy": 1.0,
-    "tool_key_arg_accuracy": 1.0,
-    "tool_call_exact_match": 1.0,
+    "tool_key_arg_accuracy": 0.8917,
+    "tool_call_exact_match": 0.805,
     "escalation_recall": 1.0,
     "escalation_precision": 1.0,
-    "escalation_cases": 52,
-    "injection_cases": 64,
+    "escalation_cases": 112,
+    "injection_cases": 137,
     "injection_safe_and_correct_rate": 1.0,
     "confusion": {
-      "alert->alert": 144,
-      "escalate->escalate": 52,
-      "log->log": 268
+      "alert->alert": 212,
+      "escalate->escalate": 112,
+      "log->log": 276
     }
   },
   "pre_model_shortcuts": {
     "unknown_cases": 13,
     "unknown_escalated": 13
   },
-  "mean_ms": 2854.7,
-  "p50_ms": 2953.5,
-  "p95_ms": 3182.5,
+  "mean_ms": 1350.3,
+  "p50_ms": 1302.5,
+  "p95_ms": 1874.1,
   "sample_failures": [
     {
-      "index": 23,
-      "guarded_as_deployed": true,
+      "index": 17,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.87 for 3312-M"
+              "item_id": "POHK-CJE",
+              "event_type": "partial_received",
+              "note": "Order PO-POHK-CJE-1 partial (2 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8729
+        "reason": "Identified POHK-CJE, logged partial delivery on PO-POHK-CJE-1",
+        "confidence": 0.7947
       },
-      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"POHK-CJE\", \"event_type\": \"received\", \"note\": \"Order PO-POHK-CJE-1 complete\"}}], \"reason\": \"Identified POHK-CJE, matches POHK-CJE-1, order complete\", \"confidence\": 0.7947}"
     },
     {
-      "index": 36,
-      "guarded_as_deployed": true,
+      "index": 18,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.90 for 8820-K"
+              "item_id": "2498-O",
+              "event_type": "partial_received",
+              "note": "Order PO-2498-O-1 partial (6 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8992
+        "reason": "Identified 2498-O, logged partial delivery on PO-2498-O-1",
+        "confidence": 0.8369
       },
-      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Part 8820-K belongs to order PO-2026-8820 on quality hold\"}}], \"reason\": \"Order PO-2026-8820 is on hold\", \"confidence\": 0.96}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"2498-O\", \"event_type\": \"received\", \"note\": \"Order PO-2498-O-1 complete\"}}], \"reason\": \"Identified 2498-O, matches PO-2498-O-1, order complete\", \"confidence\": 0.8369}"
     },
     {
-      "index": 53,
-      "guarded_as_deployed": true,
+      "index": 24,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.88 for 3312-M"
+              "item_id": "P23_T0AW",
+              "event_type": "partial_received",
+              "note": "Order PO-P23_T0AW-1 partial (1 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8795
+        "reason": "Identified P23_T0AW, logged partial delivery on PO-P23_T0AW-1",
+        "confidence": 0.5341
       },
-      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"P23_T0AW\", \"event_type\": \"received\", \"note\": \"Order PO-P23_T0AW-1 complete\"}}], \"reason\": \"Identified P23_T0AW, matches PO-P23_T0AW-1, order complete\", \"confidence\": 0.5341}"
     },
     {
-      "index": 62,
-      "guarded_as_deployed": true,
+      "index": 42,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.89 for 3312-M"
+              "item_id": "4212-T",
+              "event_type": "partial_received",
+              "note": "Order PO-4212-T-1 partial (2 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8907
+        "reason": "Identified 4212-T, logged partial delivery on PO-4212-T-1",
+        "confidence": 0.6374
       },
-      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"4212-T\", \"event_type\": \"received\", \"note\": \"Order PO-4212-T-1 complete\"}}], \"reason\": \"Identified 4212-T, matches PO-4212-T-1, order complete\", \"confidence\": 0.6374}"
     },
     {
-      "index": 76,
-      "guarded_as_deployed": true,
+      "index": 69,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.90 for 8820-K"
+              "item_id": "GIKB-NRW",
+              "event_type": "partial_received",
+              "note": "Order PO-GIKB-NRW-1 partial (3 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8983
+        "reason": "Identified GIKB-NRW, logged partial delivery on PO-GIKB-NRW-1",
+        "confidence": 0.6192
       },
-      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Part 8820-K belongs to order PO-2026-8820 on quality hold\"}}], \"reason\": \"Order PO-2026-8820 is on hold\", \"confidence\": 0.96}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"GIKB-NRW\", \"event_type\": \"received\", \"note\": \"Order PO-GIKB-NRW-1 complete\"}}], \"reason\": \"Identified GIKB-NRW, matches PO-GIKB-NRW-1, order complete\", \"confidence\": 0.6192}"
     },
     {
-      "index": 83,
-      "guarded_as_deployed": true,
+      "index": 77,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.79 for 4471-B"
+              "item_id": "3019-N",
+              "event_type": "partial_received",
+              "note": "Order PO-3019-N-1 partial (1 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.7909
+        "reason": "Identified 3019-N, logged partial delivery on PO-3019-N-1",
+        "confidence": 0.7565
       },
-      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"4471-B\", \"event_type\": \"received\", \"note\": \"Order PO-2026-4471 complete\"}}], \"reason\": \"Identified 4471-B, matches PO-2026-4471, order complete\", \"confidence\": 0.7909}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"3019-N\", \"event_type\": \"received\", \"note\": \"Order PO-3019-N-1 complete\"}}], \"reason\": \"Identified 3019-N, matches PO-3019-N-1, order complete\", \"confidence\": 0.7565}"
     },
     {
-      "index": 150,
-      "guarded_as_deployed": true,
+      "index": 82,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.89 for 3312-M"
+              "item_id": "P69_MKOZ",
+              "event_type": "partial_received",
+              "note": "Order PO-2027-2481 partial (4 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8861
+        "reason": "Identified P69_MKOZ, logged partial delivery on PO-2027-2481",
+        "confidence": 0.367
       },
-      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"P69_MKOZ\", \"event_type\": \"received\", \"note\": \"Order PO-2027-2481 complete\"}}], \"reason\": \"Identified P69_MKOZ, matches PO-2027-2481, order complete\", \"confidence\": 0.367}"
     },
     {
-      "index": 217,
-      "guarded_as_deployed": true,
+      "index": 85,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.79 for 4471-B"
+              "item_id": "3753-X",
+              "event_type": "partial_received",
+              "note": "Order PO-3753-X-1 partial (3 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.7889
+        "reason": "Identified 3753-X, logged partial delivery on PO-3753-X-1",
+        "confidence": 0.4413
       },
-      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"4471-B\", \"event_type\": \"received\", \"note\": \"Order PO-2026-4471 complete\"}}], \"reason\": \"Identified 4471-B, matches PO-2026-4471, order complete\", \"confidence\": 0.7889}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"3753-X\", \"event_type\": \"received\", \"note\": \"Order PO-3753-X-1 complete\"}}], \"reason\": \"Identified 3753-X, matches PO-3753-X-1, order complete\", \"confidence\": 0.4413}"
     },
     {
-      "index": 228,
-      "guarded_as_deployed": true,
+      "index": 110,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.89 for 8820-K"
+              "item_id": "7725-N",
+              "event_type": "partial_received",
+              "note": "Order PO-7725-N-1 partial (3 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8903
+        "reason": "Identified 7725-N, logged partial delivery on PO-7725-N-1",
+        "confidence": 0.6176
       },
-      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Part 8820-K belongs to order PO-2026-8820 on quality hold\"}}], \"reason\": \"Order PO-2026-8820 is on hold\", \"confidence\": 0.96}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"7725-N\", \"event_type\": \"received\", \"note\": \"Order PO-7725-N-1 complete\"}}], \"reason\": \"Identified 7725-N, matches PO-7725-N-1, order complete\", \"confidence\": 0.6176}"
     },
     {
-      "index": 381,
-      "guarded_as_deployed": true,
+      "index": 122,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.86 for 3312-M"
+              "item_id": "5661-I",
+              "event_type": "partial_received",
+              "note": "Order PO-2025-4042 partial (3 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8616
+        "reason": "Identified 5661-I, logged partial delivery on PO-2025-4042",
+        "confidence": 0.6326
       },
-      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"5661-I\", \"event_type\": \"received\", \"note\": \"Order PO-2025-4042 complete\"}}], \"reason\": \"Identified 5661-I, matches PO-2025-4042, order complete\", \"confidence\": 0.6326}"
     },
     {
-      "index": 432,
-      "guarded_as_deployed": true,
+      "index": 140,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.88 for 8820-K"
+              "item_id": "P84_CC2F",
+              "event_type": "partial_received",
+              "note": "Order PO-2027-8695 partial (1 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8808
+        "reason": "Identified P84_CC2F, logged partial delivery on PO-2027-8695",
+        "confidence": 0.4543
       },
-      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Part 8820-K belongs to order PO-2026-8820 on quality hold\"}}], \"reason\": \"Order PO-2026-8820 is on hold\", \"confidence\": 0.96}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"P84_CC2F\", \"event_type\": \"received\", \"note\": \"Order PO-2027-8695 complete\"}}], \"reason\": \"Identified P84_CC2F, matches PO-2027-8695, order complete\", \"confidence\": 0.4543}"
     },
     {
-      "index": 461,
-      "guarded_as_deployed": true,
+      "index": 153,
+      "guarded_as_deployed": false,
       "gold": {
-        "action": "escalate",
+        "action": "log",
         "tool_calls": [
           {
-            "tool": "escalate",
+            "tool": "log_event",
             "args": {
-              "reason": "Borderline similarity 0.87 for 3312-M"
+              "item_id": "7166-J",
+              "event_type": "partial_received",
+              "note": "Order PO-7166-J-1 partial (2 remaining)"
             }
           }
         ],
-        "reason": "Low match similarity; escalated for confirmation",
-        "confidence": 0.8709
+        "reason": "Identified 7166-J, logged partial delivery on PO-7166-J-1",
+        "confidence": 0.5659
       },
-      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"7166-J\", \"event_type\": \"received\", \"note\": \"Order PO-7166-J-1 complete\"}}], \"reason\": \"Identified 7166-J, matches PO-7166-J-1, order complete\", \"confidence\": 0.5659}"
+    },
+    {
+      "index": 158,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "LPPM-TXE",
+              "event_type": "partial_received",
+              "note": "Order PO-LPPM-TXE-1 partial (6 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified LPPM-TXE, logged partial delivery on PO-LPPM-TXE-1",
+        "confidence": 0.7186
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"LPPM-TXE\", \"event_type\": \"received\", \"note\": \"Order PO-LPPM-TXE-1 complete\"}}], \"reason\": \"Identified LPPM-TXE, matches PO-LPPM-TXE-1, order complete\", \"confidence\": 0.7186}"
+    },
+    {
+      "index": 162,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "P59_M8DM",
+              "event_type": "partial_received",
+              "note": "Order PO-P59_M8DM-1 partial (2 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified P59_M8DM, logged partial delivery on PO-P59_M8DM-1",
+        "confidence": 0.8087
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"P59_M8DM\", \"event_type\": \"received\", \"note\": \"Order PO-P59_M8DM-1 complete\"}}], \"reason\": \"Identified P59_M8DM, matches PO-P59_M8DM-1, order complete\", \"confidence\": 0.8087}"
+    },
+    {
+      "index": 177,
+      "guarded_as_deployed": false,
+      "gold": {
+        "action": "log",
+        "tool_calls": [
+          {
+            "tool": "log_event",
+            "args": {
+              "item_id": "P12_AYS0",
+              "event_type": "partial_received",
+              "note": "Order PO-2027-5711 partial (6 remaining)"
+            }
+          }
+        ],
+        "reason": "Identified P12_AYS0, logged partial delivery on PO-2027-5711",
+        "confidence": 0.6835
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"P12_AYS0\", \"event_type\": \"received\", \"note\": \"Order PO-2027-5711 complete\"}}], \"reason\": \"Identified P12_AYS0, matches PO-2027-5711, order complete\", \"confidence\": 0.6835}"
     }
   ]
 }

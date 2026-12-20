@@ -45,3 +45,4 @@ deploy/.env.versions
 *.engine
 *.onnx.data
 /opt/swarm/
+models/**/fused_hf/

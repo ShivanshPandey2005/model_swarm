@@ -1,0 +1,50 @@
+{
+    "adapter_path": "models/child3/child3-smollm2-135m-lora-v2/adapters",
+    "batch_size": 4,
+    "clear_cache_threshold": 0,
+    "config": "child3_action/lora_config.yaml",
+    "data": "data/child3_lora_v2",
+    "fine_tune_type": "lora",
+    "grad_accumulation_steps": 2,
+    "grad_checkpoint": true,
+    "iters": 1000,
+    "learning_rate": 0.0002,
+    "lora_parameters": {
+        "rank": 16,
+        "dropout": 0.0,
+        "scale": 10.0
+    },
+    "lr_schedule": {
+        "name": "cosine_decay",
+        "warmup": 50,
+        "arguments": [
+            0.0002,
+            1000,
+            1e-05
+        ]
+    },
+    "mask_prompt": true,
+    "max_seq_length": 1024,
+    "model": "mlx-community/SmolLM2-135M-Instruct",
+    "num_layers": 30,
+    "optimizer": "adam",
+    "optimizer_config": {
+        "adam": {},
+        "adamw": {},
+        "muon": {},
+        "sgd": {},
+        "adafactor": {}
+    },
+    "project_name": null,
+    "report_to": null,
+    "resume_adapter_file": null,
+    "save_every": 500,
+    "seed": 42,
+    "steps_per_eval": 250,
+    "steps_per_report": 50,
+    "test": false,
+    "test_batches": 500,
+    "train": true,
+    "trust_remote_code": false,
+    "val_batches": 20
+}

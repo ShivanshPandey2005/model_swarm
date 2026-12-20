@@ -1,27 +1,59 @@
-# Next 90 Days Roadmap & Deployment Gating
+# The next 90 days
 
-## What We Would NOT Ship Today
+## What we would not ship today
 
-Based on direct verification against `eval/reports/2026-12-17.md`, the following gaps explicitly block production release right now:
+1. **Child 2 accepts a wrong part 1 time in 6 when the object is not in the catalogue.** On the 30 held-out photos,
+   1 of 6 unknown objects was accepted as a catalogue part. On full frames, an astronaut's helmet was matched to
+   `IND-AUT` and an order was updated. A receiving system that books wrong deliveries cannot run unattended. We
+   would want an unknown false-accept rate below 1% on a few hundred real bench photos first.
+2. **Child 1 is weak and AGPL.** mAP@0.5 is 0.345 against Open Images boxes, and 44 of 65 predicted boxes are false
+   positives. Ultralytics is AGPL-3.0 unless commercially licensed.
+3. **The test set is 30 photos of general scenes, not a workbench.** A difference of one photo moves a rate by 3-17
+   points, and none of the photos look like the target camera's view.
+4. **Nothing has run on the Jetson.** Latency, thermals and TensorRT INT8 are unmeasured. Docker Compose ran on a Mac.
 
-1. **Low-Epoch Small-Dataset Detector (`mAP@0.5 = 0.3454` vs OI ref) & `AGPL-3.0` License:** `child1-yolo26n-oi-v1` was trained for only `15` epochs at `320 px` on `102` human-verified train images within our laptop CPU time box, resulting in `44` false positives (`recall = 0.5833`) and `0.5000` full-frame exact downstream matching on cluttered multi-object scenes. Additionally, Ultralytics YOLO is `AGPL-3.0` unless commercially licensed.
-2. **Unknown Overlap (`unknown:Camera = 0.5000`, total FPR = `0.1667`) & Low-Shot Variance:** While 100% human verification halved unknown false positives from `0.3333` (Run 1) to `0.1667` (Run 2), held-out `unknown:Camera` still reaches `0.5000` false acceptance above `0.3935`, short of `<1%` FPR; and sparse classes (`IND-TIR=0.0000`, `IND-AUT=0.5000`, `CONT-BTL=0.5000`) show high variance at `5–12` training shots.
-3. **Undistilled Child 3 Reasoner:** `child3_action` runs deterministic `policy` logic (`SWARM_C3_BACKEND=policy`) rather than a fine-tuned local LoRA model (Ollama `0.40.21` is stopped locally). Multi-order natural-language ambiguity still escalates via heuristics rather than learned tool reasoning.
-4. **Unverified Multi-Container / Jetson Infrastructure:** `deploy/docker-compose.yml` is syntactically validated only; multi-container runtime (`Dockerfile.python` missing `child3_action` copy, `0600` mTLS key UID mismatch), live PostgreSQL 16 TCP queries, live Mosquitto broker TCP mTLS, and Jetson Orin NX TensorRT execution remain untested on target hardware.
+Ready today, as a supervised pilot in shadow mode:
+- the offline pipeline and its JSON contracts;
+- the whitelist and escalation safety net (0 forbidden tool calls in every test);
+- the deterministic Child 3;
+- the mTLS broker and least-privilege database.
 
----
+## Plan
 
-## 90-Day Engineering Plan
+### Days 1-30: real data from the real camera
 
-### Days 1–30: Scale Beyond 102 Verified Train Images With Real Workbench Capture
-- Capture **`5,000+` real workbench images** across target lighting, conveyor clutter, partial occlusion, and 20+ hard-negative out-of-catalog objects using `camera/capture_dataset.py` (`cv2.VideoCapture(0)`), enforcing strict session-level splits and perceptual-hash deduplication.
-- Add hard-negative unknown prototypes (e.g., `Camera` vs. `ELEC-HDP`, reflective metal vs. `IND-AUT`) into Child 2 validation threshold tuning and exemplar/prototype ensembling to drive unknown FPR below `1%` without dropping known recall.
+- Mount the camera at the receiving bench. Capture about 2,000 frames over two weeks with
+  `camera/capture_dataset.py`: every catalogue part under the real lighting, plus at least 30 kinds of non-catalogue
+  objects (hands, tools, packaging, phones).
+- Run the parent over the frames, then review them in `review/distill_app.py`. On the Open Images set, 96 of 150
+  parent labels needed correcting, so plan for human review of every label, not spot checks.
+- Split by capture session, not by frame, so near-duplicate frames do not leak into the test set.
+- Exit criterion: at least 300 held-out bench frames with 50 or more unknown objects.
 
-### Days 31–60: Permissive High-Res Detector & Genuine Child 3 LoRA Distillation
-- Replace the 15-epoch `AGPL-3.0` CPU `YOLO26n` model with an **Apache-2.0 `RF-DETR`** (or commercially licensed YOLO model) trained at `640 px` for `50–100` epochs on GPU hardware, followed by INT8 ONNX/TensorRT calibration (`>= 0.85` `mAP@0.5` target).
-- Generate verified SQLite tool-calling transcripts from a larger teacher model and QLoRA/MLX fine-tune a `0.5B–3B` `Qwen3.5` / `Granite` GGUF student for Child 3, benchmarking constrained JSON latency and prompt-injection refusal vs. the `policy` fallback.
+### Days 31-60: retrain and calibrate the children
 
-### Days 61–90: Production Container Hardening & Jetson Soak Validation
-- Fix `deploy/docker-compose.yml` / `deploy/Dockerfile.python` (`COPY child3_action`, non-root service UIDs for `deploy/certs/*.key`, secret injection replacing `change_me_local_only`).
-- Execute live integration tests against **PostgreSQL 16** (verifying `swarm_child3` `SELECT`-only enforcement) and **Mosquitto** (verifying real TLS 1.3 handshake + unauthorized topic publish rejection).
-- Run an **8-hour hardware soak test on Jetson Orin NX** (`TensorRTExecutionProvider -> CUDAExecutionProvider -> CPUExecutionProvider`) measuring thermal throttling, sustained FPS, and < 300 ms p95 latency before promotion.
+- **Child 1:** retrain on bench frames. In parallel, train an Apache-2.0 detector (RF-DETR-nano) on the same split and
+  keep whichever does better on held-out mAP. Redo the INT8 calibration on bench frames; the head stays in FP32,
+  since full INT8 dropped mAP to 0.
+- **Child 2:** add the hard negatives as an explicit "not a part" class. Pick the threshold on validation frames for a
+  1% unknown false-accept rate, and report what that costs in known-part recall.
+- **Child 3:** keep the policy as the default. Change the LoRA child to emit structured fields only and render text in
+  code: on real requests, the actions were 16/16 right but the free text was right in only 6/16. Measure CPU latency
+  on the Jetson; if it cannot stay inside the 2 s timeout, keep the LoRA for the multi-part cases only.
+
+### Days 61-90: the edge box
+
+- Build the L4T images for JetPack 6 and run the Compose stack on the Jetson with the real camera.
+- Run 8 hours of shadow mode (`--shadow`): log every decision, act on none, and compare against what the receiving
+  clerk booked.
+- Go-live gate:
+  - unknown false accepts below 1%;
+  - wrong order updates: 0 in the shadow week;
+  - p95 latency under 1 s;
+  - every escalation reviewed within one shift.
+- Rollback: `deploy/rollback.sh <child> <version>` per child.
+
+## Risks
+
+- There may be too few non-catalogue objects at the bench to measure a 1% false-accept rate. Seed them deliberately.
+- The camera angle may change between capture and production. Fix the mount before day 1.

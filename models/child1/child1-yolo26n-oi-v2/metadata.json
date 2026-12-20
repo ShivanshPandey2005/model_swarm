@@ -1,0 +1,10 @@
+{
+  "model_version": "child1-yolo26n-oi-v2",
+  "backend": "yolo_onnx",
+  "input_size": 640,
+  "class_names": [
+    "part"
+  ],
+  "preprocess": "letterbox",
+  "min_confidence": 0.25
+}

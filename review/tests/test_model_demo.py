@@ -9,7 +9,9 @@ from review.model_demo import (
     detection_rows,
     explain_reason,
     load_demo_records,
+    record_label,
     run_demo_frame,
+    webcam_record,
 )
 from streamlit.testing.v1 import AppTest
 from swarm_common.config import REPO_ROOT
@@ -51,6 +53,22 @@ def test_detection_rows_and_annotation_match_child1_output(tmp_path: Path) -> No
     assert len(rows) == n_dets
     img = annotate_image(result)
     assert img.shape[0] == rec["height"] and img.shape[1] == rec["width"] and img.shape[2] == 3
+
+
+def test_webcam_snapshot_runs_through_the_swarm(tmp_path: Path) -> None:
+    import pytest
+
+    known = _first(load_demo_records(), unknown=False)
+    jpeg = (REPO_ROOT / known["image_path"]).read_bytes()
+    rec = webcam_record(jpeg, tmp_path)
+    assert Path(rec["image_path"]).exists() and rec["gt_catalog_id"] is None
+    assert (rec["width"], rec["height"]) == (known["width"], known["height"])
+    assert "no ground truth" in record_label(rec)
+    result = run_demo_frame(rec, backend="policy", work_dir=tmp_path)
+    assert result["action"] in {"log", "alert", "escalate", "ignore"}
+    assert annotate_image(result).shape[:2] == (rec["height"], rec["width"])
+    with pytest.raises(ValueError):
+        webcam_record(b"not an image", tmp_path)
 
 
 def test_model_demo_tab_runs_in_app(tmp_path: Path, monkeypatch) -> None:

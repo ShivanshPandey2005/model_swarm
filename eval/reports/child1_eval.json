@@ -1,0 +1,87 @@
+{
+  "test_set": "data/distill/splits/test.json (30 held-out photos)",
+  "models": {
+    "v1_fp32_320px (deployed)": {
+      "model_version": "child1-yolo26n-oi-v1",
+      "train_imgsz": 320,
+      "train_epochs": 15,
+      "params": 2572280,
+      "onnx_bytes": 9680288,
+      "mAP50_oi_ref": 0.3454,
+      "mAP50_parent": 0.3711,
+      "precision": 0.3231,
+      "recall": 0.5833,
+      "mean_ms": 10.5,
+      "p50_ms": 10.32,
+      "p95_ms": 12.87,
+      "tp_fp_fn_oi": [
+        21,
+        44,
+        15
+      ]
+    },
+    "v1_int8_head_fp32": {
+      "model_version": "child1-yolo26n-oi-v1-int8",
+      "train_imgsz": 320,
+      "train_epochs": 15,
+      "params": 2572280,
+      "onnx_bytes": 3314782,
+      "mAP50_oi_ref": 0.2968,
+      "mAP50_parent": 0.3765,
+      "precision": 0.339,
+      "recall": 0.5556,
+      "mean_ms": 12.08,
+      "p50_ms": 12.01,
+      "p95_ms": 14.57,
+      "tp_fp_fn_oi": [
+        20,
+        39,
+        16
+      ]
+    },
+    "v1_int8_full": {
+      "model_version": "child1-yolo26n-oi-v1-int8-full",
+      "train_imgsz": 320,
+      "train_epochs": 15,
+      "params": 2572280,
+      "onnx_bytes": 2991667,
+      "mAP50_oi_ref": 0.0,
+      "mAP50_parent": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mean_ms": 11.08,
+      "p50_ms": 11.01,
+      "p95_ms": 15.23,
+      "tp_fp_fn_oi": [
+        0,
+        0,
+        36
+      ]
+    },
+    "v2_fp32_640px (retrain experiment, not deployed)": {
+      "model_version": "child1-yolo26n-oi-v2",
+      "train_imgsz": 640,
+      "train_epochs": 80,
+      "params": 2572280,
+      "onnx_bytes": 9806292,
+      "mAP50_oi_ref": 0.236,
+      "mAP50_parent": 0.2773,
+      "precision": 0.2432,
+      "recall": 0.5,
+      "mean_ms": 31.71,
+      "p50_ms": 31.17,
+      "p95_ms": 34.75,
+      "tp_fp_fn_oi": [
+        18,
+        56,
+        18
+      ]
+    }
+  },
+  "int8_head_fp32_vs_fp32": {
+    "mAP50_oi_ref_delta": -0.0486,
+    "mAP50_parent_delta": 0.0054,
+    "size_ratio": 2.92,
+    "mean_ms_ratio": 0.87
+  }
+}

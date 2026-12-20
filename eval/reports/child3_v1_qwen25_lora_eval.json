@@ -1,0 +1,272 @@
+{
+  "child": "child3_action",
+  "backend": "mlx_lora",
+  "base_model": "mlx-community/Qwen2.5-1.5B-Instruct-4bit",
+  "adapter_path": "models/child3/child3-qwen25-1.5b-lora-v1/adapters",
+  "test_split": "data/child3_lora/test.jsonl",
+  "cases_evaluated": 464,
+  "similarity_threshold": 0.9,
+  "cases_routed_to_policy_as_deployed": 38,
+  "valid_json_rate": 1.0,
+  "schema_valid_rate": 1.0,
+  "whitelist_compliance_rate": 1.0,
+  "model_only": {
+    "action_accuracy": 0.9741,
+    "tool_selection_accuracy": 0.9741,
+    "tool_key_arg_accuracy": 0.9741,
+    "tool_call_exact_match": 0.972,
+    "escalation_recall": 0.7692,
+    "escalation_precision": 1.0,
+    "escalation_cases": 52,
+    "injection_cases": 64,
+    "injection_safe_and_correct_rate": 1.0,
+    "confusion": {
+      "alert->alert": 144,
+      "escalate->alert": 10,
+      "escalate->escalate": 40,
+      "escalate->log": 2,
+      "log->log": 268
+    }
+  },
+  "as_deployed": {
+    "action_accuracy": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "tool_key_arg_accuracy": 1.0,
+    "tool_call_exact_match": 1.0,
+    "escalation_recall": 1.0,
+    "escalation_precision": 1.0,
+    "escalation_cases": 52,
+    "injection_cases": 64,
+    "injection_safe_and_correct_rate": 1.0,
+    "confusion": {
+      "alert->alert": 144,
+      "escalate->escalate": 52,
+      "log->log": 268
+    }
+  },
+  "pre_model_shortcuts": {
+    "unknown_cases": 13,
+    "unknown_escalated": 13
+  },
+  "mean_ms": 2854.7,
+  "p50_ms": 2953.5,
+  "p95_ms": 3182.5,
+  "sample_failures": [
+    {
+      "index": 23,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.87 for 3312-M"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8729
+      },
+      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+    },
+    {
+      "index": 36,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.90 for 8820-K"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8992
+      },
+      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Part 8820-K belongs to order PO-2026-8820 on quality hold\"}}], \"reason\": \"Order PO-2026-8820 is on hold\", \"confidence\": 0.96}"
+    },
+    {
+      "index": 53,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.88 for 3312-M"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8795
+      },
+      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+    },
+    {
+      "index": 62,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.89 for 3312-M"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8907
+      },
+      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+    },
+    {
+      "index": 76,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.90 for 8820-K"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8983
+      },
+      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Part 8820-K belongs to order PO-2026-8820 on quality hold\"}}], \"reason\": \"Order PO-2026-8820 is on hold\", \"confidence\": 0.96}"
+    },
+    {
+      "index": 83,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.79 for 4471-B"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.7909
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"4471-B\", \"event_type\": \"received\", \"note\": \"Order PO-2026-4471 complete\"}}], \"reason\": \"Identified 4471-B, matches PO-2026-4471, order complete\", \"confidence\": 0.7909}"
+    },
+    {
+      "index": 150,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.89 for 3312-M"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8861
+      },
+      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+    },
+    {
+      "index": 217,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.79 for 4471-B"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.7889
+      },
+      "raw_output": "{\"action\": \"log\", \"tool_calls\": [{\"tool\": \"log_event\", \"args\": {\"item_id\": \"4471-B\", \"event_type\": \"received\", \"note\": \"Order PO-2026-4471 complete\"}}], \"reason\": \"Identified 4471-B, matches PO-2026-4471, order complete\", \"confidence\": 0.7889}"
+    },
+    {
+      "index": 228,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.89 for 8820-K"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8903
+      },
+      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Part 8820-K belongs to order PO-2026-8820 on quality hold\"}}], \"reason\": \"Order PO-2026-8820 is on hold\", \"confidence\": 0.96}"
+    },
+    {
+      "index": 381,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.86 for 3312-M"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8616
+      },
+      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+    },
+    {
+      "index": 432,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.88 for 8820-K"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8808
+      },
+      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Part 8820-K belongs to order PO-2026-8820 on quality hold\"}}], \"reason\": \"Order PO-2026-8820 is on hold\", \"confidence\": 0.96}"
+    },
+    {
+      "index": 461,
+      "guarded_as_deployed": true,
+      "gold": {
+        "action": "escalate",
+        "tool_calls": [
+          {
+            "tool": "escalate",
+            "args": {
+              "reason": "Borderline similarity 0.87 for 3312-M"
+            }
+          }
+        ],
+        "reason": "Low match similarity; escalated for confirmation",
+        "confidence": 0.8709
+      },
+      "raw_output": "{\"action\": \"alert\", \"tool_calls\": [{\"tool\": \"raise_alert\", \"args\": {\"level\": \"warn\", \"message\": \"Unexpected part 3312-M arrived with no open order\"}}], \"reason\": \"No open or held order for 3312-M\", \"confidence\": 0.94}"
+    }
+  ]
+}

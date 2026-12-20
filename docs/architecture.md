@@ -1,55 +1,79 @@
-# Model Swarm Architecture
+# Architecture: parent, children, orchestrator, data flow
 
-Smart Camera Model Swarm separates perception, metric catalog matching, transactional business reasoning, and human escalation across single-purpose worker services coordinated over validated JSON topic contracts by a deterministic Python orchestrator.
-
----
-
-## System Overview (Parent Knowledge Distillation + Offline Edge Runtime)
+One self-hosted parent model labels the data. A person checks every label. Three small children each learn one job
+from those labels, and a deterministic orchestrator chains the children at run time over JSON messages. At run time
+nothing calls the parent or the internet.
 
 ```mermaid
 flowchart TB
-    subgraph OfflineTraining["1. Self-Hosted Parent VLM & Student Distillation (Offline Prep)"]
-        OI["Open Images V7 Subset<br/>(150 CC-BY 2.0 photos; 105 train / 15 val / 30 test)<br/>+ Webcam Capture CLI (camera/capture_dataset.py)"]
-        PAR["Self-Hosted Parent VLM<br/>mlx-community/Qwen3-VL-2B-Instruct-4bit<br/>(2.13B params, 1699.49 MiB, mlx-vlm Metal GPU)"]
-        REV_DS["Human Audit UI (review/distill_app.py :8502)<br/>51 accepted, 96 corrected, 3 rejected, 0 pending"]
-        KD_C1["Child 1 CPU Detector Training<br/>ultralytics YOLO26n (15 epochs @ 320px)<br/>child1-yolo26n-oi-v1 (2.57M params, 9.23 MiB ONNX, AGPL-3.0)"]
-        KD_C2["Child 2 MLX Distillation<br/>dinov2-small cosine + contrastive KD (10 epochs Metal)<br/>child2-student-dinov2s-mlx-v1 (21.82M params, 83.25 MiB ONNX + FAISS)"]
-
-        OI --> PAR --> REV_DS
-        REV_DS -->|"102 verified train / 15 val (test=30 isolated)"| KD_C1
-        REV_DS -->|"102 verified train (232 crops) / 15 val (test=30 isolated)"| KD_C2
+    subgraph Offline["1 · Offline: the parent teaches (Apple Silicon, run once)"]
+        OI["Open Images V7: 150 photos<br/>12 catalogue classes + not-in-catalogue objects<br/>(CC BY 4.0 labels, CC BY 2.0 images)"]
+        PAR["PARENT: Qwen3-VL-2B-Instruct (4-bit MLX)<br/>2.13B params · 1699 MiB · 12.6 s per image<br/>→ boxes, part name, description"]
+        HUM["Human check of every parent label<br/>review/distill_app.py<br/>51 accepted · 96 corrected · 3 rejected"]
+        SPL["Splits by image: 102 train / 15 val / 30 test<br/>(test = 24 catalogue + 6 unknown, never trained on)"]
+        T1["Train Child 1: fine-tune YOLO26n on the verified boxes<br/>(Ultralytics, CPU, 15 epochs at 320 px)"]
+        T2["Train Child 2: distil DINOv2-small towards parent embeddings<br/>(MLX, block 11 + head) → FAISS index of train crops"]
+        T3["Train Child 3: LoRA on SmolLM2-135M-Instruct<br/>(MLX, 4,000 policy-labelled decisions on random catalogues)"]
+        OI --> PAR --> HUM --> SPL
+        SPL --> T1
+        SPL --> T2
+        T3
     end
 
-    subgraph Runtime["2. Offline Inference Swarm (Zero Outbound Network Calls)"]
-        CAM["Camera Service<br/>(camera/capture.py: RTSP / webcam / image path)<br/>Motion threshold >= 0.05"]
-        ORCH["Deterministic Orchestrator<br/>(orchestrator/pipeline.py + rules_distill.yaml)<br/>3-frame persistence, 2s watchdog, dedup, PO tx"]
-        C1["Child 1 Perception<br/>ONNX Runtime CPU (child1-yolo26n-oi-v1)<br/>bbox + crop_ref (mean 19.89 ms)"]
-        C2["Child 2 Matching<br/>ONNX Runtime CPU + FAISS FlatIP<br/>(child2-student-dinov2s-mlx-v1, thr=0.3935, mean 30.83 ms)"]
-        C3["Child 3 Action Reasoner<br/>Deterministic policy engine (NOT distilled / NOT LoRA-tuned)<br/>Pydantic JSON + allowlist validate_tool_call() (0.018 ms)"]
-        DB[("SQLite / PostgreSQL 16<br/>catalog, orders, events, alerts,<br/>escalations, traces")]
-        MOTH["Mother Escalation Service<br/>(mother/service.py + review/app.py :8501)<br/>Human Queue -> data/feedback/"]
+    subgraph Runtime["2 · Run time: the swarm (laptop CPU, no network)"]
+        CAM["Camera<br/>webcam / RTSP / still-image replay"]
+        ORCH["ORCHESTRATOR (Python, rules_distill.yaml)<br/>motion gate · Child 1 persistence · 2 s timeouts<br/>similarity threshold · tool whitelist · DB transaction"]
+        C1["CHILD 1 · See<br/>YOLO26n ONNX · 2.57M params · 9.7 MB<br/>image → boxes + crops · ~11 ms"]
+        C2["CHILD 2 · Recognise<br/>DINOv2-s student ONNX + FAISS · 21.8M params<br/>crop → part ID + similarity · ~31 ms"]
+        C3["CHILD 3 · Decide<br/>policy (default) or LoRA SmolLM2-135M<br/>part ID + DB lookups → log / alert / escalate"]
+        DB[("SQLite or Postgres 16<br/>catalogue · orders · events<br/>alerts · escalations · traces")]
+        HQ["Fallback: human queue<br/>review/app.py :8501<br/>(optional: parent describes the crop)"]
 
-        CAM -->|"swarm/frames (Draft2020-12 JSON <= 256 KiB)"| ORCH
-        ORCH <-->|"swarm/c1/request & result"| C1
-        ORCH <-->|"swarm/c2/request & result"| C2
-        ORCH <-->|"swarm/c3/request & result"| C3
-        ORCH -->|"Parameterized SQL / tx PO updates"| DB
-        C3 -.->|"Read-only catalog/order queries"| DB
-        ORCH -->|"Unknown / low-conf / failure -> swarm/escalations"| MOTH
-        MOTH -->|"Escalation state + operator resolution"| DB
+        CAM -->|"swarm/frames {frame_ref, motion_score}"| ORCH
+        ORCH -->|"c1/request → c1/result {bbox, confidence, crop_ref}"| C1
+        ORCH -->|"c2/request → c2/result {catalog_id, similarity}"| C2
+        ORCH -->|"c3/request → c3/result {action, tool_calls, confidence}"| C3
+        C3 -.->|"read-only SELECT"| DB
+        ORCH -->|"validated tool call, one transaction"| DB
+        ORCH -->|"low confidence · unknown · timeout · rejected call<br/>swarm/escalations"| HQ
     end
 
-    KD_C1 -.->|"FP32 ONNX op17"| C1
-    KD_C2 -.->|"FP32 ONNX op17 + FAISS index"| C2
+    T1 -.->|"FP32 ONNX"| C1
+    T2 -.->|"ONNX + index.faiss"| C2
+    T3 -.->|"LoRA adapter (MLX) / fused GGUF (Ollama)"| C3
 ```
 
----
+## Data flow for one frame
 
-## Core Design Choices & Data Flow
+1. **Camera** writes the frame to the shared `frames` volume and publishes only a reference
+   (`swarm/frames`, [contracts/frame_event.schema.json](../contracts/frame_event.schema.json)). Images never travel over MQTT.
+2. **Orchestrator** drops frames without motion. It then asks **Child 1** for boxes. A box below 0.50 confidence is
+   ignored. A box between 0.50 and 0.70 must be seen in 3 consecutive frames before it is used.
+3. **Child 2** embeds each crop and looks it up in the FAISS index. A match below the calibrated similarity threshold
+   (0.3935, set on the validation split) becomes `unknown`.
+4. **Child 3** is called only for parts that are new in the scene. An `unknown` part, or a database failure, is
+   escalated without calling any model. Otherwise Child 3 reads the catalogue and open orders and proposes one decision
+   as JSON ([contracts/c3_result.schema.json](../contracts/c3_result.schema.json)).
+5. The **orchestrator** re-validates the decision against the tool whitelist in `rules_distill.yaml`. It then executes
+   the decision in one database transaction (log the receipt and update the order, or raise an alert). If the decision
+   is rejected, the orchestrator escalates instead. Every frame writes a `traces` row with all three child messages.
 
-1. **Hub-and-Spoke Orchestration:** Children (`child1_perception`, `child2_matching`, `child3_action`) never message one another directly. Every message flows through `SwarmOrchestrator` over `InMemorySwarmBus` (dev/eval) or ACL-enforced MQTT (`Mosquitto` in `deploy/`), allowing schema validation (`contracts/validator.py`), retry-once handling, 2-second child watchdog detection, and full per-trace auditability (`traces` table).
-2. **Modular Children vs. Monolithic VLM:** The self-hosted `Qwen3-VL-2B` parent averages `12.60 s/image` on Apple Silicon Metal GPU and cannot meet sub-second camera throughput on CPU. Splitting perception (`YOLO26n`, `19.89 ms` mean CPU) and open-set similarity lookup (`DINOv2-small` ONNX + FAISS `IndexFlatIP`, `30.83 ms` mean CPU) achieves `58.92 ms` p50 (`91.10 ms` p95) full-frame and `34.09 ms` p50 (`38.21 ms` p95) ROI end-to-end CPU latency with offline-only execution and deterministic tool safety.
-3. **Closed-World Safeguards & Escalation:**
-   - Child 2 normalizes L2 embeddings before FAISS inner product (`IndexFlatIP`) and rejects matches below `similarity_threshold = 0.3935` (`protos` mode cutoff calibrated on human-verified validation, configured identically in `models/child2/child2-student-dinov2s-mlx-v1/metadata.json` and `orchestrator/rules_distill.yaml`) as `"unknown"`.
-   - Child 3 currently runs `backend="policy"` (explicitly **not** LoRA-tuned) using strict Pydantic schema checks (`_DecisionModel`) and whitelisted tools (`log_event`, `flag_alert`, `escalate_to_mother`) validated by `child3_action/tools.py:validate_tool_call()`. Unrecognized objects, ambiguous POs, or database disconnects always escalate cleanly to Mother.
-4. **Offline Enforcement & Artifact Integrity:** Both `deploy/verify_models.py` (SHA-256 `models.lock` verification) and `eval/failure_tests.py:test_offline_runtime_no_network_calls()` guard against silent external network calls or unverified weight mutation at inference time.
+## Safety and fallback
+
+| Trigger | What happens instead of acting |
+|---|---|
+| Child 1 confidence 0.50-0.70 | wait for 3 consecutive frames |
+| Child 2 similarity < 0.3935 | part treated as `unknown` → escalation to the human queue |
+| Child 3 confidence or schema failure, forbidden tool, injected instruction in DB text | escalation (decision is never executed) |
+| A child request times out (2 s) | that frame is escalated, not acted on |
+| A child sends no heartbeat for > 2 s | `degraded` health, one critical alert, frame references kept for replay |
+| Database unavailable | escalation; no partial writes (transaction) |
+
+## Deployment
+
+`make up-laptop` runs the swarm with Docker Compose: Mosquitto with mTLS and per-role ACLs, Postgres 16, camera,
+Child 1, Child 2, Child 3 and the orchestrator. All containers share one `internal: true` network, so they have no
+route to the internet. `deploy/smoke_test.sh` checks that. The LoRA Child 3 runs inside Compose via Ollama
+(`--profile llm`, GGUF from `make child3-gguf`). On the Mac it can also run through MLX in the dashboard.
+
+Message schemas: [contracts/](../contracts/). Detailed runtime behaviour: [runtime-architecture.md](runtime-architecture.md).
